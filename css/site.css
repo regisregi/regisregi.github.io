@@ -1105,19 +1105,22 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    caixa da imagem, entra em fade só quando já está tocando, então pôster e
    vídeo nunca brigam. O fio interno do pôster (box-shadow inset) não pinta
    por cima de <video>, por isso a moldura passa para o ::after do link. */
-.sheet a.tem-teaser { position: relative; overflow: hidden; }
-.sheet a.tem-teaser video.teaser {
+.sheet a.tem-teaser--poster { position: relative; overflow: hidden; }
+.sheet a.tem-teaser--poster > video.teaser {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; display: block; pointer-events: none;
-  opacity: 0; transition: opacity .4s var(--ease);
+  object-fit: cover; display: block;
+}
+/* vale para os dois casos: o reel já posiciona o vídeo na .reel-capa */
+.sheet a.tem-teaser video.teaser {
+  pointer-events: none; opacity: 0; transition: opacity .4s var(--ease);
 }
 .sheet a.tem-teaser.tocando video.teaser { opacity: 1; }
-.sheet a.tem-teaser::after {
+.sheet a.tem-teaser--poster::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
   transition: box-shadow .35s var(--ease);
 }
-.sheet a.tem-teaser:hover::after, .sheet a.tem-teaser:focus-visible::after {
+.sheet a.tem-teaser--poster:hover::after, .sheet a.tem-teaser--poster:focus-visible::after {
   box-shadow: inset 0 0 0 2px var(--accent);
 }
 @media (prefers-reduced-motion: reduce) {

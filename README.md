@@ -248,8 +248,9 @@ tem limite de 100 GB por mês.
 - **Quando não toca:** quem pediu menos movimento ou ativou economia de dados
   vê só o pôster, sem baixar nada. Arquivo faltando ou com erro: o pôster
   volta sozinho.
-- Por enquanto só funciona em pôster com link (`.sheet a`). Pôster `.mute`
-  (sem material público) não tem teaser.
+- Funciona em pôster com link (`.sheet a`) e nos reels 9:16: quando o `<a>`
+  tem `.reel-capa`, o vídeo entra dentro dela, logo depois do frame, e fica
+  sob o número e o triângulo de play. Pôster `.mute` (sem link) não tem teaser.
 
 ## Pixel da Meta (ligado)
 

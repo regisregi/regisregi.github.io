@@ -1015,11 +1015,17 @@
       v.addEventListener("playing", function () { a.classList.add("tocando"); });
       v.addEventListener("pause", function () { a.classList.remove("tocando"); });
       v.addEventListener("error", function () {
-        a.classList.remove("tocando", "tem-teaser");
+        a.classList.remove("tocando", "tem-teaser", "tem-teaser--poster");
         v.remove();
       });
+      /* reel 9:16: o vídeo entra DENTRO da .reel-capa, ao lado do frame,
+         para herdar o recorte e ficar sob o número e o triângulo de play
+         (css: .reel-capa > video). Pôster comum: direto no <a>. */
+      var casa = a.querySelector(".reel-capa");
       a.classList.add("tem-teaser");
-      a.appendChild(v);
+      if (!casa) { a.classList.add("tem-teaser--poster"); }
+      if (casa && img && img.parentNode === casa) { casa.insertBefore(v, img.nextSibling); }
+      else { (casa || a).appendChild(v); }
 
       if (comHover) {
         a.addEventListener("pointerenter", function () { tocar(v); });
