@@ -558,7 +558,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .about { display: grid; gap: clamp(1.8rem, 3.4vw, 3rem); }
 .about .rest { color: var(--dim); font-size: clamp(.85rem, 1.1vw, .95rem); max-width: 68ch; line-height: 1.6; }
 
-/* ---------- sobre: a tese e as três frentes ----------
+/* ---------- sobre: a tese e as quatro frentes ----------
    A tese vem do curriculo ("três competências que raramente andam
    juntas") e vira o lede em display; embaixo, uma coluna por frente,
    cada uma assinada pelo MESMO ponto de cor que legenda as frentes sob
@@ -570,7 +570,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .sobre-lede em { font-style: normal; color: var(--accent); }
 .sobre-tres {
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   gap: clamp(1.4rem, 3vw, 2.8rem);
 }
 .sobre-rotulo {
@@ -583,6 +583,11 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .sobre-bloco > p:last-child { font-size: clamp(.9rem, 1.15vw, 1rem); line-height: 1.6; color: var(--ink); }
 .sobre-bloco i { font-style: italic; }
+/* quatro frentes: em tela média, duas por linha para a coluna não
+   apertar abaixo de ~36 caracteres */
+@media (max-width: 1199px) {
+  .sobre-tres { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 860px) {
   .sobre-tres { grid-template-columns: 1fr; gap: 1.6rem; }
 }
