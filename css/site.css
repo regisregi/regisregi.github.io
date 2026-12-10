@@ -2220,3 +2220,62 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
      para fora da caixa; sem isso o fecho ficaria escondido para sempre */
   .js .end-ln > span { transform: none; transition: none; }
 }
+
+/* ---- material 5: reels verticais (Graus de Distúrbio · Paredon) ----
+   Mesmo .sheet dos pôsteres, para o JS da sala de projeção alcançar sem
+   seletor novo (com EMBED_IG false o clique sai para o Instagram, com a
+   seta na legenda). Só a proporção muda: reel é 9:16, não pôster 2:3.
+   Enquanto não há frame, a capa é tipográfica: nome da festa em Anton
+   deitado e o número do reel em mono. Um <img> posto dentro de .reel-capa
+   cobre o cartão inteiro e esconde a tipografia, sem mexer em mais nada. */
+.peca .sheet--reels figure { flex: 1 1 84px; max-width: 118px; }
+.reel-capa {
+  position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 110%, rgba(164, 139, 255, .28), transparent 60%),
+    linear-gradient(180deg, #0d0b13, #000);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  transition: box-shadow .35s var(--ease), filter .35s var(--ease);
+}
+.reel-casa {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ink); opacity: .9;
+}
+.reel-n {
+  position: absolute; left: .5rem; bottom: .45rem;
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; color: var(--accent);
+}
+/* triângulo de play no canto: diz "vídeo" sem precisar de ícone */
+.reel-capa::after {
+  content: ""; position: absolute; right: .55rem; top: .55rem;
+  border-left: 7px solid var(--ink); border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent; opacity: .7;
+}
+.reel-capa > img, .reel-capa > video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  aspect-ratio: auto; object-fit: cover; z-index: 1;
+}
+.sheet a:hover .reel-capa, .sheet a:focus-visible .reel-capa {
+  box-shadow: inset 0 0 0 2px var(--accent); filter: brightness(1.12);
+}
+/* marca em texto na linha fechada, enquanto as logos não chegam: ocupa o
+   mesmo retângulo das outras para o nome começar no mesmo x */
+.row-marca--texto {
+  display: flex; align-items: center; line-height: 1;
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .14em;
+  color: var(--dim); white-space: nowrap; transition: color .3s var(--ease);
+}
+.row:hover .row-marca--texto, .row:focus-within .row-marca--texto,
+.row.open .row-marca--texto { color: var(--ink); }
+/* celular: quatro por fileira, então a Graus fecha uma fileira e a Paredon
+   abre a outra, centrada. Sem isto o sétimo reel ficava sozinho e esticado. */
+@media (max-width: 640px) {
+  .peca .sheet--reels { gap: .7rem .5rem; }
+  .peca .sheet--reels figure { flex: 0 0 calc((100% - 1.5rem) / 4); max-width: none; }
+  .reel-casa { font-size: 1.25rem; }
+  /* a capa já diz festa e número; em 70px a legenda só quebrava em duas */
+  .peca .sheet--reels figcaption { display: none; }
+}
