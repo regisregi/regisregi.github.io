@@ -1081,4 +1081,209 @@
       }
     });
   })();
+
+  /* ---------- ESPELHO WEB ↔ CELULAR ----------
+     Vitrine, prévia, tira e barra de cenas (ver o bloco de mesmo nome no
+     fim do site.css). A matéria-prima é o material que já está dentro de
+     cada painel de Trabalho: nenhum pôster é listado duas vezes. */
+  (function () {
+    var lista = document.querySelector("#trabalho .work, #work .work");
+    if (!lista) { return; }
+    var semMov = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    /* material de cada linha: pôsteres, frames de reel e fotos de set.
+       Logos (marcas/, reel-casa) ficam de fora: a logo já está na linha. */
+    var linhas = [];
+    Array.prototype.forEach.call(lista.querySelectorAll(":scope > .row"), function (row) {
+      var painel = row.querySelector(".panel");
+      if (!painel) { return; }
+      var vistos = {};
+      var imgs = [];
+      Array.prototype.forEach.call(painel.querySelectorAll(".peca-visual img, .sheet img"), function (im) {
+        var src = im.getAttribute("src") || "";
+        if (!src || vistos[src] || /\/marcas\//.test(src) || im.closest(".reel-casa")) { return; }
+        vistos[src] = true;
+        imgs.push({ src: src, alt: im.getAttribute("alt") || "" });
+      });
+      var idx = row.querySelector(".row-idx");
+      linhas.push({ row: row, id: painel.id, idx: idx ? idx.textContent.trim() : "", imgs: imgs });
+    });
+
+    /* 1. VITRINE: as linhas se alternam (uma imagem de cada por vez) para a
+       faixa não virar um bloco de DOT seguido de um bloco de Grupo Sal. */
+    var faixa = document.querySelector(".vitrine-faixa");
+    if (faixa) {
+      var seq = [];
+      for (var volta = 0, sobrou = true; sobrou; volta++) {
+        sobrou = false;
+        linhas.forEach(function (l) {
+          if (l.imgs[volta]) { seq.push({ l: l, im: l.imgs[volta] }); sobrou = true; }
+        });
+      }
+      var trilho = document.createElement("div");
+      trilho.className = "vitrine-trilho";
+      var copias = semMov.matches ? 1 : 2;
+      for (var c = 0; c < copias; c++) {
+        seq.forEach(function (s) {
+          var a = document.createElement("a");
+          a.href = "#" + (lista.closest("section") || {}).id;
+          a.setAttribute("data-alvo", s.l.id);
+          a.tabIndex = -1;
+          var im = document.createElement("img");
+          im.src = s.im.src; im.alt = ""; im.decoding = "async";
+          im.addEventListener("load", function () {
+            if (im.naturalWidth > im.naturalHeight) { a.classList.add("deitado"); }
+          });
+          var n = document.createElement("span");
+          n.className = "vitrine-idx"; n.textContent = s.l.idx;
+          a.appendChild(im); a.appendChild(n);
+          trilho.appendChild(a);
+        });
+      }
+      /* velocidade constante em px/s, qualquer que seja o número de peças */
+      trilho.style.setProperty("--vitrine-dur", Math.max(40, seq.length * 4.2) + "s");
+      faixa.appendChild(trilho);
+      if (!semMov.matches) {
+        var soltar = function () { faixa.classList.remove("presa"); };
+        faixa.addEventListener("pointerdown", function () { faixa.classList.add("presa"); }, { passive: true });
+        ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+          faixa.addEventListener(ev, soltar, { passive: true });
+        });
+      }
+      /* fora da tela a faixa não anima: economia de bateria no celular */
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          trilho.style.animationPlayState = es[0].isIntersecting ? "" : "paused";
+        }).observe(faixa);
+      }
+    }
+
+    /* 2b. TIRA (celular): miniaturas sob a linha fechada; a linha que cruza
+       o meio da tela ganha .foco e a tira acende. */
+    var comTira = [];
+    linhas.forEach(function (l) {
+      if (!l.imgs.length) { return; }
+      var tira = document.createElement("span");
+      tira.className = "row-tira"; tira.setAttribute("aria-hidden", "true");
+      l.imgs.slice(0, 5).forEach(function (s) {
+        var im = document.createElement("img");
+        im.src = s.src; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+        tira.appendChild(im);
+      });
+      if (l.imgs.length > 5) {
+        var mais = document.createElement("span");
+        mais.className = "row-tira-mais"; mais.textContent = "+" + (l.imgs.length - 5);
+        tira.appendChild(mais);
+      }
+      l.row.insertBefore(tira, l.row.querySelector(".panel"));
+      comTira.push(l.row);
+    });
+    if (comTira.length && "IntersectionObserver" in window) {
+      var focar = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.target.classList.toggle("foco", e.isIntersecting); });
+      }, { rootMargin: "-42% 0px -42% 0px" });
+      comTira.forEach(function (r) { focar.observe(r); });
+    }
+
+    /* 2a. PRÉVIA (computador): o material da linha segue o cursor e troca
+       de quadro sozinho, como folhear um contact sheet. Some com a linha
+       aberta, porque aí o painel já mostra tudo. */
+    if (mouse.matches) {
+      var previa = document.createElement("div");
+      previa.className = "previa"; previa.setAttribute("aria-hidden", "true");
+      var moldura = document.createElement("div");
+      moldura.className = "previa-moldura";
+      var conta = document.createElement("span");
+      conta.className = "previa-conta";
+      previa.appendChild(moldura); previa.appendChild(conta);
+      document.body.appendChild(previa);
+
+      var atual = null, quadro = 0, relogio = 0;
+      var mx = -999, my = -999, px = -999, py = -999, laco = 0;
+      var porLinha = {};
+      linhas.forEach(function (l) { porLinha[l.id] = l; });
+
+      var trocar = function () {
+        var ims = moldura.children;
+        if (!ims.length) { return; }
+        ims[quadro % ims.length].classList.remove("ativa");
+        quadro = (quadro + 1) % ims.length;
+        ims[quadro].classList.add("ativa");
+        conta.textContent = (quadro < 9 ? "0" : "") + (quadro + 1) + " / " + (ims.length < 10 ? "0" : "") + ims.length;
+      };
+      var mostrar = function (l) {
+        if (atual === l) { return; }
+        atual = l;
+        window.clearInterval(relogio);
+        moldura.textContent = "";
+        if (!l) { previa.classList.remove("viva"); return; }
+        l.imgs.forEach(function (s, i) {
+          var im = document.createElement("img");
+          im.src = s.src; im.alt = ""; im.decoding = "async";
+          if (i === 0) { im.className = "ativa"; }
+          moldura.appendChild(im);
+        });
+        quadro = 0;
+        conta.textContent = l.imgs.length > 1 ? "01 / " + (l.imgs.length < 10 ? "0" : "") + l.imgs.length : "";
+        moldura.style.setProperty("--giro", (Math.random() * 6 - 3).toFixed(1) + "deg");
+        previa.classList.add("viva");
+        if (l.imgs.length > 1 && !semMov.matches) { relogio = window.setInterval(trocar, 720); }
+      };
+      var linhaSob = function (x, y) {
+        var el = document.elementFromPoint(x, y);
+        var row = el && el.closest ? el.closest(".row") : null;
+        if (!row || row.classList.contains("open") || el.closest(".panel")) { return null; }
+        var p = row.querySelector(".panel");
+        var l = p && porLinha[p.id];
+        return l && l.imgs.length ? l : null;
+      };
+      var mover = function () {
+        laco = 0;
+        var w = previa.offsetWidth, h = previa.offsetHeight;
+        /* à direita do cursor; perto da borda, vira para a esquerda */
+        var tx = mx + 28 + w > window.innerWidth - 12 ? mx - 28 - w : mx + 28;
+        var ty = Math.min(Math.max(my - h / 2, 70), window.innerHeight - h - 12);
+        if (semMov.matches || px < -900) { px = tx; py = ty; }
+        else { px += (tx - px) * 0.2; py += (ty - py) * 0.2; }
+        previa.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) + "px,0)";
+        if (Math.abs(tx - px) > 0.5 || Math.abs(ty - py) > 0.5) { laco = requestAnimationFrame(mover); }
+      };
+      var pedir = function () { if (!laco) { laco = requestAnimationFrame(mover); } };
+      document.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") { return; }
+        mx = e.clientX; my = e.clientY;
+        var l = linhaSob(mx, my);
+        if (!l) { px = py = -999; }
+        mostrar(l);
+        if (l) { pedir(); }
+      }, { passive: true });
+      /* a página rola sob o cursor parado: recalcula quem está embaixo */
+      window.addEventListener("scroll", function () {
+        if (mx > -900) { mostrar(linhaSob(mx, my)); }
+      }, { passive: true });
+      document.addEventListener("pointerleave", function () { mostrar(null); });
+      lista.addEventListener("click", function () { window.setTimeout(function () { mostrar(linhaSob(mx, my)); }, 0); });
+    }
+
+    /* 3. BARRA DE CENAS (celular): aparece quando a abertura sai de cena */
+    var abertura = document.querySelector(".hero");
+    if (abertura && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        document.documentElement.classList.toggle("cenas-vivas", !es[0].isIntersecting);
+      }).observe(abertura);
+    }
+
+    /* 4. FITA (celular): tira o esmaecido da direita quando chega ao fim */
+    Array.prototype.forEach.call(document.querySelectorAll(".peca .sheet"), function (s) {
+      var ver = function () {
+        if (!s.clientWidth) { return; }
+        s.classList.toggle("no-fim", s.scrollLeft + s.clientWidth >= s.scrollWidth - 4);
+      };
+      lista.addEventListener("click", function () { window.setTimeout(ver, 60); });
+      s.addEventListener("scroll", ver, { passive: true });
+      window.addEventListener("resize", ver, { passive: true });
+      ver();
+    });
+  })();
 })();

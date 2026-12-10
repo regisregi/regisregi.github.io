@@ -2335,3 +2335,202 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .reel-capa > img ~ .reel-casa { display: none; }
 .reel-capa:has(> img)::after { z-index: 2; }
 .reel-capa > img ~ .reel-n { color: var(--ink); text-shadow: 0 0 6px rgba(0,0,0,.8); }
+
+/* =====================================================================
+   ESPELHO WEB ↔ CELULAR (dez/2026)
+   Pedido do dono: o celular é espelho do computador, cada um com seus
+   meios. Cada recurso abaixo tem duas faces, a do ponteiro e a do dedo,
+   e as duas dizem a mesma coisa:
+
+   1. VITRINE  · faixa de pôsteres e frames sob o panorama. Mouse em cima
+                 pausa e destaca; dedo pousado pausa. Clique/toque abre a
+                 linha do trabalho (data-alvo, mesmo caminho do "Exibido em").
+   2. PRÉVIA   · no computador, passar o mouse numa linha fechada faz o
+                 material dela seguir o cursor. No celular não existe
+                 hover: a linha que passa pelo meio da tela acende a sua
+                 tira de miniaturas (.row-tira, montada pelo JS).
+   3. CENAS    · o rail lateral do computador vira, no celular, a barra de
+                 cenas no pé da tela, ao alcance do polegar.
+   4. FITA     · no celular o contact sheet aberto vira fita deslizável
+                 (scroll-snap) em vez de grade de duas colunas.
+
+   As imagens saem do próprio painel de cada linha (js/site.js, bloco
+   ESPELHO): pôster novo entra no painel e aparece sozinho na vitrine, na
+   prévia e na tira. Nenhuma lista paralela para manter nos dois idiomas.
+   ===================================================================== */
+
+/* ---------- 1. vitrine ---------- */
+.vitrine { padding: clamp(.4rem, 1.5vh, 1rem) 0 clamp(2.4rem, 6vh, 4.5rem); }
+.vitrine-rot {
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--dim); padding: 0 var(--edge); margin: 0 0 .9rem;
+}
+.vitrine-rot b { color: var(--accent); font-weight: 400; }
+.vitrine-faixa {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.vitrine-trilho {
+  display: flex; width: max-content; gap: clamp(.6rem, 1.1vw, 1rem);
+  padding-right: clamp(.6rem, 1.1vw, 1rem);
+  animation: vitrine-correr var(--vitrine-dur, 90s) linear infinite;
+}
+@keyframes vitrine-correr { to { transform: translateX(-50%); } }
+.vitrine-faixa.presa .vitrine-trilho { animation-play-state: paused; }
+.vitrine a {
+  --alt: clamp(150px, 17vw, 250px);
+  position: relative; display: block; flex: none; height: var(--alt);
+  aspect-ratio: 2 / 3; overflow: hidden; background: var(--line);
+  -webkit-tap-highlight-color: transparent;
+}
+.vitrine a.deitado { aspect-ratio: 4 / 3; }
+.vitrine img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s var(--ease), filter .4s var(--ease), opacity .4s var(--ease);
+}
+.vitrine a::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  transition: box-shadow .3s var(--ease);
+}
+.vitrine-idx {
+  position: absolute; left: .45rem; bottom: .4rem; z-index: 1;
+  font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; color: var(--ink);
+  text-shadow: 0 0 6px rgba(0, 0, 0, .9); opacity: 0; transition: opacity .3s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .vitrine-faixa:hover .vitrine-trilho { animation-play-state: paused; }
+  .vitrine-faixa:hover img { opacity: .45; filter: grayscale(.6); }
+  .vitrine a:hover img { opacity: 1; filter: none; transform: scale(1.05); }
+  .vitrine a:hover::after { box-shadow: inset 0 0 0 2px var(--accent); }
+  .vitrine a:hover .vitrine-idx { opacity: 1; }
+}
+@media (hover: none) {
+  .vitrine a:active::after { box-shadow: inset 0 0 0 2px var(--accent); }
+  .vitrine-faixa.presa .vitrine-idx { opacity: 1; }
+}
+@media (max-width: 640px) {
+  .vitrine a { --alt: 132px; }
+  .vitrine-faixa { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ---------- 2a. prévia que segue o cursor (computador) ---------- */
+.previa {
+  position: fixed; left: 0; top: 0; z-index: 25; pointer-events: none;
+  width: clamp(170px, 15vw, 240px); aspect-ratio: 2 / 3;
+  opacity: 0; transform: translate3d(-999px, -999px, 0);
+  transition: opacity .25s var(--ease);
+}
+.previa.viva { opacity: 1; }
+.previa-moldura {
+  position: absolute; inset: 0; overflow: hidden; background: #0d0b13;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .12);
+  transform: scale(.86) rotate(var(--giro, 0deg));
+  transition: transform .45s var(--ease);
+}
+.previa.viva .previa-moldura { transform: scale(1) rotate(var(--giro, 0deg)); }
+.previa img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity .18s linear;
+}
+.previa img.ativa { opacity: 1; }
+.previa-conta {
+  position: absolute; right: -.1rem; bottom: -1.5rem;
+  font-family: var(--mono); font-size: .58rem; letter-spacing: .12em; color: var(--accent);
+}
+
+/* ---------- 2b. tira de miniaturas (celular) ---------- */
+.row-tira { display: none; }
+@media (max-width: 640px) {
+  .row-tira {
+    grid-column: 2 / -1; grid-row: 4;
+    display: flex; gap: 6px; align-items: flex-end; margin-top: .35rem;
+    pointer-events: none;
+  }
+  .row-tira img {
+    flex: none; width: 44px; aspect-ratio: 2 / 3; object-fit: cover; display: block;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+    opacity: .35; filter: grayscale(1); transform: translateY(4px);
+    transition: opacity .45s var(--ease), filter .45s var(--ease), transform .55s var(--ease);
+  }
+  .row-tira img:nth-child(2) { transition-delay: .05s; }
+  .row-tira img:nth-child(3) { transition-delay: .1s; }
+  .row-tira img:nth-child(4) { transition-delay: .15s; }
+  .row-tira img:nth-child(5) { transition-delay: .2s; }
+  .row-tira-mais {
+    font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; color: var(--dim);
+    align-self: center; margin-left: .2rem;
+  }
+  .row.foco .row-tira img { opacity: 1; filter: none; transform: none; }
+  .row.foco .row-tira-mais { color: var(--accent); }
+  .row.foco .row-marca img { opacity: 1; }
+  .row.foco .row-plus:not(.row-ext):not(.row-go) { color: var(--accent); }
+  /* aberta, o próprio painel mostra o material: a tira some */
+  .row.open .row-tira { display: none; }
+  .row:has(.row-tira) .panel { grid-row: 5; }
+}
+
+/* ---------- 3. barra de cenas no pé (celular) ----------
+   Mesmo <nav class="rail">, mesmos links e mesma cena ativa (o espião do
+   js/site.js não olha largura). Só a forma muda. Entra depois da abertura
+   (html.cenas-vivas, posta pelo JS) para não disputar a tela com o nome. */
+@media (max-width: 860px) {
+  .rail {
+    display: flex; flex-direction: row; gap: 0;
+    left: 0; right: 0; top: auto; bottom: 0;
+    padding: .35rem calc(var(--edge) - .5rem) calc(.35rem + env(safe-area-inset-bottom));
+    background: rgba(0, 0, 0, .88);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    transform: translateY(110%); visibility: hidden;
+    transition: transform .45s var(--ease), visibility 0s linear .45s;
+  }
+  .cenas-vivas .rail { transform: none; visibility: visible; transition: transform .45s var(--ease); }
+  .rail a {
+    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center;
+    gap: .15rem; padding: .45rem 0 .35rem; font-size: .62rem; opacity: .6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rail a::before {
+    position: absolute; top: -.36rem; left: 22%; right: 22%; width: auto; height: 2px;
+    margin: 0; background: var(--accent); transform: scaleX(0);
+    transition: transform .35s var(--ease);
+  }
+  .rail a.on::before { width: auto; transform: scaleX(1); }
+  .rail a:active { color: var(--accent); opacity: 1; }
+  .rail-nome {
+    position: static; transform: none; opacity: 1; pointer-events: none;
+    background: none; box-shadow: none; color: inherit;
+    font-size: .5rem; letter-spacing: .06em; max-width: 100%;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .rail-nome::before { content: none; }
+  .rail-tc { display: none !important; }
+  /* o rodapé não fica debaixo da barra */
+  .foot { padding-bottom: calc(2rem + 3.6rem + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- 4. contact sheet como fita (celular) ---------- */
+@media (max-width: 640px) {
+  .peca .sheet {
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none; padding-bottom: .4rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
+    mask-image: linear-gradient(90deg, #000 82%, transparent);
+  }
+  .peca .sheet::-webkit-scrollbar { display: none; }
+  .peca .sheet.no-fim { -webkit-mask-image: none; mask-image: none; }
+  .peca .sheet figure,
+  .peca .sheet--reels figure { flex: 0 0 44%; max-width: none; scroll-snap-align: start; }
+  .peca .sheet--reels figure { flex-basis: 40%; }
+  .peca .sheet--reels figcaption { display: block; }
+  .peca .sheet figure.wide { flex-basis: 88%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitrine-trilho { animation: none; }
+  .vitrine-faixa { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .vitrine img, .previa, .previa-moldura, .row-tira img, .rail { transition: none; }
+}
