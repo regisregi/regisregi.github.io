@@ -1080,6 +1080,28 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 /* pôster sem material público não é link: fica um pouco recuado */
 .sheet figure.mute img { opacity: .82; }
+/* teaser: loop mudo por cima do pôster (js/site.js, bloco TEASERS). Mesma
+   caixa da imagem, entra em fade só quando já está tocando, então pôster e
+   vídeo nunca brigam. O fio interno do pôster (box-shadow inset) não pinta
+   por cima de <video>, por isso a moldura passa para o ::after do link. */
+.sheet a.tem-teaser { position: relative; overflow: hidden; }
+.sheet a.tem-teaser video.teaser {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block; pointer-events: none;
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.sheet a.tem-teaser.tocando video.teaser { opacity: 1; }
+.sheet a.tem-teaser::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  transition: box-shadow .35s var(--ease);
+}
+.sheet a.tem-teaser:hover::after, .sheet a.tem-teaser:focus-visible::after {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet a.tem-teaser video.teaser { display: none; }
+}
 /* a seta só entra na legenda de quem SAI do site. O JS tira o target dos
    pôsteres que abrem a sala de projeção, então o que sobra com target é
    o que ainda leva para fora (hoje, os do Instagram). Mesmo sentido da

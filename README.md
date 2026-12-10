@@ -13,6 +13,7 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 ├── css/style.css               → estilos do Lab NLP (analise.html)
 ├── js/site.js                  → interação do index (assinatura, reveals, rail, índice, contagem)
 ├── js/analise.js               → motor de NLP + gráficos SVG do Lab
+├── tools/teaser.sh             → gera os loops de assets/teasers/ a partir do master
 ├── assets/
 │   ├── RE_GIS_REGI_PORTFOLIO_CV_2026.pdf   → CV linkado nos botões "Baixar CV"
 │   └── favicon.svg
@@ -225,6 +226,30 @@ para a playlist completa. As duas faixas que hoje tocam embutidas são
 do canal liberar embed nas outras 7 no YouTube Studio, elas passam a tocar
 sem eu precisar mudar nada: a permissão é checada pelo YouTube a cada
 carregamento, não fica guardada no site.
+
+## Teasers (loop mudo no lugar do pôster)
+
+Decisão de dez/2026: o vídeo completo continua no YouTube e abre na sala de
+projeção. O que mora no próprio site são **loops curtos e mudos** que tocam
+por cima do pôster. Hospedar os vídeos inteiros aqui não cabe: o GitHub Pages
+tem teto de 1 GB para o site, o Git recusa arquivo acima de 100 MB e a banda
+tem limite de 100 GB por mês.
+
+- **Arquivos:** `assets/teasers/<slug>.mp4`, 480x720 (a moldura 2:3 do
+  pôster), H.264 sem áudio, 10 a 20 s, 2 a 5 MB cada.
+- **Como gerar:** `tools/teaser.sh <master> <inicio> <duracao> <saida.mp4> [posicao_x]`.
+  Usar o arquivo original, não um download do YouTube. `posicao_x` escolhe
+  onde cortar o 2:3 dentro do 16:9 (0 esquerda, 0.5 centro, 1 direita).
+- **Como ligar:** pôr `data-teaser="assets/teasers/<slug>.mp4"` no `<a>` do
+  pôster, no `index.html`, e `data-teaser="../assets/teasers/<slug>.mp4"` no
+  `en/index.html`.
+- **Quando toca:** no mouse, ao passar por cima ou focar pelo teclado. No
+  celular, o primeiro pôster que estiver quase inteiro na tela, um por vez.
+- **Quando não toca:** quem pediu menos movimento ou ativou economia de dados
+  vê só o pôster, sem baixar nada. Arquivo faltando ou com erro: o pôster
+  volta sozinho.
+- Por enquanto só funciona em pôster com link (`.sheet a`). Pôster `.mute`
+  (sem material público) não tem teaser.
 
 ## Pixel da Meta (ligado)
 
