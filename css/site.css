@@ -537,13 +537,29 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .js .cut > * { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .cut.in > * { opacity: 1; transform: none; }
 
+/* respiro entre o título da seção e o lede em display: os dois usam a
+   mesma família em caixa alta, e com a folga padrão do .head liam como um
+   bloco só ("SOBRE TRÊS COMPETÊNCIAS…"). O degrau extra separa nome da
+   seção e tese sem mexer nas seções que abrem direto em lista. */
+.head + .about, .head + .comp-abre { margin-top: clamp(.6rem, 2.4vh, 1.6rem); }
+
+/* dica de leitura no topo de Trabalho: diz quantas linhas há e que cada
+   uma abre. Alinhada ao recuo da lista para cair sobre a coluna de índice. */
+.work-dica {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--dim); margin: 0 0 clamp(.9rem, 2vh, 1.3rem);
+}
+.work-dica b { color: var(--accent); font-weight: 400; }
+@media not all and (max-width: 860px) {
+  .work-dica { margin-left: clamp(2rem, 5vw, 5.5rem); }
+}
+
 /* ---------- sobre ---------- */
 .about { display: grid; gap: clamp(1.8rem, 3.4vw, 3rem); }
-.about .rest { color: var(--dim); font-size: clamp(.85rem, 1.1vw, .95rem); max-width: 68ch; line-height: 1.6; }
 
-/* ---------- sobre: a tese e as três frentes ----------
-   A tese vem do curriculo ("três competências que raramente andam
-   juntas") e vira o lede em display; embaixo, uma coluna por frente,
+/* ---------- sobre: a tese e as quatro frentes ----------
+   A tese vem do curriculo, ajustada para quatro frentes ("quatro frentes
+   que raramente andam juntas") e vira o lede em display; embaixo, uma coluna por frente,
    cada uma assinada pelo MESMO ponto de cor que legenda as frentes sob
    o nome — a cor aqui é índice, não decoração. */
 .sobre-lede {
@@ -553,7 +569,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .sobre-lede em { font-style: normal; color: var(--accent); }
 .sobre-tres {
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   gap: clamp(1.4rem, 3vw, 2.8rem);
 }
 .sobre-rotulo {
@@ -566,6 +582,11 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .sobre-bloco > p:last-child { font-size: clamp(.9rem, 1.15vw, 1rem); line-height: 1.6; color: var(--ink); }
 .sobre-bloco i { font-style: italic; }
+/* quatro frentes: em tela média, duas por linha para a coluna não
+   apertar abaixo de ~36 caracteres */
+@media (max-width: 1199px) {
+  .sobre-tres { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 860px) {
   .sobre-tres { grid-template-columns: 1fr; gap: 1.6rem; }
 }
