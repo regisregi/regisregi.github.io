@@ -556,11 +556,10 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 
 /* ---------- sobre ---------- */
 .about { display: grid; gap: clamp(1.8rem, 3.4vw, 3rem); }
-.about .rest { color: var(--dim); font-size: clamp(.85rem, 1.1vw, .95rem); max-width: 68ch; line-height: 1.6; }
 
 /* ---------- sobre: a tese e as quatro frentes ----------
-   A tese vem do curriculo ("três competências que raramente andam
-   juntas") e vira o lede em display; embaixo, uma coluna por frente,
+   A tese vem do curriculo, ajustada para quatro frentes ("quatro frentes
+   que raramente andam juntas") e vira o lede em display; embaixo, uma coluna por frente,
    cada uma assinada pelo MESMO ponto de cor que legenda as frentes sob
    o nome — a cor aqui é índice, não decoração. */
 .sobre-lede {
