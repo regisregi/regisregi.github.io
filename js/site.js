@@ -967,4 +967,118 @@
       if (proj.open && !proj.contains(e.target)) { btnX.focus({ preventScroll: true }); }
     });
   })();
+
+  /* TEASERS — loop mudo no lugar do pôster parado.
+
+     Decisão do dono (dez/2026): o vídeo completo continua no YouTube e na
+     sala de projeção; o que mora no próprio site são loops curtos, mudos, de
+     10 a 20 s, em assets/teasers/. Basta pôr data-teaser="caminho.mp4" no
+     <a> do pôster. Sem o atributo, nada muda.
+
+     Quem pediu menos movimento ou economia de dados (Save-Data) fica com o
+     pôster e nenhum byte de vídeo é baixado. preload="none" garante que o
+     arquivo só desce quando o loop vai mesmo tocar.
+
+     Mouse: toca no hover e no foco do teclado, para ao sair.
+     Toque (sem hover): toca quando o pôster está quase inteiro na tela e
+     para ao sair dela, um de cada vez, para não queimar o plano de dados.
+
+     Se o arquivo faltar ou falhar, o <video> sai e o pôster volta sozinho. */
+  (function () {
+    var alvos = document.querySelectorAll(".sheet a[data-teaser]");
+    if (!alvos.length) { return; }
+    var conn = navigator.connection || {};
+    var semMov = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (semMov.matches || conn.saveData) { return; }
+    var comHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var vistos = [];
+
+    function tocar(v) {
+      if (!v.isConnected || semMov.matches) { return; }
+      var p = v.play();
+      if (p && p.catch) { p.catch(function () {}); }
+    }
+    function parar(v) { if (v.isConnected) { v.pause(); } }
+
+    alvos.forEach(function (a) {
+      var img = a.querySelector("img");
+      var v = document.createElement("video");
+      v.muted = true; v.defaultMuted = true; v.loop = true;
+      v.playsInline = true; v.setAttribute("playsinline", "");
+      v.preload = "none";
+      v.setAttribute("aria-hidden", "true");
+      v.tabIndex = -1;
+      v.disablePictureInPicture = true;
+      v.className = "teaser";
+      if (img) { v.poster = img.currentSrc || img.src; }
+      v.src = a.getAttribute("data-teaser");
+      v.addEventListener("playing", function () { a.classList.add("tocando"); });
+      v.addEventListener("pause", function () { a.classList.remove("tocando"); });
+      v.addEventListener("error", function () {
+        a.classList.remove("tocando", "tem-teaser", "tem-teaser--poster");
+        v.remove();
+      });
+      /* reel 9:16: o vídeo entra DENTRO da .reel-capa, ao lado do frame,
+         para herdar o recorte e ficar sob o número e o triângulo de play
+         (css: .reel-capa > video). Pôster comum: direto no <a>. */
+      var casa = a.querySelector(".reel-capa");
+      a.classList.add("tem-teaser");
+      if (!casa) { a.classList.add("tem-teaser--poster"); }
+      if (casa && img && img.parentNode === casa) { casa.insertBefore(v, img.nextSibling); }
+      else { (casa || a).appendChild(v); }
+
+      if (comHover) {
+        a.addEventListener("pointerenter", function () { tocar(v); });
+        a.addEventListener("pointerleave", function () { parar(v); });
+        a.addEventListener("focus", function () { tocar(v); });
+        a.addEventListener("blur", function () { parar(v); });
+      } else {
+        vistos.push(v);
+      }
+      /* abriu a sala de projeção: o loop não concorre com o vídeo inteiro */
+      a.addEventListener("click", function () { parar(v); });
+    });
+
+    /* no toque, toca o PRIMEIRO pôster (na ordem da página) que está quase
+       inteiro na tela; se ele falhar, passa para o seguinte */
+    var naTela = [], atual = null;
+    function escolher() {
+      var v = null;
+      for (var i = 0; i < vistos.length; i++) {
+        if (vistos[i].isConnected && naTela.indexOf(vistos[i]) > -1) { v = vistos[i]; break; }
+      }
+      if (atual && atual !== v) { parar(atual); }
+      atual = v;
+      if (v) { tocar(v); }
+    }
+    if (vistos.length && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target.querySelector("video.teaser");
+          if (!v) { return; }
+          var i = naTela.indexOf(v);
+          if (e.isIntersecting && e.intersectionRatio >= 0.75) { if (i < 0) { naTela.push(v); } }
+          else if (i > -1) { naTela.splice(i, 1); }
+        });
+        escolher();
+      }, { threshold: [0, 0.75] });
+      vistos.forEach(function (v) {
+        io.observe(v.parentNode);
+        v.addEventListener("error", function () { setTimeout(escolher, 0); });
+      });
+    }
+
+    /* aba em segundo plano não gasta bateria com loop */
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        document.querySelectorAll("video.teaser").forEach(function (v) { v.pause(); });
+      }
+    });
+    /* a preferência pode mudar com a página aberta */
+    semMov.addEventListener && semMov.addEventListener("change", function () {
+      if (semMov.matches) {
+        document.querySelectorAll("video.teaser").forEach(function (v) { v.pause(); });
+      }
+    });
+  })();
 })();
