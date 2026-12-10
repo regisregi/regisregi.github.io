@@ -14,9 +14,13 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 ├── js/site.js                  → interação do index (assinatura, reveals, rail, índice, contagem)
 ├── js/analise.js               → motor de NLP + gráficos SVG do Lab
 ├── assets/
-│   ├── RE_GIS_REGI_PORTFOLIO_CV_2026.pdf   → CV linkado nos botões "Baixar CV"
+│   ├── RE_GIS_REGI_PORTFOLIO_CV_2026.pdf    → CV em português, linkado em "Baixar CV"
+│   ├── RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf → CV em inglês, linkado em "Download CV" (/en/)
+│   ├── og-regis-regi-2.jpg / -2-en.jpg      → imagens de compartilhamento 1200x630 (pt / en)
+│   ├── posters/                             → pôsteres e marcas dos painéis (ver posters/README.md)
 │   └── favicon.svg
-├── .github/workflows/atualiza-cv.yml → sincroniza o CV do Drive todo dia
+├── .github/workflows/atualiza-cv.yml     → sincroniza os dois CVs do Drive a cada 6 horas
+├── .github/workflows/versiona-assets.yml → mantém o ?v= de css/js igual ao conteúdo
 ├── robots.txt                  → libera os buscadores e aponta o sitemap
 ├── sitemap.xml                 → as duas páginas públicas, com hreflang
 ├── CNAME                       → domínio custom (regisregi.com); não remover
@@ -26,18 +30,19 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 
 ## CV sincronizado do Drive
 
-O `assets/RE_GIS_REGI_PORTFOLIO_CV_2026.pdf` é mantido igual ao arquivo do
-Google Drive pelo workflow `.github/workflows/atualiza-cv.yml`. O caminho do
-arquivo nunca muda, então os botões "Baixar CV" continuam apontando para o
-mesmo lugar e o site serve o PDF localmente, sem depender do Drive no clique.
+Os dois currículos, `assets/RE_GIS_REGI_PORTFOLIO_CV_2026.pdf` (português) e
+`assets/RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf` (inglês), são mantidos iguais aos
+arquivos do Google Drive pelo workflow `.github/workflows/atualiza-cv.yml`. Os
+caminhos nunca mudam, então os botões de CV continuam apontando para o mesmo
+lugar e o site serve os PDFs localmente, sem depender do Drive no clique.
 
-Roda todo dia às 06:00 UTC e também no botão **Run workflow** da aba Actions,
-para usar logo depois de atualizar o Drive sem esperar o dia seguinte.
+Roda a cada 6 horas e também no botão **Run workflow** da aba Actions, para
+usar logo depois de atualizar o Drive sem esperar a próxima rodada.
 
 **Como atualizar o CV:** no Drive, abrir o menu do arquivo e usar
 **Gerenciar versões → Fazer upload de nova versão**. Não apagar e subir de
 novo: arquivo novo ganha ID novo, e o workflow continuaria buscando o ID
-antigo. O ID em uso está na variável `DRIVE_FILE_ID` do workflow.
+antigo. Os IDs em uso estão nas variáveis `PT_ID` e `EN_ID` do workflow.
 
 O compartilhamento precisa continuar em **qualquer pessoa com o link, leitor**.
 Se virar restrito, o Drive passa a responder HTML em vez do PDF; o workflow
@@ -45,11 +50,11 @@ detecta e falha em vez de gravar lixo por cima do CV bom.
 
 Antes de gravar, o workflow confere que a resposta começa com `%PDF`, que tem
 entre 50 KB e 25 MB e que termina com `%%EOF`. Só faz commit se o conteúdo
-mudou de verdade, então dia sem alteração não gera commit nem rebuild.
+mudou de verdade, então rodada sem alteração não gera commit nem rebuild.
 
 ## Deploy
 
-Este repositório é o user site da conta `regisregi`: **todo push na `main` publica direto**, sem workflow de build e sem branch `gh-pages`. O único workflow é o que sincroniza o CV, e ele publica dando push na `main` como qualquer commit. O Pages está configurado em Settings → Pages com *Deploy from a branch* (`main`, `/ (root)`) e o domínio custom `regisregi.com`.
+Este repositório é o user site da conta `regisregi`: **todo push na `main` publica direto**, sem workflow de build e sem branch `gh-pages`. Os dois workflows (o que sincroniza os CVs e o que versiona css/js) publicam dando push na `main` como qualquer commit. O Pages está configurado em Settings → Pages com *Deploy from a branch* (`main`, `/ (root)`) e o domínio custom `regisregi.com`.
 
 - O arquivo `CNAME` na raiz mantém o domínio configurado entre deploys. Não apagar.
 - A branch `gh-pages` e o workflow antigos (herdados do project site) foram aposentados; se a branch `gh-pages` ainda existir no remoto, pode ser excluída.
@@ -64,7 +69,8 @@ O português vive em `/` e o inglês em `/en/`, cada um com URL própria e HTML 
 - Os ids das seções são traduzidos (`about`, `work`, `skills`, `writing`, `contact`). O scrollspy do `js/site.js` lê esses ids do próprio rail, então não há lista de ids fixa no código e o mesmo script serve aos dois idiomas.
 - As classes de cor de trilha (`dot-roteiro`, `dot-curadoria`) seguem em português nos dois: são nomes de classe do CSS, não texto visível.
 - Ao editar um trabalho, editar nos dois arquivos. São páginas independentes de propósito.
-- O CV em PDF é o mesmo nos dois idiomas e está em português.
+- Cada idioma tem o seu CV em PDF: o português linka `RE_GIS_REGI_PORTFOLIO_CV_2026.pdf` e o inglês `RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf`.
+- Cada idioma tem a sua imagem de compartilhamento: `og-regis-regi-2.jpg` e `og-regis-regi-2-en.jpg`.
 
 ## Busca (SEO)
 
@@ -84,9 +90,11 @@ português e inglês. Além disso:
   nos dois de propósito: diz ao Google que as páginas descrevem a mesma
   pessoa, não dois homônimos. Regra ao editar: só afirmar ali o que o site já
   afirma em texto visível. Ao mudar cargo, cidade ou perfis, mudar nos dois.
-- **Não há `og:image`.** O cartão de compartilhamento sai só com texto, e o
-  `twitter:card` está em `summary`. Quando existir a imagem 1200x630, ligar
-  `og:image` nos dois index e trocar os dois para `summary_large_image`.
+- **Cartão de compartilhamento com imagem.** Os dois index têm `og:image`
+  1200x630 com caminho absoluto (`og-regis-regi-2.jpg` no pt,
+  `og-regis-regi-2-en.jpg` no en) e `twitter:card` em `summary_large_image`.
+  Ao trocar a imagem, trocar o nome do arquivo também: as redes guardam o
+  cartão em cache pelo endereço.
 
 ## Google Analytics
 
@@ -117,7 +125,9 @@ Duas peças novas na hero, escolhidas entre variantes prototipadas:
   `aria-hidden="true"`, para não duplicar para leitor de tela. As marcas são
   wordmark tipográfico, não logo de arquivo, e vêm só do que o CV lista:
   Netflix, Disney+, Star+, HBO Max, Paramount+, Discovery+, A&E, Canal
-  Brasil, Canal OFF, TNT, Porta dos Fundos. Em telas até 640px o rótulo some
+  Brasil, Canal OFF, TNT, Porta dos Fundos. São 11, e o número "Plataformas
+  & canais" da faixa de estatísticas acompanha essa lista: ao incluir ou tirar
+  um nome, mudar o número nos dois idiomas. Em telas até 640px o rótulo some
   e só a faixa fica, para não brigar por espaço com o nome.
 
 Os dois desligam em `prefers-reduced-motion: reduce`: o glitch para e some,
@@ -276,7 +286,7 @@ O Lab NLP depende de `api.rss2json.com` (o Medium bloqueia leitura server-side, 
 
 ## O que personalizar
 
-- **CV**: não trocar o PDF na mão. Ele é sincronizado do Google Drive por GitHub Actions (ver *CV sincronizado do Drive*). Basta subir a versão nova no Drive.
+- **CV**: não trocar os PDFs na mão. Os dois são sincronizados do Google Drive por GitHub Actions (ver *CV sincronizado do Drive*). Basta subir a versão nova no Drive.
 - **Cores do index**: tudo em `css/tokens.css`, com a regra de uso de cada cor comentada. `--accent` (violeta) é a única cor de interface; as quatro cores de frente (`--coord`, `--roteiro`, `--edicao`, `--curadoria`) só aparecem nos pontos sob o nome.
 - **Cores do Lab**: `:root` no topo do `css/style.css` (paleta de dados validada para daltonismo).
 - **Trabalhos**: cada experiência é um `<li class="row">` no `index.html` (número, nome-botão, meta, painel expansível com descrição). Para adicionar, copiar uma linha e renumerar.
