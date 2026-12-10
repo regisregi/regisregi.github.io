@@ -537,13 +537,29 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .js .cut > * { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .cut.in > * { opacity: 1; transform: none; }
 
+/* respiro entre o título da seção e o lede em display: os dois usam a
+   mesma família em caixa alta, e com a folga padrão do .head liam como um
+   bloco só ("SOBRE TRÊS COMPETÊNCIAS…"). O degrau extra separa nome da
+   seção e tese sem mexer nas seções que abrem direto em lista. */
+.head + .about, .head + .comp-abre { margin-top: clamp(.6rem, 2.4vh, 1.6rem); }
+
+/* dica de leitura no topo de Trabalho: diz quantas linhas há e que cada
+   uma abre. Alinhada ao recuo da lista para cair sobre a coluna de índice. */
+.work-dica {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--dim); margin: 0 0 clamp(.9rem, 2vh, 1.3rem);
+}
+.work-dica b { color: var(--accent); font-weight: 400; }
+@media not all and (max-width: 860px) {
+  .work-dica { margin-left: clamp(2rem, 5vw, 5.5rem); }
+}
+
 /* ---------- sobre ---------- */
 .about { display: grid; gap: clamp(1.8rem, 3.4vw, 3rem); }
-.about .rest { color: var(--dim); font-size: clamp(.85rem, 1.1vw, .95rem); max-width: 68ch; line-height: 1.6; }
 
-/* ---------- sobre: a tese e as três frentes ----------
-   A tese vem do curriculo ("três competências que raramente andam
-   juntas") e vira o lede em display; embaixo, uma coluna por frente,
+/* ---------- sobre: a tese e as quatro frentes ----------
+   A tese vem do curriculo, ajustada para quatro frentes ("quatro frentes
+   que raramente andam juntas") e vira o lede em display; embaixo, uma coluna por frente,
    cada uma assinada pelo MESMO ponto de cor que legenda as frentes sob
    o nome — a cor aqui é índice, não decoração. */
 .sobre-lede {
@@ -553,7 +569,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .sobre-lede em { font-style: normal; color: var(--accent); }
 .sobre-tres {
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   gap: clamp(1.4rem, 3vw, 2.8rem);
 }
 .sobre-rotulo {
@@ -566,6 +582,11 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .sobre-bloco > p:last-child { font-size: clamp(.9rem, 1.15vw, 1rem); line-height: 1.6; color: var(--ink); }
 .sobre-bloco i { font-style: italic; }
+/* quatro frentes: em tela média, duas por linha para a coluna não
+   apertar abaixo de ~36 caracteres */
+@media (max-width: 1199px) {
+  .sobre-tres { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 860px) {
   .sobre-tres { grid-template-columns: 1fr; gap: 1.6rem; }
 }
@@ -2242,3 +2263,72 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
      para fora da caixa; sem isso o fecho ficaria escondido para sempre */
   .js .end-ln > span { transform: none; transition: none; }
 }
+
+/* ---- material 5: reels verticais (Graus de Distúrbio · Paredon) ----
+   Mesmo .sheet dos pôsteres, para o JS da sala de projeção alcançar sem
+   seletor novo (com EMBED_IG false o clique sai para o Instagram, com a
+   seta na legenda). Só a proporção muda: reel é 9:16, não pôster 2:3.
+   Enquanto não há frame, a capa é a logo da festa, branca e estática
+   (a da Paredon é o primeiro quadro do GIF pulsante), com o número do
+   reel em mono. Um <img> posto dentro de .reel-capa
+   cobre o cartão inteiro e esconde a tipografia, sem mexer em mais nada. */
+.peca .sheet--reels figure { flex: 1 1 84px; max-width: 118px; }
+.reel-capa {
+  position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 110%, rgba(164, 139, 255, .28), transparent 60%),
+    linear-gradient(180deg, #0d0b13, #000);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  transition: box-shadow .35s var(--ease), filter .35s var(--ease);
+}
+.reel-casa {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ink); opacity: .9;
+}
+.reel-n {
+  position: absolute; left: .5rem; bottom: .45rem;
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; color: var(--accent);
+}
+/* triângulo de play no canto: diz "vídeo" sem precisar de ícone */
+.reel-capa::after {
+  content: ""; position: absolute; right: .55rem; top: .55rem;
+  border-left: 7px solid var(--ink); border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent; opacity: .7;
+}
+.reel-capa > img, .reel-capa > video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  aspect-ratio: auto; object-fit: cover; z-index: 1;
+}
+.sheet a:hover .reel-capa, .sheet a:focus-visible .reel-capa {
+  box-shadow: inset 0 0 0 2px var(--accent); filter: brightness(1.12);
+}
+/* logo dentro do cartão: centrada, sem girar */
+.reel-casa--graus, .reel-casa--paredon { transform: translate(-50%, -50%); line-height: 0; }
+.reel-casa--graus { width: 74%; }
+.reel-casa--paredon { width: 62%; }
+.reel-casa > img { display: block; width: 100%; height: auto; }
+/* duas festas, uma linha: as duas marcas dividem o mesmo retângulo das
+   outras, para o nome começar no mesmo x. --otica em cada img. */
+.row-marca--duo { display: flex; align-items: center; gap: clamp(6px, .7vw, 10px); }
+.row-marca--duo img { width: auto; max-width: none; flex: none; }
+/* celular: quatro por fileira, então a Graus fecha uma fileira e a Paredon
+   abre a outra, centrada. Sem isto o sétimo reel ficava sozinho e esticado. */
+@media (max-width: 640px) {
+  .peca .sheet--reels { gap: .7rem .5rem; }
+  .peca .sheet--reels figure { flex: 0 0 calc((100% - 1.5rem) / 4); max-width: none; }
+  .reel-casa { font-size: 1.25rem; }
+  /* a capa já diz festa e número; em 70px a legenda só quebrava em duas */
+  .peca .sheet--reels figcaption { display: none; }
+}
+/* o .sheet img dos pôsteres (2:3, cover, fio) não vale para a logo da capa */
+.sheet .reel-casa > img { aspect-ratio: auto; object-fit: contain; box-shadow: none; filter: none; background: none; }
+/* com frame, o .sheet img dos pôsteres não deve mandar no recorte: o
+   cartão já é 9:16 e o frame também */
+.sheet .reel-capa > img { aspect-ratio: auto; box-shadow: none; }
+.reel-capa > img ~ .reel-casa, .reel-capa > img ~ .reel-n { z-index: 2; }
+.reel-capa > img ~ .reel-casa { display: none; }
+.reel-capa:has(> img)::after { z-index: 2; }
+.reel-capa > img ~ .reel-n { color: var(--ink); text-shadow: 0 0 6px rgba(0,0,0,.8); }
