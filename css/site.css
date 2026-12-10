@@ -2282,3 +2282,10 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 /* o .sheet img dos pôsteres (2:3, cover, fio) não vale para a logo da capa */
 .sheet .reel-casa > img { aspect-ratio: auto; object-fit: contain; box-shadow: none; filter: none; background: none; }
+/* com frame, o .sheet img dos pôsteres não deve mandar no recorte: o
+   cartão já é 9:16 e o frame também */
+.sheet .reel-capa > img { aspect-ratio: auto; box-shadow: none; }
+.reel-capa > img ~ .reel-casa, .reel-capa > img ~ .reel-n { z-index: 2; }
+.reel-capa > img ~ .reel-casa { display: none; }
+.reel-capa:has(> img)::after { z-index: 2; }
+.reel-capa > img ~ .reel-n { color: var(--ink); text-shadow: 0 0 6px rgba(0,0,0,.8); }
