@@ -262,6 +262,19 @@ tem limite de 100 GB por mês.
   tem `.reel-capa`, o vídeo entra dentro dela, logo depois do frame, e fica
   sob o número e o triângulo de play. Pôster `.mute` (sem link) não tem teaser.
 
+## Espelho computador ↔ celular
+
+Cada recurso visual tem duas faces, uma para o mouse e outra para o dedo, e as duas dizem a mesma coisa (bloco `ESPELHO` no fim de `css/site.css` e de `js/site.js`):
+
+| Recurso | Computador | Celular |
+|---|---|---|
+| Vitrine "Na tela" | faixa de pôsteres e frames sob o panorama; mouse em cima pausa e destaca | mesma faixa, menor; dedo pousado pausa |
+| Prévia do trabalho | passar o mouse numa linha fechada faz o material dela seguir o cursor | a linha que cruza o meio da tela acende a tira de miniaturas |
+| Navegação por cenas | rail lateral com timecode | barra de cenas no pé da tela, depois da abertura |
+| Material do painel | contact sheet em grade | fita deslizável com encaixe |
+
+Tudo sai das imagens que já estão dentro de cada painel de Trabalho. Pôster novo entra no painel e aparece sozinho na vitrine, na prévia e na tira, nos dois idiomas. Clicar numa peça da vitrine abre a linha certa pelo mesmo caminho do "Exibido em" (`data-alvo`).
+
 ## Pixel da Meta (ligado)
 
 Conjunto de dados **`RegisRegiHome`**, ID `4734001130163052`, no portfólio
