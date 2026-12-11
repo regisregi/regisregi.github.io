@@ -2534,3 +2534,64 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .vitrine-faixa { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .vitrine img, .previa, .previa-moldura, .row-tira img, .rail { transition: none; }
 }
+
+/* ---------- competências, desenho de dez/2026 ----------
+   Pedido do dono: as quatro colunas no computador estavam fracas — quatro
+   listas cinza do mesmo peso, rótulo em mono miúdo e, entre 860 e 1100px,
+   três colunas e uma órfã embaixo. Agora é uma régua de quatro células no
+   mesmo desenho do panorama (fio em cima, fio entre células), com número,
+   título em display e as habilidades como etiquetas. Grade fixa: 4 lado a
+   lado, 2×2 no meio, 1 no celular, nunca 3+1. Só CSS: o HTML segue igual
+   nos dois idiomas. */
+.cols {
+  grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+  border-top: 1px solid var(--line); counter-reset: comp;
+}
+.col {
+  position: relative; padding: clamp(1.4rem, 2.6vw, 2.2rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1.6rem, 3vw, 2.4rem);
+  transition: background-color .4s var(--ease);
+}
+.col:first-child { padding-left: 0; }
+.col + .col { border-left: 1px solid var(--line); }
+.col h3 {
+  counter-increment: comp;
+  font-family: var(--display); font-size: clamp(1.35rem, 2vw, 1.9rem); line-height: 1;
+  letter-spacing: -.005em; color: var(--ink);
+  border-bottom: 0; padding-bottom: 0; margin-bottom: clamp(1.1rem, 2vw, 1.5rem);
+  /* número + até duas linhas de título: as etiquetas começam na mesma
+     altura nas quatro células, inclusive quando o título quebra (EN) */
+  min-height: calc(2em + 1.6rem); display: flex; flex-direction: column; justify-content: flex-end;
+}
+.col h3::before {
+  content: counter(comp, decimal-leading-zero);
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .16em; color: var(--accent);
+  margin-bottom: .9rem;
+}
+/* o fio de acento agora corre no topo da célula, sobre a régua do grid */
+.col h3::after { bottom: auto; top: calc(-1 * clamp(1.4rem, 2.6vw, 2.2rem) - 1px); }
+.col ul { display: flex; flex-wrap: wrap; gap: .45rem; }
+.col li {
+  padding: .42rem .7rem; font-size: .8rem; line-height: 1.25; color: #b3adbd;
+  border: 1px solid var(--line); border-radius: 999px;
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .col:hover h3 { color: var(--accent); }
+  .col:hover li { color: var(--ink); border-color: #3a3348; }
+}
+/* mesmo recuo do índice de Trabalho: o rail fixo à esquerda não pisa nas
+   etiquetas e as duas grades começam no mesmo x */
+@media not all and (max-width: 860px) {
+  .cols { margin-left: clamp(2rem, 5vw, 5.5rem); }
+}
+@media (max-width: 1099px) {
+  .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .col:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .cols { grid-template-columns: 1fr; }
+  .col, .col:nth-child(odd) { padding: 1.4rem 0 1.6rem; border-left: 0; }
+  .col + .col { border-top: 1px solid var(--line); border-left: 0; }
+  .col h3 { min-height: 0; }
+}
