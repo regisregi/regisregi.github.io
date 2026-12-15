@@ -5,7 +5,14 @@
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* O site anima mesmo com "menos movimento" ligado no sistema (decisão do
+     dono, dez/2026: portfólio de audiovisual não pode ficar parado, e o
+     Windows dele vem com os efeitos desligados). "not all" é uma media query
+     que nunca casa: os ramos "sem movimento" continuam no código, desarmados,
+     e voltam trocando esta linha. O que pisca ou treme é cortado no CSS. */
+  var MOV_NUNCA = window.matchMedia("not all");
+
+  var reduceMotion = MOV_NUNCA.matches;
 
   /* PIXEL DA META — LIGADO.
 
@@ -280,7 +287,7 @@
   var rows = Array.prototype.filter.call(document.querySelectorAll(".row"), function (r) {
     return !!r.querySelector("button.row-name") && !!r.querySelector(".panel");
   });
-  var mqSemMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mqSemMovimento = MOV_NUNCA;
   var ATE_ACHAR = "onbeforematch" in document.body;
   var FOCAVEIS = "a[href], button, iframe, [tabindex]";
   /* ficha de chegada: só a última intenção do visitante abre. Um clique
@@ -658,7 +665,7 @@
       if (brutas) { LISTAS = JSON.parse(brutas.textContent); }
     } catch (err) { LISTAS = {}; }
     var faixa = 0;                      /* episódio atual dentro da playlist */
-    var mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var mqMotion = MOV_NUNCA;
     var LANG = (document.documentElement.lang || "en").slice(0, 2);
     var opener = null, closing = false, guard = 0, igTimer = 0, igOk = false;
     var scrollY = 0, downInRoom = false, warmed = {};
@@ -988,7 +995,7 @@
     var alvos = document.querySelectorAll(".sheet a[data-teaser]");
     if (!alvos.length) { return; }
     var conn = navigator.connection || {};
-    var semMov = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var semMov = MOV_NUNCA;
     if (semMov.matches || conn.saveData) { return; }
     var comHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     var vistos = [];
@@ -1089,7 +1096,7 @@
   (function () {
     var lista = document.querySelector("#trabalho .work, #work .work");
     if (!lista) { return; }
-    var semMov = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var semMov = MOV_NUNCA;
     var mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
 
     /* material de cada linha: pôsteres, frames de reel e fotos de set.
@@ -1238,12 +1245,32 @@
         var l = p && porLinha[p.id];
         return l && l.imgs.length ? l : null;
       };
+      var vaoDe = function (row) {
+        if (!row) { return null; }
+        var n = row.querySelector(".row-name"), m = row.querySelector(".row-meta");
+        if (!n || !m) { return null; }
+        var rg = document.createRange(); rg.selectNodeContents(n);
+        var rn = rg.getBoundingClientRect();
+        rg.selectNodeContents(m);
+        var rm = rg.getBoundingClientRect();
+        var rr = row.getBoundingClientRect();
+        return { e: rn.right, d: rm.left, y: rr.top + rr.height / 2 };
+      };
       var mover = function () {
         laco = 0;
-        var w = previa.offsetWidth, h = previa.offsetHeight;
-        /* à direita do cursor; perto da borda, vira para a esquerda */
-        var tx = mx + 28 + w > window.innerWidth - 12 ? mx - 28 - w : mx + 28;
-        var ty = Math.min(Math.max(my - h / 2, 70), window.innerHeight - h - 12);
+        /* o pôster mora no vão entre o NOME e a FUNÇÃO da linha sob o
+           mouse: segue o cursor só na horizontal e nunca cobre o texto que
+           se está lendo. Vão estreito (nome longo em tela pequena) encolhe o
+           pôster; abaixo de 110px ele nem aparece. */
+        var vao = atual && vaoDe(atual.row);
+        if (!vao) { previa.classList.remove("viva"); return; }
+        var w = Math.min(240, vao.d - vao.e - 48);
+        if (w < 110) { previa.classList.remove("viva"); return; }
+        previa.style.width = w + "px";
+        previa.classList.add("viva");
+        var h = w * 1.5;
+        var tx = Math.min(Math.max(mx - w / 2, vao.e + 24), vao.d - 24 - w);
+        var ty = Math.min(Math.max(vao.y - h / 2, 70), window.innerHeight - h - 12);
         if (semMov.matches || px < -900) { px = tx; py = ty; }
         else { px += (tx - px) * 0.2; py += (ty - py) * 0.2; }
         previa.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) + "px,0)";
