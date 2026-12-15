@@ -1,0 +1,55 @@
+# QA do site: roda o tools/qa/qa.js em todo PR e em todo push na main.
+#
+# POR QUE EXISTE: em dez/2026 uma mudança na Escrita cobriu texto nos
+# notebooks e esticou o mosaico da Maracutaia; ninguém viu porque cada um
+# olhou só o tamanho de tela da sua mudança. Aqui todo PR é medido em 16
+# larguras, PT e EN, com cada linha de Trabalho aberta. Vermelho = não
+# mergear. Relatório no resumo da execução; fotos no artefato "qa-fotos".
+
+name: QA do site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instala o Playwright e o Chromium
+        working-directory: tools/qa
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Sobe o site como no GitHub Pages
+        run: |
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8080/ >/dev/null && break; sleep 0.5; done
+
+      - name: Roda o QA
+        run: node tools/qa/qa.js
+
+      - name: Guarda as fotos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-fotos
+          path: tools/qa/saida/
+          retention-days: 14

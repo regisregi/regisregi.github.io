@@ -1,0 +1,8 @@
+{
+  "name": "regisregi-qa",
+  "private": true,
+  "description": "QA do site regisregi.com: ver tools/qa/qa.js e a seção Controle de qualidade do README",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

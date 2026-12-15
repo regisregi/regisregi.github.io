@@ -909,7 +909,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .row:active::after { transform: scaleX(1); transition-duration: 0s; }
   .row-out .row-hit:active .row-name { text-decoration-color: var(--accent); transition-duration: 0s; }
   .sheet a:active img { box-shadow: inset 0 0 0 2px var(--accent); transition-duration: 0s; }
-  .peca-cta:active { background: #fff; transition-duration: 0s; }
+  .peca-cta:active { color: var(--accent); transition-duration: 0s; }
   .end a.mail:active { text-decoration-color: var(--accent); transition-duration: 0s; }
   .end-links a:active { color: var(--ink); transition-duration: 0s; }
 }
@@ -1253,13 +1253,17 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .peca-ficha b { color: var(--ink); font-weight: 400; }
 
 .peca-cta {
-  justify-self: start; display: inline-flex; align-items: center; gap: .7rem;
-  padding: .78rem 1.45rem; border-radius: 999px;
-  background: var(--ink); color: #07060c; text-decoration: none;
-  font-size: .82rem; font-weight: 600; white-space: nowrap;
-  transition: transform .2s var(--ease), background-color .2s var(--ease);
+  /* dez/2026: era pílula branca, o único botão desse jeito no site. Agora
+     fala como todo link de saída da casa (Escrita, fecho): mono em caixa
+     alta, tracking largo, seta ↗ que anda no hover, acento no hover. */
+  justify-self: start; display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 24px; padding: .2rem 0;
+  color: var(--ink); text-decoration: none;
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase;
+  white-space: nowrap;
+  transition: color .3s var(--ease);
 }
-.peca-cta:hover, .peca-cta:focus-visible { transform: translateY(-2px); background: #fff; }
+.peca-cta:hover, .peca-cta:focus-visible { color: var(--accent); }
 .peca-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .peca-rodape {
@@ -2921,4 +2925,18 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .entrega-palco { height: 56px; }
   .entrega-fila { justify-items: start; }
   .entrega::after { display: none; }
+}
+/* com a caixa de toque de 44px, o fio da bandeira ativa descia para o pé
+   da caixa: ele volta a sentar logo abaixo da bandeira */
+@media (max-width: 640px) {
+  .top .lang-bt.is-on::after { left: 50%; right: auto; width: 22px; transform: translateX(-50%); bottom: calc(50% - 12px); }
+}
+
+/* fecho no celular: no computador "Vamos conversar." é o maior texto do
+   site; no celular encolhia para 38px, menor que o nome do topo, e o fim
+   perdia a força. Agora a palavra mais longa (CONVERSAR.) ocupa a largura
+   da coluna, como o nome ocupa no topo. 19.5vw medido para caber de 320 a
+   640px com folga. */
+@media (max-width: 640px) {
+  .end-big { font-size: 19.5vw; }
 }
