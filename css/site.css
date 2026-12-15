@@ -2817,7 +2817,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @media (max-width: 1320px) {
   .esc { grid-template-columns: 1fr; gap: clamp(1.8rem, 4vh, 2.6rem); }
   .esc-item {
-    display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    display: grid; grid-template-columns: minmax(0, 25.5rem) minmax(0, 1fr);
     grid-template-rows: auto auto auto auto 1fr auto; column-gap: clamp(1.2rem, 3vw, 2.4rem);
   }
   .esc-tipo { grid-column: 1 / -1; }
@@ -2833,10 +2833,18 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @media (max-width: 860px) {
   .esc-abre { grid-template-columns: 1fr; align-items: start; }
 }
-/* celular: uma coluna só, vitrine mais baixa para a peça caber na tela */
-@media (max-width: 640px) {
+/* a vitrine é quadrada com piso de 25.5rem: a coluna dela precisa ter essa
+   largura, senão ela vaza por cima do título e da ficha (visto em 1280px).
+   Abaixo de 860px não sobra espaço para as duas colunas: empilha, como no celular. */
+@media (max-width: 860px) {
   .esc-item { display: flex; }
-  .esc-vitrine { align-self: stretch; }
+  /* empilhada, a vitrine ocupa a largura toda: sem o quadrado ela fica
+     na altura do piso (no celular dá o mesmo; no tablet não vira um
+     quadrado de 700px) */
+  .esc-vitrine { align-self: stretch; aspect-ratio: auto; }
+  /* o margin-top: 0 da tela média é para o lado a lado; empilhado, o
+     título voltava colado no pé da vitrine */
+  .esc-nome { margin-top: 1.1rem; }
   .esc + * { margin-top: 0; }
 }
 /* celular bem estreito (320): a página do artigo quebra mais linhas */
