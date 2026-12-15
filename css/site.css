@@ -2261,9 +2261,9 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    meios. Cada recurso abaixo tem duas faces, a do ponteiro e a do dedo,
    e as duas dizem a mesma coisa:
 
-   1. VITRINE  · faixa de pôsteres e frames sob o panorama. Mouse em cima
-                 pausa e destaca; dedo pousado pausa. Clique/toque abre a
-                 linha do trabalho (data-alvo, mesmo caminho do "Exibido em").
+   1. EXIBIDO EM · faixa de telas no pé da abertura, cada uma com o nome
+                 do exibidor embaixo. Mouse em cima pausa e destaca; dedo
+                 pousado pausa. Clique/toque abre a linha do trabalho.
    2. PRÉVIA   · no computador, passar o mouse numa linha fechada faz o
                  material dela seguir o cursor. No celular não existe
                  hover: a linha que passa pelo meio da tela acende a sua
@@ -2274,72 +2274,111 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
                  (scroll-snap) em vez de grade de duas colunas.
 
    As imagens saem do próprio painel de cada linha (js/site.js, bloco
-   ESPELHO): pôster novo entra no painel e aparece sozinho na vitrine, na
-   prévia e na tira. Nenhuma lista paralela para manter nos dois idiomas.
+   ESPELHO): pôster novo entra no painel e aparece sozinho na faixa de
+   telas, na prévia e na tira. Nenhuma lista paralela para manter nos dois idiomas.
    ===================================================================== */
 
-/* ---------- 1. vitrine ---------- */
-.vitrine { padding: clamp(.4rem, 1.5vh, 1rem) 0 clamp(2.4rem, 6vh, 4.5rem); }
-.vitrine-rot {
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
-  color: var(--dim); padding: 0 var(--edge); margin: 0 0 .9rem;
+/* ---------- 1. exibido em: a faixa de telas ----------
+   "Exibido em" (nomes) e "Na tela" (pôsteres) diziam a mesma coisa em
+   dois lugares; o dono pediu uma faixa só: cada tela com o nome do
+   exibidor embaixo. Vive no pé da abertura, no lugar da faixa de nomes.
+   Sem JS, a lista de nomes antiga continua lá (.marcas sem --telas). */
+.marcas--telas {
+  display: block; margin-inline: calc(-1 * var(--edge));
+  padding-top: clamp(1.6rem, 4.5vh, 3rem);
 }
-.vitrine-rot b { color: var(--accent); font-weight: 400; }
-.vitrine-faixa {
-  overflow: hidden; scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+.marcas-trilho[hidden] { display: none; }
+.marcas--telas .marcas-rot {
+  display: flex; align-items: center; gap: .6rem;
+  border: 0; padding: 0 var(--edge); margin: 0 0 .9rem;
 }
-.vitrine-trilho {
-  display: flex; width: max-content; gap: clamp(.6rem, 1.1vw, 1rem);
-  padding-right: clamp(.6rem, 1.1vw, 1rem);
-  animation: vitrine-correr var(--vitrine-dur, 90s) linear infinite;
+.marcas--telas .marcas-rot::after {
+  content: ""; flex: 1; height: 1px; background: var(--line);
 }
-@keyframes vitrine-correr { to { transform: translateX(-50%); } }
-.vitrine-faixa.presa .vitrine-trilho { animation-play-state: paused; }
-.vitrine a {
-  --alt: clamp(150px, 17vw, 250px);
-  position: relative; display: block; flex: none; height: var(--alt);
-  aspect-ratio: 2 / 3; overflow: hidden; background: var(--line);
+.marcas--telas .marcas-faixa {
+  border: 0; padding: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.telas-trilho {
+  display: flex; width: max-content;
+  animation: marcas-correr var(--telas-dur, 90s) linear infinite;
+}
+.marcas-faixa.presa .telas-trilho,
+.marcas-faixa:focus-within .telas-trilho { animation-play-state: paused; }
+.telas-trilho ul {
+  display: flex; align-items: flex-start; gap: clamp(.6rem, 1.1vw, 1rem);
+  padding-right: clamp(.6rem, 1.1vw, 1rem); margin: 0; list-style: none;
+}
+.tela {
+  --alt: clamp(150px, 15.5vw, 230px);
+  display: block; text-decoration: none; color: var(--dim);
   -webkit-tap-highlight-color: transparent;
 }
-.vitrine a.deitado { aspect-ratio: 4 / 3; }
-.vitrine img {
+.tela-caixa {
+  position: relative; display: block; height: var(--alt); aspect-ratio: 2 / 3;
+  overflow: hidden; background: var(--line);
+}
+.tela.deitado .tela-caixa { aspect-ratio: 4 / 3; }
+.tela-caixa img {
   display: block; width: 100%; height: 100%; object-fit: cover;
   transition: transform .6s var(--ease), filter .4s var(--ease), opacity .4s var(--ease);
 }
-.vitrine a::after {
+.tela-caixa::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
   transition: box-shadow .3s var(--ease);
 }
-.vitrine-idx {
-  position: absolute; left: .45rem; bottom: .4rem; z-index: 1;
+/* exibidor sem imagem própria: a tela é o nome, no desenho da capa de reel */
+.tela--nome .tela-caixa {
+  display: flex; align-items: center; justify-content: center; padding: .6rem;
+  background:
+    radial-gradient(120% 70% at 50% 110%, rgba(164, 139, 255, .28), transparent 60%),
+    linear-gradient(180deg, #0d0b13, #000);
+}
+.tela-grande {
+  font-family: var(--display); font-size: clamp(1.3rem, 2vw, 1.9rem); line-height: 1;
+  text-transform: uppercase; color: var(--ink); text-align: center;
+}
+.tela-idx {
+  position: absolute; left: .45rem; bottom: .4rem;
   font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; color: var(--ink);
   text-shadow: 0 0 6px rgba(0, 0, 0, .9); opacity: 0; transition: opacity .3s var(--ease);
 }
+/* o nome do exibidor: embaixo da tela, nunca sobre ela */
+.tela-nome {
+  display: block; margin-top: .6rem; max-width: 100%;
+  font-family: var(--mono); font-weight: 700; font-size: .7rem; letter-spacing: .16em;
+  text-transform: uppercase; white-space: nowrap; color: var(--dim);
+  transition: color .3s var(--ease);
+}
+.tela:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.tela:focus-visible .tela-nome { color: var(--accent); }
 @media (hover: hover) and (pointer: fine) {
-  .vitrine-faixa:hover .vitrine-trilho { animation-play-state: paused; }
-  .vitrine-faixa:hover img { opacity: .45; filter: grayscale(.6); }
-  .vitrine a:hover img { opacity: 1; filter: none; transform: scale(1.05); }
-  .vitrine a:hover::after { box-shadow: inset 0 0 0 2px var(--accent); }
-  .vitrine a:hover .vitrine-idx { opacity: 1; }
+  .marcas-faixa:hover .telas-trilho { animation-play-state: paused; }
+  .marcas-faixa:hover .tela-caixa img { opacity: .45; filter: grayscale(.6); }
+  .tela:hover .tela-caixa img { opacity: 1; filter: none; transform: scale(1.05); }
+  .tela:hover .tela-caixa::after { box-shadow: inset 0 0 0 2px var(--accent); }
+  .tela:hover .tela-idx { opacity: 1; }
+  .tela:hover .tela-nome { color: var(--accent); }
 }
 @media (hover: none) {
-  .vitrine a:active::after { box-shadow: inset 0 0 0 2px var(--accent); }
-  .vitrine-faixa.presa .vitrine-idx { opacity: 1; }
+  .tela:active .tela-caixa::after { box-shadow: inset 0 0 0 2px var(--accent); }
+  .tela:active .tela-nome { color: var(--accent); }
+  .marcas-faixa.presa .tela-idx { opacity: 1; }
 }
 /* no computador o rail fixo fica sobre a borda esquerda da faixa: o
-   esmaecido cobre essa faixa inteira para os números não pisarem no pôster */
+   esmaecido cobre essa faixa inteira para os números não pisarem na tela */
 @media not all and (max-width: 860px) {
-  .vitrine-faixa {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 90px, #000 210px, #000 94%, transparent);
-    mask-image: linear-gradient(90deg, transparent 0, transparent 90px, #000 210px, #000 94%, transparent);
+  .marcas--telas .marcas-faixa {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 90px, #000 210px, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent 0, transparent 90px, #000 210px, #000 95%, transparent);
   }
 }
 @media (max-width: 640px) {
-  .vitrine a { --alt: 132px; }
-  .vitrine-faixa { -webkit-mask-image: none; mask-image: none; }
+  .marcas--telas .marcas-rot { display: flex; }
+  .tela { --alt: 150px; }
+  .marcas--telas .marcas-faixa { -webkit-mask-image: none; mask-image: none; }
 }
 
 /* ---------- 2a. prévia que segue o cursor (computador) ---------- */
