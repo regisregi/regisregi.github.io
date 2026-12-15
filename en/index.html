@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="../css/site.css?v=13356914">
+  <link rel="stylesheet" href="../css/site.css?v=9cc1f734">
   <!-- Google Analytics 4 (same block as index.html and analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -166,6 +166,20 @@
       <div class="marcas">
         <span class="marcas-rot" aria-hidden="true">Featured in</span>
         <div class="marcas-faixa">
+          <!-- extra screens: material that has no panel image of its own (promos
+               and episodes on YouTube). <template> loads nothing until JS uses it. -->
+          <template class="telas-extra">
+            <img src="../assets/posters/frames/302-maternidade.jpg" alt="Promo 302 · Motherhood" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/302-superacao-de-trauma.jpg" alt="Promo 302 · Overcoming trauma" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/302-a-forca-da-arte.jpg" alt="Promo 302 · The power of art" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/502-masculinidade-toxica.jpg" alt="Promo 502 · Toxic masculinity" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/502-preconceito.jpg" alt="Promo 502 · Prejudice" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/502-corpo-masculino.jpg" alt="Promo 502 · The male body" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/era-de-ouro-ep1.jpg" alt="Era de Ouro · Ep. 1" data-tela="A&amp;E" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/era-de-ouro-ep2.jpg" alt="Era de Ouro · Ep. 2" data-tela="A&amp;E" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/era-de-ouro-ep3.jpg" alt="Era de Ouro · Ep. 3" data-tela="A&amp;E" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/era-de-ouro-ep4.jpg" alt="Era de Ouro · Ep. 4" data-tela="A&amp;E" data-alvo="p-dafinae">
+          </template>
           <!-- each channel links to the most relevant Work subsection:
                data-alvo is the panel id, and js/site.js opens the row and
                scrolls to it. Without JS the href goes to the whole Work
@@ -192,18 +206,10 @@
     <div class="stats-band" aria-label="Overview">
       <dl class="stats">
         <div class="stat"><dt>Years in film &amp; TV</dt><dd>08</dd></div>
-        <div class="stat"><dt>Platforms &amp; networks</dt><dd>11</dd></div>
+        <div class="stat"><dt>Streamers &amp; networks</dt><dd>11</dd></div>
         <div class="stat"><dt>Productions delivered</dt><dd>20+</dd></div>
         <div class="stat"><dt>Areas of work</dt><dd>04</dd></div>
       </dl>
-    </div>
-
-    <!-- VITRINE: faixa de pôsteres e frames montada por js/site.js (bloco
-         ESPELHO) a partir do material dos painéis de Trabalho. Decorativa
-         para leitor de tela e teclado: o mesmo material está nos painéis. -->
-    <div class="vitrine" aria-hidden="true">
-      <p class="vitrine-rot"><b>◆</b> On screen</p>
-      <div class="vitrine-faixa"></div>
     </div>
 
     <!-- 01 ABOUT -->
@@ -261,10 +267,10 @@
                 </div>
                 <div class="peca-visual">
                   <div class="sheet">
-            <figure><a href="https://www.youtube.com/watch?v=bZp_isvYVZc" target="_blank" rel="noopener" data-embed="yt" data-id="bZp_isvYVZc"><img src="../assets/posters/galera-fc.jpg" alt="Galera FC poster" loading="lazy" decoding="async"></a><figcaption>Galera FC</figcaption></figure>
-            <figure><a href="https://www.youtube.com/watch?v=LvlqcTjahDE" target="_blank" rel="noopener" data-embed="yt" data-id="LvlqcTjahDE"><img src="../assets/posters/agentes-muito-especiais.jpg" alt="Agentes Muito Especiais poster" loading="lazy" decoding="async"></a><figcaption>Agentes Muito Especiais</figcaption></figure>
-            <figure class="mute"><img src="../assets/posters/temporada-de-bonus.jpg" alt="Temporada de Bônus poster" loading="lazy" decoding="async"><figcaption>Temporada de Bônus</figcaption></figure>
-            <figure class="mute"><img src="../assets/posters/a-estranha-na-cama.jpg" alt="A Estranha na Cama poster" loading="lazy" decoding="async"><figcaption>A Estranha na Cama</figcaption></figure>
+            <figure><a href="https://www.youtube.com/watch?v=bZp_isvYVZc" target="_blank" rel="noopener" data-embed="yt" data-id="bZp_isvYVZc"><img src="../assets/posters/galera-fc.jpg" data-tela="TNT" alt="Galera FC poster" loading="lazy" decoding="async"></a><figcaption>Galera FC</figcaption></figure>
+            <figure><a href="https://www.youtube.com/watch?v=LvlqcTjahDE" target="_blank" rel="noopener" data-embed="yt" data-id="LvlqcTjahDE"><img src="../assets/posters/agentes-muito-especiais.jpg" data-tela="Theaters" alt="Agentes Muito Especiais poster" loading="lazy" decoding="async"></a><figcaption>Agentes Muito Especiais</figcaption></figure>
+            <figure class="mute"><img src="../assets/posters/temporada-de-bonus.jpg" data-tela="A Fábrica" alt="Temporada de Bônus poster" loading="lazy" decoding="async"><figcaption>Temporada de Bônus</figcaption></figure>
+            <figure class="mute"><img src="../assets/posters/a-estranha-na-cama.jpg" data-tela="Netflix" alt="A Estranha na Cama poster" loading="lazy" decoding="async"><figcaption>A Estranha na Cama</figcaption></figure>
             </div>
                 </div>
               </div>
@@ -278,7 +284,7 @@
           <button class="row-name" aria-expanded="false" aria-controls="p-porta">Porta dos Fundos</button>
           <span class="row-meta">Post Coordinator · 3 sketches a week</span>
           <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-porta"><div><div class="panel-inner">
+          <div class="panel" id="p-porta" data-tela="Porta dos Fundos"><div><div class="panel-inner">
             <div class="peca peca--lado">
               <span class="peca-indice" aria-hidden="true">02</span>
               <p class="peca-topo">Post coordination · weekly comedy</p>
@@ -346,12 +352,12 @@
                 </div>
                 <div class="peca-visual">
                   <div class="sheet">
-            <figure><a href="https://www.youtube.com/watch?v=4oDn5TBJA84" target="_blank" rel="noopener" data-embed="yt" data-id="4oDn5TBJA84"><img src="../assets/posters/bom-dia-veronica.jpg" alt="Bom Dia, Verônica poster" loading="lazy" decoding="async"></a><figcaption>Bom Dia, Verônica</figcaption></figure>
-            <figure><a href="https://www.youtube.com/watch?v=q9xURvz3fCM" target="_blank" rel="noopener" data-embed="yt" data-id="q9xURvz3fCM"><img src="../assets/posters/a-magia-de-aruna.jpg" alt="A Magia de Aruna poster" loading="lazy" decoding="async"></a><figcaption>A Magia de Aruna</figcaption></figure>
-            <figure><a href="https://www.youtube.com/watch?v=isSQESXVgQ4" target="_blank" rel="noopener" data-embed="yt" data-id="isSQESXVgQ4"><img src="../assets/posters/desejos-sa.jpg" alt="Desejos S.A. poster" loading="lazy" decoding="async"></a><figcaption>Desejos S.A.</figcaption></figure>
-            <figure><a href="https://www.youtube.com/watch?v=HggZDpcmeO4" target="_blank" rel="noopener" data-embed="yt" data-id="HggZDpcmeO4"><img src="../assets/posters/o-lado-bom-de-ser-traida.jpg" alt="O Lado Bom de Ser Traída poster" loading="lazy" decoding="async"></a><figcaption>O Lado Bom de Ser Traída</figcaption></figure>
-            <figure><a href="https://www.youtube.com/watch?v=TDi4yirmR00" target="_blank" rel="noopener" data-embed="yt" data-id="TDi4yirmR00"><img src="../assets/posters/luva-de-pedreiro.jpg" alt="Luva de Pedreiro poster" loading="lazy" decoding="async"></a><figcaption>Luva de Pedreiro</figcaption></figure>
-            <figure><a href="https://www.youtube.com/watch?v=zvDnxmhlc9Y" target="_blank" rel="noopener" data-embed="yt" data-id="zvDnxmhlc9Y"><img src="../assets/posters/isabella-o-caso-nardoni.jpg" alt="Isabella: o Caso Nardoni poster" loading="lazy" decoding="async"></a><figcaption>Isabella: o Caso Nardoni</figcaption></figure>
+            <figure><a href="https://www.youtube.com/watch?v=4oDn5TBJA84" target="_blank" rel="noopener" data-embed="yt" data-id="4oDn5TBJA84"><img src="../assets/posters/bom-dia-veronica.jpg" data-tela="Netflix" alt="Bom Dia, Verônica poster" loading="lazy" decoding="async"></a><figcaption>Bom Dia, Verônica</figcaption></figure>
+            <figure><a href="https://www.youtube.com/watch?v=q9xURvz3fCM" target="_blank" rel="noopener" data-embed="yt" data-id="q9xURvz3fCM"><img src="../assets/posters/a-magia-de-aruna.jpg" data-tela="Disney+" alt="A Magia de Aruna poster" loading="lazy" decoding="async"></a><figcaption>A Magia de Aruna</figcaption></figure>
+            <figure><a href="https://www.youtube.com/watch?v=isSQESXVgQ4" target="_blank" rel="noopener" data-embed="yt" data-id="isSQESXVgQ4"><img src="../assets/posters/desejos-sa.jpg" data-tela="Star+" alt="Desejos S.A. poster" loading="lazy" decoding="async"></a><figcaption>Desejos S.A.</figcaption></figure>
+            <figure><a href="https://www.youtube.com/watch?v=HggZDpcmeO4" target="_blank" rel="noopener" data-embed="yt" data-id="HggZDpcmeO4"><img src="../assets/posters/o-lado-bom-de-ser-traida.jpg" data-tela="Netflix" alt="O Lado Bom de Ser Traída poster" loading="lazy" decoding="async"></a><figcaption>O Lado Bom de Ser Traída</figcaption></figure>
+            <figure><a href="https://www.youtube.com/watch?v=TDi4yirmR00" target="_blank" rel="noopener" data-embed="yt" data-id="TDi4yirmR00"><img src="../assets/posters/luva-de-pedreiro.jpg" data-tela="HBO Max" alt="Luva de Pedreiro poster" loading="lazy" decoding="async"></a><figcaption>Luva de Pedreiro</figcaption></figure>
+            <figure><a href="https://www.youtube.com/watch?v=zvDnxmhlc9Y" target="_blank" rel="noopener" data-embed="yt" data-id="zvDnxmhlc9Y"><img src="../assets/posters/isabella-o-caso-nardoni.jpg" data-tela="Netflix" alt="Isabella: o Caso Nardoni poster" loading="lazy" decoding="async"></a><figcaption>Isabella: o Caso Nardoni</figcaption></figure>
             </div>
                 </div>
               </div>
@@ -365,7 +371,7 @@
           <button class="row-name" aria-expanded="false" aria-controls="p-para">Paramount+</button>
           <span class="row-meta">Assistant Coordinator · Brazilian originals</span>
           <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-para"><div><div class="panel-inner">
+          <div class="panel" id="p-para" data-tela="Paramount+"><div><div class="panel-inner">
             <div class="peca">
               <span class="peca-indice" aria-hidden="true">04</span>
               <p class="peca-topo">Assistant post-production coordinator · Brazilian originals</p>
@@ -397,7 +403,7 @@
           <button class="row-name" aria-expanded="false" aria-controls="p-gruposal">Grupo Sal</button>
           <span class="row-meta">Assistant Coordinator · Canal OFF · 32 episodes</span>
           <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-gruposal"><div><div class="panel-inner">
+          <div class="panel" id="p-gruposal" data-tela="Canal OFF"><div><div class="panel-inner">
             <div class="peca">
               <span class="peca-indice" aria-hidden="true">05</span>
               <p class="peca-topo">Assistant post-production coordinator · Canal OFF</p>
@@ -496,9 +502,9 @@
                 </div>
                 <div class="peca-visual">
                   <div class="sheet">
-            <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" data-start="0"><img src="../assets/posters/serie-302.jpg" alt="Series 302 poster" loading="lazy" decoding="async"></a><figcaption>Series 302</figcaption></figure>
-            <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" data-start="3"><img src="../assets/posters/serie-502.jpg" alt="Series 502 poster" loading="lazy" decoding="async"></a><figcaption>Series 502</figcaption></figure>
-            <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCU5ZhM3XQBPJQpcydHrGg6" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCU5ZhM3XQBPJQpcydHrGg6"><img src="../assets/posters/era-de-ouro.jpg" alt="Era de Ouro: O Nascimento dos Super-Heróis poster" loading="lazy" decoding="async"></a><figcaption>Era de Ouro</figcaption></figure>
+            <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" data-start="0"><img src="../assets/posters/serie-302.jpg" data-tela="Canal Brasil" alt="Series 302 poster" loading="lazy" decoding="async"></a><figcaption>Series 302</figcaption></figure>
+            <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" data-start="3"><img src="../assets/posters/serie-502.jpg" data-tela="Canal Brasil" alt="Series 502 poster" loading="lazy" decoding="async"></a><figcaption>Series 502</figcaption></figure>
+            <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCU5ZhM3XQBPJQpcydHrGg6" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCU5ZhM3XQBPJQpcydHrGg6"><img src="../assets/posters/era-de-ouro.jpg" data-tela="A&amp;E" alt="Era de Ouro: O Nascimento dos Super-Heróis poster" loading="lazy" decoding="async"></a><figcaption>Era de Ouro</figcaption></figure>
             </div>
                 </div>
               </div>
@@ -683,7 +689,7 @@
           <button class="row-name" aria-expanded="false" aria-controls="p-mara">Maracutaia.fm</button>
           <span class="row-meta">Curation · ongoing</span>
           <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-mara"><div><div class="panel-inner">
+          <div class="panel" id="p-mara" data-tela="Maracutaia.fm"><div><div class="panel-inner">
             <div class="peca peca--lado">
               <span class="peca-indice" aria-hidden="true">11</span>
               <p class="peca-topo">Curation and audiovisual · electronic scene of Rio</p>
@@ -747,7 +753,7 @@
           <button class="row-name" aria-expanded="false" aria-controls="p-pista">Graus de Distúrbio · Paredon</button>
           <span class="row-meta">Editing, color and motion · reels</span>
           <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-pista"><div><div class="panel-inner">
+          <div class="panel" id="p-pista" data-tela="Instagram"><div><div class="panel-inner">
             <div class="peca">
               <span class="peca-indice" aria-hidden="true">12</span>
               <p class="peca-topo">Editing, color and motion · electronic music scene</p>
@@ -1063,6 +1069,6 @@
   ]
 }
   </script>
-  <script src="../js/site.js?v=edd0c537"></script>
+  <script src="../js/site.js?v=df67abf7"></script>
 </body>
 </html>

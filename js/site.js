@@ -1117,47 +1117,117 @@
       linhas.push({ row: row, id: painel.id, idx: idx ? idx.textContent.trim() : "", imgs: imgs });
     });
 
-    /* 1. VITRINE: as linhas se alternam (uma imagem de cada por vez) para a
-       faixa não virar um bloco de DOT seguido de um bloco de Grupo Sal. */
-    var faixa = document.querySelector(".vitrine-faixa");
-    if (faixa) {
-      var seq = [];
-      for (var volta = 0, sobrou = true; sobrou; volta++) {
-        sobrou = false;
-        linhas.forEach(function (l) {
-          if (l.imgs[volta]) { seq.push({ l: l, im: l.imgs[volta] }); sobrou = true; }
-        });
-      }
-      var trilho = document.createElement("div");
-      trilho.className = "vitrine-trilho";
-      var copias = 2; /* sempre duas: com menos-movimento a faixa anda devagar, não para */
-      for (var c = 0; c < copias; c++) {
-        seq.forEach(function (s) {
-          var a = document.createElement("a");
-          a.href = "#" + (lista.closest("section") || {}).id;
-          a.setAttribute("data-alvo", s.l.id);
-          a.tabIndex = -1;
-          var im = document.createElement("img");
-          im.src = s.im.src; im.alt = ""; im.decoding = "async";
-          im.addEventListener("load", function () {
-            if (im.naturalWidth > im.naturalHeight) { a.classList.add("deitado"); }
+    /* 1. EXIBIDO EM (faixa de telas): a vitrine de pôsteres e a lista de
+       exibidores viraram uma coisa só, a pedido do dono. Cada tela leva
+       embaixo o nome de onde foi exibida: data-tela no <img> ou, para o
+       painel inteiro, no .panel. Exibidor da lista "Exibido em" que não
+       tem imagem nenhuma (hoje, Discovery+) entra como tela tipográfica,
+       então os onze nomes continuam todos na faixa. A lista em HTML fica
+       como reserva sem JS e como fonte desses nomes; montada a faixa, ela
+       sai da tela e do leitor (a faixa nova já é uma lista de links). */
+    var marcas = document.querySelector(".marcas");
+    var velha = marcas && marcas.querySelector(".marcas-trilho");
+    if (marcas && velha) {
+      var telaDe = function (im) {
+        var t = im.getAttribute("data-tela");
+        if (t) { return t; }
+        var p = im.closest("[data-tela]");
+        return p ? p.getAttribute("data-tela") : "";
+      };
+      linhas.forEach(function (l) {
+        var ims = l.row.querySelectorAll(".panel .peca-visual img, .panel .sheet img");
+        var porSrc = {};
+        Array.prototype.forEach.call(ims, function (im) { porSrc[im.getAttribute("src")] = telaDe(im); });
+        l.imgs.forEach(function (s) { s.tela = porSrc[s.src] || ""; });
+      });
+      /* telas extras (<template class="telas-extra">): promos e episódios
+         que não têm imagem em painel. Entram só na faixa, ligadas à linha
+         do data-alvo; a prévia e a tira seguem com o material do painel. */
+      var extra = marcas.querySelector("template.telas-extra");
+      if (extra && extra.content) {
+        Array.prototype.forEach.call(extra.content.querySelectorAll("img[data-alvo]"), function (im) {
+          var alvo = im.getAttribute("data-alvo");
+          linhas.forEach(function (l) {
+            if (l.id === alvo) {
+              (l.extras = l.extras || []).push({ src: im.getAttribute("src"), alt: im.getAttribute("alt") || "", tela: im.getAttribute("data-tela") || "" });
+            }
           });
-          var n = document.createElement("span");
-          n.className = "vitrine-idx"; n.textContent = s.l.idx;
-          a.appendChild(im); a.appendChild(n);
-          trilho.appendChild(a);
         });
       }
-      /* velocidade constante em px/s, qualquer que seja o número de peças */
-      trilho.style.setProperty("--vitrine-dur", Math.max(40, seq.length * 4.2) + "s");
+      /* espalhamento por fração: cada linha se distribui por igual ao longo
+         da faixa, mesmo a que tem treze telas e a que tem uma */
+      var seq = [];
+      linhas.forEach(function (l) {
+        var todas = l.imgs.concat(l.extras || []);
+        todas.forEach(function (im, i) {
+          seq.push({ l: l, im: im, tela: im.tela, pos: (i + 0.5) / todas.length });
+        });
+      });
+      seq.sort(function (a, b) { return a.pos - b.pos; });
+      /* exibidores da lista sem imagem: telas tipográficas, distribuídas
+         pela faixa em vez de amontoadas no fim */
+      var temImagem = {};
+      seq.forEach(function (s) { temImagem[s.tela] = true; });
+      var orfas = [];
+      Array.prototype.forEach.call(velha.querySelectorAll("ul:first-child a[data-alvo]"), function (a) {
+        var nome = a.textContent.trim();
+        if (!temImagem[nome]) { orfas.push({ alvo: a.getAttribute("data-alvo"), tela: nome, l: { idx: "" } }); }
+      });
+      orfas.forEach(function (o, i) {
+        var pos = Math.round((i + 1) * seq.length / (orfas.length + 1));
+        var alvoRow = document.getElementById(o.alvo);
+        linhas.forEach(function (l) { if (l.id === o.alvo) { o.l = l; } });
+        if (alvoRow) { seq.splice(pos, 0, o); }
+      });
+
+      var rotulo = velha.getAttribute("aria-label") || "";
+      var faixa = marcas.querySelector(".marcas-faixa");
+      var trilho = document.createElement("div");
+      trilho.className = "telas-trilho";
+      var secao = "#" + ((lista.closest("section") || {}).id || "");
+      for (var c = 0; c < 2; c++) {
+        var ul = document.createElement("ul");
+        if (c === 0) { ul.setAttribute("aria-label", rotulo); } else { ul.setAttribute("aria-hidden", "true"); }
+        seq.forEach(function (s) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.className = "tela";
+          a.href = secao;
+          a.setAttribute("data-alvo", s.alvo || s.l.id);
+          if (c === 1) { a.tabIndex = -1; }
+          var caixa = document.createElement("span");
+          caixa.className = "tela-caixa";
+          if (s.im) {
+            var im = document.createElement("img");
+            im.src = s.im.src; im.alt = s.im.alt; im.decoding = "async";
+            im.addEventListener("load", function () {
+              if (im.naturalWidth > im.naturalHeight) { a.classList.add("deitado"); }
+            });
+            caixa.appendChild(im);
+          } else {
+            a.classList.add("tela--nome");
+            var grande = document.createElement("span");
+            grande.className = "tela-grande"; grande.setAttribute("aria-hidden", "true");
+            grande.textContent = s.tela;
+            caixa.appendChild(grande);
+          }
+          if (s.l.idx) {
+            var n = document.createElement("span");
+            n.className = "tela-idx"; n.setAttribute("aria-hidden", "true"); n.textContent = s.l.idx;
+            caixa.appendChild(n);
+          }
+          var nome = document.createElement("span");
+          nome.className = "tela-nome"; nome.textContent = s.tela;
+          a.appendChild(caixa); a.appendChild(nome);
+          li.appendChild(a); ul.appendChild(li);
+        });
+        trilho.appendChild(ul);
+      }
+      /* velocidade constante em px/s, qualquer que seja o número de telas */
+      trilho.style.setProperty("--telas-dur", Math.max(40, seq.length * 4.2) + "s");
+      velha.hidden = true;
       faixa.appendChild(trilho);
-      {
-        var soltar = function () { faixa.classList.remove("presa"); };
-        faixa.addEventListener("pointerdown", function () { faixa.classList.add("presa"); }, { passive: true });
-        ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
-          faixa.addEventListener(ev, soltar, { passive: true });
-        });
-      }
+      marcas.classList.add("marcas--telas");
       /* fora da tela a faixa não anima: economia de bateria no celular */
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (es) {
