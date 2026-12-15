@@ -1291,7 +1291,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   gap: clamp(.45rem, 1vw, .85rem); list-style: none;
 }
 .peca-modulos li { display: grid; gap: .5rem; min-width: 0; }
-.peca-modulos .mod { position: relative; aspect-ratio: 1 / 1; min-height: 24rem; overflow: hidden; background: #07060c; }
+.peca-modulos .mod { position: relative; aspect-ratio: 1 / 1; min-height: 25.5rem; overflow: hidden; background: #07060c; }
 .peca-modulos .mod > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .peca-modulos .circ { border-radius: 50%; }
 .peca-modulos .arco { border-radius: 50% 50% 0 0; }
@@ -2666,7 +2666,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 
 /* vitrine: o mesmo palco para os três suportes, de formas diferentes */
 .esc-vitrine {
-  position: relative; aspect-ratio: 1 / 1; min-height: 24rem; overflow: hidden;
+  position: relative; aspect-ratio: 1 / 1; min-height: 25.5rem; overflow: hidden;
   display: grid; place-items: center; padding: clamp(1rem, 2vw, 1.6rem);
   background: #07060a; border: 1px solid var(--line);
   transition: border-color .35s var(--ease);
@@ -2678,79 +2678,46 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .esc-vitrine > * { transition: transform .5s var(--ease); }
 
-/* BLOG: o post, com as quatro janelas da tese como canais */
-.esc-post {
-  width: 100%; max-width: 21rem; background: #0e0c13; border: 1px solid #262033;
-  padding: 1rem 1.1rem 1.1rem; font-family: var(--body);
+/* SUPORTE ÚNICO (pedido do dono: padronizar). Os três textos usam o mesmo
+   molde de documento, na mesma ordem de leitura: casa e ano no topo, título,
+   frase de abertura, uma lista de quatro itens (janelas, percurso, caso) e a
+   referência no pé. O que muda é só o conteúdo, para comparar lado a lado. */
+.esc-doc {
+  width: min(100%, 20rem); align-self: stretch; display: flex; flex-direction: column; gap: .6rem;
+  padding: 1rem 1.1rem; background: #0e0c13; border: 1px solid #262033;
+  box-shadow: 6px 6px 0 #14111b; font-family: var(--body);
 }
-.esc-post-topo {
-  display: flex; justify-content: space-between; align-items: baseline;
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; color: var(--dim);
-  padding-bottom: .6rem; border-bottom: 1px solid #262033;
+.esc-doc-topo {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .8rem;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: var(--dim);
+  padding-bottom: .55rem; border-bottom: 1px solid #262033;
 }
-.esc-post-topo b { color: var(--ink); font-weight: 700; }
-.esc-post-titulo {
-  font-weight: 700; font-size: clamp(.95rem, 1.3vw, 1.1rem); line-height: 1.2;
-  color: var(--ink); margin: .75rem 0 .85rem; text-transform: uppercase;
+.esc-doc-topo b { color: var(--ink); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.esc-doc-topo span { white-space: nowrap; }
+.esc-doc-titulo {
+  font-weight: 700; font-size: clamp(.9rem, 1.2vw, 1rem); line-height: 1.22; color: var(--ink);
 }
-.esc-canais { display: grid; gap: .32rem; margin: 0; padding: 0; list-style: none; }
-.esc-canais li {
-  display: flex; gap: .7rem; align-items: baseline; padding: .32rem .55rem;
+.esc-doc-sub { font-size: .74rem; line-height: 1.4; color: #b3adbd; font-style: italic; }
+.esc-doc-lista { margin-top: auto; }
+.esc-doc-rot {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--dim); margin-bottom: .35rem;
+}
+.esc-doc-lista ol { display: grid; gap: .28rem; margin: 0; padding: 0; list-style: none; }
+.esc-doc-lista li {
+  display: flex; gap: .6rem; align-items: baseline; padding: .26rem .5rem;
   border-left: 2px solid #3a3346; background: rgba(255,255,255,.025);
-  font-size: .8rem; color: #c9c4d2;
-  transition: border-color .4s var(--ease) var(--d, 0s), background-color .4s var(--ease) var(--d, 0s);
+  font-size: .78rem; line-height: 1.3; color: #c9c4d2;
+  transition: border-color .4s var(--ease) var(--d, 0s);
 }
-.esc-canais li span { font-family: var(--mono); font-size: .7rem; color: var(--dim); min-width: 2.6rem; }
-.esc-canais li:nth-child(2) { --d: .08s; }
-.esc-canais li:nth-child(3) { --d: .16s; }
-.esc-canais li:nth-child(4) { --d: .24s; }
-
-/* MONOGRAFIA: volume em pé, com lombada e sumário */
-.esc-livro {
-  position: relative; width: min(100%, 15.5rem); aspect-ratio: 3 / 4; max-height: 100%;
-  display: flex; box-shadow: 6px 6px 0 #14111b, 12px 12px 0 #0c0a10;
-}
-.esc-livro::before { content: ""; flex: 0 0 9%; background: #1b1724; border-right: 1px solid #2c2638; }
-.esc-capa {
-  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .5rem;
-  padding: 1rem .95rem; background: #0e0c13; border: 1px solid #262033; border-left: 0;
-}
-.esc-capa-casa { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: var(--dim); text-transform: uppercase; }
-.esc-capa-titulo {
-  font-family: var(--display); font-size: clamp(.95rem, 1.35vw, 1.2rem); line-height: 1.08;
-  text-transform: uppercase; color: var(--ink); margin-top: .2rem;
-}
-.esc-capa-sub { font-size: .76rem; line-height: 1.35; color: #b3adbd; font-style: italic; }
-.esc-sumario {
-  margin: auto 0 0; padding: .55rem 0 0; list-style: none; border-top: 1px solid #262033;
-  display: grid; gap: .18rem; font-size: .7rem; color: #a7a1b2;
-}
-.esc-sumario li { display: flex; gap: .5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.esc-sumario span { font-family: var(--mono); color: var(--dim); min-width: 1.4rem; }
-
-/* ARTIGO: página de anais, com resumo e referência no pé */
-.esc-pagina {
-  width: min(88%, 19rem); align-self: stretch; padding: .95rem 1rem;
-  background: #ece8f2; color: #17141d; display: flex; flex-direction: column; gap: .45rem;
-  font-family: var(--body); box-shadow: 6px 6px 0 #14111b;
-}
-.esc-pag-evento { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: #5c566a; text-transform: uppercase; }
-.esc-pag-titulo { font-weight: 700; font-size: clamp(.85rem, 1.1vw, .95rem); line-height: 1.22; }
-.esc-pag-autor { font-size: .72rem; color: #5c566a; }
-.esc-pag-resumo { font-size: .72rem; line-height: 1.45; color: #2b2733; }
-.esc-pag-resumo b { text-transform: uppercase; letter-spacing: .08em; margin-right: .3rem; }
-.esc-pag-linhas { display: grid; gap: .42rem; margin-top: .15rem; }
-.esc-pag-linhas i {
-  display: block; height: 2px; background: #c6c0cf; transform-origin: left;
-  transition: transform .8s var(--ease) var(--d, 0s);
-}
-.esc-pag-linhas i:nth-child(2) { --d: .08s; }
-.esc-pag-linhas i:nth-child(3) { --d: .16s; }
-.esc-pag-linhas i:nth-child(4) { --d: .24s; width: 62%; }
-.js .esc:not(.in) .esc-pag-linhas i { transform: scaleX(0); }
-.esc-pag-ref {
-  margin-top: auto; padding-top: .45rem; border-top: 1px solid #c6c0cf;
-  font-family: var(--mono); font-size: .7rem; line-height: 1.4; color: #4a4455;
+.esc-doc-lista li span { font-family: var(--mono); font-size: .7rem; color: var(--dim); min-width: 3.4rem; }
+.esc-doc-lista li:nth-child(2) { --d: .08s; }
+.esc-doc-lista li:nth-child(3) { --d: .16s; }
+.esc-doc-lista li:nth-child(4) { --d: .24s; }
+.esc.in .esc-doc-lista li { border-left-color: var(--accent); }
+.esc-doc-ref {
+  padding-top: .5rem; border-top: 1px solid #262033;
+  font-family: var(--mono); font-size: .7rem; line-height: 1.4; color: var(--dim);
 }
 
 /* texto sob a vitrine */
@@ -2788,8 +2755,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .esc-seta { display: inline-block; transition: transform .35s var(--ease); }
 
-/* entrada: os canais acendem, as linhas do artigo se escrevem */
-.esc.in .esc-canais li { border-left-color: var(--accent); }
 
 /* hover/toque: o suporte sobe DENTRO da própria vitrine, nada sai dela */
 @media (hover: hover) and (pointer: fine) {
