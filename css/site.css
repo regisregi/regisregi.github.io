@@ -2312,14 +2312,14 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .tela {
   --alt: clamp(150px, 15.5vw, 230px);
-  display: block; text-decoration: none; color: var(--dim);
+  display: block; width: min-content; text-decoration: none; color: var(--dim);
   -webkit-tap-highlight-color: transparent;
 }
 .tela-caixa {
   position: relative; display: block; height: var(--alt); aspect-ratio: 2 / 3;
   overflow: hidden; background: var(--line);
 }
-.tela.deitado .tela-caixa { aspect-ratio: 4 / 3; }
+.tela.deitado .tela-caixa { aspect-ratio: 16 / 9; }
 .tela-caixa img {
   display: block; width: 100%; height: 100%; object-fit: cover;
   transition: transform .6s var(--ease), filter .4s var(--ease), opacity .4s var(--ease);
@@ -2349,7 +2349,11 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .tela-nome {
   display: block; margin-top: .6rem; max-width: 100%;
   font-family: var(--mono); font-weight: 700; font-size: .7rem; letter-spacing: .16em;
-  text-transform: uppercase; white-space: nowrap; color: var(--dim);
+  text-transform: uppercase; color: var(--dim); line-height: 1.35;
+  /* quebra entre palavras e nunca passa da largura da tela de cima: nome
+     comprido sob pôster estreito ("Canal Brasil" no celular) desce uma linha
+     em vez de invadir o nome da tela vizinha */
+  white-space: normal; overflow-wrap: normal;
   transition: color .3s var(--ease);
 }
 .tela:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }

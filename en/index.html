@@ -166,6 +166,20 @@
       <div class="marcas">
         <span class="marcas-rot" aria-hidden="true">Featured in</span>
         <div class="marcas-faixa">
+          <!-- extra screens: material that has no panel image of its own (promos
+               and episodes on YouTube). <template> loads nothing until JS uses it. -->
+          <template class="telas-extra">
+            <img src="../assets/posters/frames/302-maternidade.jpg" alt="Promo 302 · Motherhood" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/302-superacao-de-trauma.jpg" alt="Promo 302 · Overcoming trauma" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/302-a-forca-da-arte.jpg" alt="Promo 302 · The power of art" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/502-masculinidade-toxica.jpg" alt="Promo 502 · Toxic masculinity" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/502-preconceito.jpg" alt="Promo 502 · Prejudice" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/502-corpo-masculino.jpg" alt="Promo 502 · The male body" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/era-de-ouro-ep1.jpg" alt="Era de Ouro · Ep. 1" data-tela="A&amp;E" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/era-de-ouro-ep2.jpg" alt="Era de Ouro · Ep. 2" data-tela="A&amp;E" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/era-de-ouro-ep3.jpg" alt="Era de Ouro · Ep. 3" data-tela="A&amp;E" data-alvo="p-dafinae">
+            <img src="../assets/posters/frames/era-de-ouro-ep4.jpg" alt="Era de Ouro · Ep. 4" data-tela="A&amp;E" data-alvo="p-dafinae">
+          </template>
           <!-- each channel links to the most relevant Work subsection:
                data-alvo is the panel id, and js/site.js opens the row and
                scrolls to it. Without JS the href goes to the whole Work

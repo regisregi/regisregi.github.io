@@ -1140,13 +1140,30 @@
         Array.prototype.forEach.call(ims, function (im) { porSrc[im.getAttribute("src")] = telaDe(im); });
         l.imgs.forEach(function (s) { s.tela = porSrc[s.src] || ""; });
       });
-      var seq = [];
-      for (var volta = 0, sobrou = true; sobrou; volta++) {
-        sobrou = false;
-        linhas.forEach(function (l) {
-          if (l.imgs[volta]) { seq.push({ l: l, im: l.imgs[volta], tela: l.imgs[volta].tela }); sobrou = true; }
+      /* telas extras (<template class="telas-extra">): promos e episódios
+         que não têm imagem em painel. Entram só na faixa, ligadas à linha
+         do data-alvo; a prévia e a tira seguem com o material do painel. */
+      var extra = marcas.querySelector("template.telas-extra");
+      if (extra && extra.content) {
+        Array.prototype.forEach.call(extra.content.querySelectorAll("img[data-alvo]"), function (im) {
+          var alvo = im.getAttribute("data-alvo");
+          linhas.forEach(function (l) {
+            if (l.id === alvo) {
+              (l.extras = l.extras || []).push({ src: im.getAttribute("src"), alt: im.getAttribute("alt") || "", tela: im.getAttribute("data-tela") || "" });
+            }
+          });
         });
       }
+      /* espalhamento por fração: cada linha se distribui por igual ao longo
+         da faixa, mesmo a que tem treze telas e a que tem uma */
+      var seq = [];
+      linhas.forEach(function (l) {
+        var todas = l.imgs.concat(l.extras || []);
+        todas.forEach(function (im, i) {
+          seq.push({ l: l, im: im, tela: im.tela, pos: (i + 0.5) / todas.length });
+        });
+      });
+      seq.sort(function (a, b) { return a.pos - b.pos; });
       /* exibidores da lista sem imagem: telas tipográficas, distribuídas
          pela faixa em vez de amontoadas no fim */
       var temImagem = {};
