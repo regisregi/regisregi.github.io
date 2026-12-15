@@ -220,9 +220,10 @@ quatro `.../embed/captioned/` em janela anônima e no celular; se os quatro
 renderizarem o vídeo, trocar para `true`.
 
 **Painel da Maracutaia.fm tem pôster e sala, com uma ressalva conhecida.**
-O painel ganhou `assets/posters/maracutaia.jpg` (a marca, não uma foto de
-produção; ver `assets/posters/README.md`) ligado à playlist "Sets
-Maracutaia.fm". A sala monta o índice com as 9 faixas reais da playlist,
+O painel virou um mosaico vivo (`.peca-modulos`): fotos dos sets em
+`assets/posters/maracutaia/` (azo, caiao, marta-supernova, rafael-nao-existe)
+recortadas nas formas da marca, mais o padrão gráfico e o símbolo em
+`assets/posters/marcas/`, ligado à playlist "Sets Maracutaia.fm". A sala monta o índice com as 9 faixas reais da playlist,
 mas **7 das 9 devolvem erro 150 da IFrame Player API**: o dono do canal
 desativou a exibição fora do YouTube para esses vídeos especificamente.
 É configuração do canal (`@casa33rio`), não bug do site.
@@ -311,6 +312,46 @@ o GA4.
 ## Pendências (TODO)
 
 - **Vídeos hospedados localmente**: hoje os materiais das produções abrem via links do YouTube dentro de cada experiência (mapeados a partir dos hyperlinks do PDF do CV). O Régis vai baixar os vídeos ele mesmo mais tarde; quando existirem os arquivos, servir localmente (ou via storage próprio) e trocar os links por `<video>`.
+
+## Controle de qualidade (QA automático)
+
+**Regra da casa: nenhuma mudança entra na `main` sem o QA verde.** Em
+dez/2026 uma mudança na Escrita cobriu texto nos notebooks e, de carona,
+esticou o mosaico da Maracutaia; cada um tinha olhado só o tamanho de tela
+da própria mudança. O `tools/qa/qa.js` olha todos.
+
+O que ele faz: abre o site em **16 larguras** (320 a 1920), nas **duas
+línguas**, com a página fechada e com **cada uma das 12 linhas de Trabalho
+aberta**, e reprova:
+
+| regra | o que pega |
+|---|---|
+| `cobre-texto` / `texto-sobre-texto` | imagem, vitrine ou outro texto por cima de texto |
+| `sai-da-coluna` | item de grade mais largo que a própria célula |
+| `sai-da-tela` / `rola-de-lado` | conteúdo passando da tela, página rolando de lado |
+| `letra-pequena` | letra abaixo do piso de `.7rem` (11,2px) |
+| `toque-pequeno` | alvo de toque < 24px (44px nos controles fixos do celular) |
+| `clique-bloqueado` | algo por cima do nome da linha, que não recebe o clique |
+| `img-quebrada` / `img-sem-alt` / `ancora-sem-destino` / `erro-js` | o básico |
+| `pt-en-diferentes` | PT e EN com estrutura diferente (seções, linhas, imagens por painel) |
+
+Sangria de propósito (algo que passa da coluna por desenho) entra na lista
+`SANGRIAS` do script, **sempre com o motivo ao lado**.
+
+Rodar na máquina:
+
+```bash
+python3 -m http.server 8080 &
+node tools/qa/qa.js            # completo, ~1 min
+node tools/qa/qa.js --rapido   # 390, 820, 1280 e 1440
+```
+
+Relatório em `tools/qa/saida/relatorio.md` e fotos de 390, 820, 1280 e 1440
+(página inteira e cada linha aberta) em `tools/qa/saida/`.
+
+No GitHub: o workflow **QA do site** (`.github/workflows/qa.yml`) roda em todo
+pull request e em todo push na `main`, escreve o relatório no resumo da
+execução e anexa as fotos como artefato. Vermelho = não mergear.
 
 ## Para testar localmente
 

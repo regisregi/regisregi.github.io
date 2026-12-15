@@ -909,7 +909,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .row:active::after { transform: scaleX(1); transition-duration: 0s; }
   .row-out .row-hit:active .row-name { text-decoration-color: var(--accent); transition-duration: 0s; }
   .sheet a:active img { box-shadow: inset 0 0 0 2px var(--accent); transition-duration: 0s; }
-  .peca-cta:active { background: #fff; transition-duration: 0s; }
+  .peca-cta:active { color: var(--accent); transition-duration: 0s; }
   .end a.mail:active { text-decoration-color: var(--accent); transition-duration: 0s; }
   .end-links a:active { color: var(--ink); transition-duration: 0s; }
 }
@@ -1253,13 +1253,17 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .peca-ficha b { color: var(--ink); font-weight: 400; }
 
 .peca-cta {
-  justify-self: start; display: inline-flex; align-items: center; gap: .7rem;
-  padding: .78rem 1.45rem; border-radius: 999px;
-  background: var(--ink); color: #07060c; text-decoration: none;
-  font-size: .82rem; font-weight: 600; white-space: nowrap;
-  transition: transform .2s var(--ease), background-color .2s var(--ease);
+  /* dez/2026: era pílula branca, o único botão desse jeito no site. Agora
+     fala como todo link de saída da casa (Escrita, fecho): mono em caixa
+     alta, tracking largo, seta ↗ que anda no hover, acento no hover. */
+  justify-self: start; display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 24px; padding: .2rem 0;
+  color: var(--ink); text-decoration: none;
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase;
+  white-space: nowrap;
+  transition: color .3s var(--ease);
 }
-.peca-cta:hover, .peca-cta:focus-visible { transform: translateY(-2px); background: #fff; }
+.peca-cta:hover, .peca-cta:focus-visible { color: var(--accent); }
 .peca-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .peca-rodape {
@@ -1291,7 +1295,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   gap: clamp(.45rem, 1vw, .85rem); list-style: none;
 }
 .peca-modulos li { display: grid; gap: .5rem; min-width: 0; }
-.peca-modulos .mod { position: relative; aspect-ratio: 1 / 1; min-height: 25.5rem; overflow: hidden; background: #07060c; }
+.peca-modulos .mod { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #07060c; }
 .peca-modulos .mod > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .peca-modulos .circ { border-radius: 50%; }
 .peca-modulos .arco { border-radius: 50% 50% 0 0; }
@@ -2631,14 +2635,12 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 
 /* fluxo da Porta dos Fundos no celular: com o piso de .7rem e o tracking
-   largo, GRAVAÇÃO invadia EDIÇÃO. Cinco casas de ~60px pedem tracking zero
-   e um degrau abaixo do piso só aqui. */
+   largo, GRAVAÇÃO invadia EDIÇÃO. Antes o celular descia um degrau abaixo
+   do piso (.62rem); agora o piso vale em todo lugar e quem cede é a
+   posição: os rótulos pares descem uma linha, como legenda de cronograma,
+   e cada um ganha o dobro de largura. */
 @media (max-width: 640px) {
-  .peca-fluxo span:not(.no) { font-size: .62rem; letter-spacing: 0; }
-}
-/* abaixo de ~400px nem assim cabe: os rótulos pares descem uma linha,
-   como legenda de cronograma, e cada um ganha o dobro de largura */
-@media (max-width: 400px) {
+  .peca-fluxo span:not(.no) { letter-spacing: .02em; white-space: nowrap; }
   .peca-fluxo li:nth-child(even) span:not(.no) { position: relative; top: 1.9em; }
   .peca-fluxo { padding-bottom: 2em; }
 }
@@ -2817,7 +2819,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @media (max-width: 1320px) {
   .esc { grid-template-columns: 1fr; gap: clamp(1.8rem, 4vh, 2.6rem); }
   .esc-item {
-    display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    display: grid; grid-template-columns: minmax(0, 25.5rem) minmax(0, 1fr);
     grid-template-rows: auto auto auto auto 1fr auto; column-gap: clamp(1.2rem, 3vw, 2.4rem);
   }
   .esc-tipo { grid-column: 1 / -1; }
@@ -2833,11 +2835,108 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @media (max-width: 860px) {
   .esc-abre { grid-template-columns: 1fr; align-items: start; }
 }
-/* celular: uma coluna só, vitrine mais baixa para a peça caber na tela */
-@media (max-width: 640px) {
+/* a vitrine é quadrada com piso de 25.5rem: a coluna dela precisa ter essa
+   largura, senão ela vaza por cima do título e da ficha (visto em 1280px).
+   Abaixo de 860px não sobra espaço para as duas colunas: empilha, como no celular. */
+@media (max-width: 860px) {
   .esc-item { display: flex; }
-  .esc-vitrine { align-self: stretch; }
+  /* empilhada, a vitrine ocupa a largura toda: sem o quadrado ela fica
+     na altura do piso (no celular dá o mesmo; no tablet não vira um
+     quadrado de 700px) */
+  .esc-vitrine { align-self: stretch; aspect-ratio: auto; }
+  /* o margin-top: 0 da tela média é para o lado a lado; empilhado, o
+     título voltava colado no pé da vitrine */
+  .esc-nome { margin-top: 1.1rem; }
   .esc + * { margin-top: 0; }
 }
 /* celular bem estreito (320): a página do artigo quebra mais linhas */
 @media (max-width: 360px) { .esc-vitrine { min-height: 26rem; } }
+
+/* ============================================================
+   QA (dez/2026): o que o teste automático (tools/qa/qa.js) cobra
+   ============================================================ */
+
+/* alvos de toque: 24px no mínimo em qualquer tela (WCAG 2.5.8) e 44px nos
+   controles fixos do celular. A área cresce, o desenho não: margem
+   negativa devolve o espaço, então nada se mexe na barra. */
+.top .wm, .top .cv, .end-links a, .rail a {
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.rail a { margin-block: -3px; }
+.top .wm, .top .cv { margin-block: -2px; }
+.end-links a { margin-block: -2px; }
+/* o CV sublinhava com border-bottom, que desceria junto com a caixa maior:
+   o fio vira sublinhado de texto, no mesmo lugar e espessura */
+.top .cv { border-bottom: 0; padding-bottom: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.top .social { min-width: 24px; min-height: 24px; display: inline-flex; align-items: center; justify-content: center; }
+.top .lang-bt { min-width: 24px; min-height: 24px; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 640px) {
+  .top { padding-top: .55rem; padding-bottom: .55rem; }
+  .top .wm, .top .cv, .top .social, .top .lang-bt { min-height: 44px; }
+  .top .social, .top .lang-bt { min-width: 44px; }
+  .top-start { gap: .1rem; }
+  .top .lang { gap: 0; }
+  .top-end { gap: .35rem; }
+}
+
+/* Mellin no celular: ORGANIZAÇÃO no tracking de .2em passava da célula */
+@media (max-width: 640px) {
+  .entrega-fila b { letter-spacing: .04em; }
+}
+
+/* Maracutaia: entre ~900 e ~1180px a coluna da arte tem menos de 300px e
+   as três casas do mosaico ficavam com ~80px; os rótulos (IDENTIDADE,
+   RAFAEL NÃO EXISTE) e o módulo violeta passavam da casa e um rótulo
+   encostava no outro. A grade conta com a largura REAL da coluna, não da
+   tela: abaixo de 300px vira duas casas. minmax(0, 1fr) no li impede que a
+   logo violeta (largura em %) empurre a casa pela largura do arquivo. */
+.peca-visual { container-type: inline-size; }
+.peca-modulos li { grid-template-columns: minmax(0, 1fr); }
+@container (max-width: 300px) {
+  .peca-modulos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.peca-modulos span:not(.mod) { letter-spacing: .08em; overflow-wrap: anywhere; }
+
+/* Mellin no celular estreito: o cabeçalho da régua de entregas (nowrap)
+   esticava a grade além do cartão */
+.peca-entregas { grid-template-columns: minmax(0, 1fr); }
+.peca-entregas-cab { flex-wrap: wrap; row-gap: .3rem; }
+
+/* Escrita em 320px: a página do documento media pelo conteúdo (palavra
+   longa no título) e saía da vitrine, cortada pela borda */
+.esc-vitrine { grid-template-columns: minmax(0, 1fr); }
+.esc-doc { min-width: 0; overflow-wrap: break-word; }
+
+/* tira de miniaturas no celular de 320: cinco pôsteres + "+1" passavam
+   da tela e a página rolava de lado. As miniaturas encolhem juntas. */
+@media (max-width: 640px) {
+  .row-tira { min-width: 0; overflow: hidden; }
+  .row-tira img { flex: 0 1 44px; min-width: 0; }
+  .row-tira-mais { flex: none; }
+}
+.esc-doc-topo { flex-wrap: wrap; row-gap: .2rem; }
+
+/* Mellin abaixo de 400px: três casas de ~70px não comportam ORGANIZAÇÃO
+   (nem ORGANIZATION) no piso de letra. A régua vira lista: logo à
+   esquerda, etapa à direita, uma marca por linha. */
+@media (max-width: 400px) {
+  .peca-entregas ul { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .entrega { grid-template-columns: 6.5rem minmax(0, 1fr); justify-items: start; align-items: center; }
+  .entrega-palco { height: 56px; }
+  .entrega-fila { justify-items: start; }
+  .entrega::after { display: none; }
+}
+/* com a caixa de toque de 44px, o fio da bandeira ativa descia para o pé
+   da caixa: ele volta a sentar logo abaixo da bandeira */
+@media (max-width: 640px) {
+  .top .lang-bt.is-on::after { left: 50%; right: auto; width: 22px; transform: translateX(-50%); bottom: calc(50% - 12px); }
+}
+
+/* fecho no celular: no computador "Vamos conversar." é o maior texto do
+   site; no celular encolhia para 38px, menor que o nome do topo, e o fim
+   perdia a força. Agora a palavra mais longa (CONVERSAR.) ocupa a largura
+   da coluna, como o nome ocupa no topo. 19.5vw medido para caber de 320 a
+   640px com folga. */
+@media (max-width: 640px) {
+  .end-big { font-size: 19.5vw; }
+}

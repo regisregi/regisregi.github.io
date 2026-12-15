@@ -1136,9 +1136,12 @@
       };
       linhas.forEach(function (l) {
         var ims = l.row.querySelectorAll(".panel .peca-visual img, .panel .sheet img");
-        var porSrc = {};
-        Array.prototype.forEach.call(ims, function (im) { porSrc[im.getAttribute("src")] = telaDe(im); });
-        l.imgs.forEach(function (s) { s.tela = porSrc[s.src] || ""; });
+        var porSrc = {}, cartaz = {};
+        Array.prototype.forEach.call(ims, function (im) {
+          porSrc[im.getAttribute("src")] = telaDe(im);
+          if (im.closest(".sheet") && !im.closest(".reel")) { cartaz[im.getAttribute("src")] = true; }
+        });
+        l.imgs.forEach(function (s) { s.tela = porSrc[s.src] || ""; s.cartaz = !!cartaz[s.src]; });
       });
       /* telas extras (<template class="telas-extra">): promos e episódios
          que não têm imagem em painel. Entram só na faixa, ligadas à linha
@@ -1156,9 +1159,18 @@
       }
       /* espalhamento por fração: cada linha se distribui por igual ao longo
          da faixa, mesmo a que tem treze telas e a que tem uma */
+      /* no máximo DUAS telas por exibidor em cada linha (pedido do dono,
+         dez/2026): oito promos do Canal Brasil seguidas liam como repetição.
+         Pôster de produção (contact sheet, fora reels) é obra distinta e fica sempre;
+         promos, episódios, reels e módulos entram só até completar duas. */
+      var TETO = 2;
       var seq = [];
       linhas.forEach(function (l) {
-        var todas = l.imgs.concat(l.extras || []);
+        var conta = {};
+        var todas = l.imgs.concat(l.extras || []).filter(function (im) {
+          conta[im.tela] = (conta[im.tela] || 0) + 1;
+          return im.cartaz || conta[im.tela] <= TETO;
+        });
         todas.forEach(function (im, i) {
           seq.push({ l: l, im: im, tela: im.tela, pos: (i + 0.5) / todas.length });
         });

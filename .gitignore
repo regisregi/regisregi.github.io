@@ -1,2 +1,4 @@
 # config local de ferramenta, não faz parte do site publicado
 .claude/
+tools/qa/saida/
+tools/qa/node_modules/
