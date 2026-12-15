@@ -745,12 +745,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @keyframes tv-tensao { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .tv-canal { margin-left: auto; color: color-mix(in srgb, var(--accent) 75%, transparent); }
 
-@media (prefers-reduced-motion: reduce) {
-  .tv-luz { animation: none; }
-  .tv:hover .tv-tubo img, .tv:hover .tv-play { transform: none; }
-  .playlist::before { display: none; }
-  .playlist:hover .playlist-marca, .playlist:hover .playlist-seta { transform: none; }
-}
+
 
 /* ---------- índice de trabalho ---------- */
 /* o índice recua da margem para os números não competirem com o rail de
@@ -915,7 +910,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .row-out .row-hit:active .row-name { text-decoration-color: var(--accent); transition-duration: 0s; }
   .sheet a:active img { box-shadow: inset 0 0 0 2px var(--accent); transition-duration: 0s; }
   .peca-cta:active { background: #fff; transition-duration: 0s; }
-  .end a.mail:active { border-color: var(--accent); transition-duration: 0s; }
+  .end a.mail:active { text-decoration-color: var(--accent); transition-duration: 0s; }
   .end-links a:active { color: var(--ink); transition-duration: 0s; }
 }
 .row:focus-within .row-name { color: var(--accent); transform: translateX(.4rem); }
@@ -1123,9 +1118,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .sheet a.tem-teaser--poster:hover::after, .sheet a.tem-teaser--poster:focus-visible::after {
   box-shadow: inset 0 0 0 2px var(--accent);
 }
-@media (prefers-reduced-motion: reduce) {
-  .sheet a.tem-teaser video.teaser { display: none; }
-}
+
 /* a seta só entra na legenda de quem SAI do site. O JS tira o target dos
    pôsteres que abrem a sala de projeção, então o que sobra com target é
    o que ainda leva para fora (hoje, os do Instagram). Mesmo sentido da
@@ -1818,27 +1811,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .peca-cta span[aria-hidden] { transition: transform .2s var(--ease); }
 .peca-cta:hover span[aria-hidden], .peca-cta:focus-visible span[aria-hidden] { transform: translate(3px, -3px); }
 
-@media (prefers-reduced-motion: reduce) {
-  .peca-cta { transition: none; }
-  .peca-cta:hover, .peca-cta:focus-visible { transform: none; }
-  /* quem pediu menos movimento recebe a peça inteira parada, já montada */
-  .row.open .peca-topo, .row.open .peca h3, .row.open .peca-indice,
-  .row.open .peca-texto > *, .row.open .peca-rodape,
-  .row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .peca-fluxo li, .entrega),
-  .row.open .peca .sheet a img, .row.open .peca-modulos .mod > img,
-  .row.open .peca-crono i, .row.open .peca-crono li span,
-  .row.open .peca-fluxo .no, .row.open .peca-fluxo li:not(:last-child)::after,
-  .row.open .peca-fluxo span:not(.no),
-  .row.open .entrega-fila b, .row.open .entrega-logo::after, .row.open .entrega::after,
-  .row.open .peca-onda i { animation: none; }
-  /* o fio do topo não anima, mas continua desenhado: sem isto ele fica em
-     scaleX(0) e a peça perde a moldura de acento */
-  .row.open .peca::after { animation: none; transform: none; opacity: .5; }
-  .peca .sheet a img, .peca-modulos .mod > img,
-  .peca-cta span[aria-hidden] { transition: none; }
-  .peca .sheet a:hover img, .peca .sheet a:focus-visible img,
-  .peca-modulos li:hover .mod > img { transform: none; }
-}
+
 
 /* material: hyperlinks do trabalho, inline no corpo do texto (estilo do
    CV em PDF). Azul deliberado: não é cor de trilha, é convenção de link. */
@@ -2111,8 +2084,10 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    com teto de 8.5rem — continua sendo o maior tipo da página depois do
    hero, e volta a ser fecho em vez de segunda entrada. */
 .end-big { font-family: var(--display); font-size: clamp(2.4rem, 9.5vw, 8.5rem); line-height: .88; text-transform: uppercase; letter-spacing: -.02em; }
-.end a.mail { color: var(--accent); text-decoration: none; border-bottom: 2px solid transparent; transition: border-color .3s var(--ease); }
-.end a.mail:hover { border-color: var(--accent); }
+.end a.mail { color: var(--accent); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: .045em; text-underline-offset: .07em; transition: text-decoration-color .3s var(--ease); }
+/* sublinhado e não borda: a borda corria no pé da caixa do Anton, bem abaixo
+   da linha de base, e riscava LinkedIn e CV logo embaixo */
+.end a.mail:hover { text-decoration-color: var(--accent); }
 .end-links { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: clamp(2rem, 5vh, 3.5rem); font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; }
 .end-links a { color: var(--dim); text-decoration: none; transition: color .3s var(--ease); }
 .end-links a:hover { color: var(--ink); }
@@ -2123,51 +2098,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .panel { transition: none; }
-  .js .cut > * { opacity: 1; transform: none; transition: none; }
-  /* .row-out .row-name precisa da mesma especificidade da regra que liga a
-     transição lá em cima, senão ela vence aqui e o movimento sobrevive */
-  .row-name, .row-out .row-name { transition: none; }
-  .row-out:hover .row-ext, .row-out:focus-within .row-ext { transform: none; }
-  /* o fio de acento continua acendendo no hover, mas sem a transição */
-  .sheet img { transition: none; }
-  .hero-name.split .ch { transform: none; transition: none; }
-  .hero-name .ln::before, .hero-name .ln::after { animation: none; opacity: 0; }
-  .marcas-trilho { animation: none; }
-  .marcas-faixa { -webkit-mask-image: none; mask-image: none; }
-  /* timecode congelado é peso morto: some. O JS nem arma o módulo, esta
-     regra cobre o caso de a preferência mudar depois do boot (a media query
-     do CSS é viva; o snapshot do JS, não). */
-  .tc-vivo .rail-tc { display: none; }
-  /* bloco de carreira parado é a composição final: barras inteiras */
-  .marcas-trilho ul:last-child { display: none; }
-  .marcas-trilho ul { flex-wrap: wrap; gap: .8rem 1.4rem; }
-  /* a varredura de entrada some inteira; o peso permanente do "+" (Camada 1,
-     fora deste bloco) continua de pé como única pista, sem movimento */
-  :is(#trabalho, #work) .work.cut.in .row-name,
-  :is(#trabalho, #work) .work.cut.in .row-plus,
-  :is(#trabalho, #work) .work.cut.in .row::after { animation: none; }
-  /* a faixa que atravessa no hover também para; o fio de estado do ::after
-     continua acendendo, então o hover segue sinalizado, só sem movimento */
-  .row:not(.row-out):hover::before { animation: none; opacity: 0; }
-  /* a sala aparece e some sem transição alguma. O efeito sobrevive porque
-     nunca dependeu do movimento, dependeu do preto: a luz não baixa, ela já
-     está apagada. Atenção: com animation:none o animationend NUNCA dispara,
-     por isso o JS consulta o MediaQueryList vivo antes de esperar por ele. */
-  .proj, .proj::backdrop,
-  .proj[open], .proj[open]::backdrop,
-  .proj[open] .proj-frame, .proj[open] .proj-head, .proj[open] .proj-foot,
-  .proj.is-cut .proj-head, .proj.is-cut .proj-foot,
-  .proj.is-closing, .proj.is-closing::backdrop,
-  .proj.is-closing .proj-frame, .proj.is-closing .proj-head,
-  .proj.is-closing .proj-foot { animation: none; }
-  /* a película volta a ser grain estático: o efeito da sala depende do
-     preto, não do movimento */
-  .proj[open] .grain { animation: none; }
-  .proj-x, .proj-out, .proj-step { transition: none; }
-}
+
 
 /* ---------- entrada das outras seções ----------
    Trabalho já tinha vocabulário próprio (varredura na lista, peça viva ao
@@ -2181,9 +2112,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    atraso de cada filho, guardado em --d, e a duração, que cai de 800ms
    para 500–600ms porque agora existe escalonamento em cima.
 
-   Este bloco fica DEPOIS do @media de prefers-reduced-motion acima, então
-   ele venceria o `transition: none` de lá por ordem. O bloco de repetição
-   no fim do arquivo é o que reata o desligamento — não remover. */
+   Vale também com "menos movimento" ligado: ver o bloco MOVIMENTO no fim
+   do arquivo. */
 
 /* cabeçalho de seção: o número chega, o título logo atrás */
 .head.cut > * {
@@ -2254,18 +2184,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   transition: opacity .6s var(--ease) .3s, transform .6s var(--ease) .3s;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .head.cut > *, .about.cut > *, .cols.cut > *,
-  :is(#escrita, #writing) .work.cut > *,
-  .end.cut > .end-links { transition: none; }
-  /* o fio da coluna não anima, mas continua desenhado: sem isto ele fica em
-     scaleX(0) e a régua perde o acento */
-  .cols.cut.in .col h3::after { animation: none; transform: none; opacity: .55; }
-  .end-ln { overflow: visible; }
-  /* .js na frente para bater a especificidade da regra que empurra a linha
-     para fora da caixa; sem isso o fecho ficaria escondido para sempre */
-  .js .end-ln > span { transform: none; transition: none; }
-}
+
 
 /* ---- material 5: reels verticais (Graus de Distúrbio · Paredon) ----
    Mesmo .sheet dos pôsteres, para o JS da sala de projeção alcançar sem
@@ -2537,14 +2456,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .peca .sheet figure.wide { flex-basis: 88%; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  /* a vitrine NÃO para com menos-movimento: com a faixa parada ela virava
-     rolagem nativa e o Windows com "efeitos de animação" desligados
-     mostrava uma barra de rolagem cinza no meio da página. Aqui ela só
-     anda mais devagar, e continua pausando com o mouse ou o dedo. */
-  .vitrine-trilho { animation-duration: calc(var(--vitrine-dur, 90s) * 2); }
-  .vitrine img, .previa, .previa-moldura, .row-tira img, .rail { transition: none; }
-}
+
 
 /* ---------- competências, desenho de dez/2026 ----------
    Pedido do dono: as quatro colunas no computador estavam fracas — quatro
@@ -2640,9 +2552,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .end-links { grid-area: links; }
   .end-mail { grid-area: mail; align-self: end; margin-top: 0; margin-bottom: .2em; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .end.cut > .end-mail, .end-mail-seta { transition: none; }
-}
+
 @media (max-width: 700px) {
   .hero-name { font-size: clamp(4rem, 33vw, 10rem); }
   /* tracking da etiqueta de topo das peças fecha um pouco no celular */
@@ -2651,3 +2561,41 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* exceção consciente ao piso: a barra de cenas do celular tem 5 casas de
    ~78px e COMPETÊNCIAS em mono não cabe a 11px. Fica .64rem sem tracking,
    com o número da seção acima fazendo o papel de leitura. */
+
+/* ============================================================
+   MOVIMENTO COM "MENOS MOVIMENTO" LIGADO (dez/2026, pedido do dono)
+   Antes, com prefers-reduced-motion o site ficava parado — e o Windows do
+   dono tem "efeitos de animação" desligados, então ele via um portfólio de
+   audiovisual estático. Decisão: o site anima para todo mundo; quem pede
+   menos movimento perde só o que pisca ou treme (glitch do nome e grão da
+   sala de projeção). Entradas, varreduras, prévias e teasers continuam.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .hero-name .ln::before, .hero-name .ln::after { animation: none; opacity: 0; }
+  .proj[open] .grain { animation: none; }
+}
+
+/* ---------- prévia sem cobrir leitura (dez/2026) ----------
+   A prévia que segue o cursor cobria o nome e a função das linhas vizinhas.
+   Agora o JS prende o pôster no vão entre o nome e a função da linha sob o
+   mouse, e as outras linhas recuam: o que fica coberto já está apagado, e a
+   linha que se lê fica inteira. */
+@media (hover: hover) and (pointer: fine) {
+  :is(#trabalho, #work) .work .row { transition: opacity .35s var(--ease); }
+  :is(#trabalho, #work) .work:has(.row:not(.open):hover):not(:has(.row.open)) .row:not(:hover),
+  :is(#trabalho, #work):has(.row:not(.open):hover):not(:has(.row.open)) .work-dica { opacity: .28; }
+  :is(#trabalho, #work) .work-dica { transition: opacity .35s var(--ease); }
+}
+
+/* fluxo da Porta dos Fundos no celular: com o piso de .7rem e o tracking
+   largo, GRAVAÇÃO invadia EDIÇÃO. Cinco casas de ~60px pedem tracking zero
+   e um degrau abaixo do piso só aqui. */
+@media (max-width: 640px) {
+  .peca-fluxo span:not(.no) { font-size: .62rem; letter-spacing: 0; }
+}
+/* abaixo de ~400px nem assim cabe: os rótulos pares descem uma linha,
+   como legenda de cronograma, e cada um ganha o dobro de largura */
+@media (max-width: 400px) {
+  .peca-fluxo li:nth-child(even) span:not(.no) { position: relative; top: 1.9em; }
+  .peca-fluxo { padding-bottom: 2em; }
+}
