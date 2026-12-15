@@ -2599,3 +2599,233 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .peca-fluxo li:nth-child(even) span:not(.no) { position: relative; top: 1.9em; }
   .peca-fluxo { padding-bottom: 2em; }
 }
+
+/* ============================================================
+   ESCRITA (dez/2026, pedido do dono)
+   A seção era uma lista igual à de Trabalho e os três textos liam como a
+   mesma coisa. Agora cada um aparece no próprio suporte, para o FORMATO ser
+   lido antes do título: blog = post com as quatro janelas como canais,
+   monografia = volume encadernado com sumário, artigo = página de anais com
+   referência. Por cima, a tese comum e a régua de zoom (década → gênero →
+   série), que é o raciocínio analítico que liga os três.
+   Regras da casa respeitadas: letra mínima .7rem, hover não cobre texto
+   (só sobe o suporte dentro da própria vitrine), animação vale com
+   "menos movimento" ligado.
+   ============================================================ */
+.esc-abre {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end;
+  gap: clamp(1.2rem, 3vw, 3rem); margin: clamp(.6rem, 2.4vh, 1.6rem) 0 clamp(1.6rem, 4vh, 2.6rem);
+}
+.esc-tese {
+  font-family: var(--body); font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  line-height: 1.5; color: var(--dim); max-width: 46ch;
+}
+.esc-tese em { font-style: normal; color: var(--ink); }
+
+/* régua de zoom: três paradas ligadas por um fio, a última acesa */
+.esc-zoom {
+  display: flex; margin: 0; padding: 0; list-style: none;
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--dim);
+}
+.esc-zoom li { position: relative; padding: 1.1rem clamp(1rem, 2.2vw, 2rem) 0 0; white-space: nowrap; }
+.esc-zoom li span { display: block; color: var(--accent); margin-bottom: .15rem; }
+.esc-zoom li::before {
+  content: ""; position: absolute; left: 0; right: 0; top: .35rem; height: 1px;
+  background: var(--line); transform-origin: left; transition: transform .9s var(--ease) var(--d, 0s);
+}
+.esc-zoom li::after {
+  content: ""; position: absolute; left: 0; top: calc(.35rem - 3px);
+  width: 7px; height: 7px; border-radius: 50%; background: var(--dim);
+  transition: background .4s var(--ease) var(--d, 0s);
+}
+.esc-zoom li:nth-child(2) { --d: .25s; }
+.esc-zoom li:nth-child(3) { --d: .5s; }
+.esc-zoom li:last-child::before { right: auto; width: 0; }
+.js .esc-abre:not(.in) .esc-zoom li::before { transform: scaleX(0); }
+.esc-abre.in .esc-zoom li::after { background: var(--ink); }
+.esc-abre.in .esc-zoom li:last-child::after { background: var(--accent); }
+
+/* as três peças */
+.esc {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.4rem, 2.6vw, 2.6rem); margin: 0; padding: 0; list-style: none;
+  border-top: 1px solid var(--line); padding-top: clamp(1.2rem, 2.4vh, 1.8rem);
+}
+.esc.cut > * { transition: opacity .6s var(--ease) var(--d, 0s), transform .6s var(--ease) var(--d, 0s); }
+.esc.cut > *:nth-child(2) { --d: .1s; }
+.esc.cut > *:nth-child(3) { --d: .2s; }
+.esc-item { position: relative; display: flex; flex-direction: column; min-width: 0; }
+
+.esc-tipo {
+  display: flex; align-items: baseline; gap: .7rem; margin-bottom: .9rem;
+  font-family: var(--mono); font-weight: 700; font-size: .78rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ink);
+}
+.esc-n { font-weight: 400; color: var(--accent); letter-spacing: .1em; }
+
+/* vitrine: o mesmo palco para os três suportes, de formas diferentes */
+.esc-vitrine {
+  position: relative; aspect-ratio: 1 / 1; overflow: hidden;
+  display: grid; place-items: center; padding: clamp(1rem, 2vw, 1.6rem);
+  background: #07060a; border: 1px solid var(--line);
+  transition: border-color .35s var(--ease);
+}
+/* linhas de varredura bem fracas: a vitrine é uma tela, não uma foto */
+.esc-vitrine::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
+}
+.esc-vitrine > * { transition: transform .5s var(--ease); }
+
+/* BLOG: o post, com as quatro janelas da tese como canais */
+.esc-post {
+  width: 100%; max-width: 21rem; background: #0e0c13; border: 1px solid #262033;
+  padding: 1rem 1.1rem 1.1rem; font-family: var(--body);
+}
+.esc-post-topo {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; color: var(--dim);
+  padding-bottom: .6rem; border-bottom: 1px solid #262033;
+}
+.esc-post-topo b { color: var(--ink); font-weight: 700; }
+.esc-post-titulo {
+  font-weight: 700; font-size: clamp(.95rem, 1.3vw, 1.1rem); line-height: 1.2;
+  color: var(--ink); margin: .75rem 0 .85rem; text-transform: uppercase;
+}
+.esc-canais { display: grid; gap: .32rem; margin: 0; padding: 0; list-style: none; }
+.esc-canais li {
+  display: flex; gap: .7rem; align-items: baseline; padding: .32rem .55rem;
+  border-left: 2px solid #3a3346; background: rgba(255,255,255,.025);
+  font-size: .8rem; color: #c9c4d2;
+  transition: border-color .4s var(--ease) var(--d, 0s), background-color .4s var(--ease) var(--d, 0s);
+}
+.esc-canais li span { font-family: var(--mono); font-size: .7rem; color: var(--dim); min-width: 2.6rem; }
+.esc-canais li:nth-child(2) { --d: .08s; }
+.esc-canais li:nth-child(3) { --d: .16s; }
+.esc-canais li:nth-child(4) { --d: .24s; }
+
+/* MONOGRAFIA: volume em pé, com lombada e sumário */
+.esc-livro {
+  position: relative; width: min(100%, 15.5rem); aspect-ratio: 3 / 4; max-height: 100%;
+  display: flex; box-shadow: 6px 6px 0 #14111b, 12px 12px 0 #0c0a10;
+}
+.esc-livro::before { content: ""; flex: 0 0 9%; background: #1b1724; border-right: 1px solid #2c2638; }
+.esc-capa {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .5rem;
+  padding: 1rem .95rem; background: #0e0c13; border: 1px solid #262033; border-left: 0;
+}
+.esc-capa-casa { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: var(--dim); text-transform: uppercase; }
+.esc-capa-titulo {
+  font-family: var(--display); font-size: clamp(.95rem, 1.35vw, 1.2rem); line-height: 1.08;
+  text-transform: uppercase; color: var(--ink); margin-top: .2rem;
+}
+.esc-capa-sub { font-size: .76rem; line-height: 1.35; color: #b3adbd; font-style: italic; }
+.esc-sumario {
+  margin: auto 0 0; padding: .55rem 0 0; list-style: none; border-top: 1px solid #262033;
+  display: grid; gap: .18rem; font-size: .7rem; color: #a7a1b2;
+}
+.esc-sumario li { display: flex; gap: .5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.esc-sumario span { font-family: var(--mono); color: var(--dim); min-width: 1.4rem; }
+
+/* ARTIGO: página de anais, com resumo e referência no pé */
+.esc-pagina {
+  width: min(88%, 19rem); align-self: stretch; padding: .95rem 1rem;
+  background: #ece8f2; color: #17141d; display: flex; flex-direction: column; gap: .45rem;
+  font-family: var(--body); box-shadow: 6px 6px 0 #14111b;
+}
+.esc-pag-evento { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: #5c566a; text-transform: uppercase; }
+.esc-pag-titulo { font-weight: 700; font-size: clamp(.85rem, 1.1vw, .95rem); line-height: 1.22; }
+.esc-pag-autor { font-size: .72rem; color: #5c566a; }
+.esc-pag-resumo { font-size: .72rem; line-height: 1.45; color: #2b2733; }
+.esc-pag-resumo b { text-transform: uppercase; letter-spacing: .08em; margin-right: .3rem; }
+.esc-pag-linhas { display: grid; gap: .42rem; margin-top: .15rem; }
+.esc-pag-linhas i {
+  display: block; height: 2px; background: #c6c0cf; transform-origin: left;
+  transition: transform .8s var(--ease) var(--d, 0s);
+}
+.esc-pag-linhas i:nth-child(2) { --d: .08s; }
+.esc-pag-linhas i:nth-child(3) { --d: .16s; }
+.esc-pag-linhas i:nth-child(4) { --d: .24s; width: 62%; }
+.js .esc:not(.in) .esc-pag-linhas i { transform: scaleX(0); }
+.esc-pag-ref {
+  margin-top: auto; padding-top: .45rem; border-top: 1px solid #c6c0cf;
+  font-family: var(--mono); font-size: .7rem; line-height: 1.4; color: #4a4455;
+}
+
+/* texto sob a vitrine */
+.esc-nome {
+  font-family: var(--display); font-size: clamp(1.7rem, 2.6vw, 2.5rem); line-height: 1;
+  text-transform: uppercase; margin: 1.1rem 0 .8rem;
+}
+.esc-link {
+  color: var(--ink); text-decoration: underline; text-decoration-thickness: .045em;
+  text-underline-offset: .1em; text-decoration-color: var(--dim);
+  transition: color .3s var(--ease), text-decoration-color .3s var(--ease);
+}
+/* a peça inteira é clicável: o ::after do link estica sobre o <li>. É
+   transparente, então não cobre leitura; só amplia o alvo. */
+.esc-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.esc-link:focus-visible { outline: none; }
+.esc-item:has(.esc-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+.esc-ficha {
+  display: grid; gap: .3rem; margin: 0 0 1rem; padding: .7rem 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.esc-ficha div { display: grid; grid-template-columns: 4.6rem 1fr; gap: .8rem; align-items: baseline; }
+.esc-ficha dt {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--dim);
+}
+.esc-ficha dd { font-size: .88rem; color: var(--ink); }
+.esc-sinopse { font-size: .9rem; line-height: 1.6; color: var(--dim); }
+.esc-sinopse em { font-style: normal; color: #b3adbd; }
+.esc-cta {
+  margin-top: auto; padding-top: 1.1rem; display: inline-flex; gap: .5rem; align-items: baseline;
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); transition: color .3s var(--ease);
+}
+.esc-seta { display: inline-block; transition: transform .35s var(--ease); }
+
+/* entrada: os canais acendem, as linhas do artigo se escrevem */
+.esc.in .esc-canais li { border-left-color: var(--accent); }
+
+/* hover/toque: o suporte sobe DENTRO da própria vitrine, nada sai dela */
+@media (hover: hover) and (pointer: fine) {
+  .esc-item:hover .esc-vitrine { border-color: #3a3346; }
+  .esc-item:hover .esc-vitrine > * { transform: translateY(-6px); }
+  .esc-item:hover .esc-link { text-decoration-color: var(--accent); }
+  .esc-item:hover .esc-cta { color: var(--accent); }
+  .esc-item:hover .esc-seta { transform: translate(.15rem, -.15rem); }
+}
+.esc-item:has(.esc-link:focus-visible) .esc-cta { color: var(--accent); }
+.esc-item:active .esc-vitrine > * { transform: translateY(-3px); transition-duration: .1s; }
+
+/* tela média: duas colunas não fecham três peças (fica 2+1), então a peça
+   deita: vitrine à esquerda, texto à direita, uma por linha */
+@media (max-width: 1100px) {
+  .esc { grid-template-columns: 1fr; gap: clamp(1.8rem, 4vh, 2.6rem); }
+  .esc-item {
+    display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr auto; column-gap: clamp(1.2rem, 3vw, 2.4rem);
+  }
+  .esc-tipo { grid-column: 1 / -1; }
+  .esc-vitrine { grid-column: 1; grid-row: 2 / span 5; align-self: start; }
+  .esc-nome, .esc-ficha, .esc-sinopse, .esc-cta { grid-column: 2; }
+  .esc-nome { margin-top: 0; }
+}
+/* mesmo recuo do índice de Trabalho: o rail de cenas e o timecode ficam
+   fixos à esquerda e a primeira vitrine passava por baixo deles */
+@media not all and (max-width: 860px) {
+  .esc-abre, .esc { margin-left: clamp(2rem, 5vw, 5.5rem); }
+}
+@media (max-width: 860px) {
+  .esc-abre { grid-template-columns: 1fr; align-items: start; }
+}
+/* celular: uma coluna só, vitrine mais baixa para a peça caber na tela */
+@media (max-width: 640px) {
+  .esc-item { display: flex; }
+  .esc-vitrine { align-self: stretch; }
+  .esc + * { margin-top: 0; }
+}
