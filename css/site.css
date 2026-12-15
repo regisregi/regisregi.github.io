@@ -53,7 +53,7 @@ dl, dt, dd { margin: 0; }
   display: flex; flex-direction: column; gap: .9rem;
 }
 .rail a {
-  font-family: var(--mono); font-size: .64rem; letter-spacing: .1em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .1em;
   color: var(--dim); text-decoration: none; opacity: .5;
   transition: opacity .3s var(--ease), color .3s var(--ease);
 }
@@ -100,7 +100,7 @@ dl, dt, dd { margin: 0; }
    morto. Falha sancionada é "timecode ausente", nunca "timecode parado".
    O reduce-motion o desliga no bloco do fim do arquivo. */
 .rail-tc {
-  display: none; font-size: .6rem; letter-spacing: .08em; color: var(--dim);
+  display: none; font-size: .7rem; letter-spacing: .08em; color: var(--dim);
   font-variant-numeric: tabular-nums; margin-top: .5rem; opacity: .45;
 }
 .tc-vivo .rail-tc { display: block; }
@@ -209,7 +209,7 @@ dl, dt, dd { margin: 0; }
 @media (max-width: 430px) {
   .top { padding-left: 1rem; padding-right: 1rem; }
   .top .wm { letter-spacing: .12em; font-size: .72rem; }
-  .top .cv { letter-spacing: .06em; font-size: .66rem; }
+  .top .cv { letter-spacing: .06em; font-size: .7rem; }
   .top-start { gap: .45rem; }
   .top-end { gap: .8rem; }
   .top .lang { gap: .3rem; }
@@ -461,7 +461,7 @@ dl, dt, dd { margin: 0; }
   flex: 0 0 auto; display: flex; align-items: center;
   padding: 0 clamp(1rem, 2.5vw, 1.8rem) 0 var(--edge);
   border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  font-family: var(--mono); font-size: .62rem; letter-spacing: .22em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .22em;
   text-transform: uppercase; color: var(--accent); white-space: nowrap;
 }
 .marcas-faixa {
@@ -486,7 +486,7 @@ dl, dt, dd { margin: 0; }
   padding-right: clamp(1.6rem, 3.5vw, 3rem); margin: 0; list-style: none;
 }
 .marcas-trilho li {
-  font-family: var(--mono); font-weight: 700; font-size: clamp(.66rem, 1.05vw, .78rem);
+  font-family: var(--mono); font-weight: 700; font-size: clamp(.72rem, 1.05vw, .8rem);
   letter-spacing: .2em; text-transform: uppercase; color: var(--dim);
   white-space: nowrap; transition: color .3s var(--ease);
 }
@@ -511,7 +511,7 @@ dl, dt, dd { margin: 0; }
 .stat { display: flex; flex-direction: column; padding: clamp(1.4rem, 3vw, 2.4rem) 1rem clamp(.4rem, 2vw, 1rem) 0; }
 .stat + .stat { padding-left: clamp(1rem, 2vw, 2rem); border-left: 1px solid var(--line); }
 .stat dd { font-family: var(--display); font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; color: var(--ink); order: -1; font-variant-numeric: tabular-nums; }
-.stat dt { font-family: var(--mono); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-top: .7rem; }
+.stat dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-top: .7rem; }
 @media (max-width: 720px) {
   .stats { grid-template-columns: 1fr 1fr; }
   .stat:nth-child(odd) { border-left: none; padding-left: 0; }
@@ -546,7 +546,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* dica de leitura no topo de Trabalho: diz quantas linhas há e que cada
    uma abre. Alinhada ao recuo da lista para cair sobre a coluna de índice. */
 .work-dica {
-  font-family: var(--mono); font-size: .68rem; letter-spacing: .14em;
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .14em;
   text-transform: uppercase; color: var(--dim); margin: 0 0 clamp(.9rem, 2vh, 1.3rem);
 }
 .work-dica b { color: var(--accent); font-weight: 400; }
@@ -573,7 +573,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   gap: clamp(1.4rem, 3vw, 2.8rem);
 }
 .sobre-rotulo {
-  font-family: var(--mono); font-size: .62rem; letter-spacing: .18em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .18em;
   text-transform: uppercase; color: var(--dim); margin-bottom: .85rem;
 }
 .sobre-rotulo .dot {
@@ -641,7 +641,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   line-height: 1.45; color: var(--ink);
 }
 .playlist-rotulo {
-  font-family: var(--mono); font-size: .58rem; letter-spacing: .3em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .3em;
   text-transform: uppercase; color: color-mix(in srgb, var(--accent) 88%, transparent);
   transition: color .25s var(--ease);
 }
@@ -732,7 +732,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .tv-tubo figcaption {
   display: flex; align-items: center; gap: .5rem;
   margin-top: .6rem; padding: 0 .15rem;
-  font-family: var(--mono); font-size: .58rem; letter-spacing: .16em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .16em;
   text-transform: uppercase; color: var(--dim);
 }
 /* luz de tensão: o único ponto que pulsa, devagar, como LED de aparelho */
@@ -1041,7 +1041,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .panel-inner p, .panel-inner .tagline { max-width: 70ch; }
 .panel-inner p { color: var(--dim); font-size: .98rem; line-height: 1.6; }
 .panel-inner strong { color: var(--ink); font-weight: 600; }
-.tagline { color: var(--accent); font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; }
+.tagline { color: var(--accent); font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
 
 /* ---------- contact sheet: pôsteres das produções ----------
    Ficam DENTRO do painel, então o índice segue sendo tipografia pura e a
@@ -1092,7 +1092,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .sheet a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .sheet figcaption {
-  font-family: var(--mono); font-size: .58rem; letter-spacing: .1em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .1em;
   text-transform: uppercase; color: var(--dim); margin-top: .55rem; line-height: 1.4;
   /* a fileira é centrada, a legenda acompanha */
   text-align: center;
@@ -1180,7 +1180,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 
 .peca-topo {
-  font-family: var(--mono); font-size: .62rem; letter-spacing: .26em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .26em;
   text-transform: uppercase; color: var(--dim);
 }
 .peca-topo b { color: var(--ink); font-weight: 400; }
@@ -1254,7 +1254,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 
 .peca-ficha {
   display: flex; flex-wrap: wrap; gap: .35rem 1.05rem; list-style: none;
-  font-family: var(--mono); font-size: .6rem; letter-spacing: .16em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .16em;
   text-transform: uppercase; color: var(--dim);
 }
 .peca-ficha b { color: var(--ink); font-weight: 400; }
@@ -1271,7 +1271,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 
 .peca-rodape {
   border-top: 1px solid var(--line); padding-top: clamp(.7rem, 1.4vw, 1rem);
-  font-family: var(--mono); font-size: .58rem; letter-spacing: .2em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .2em;
   text-transform: uppercase; color: var(--dim);
   display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; justify-content: space-between;
 }
@@ -1283,7 +1283,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    alinha à esquerda em vez de centralizar. */
 .peca .sheet { justify-content: center; max-width: none; padding-top: 0; margin: 0; }
 .peca .sheet figure { flex: 1 1 104px; max-width: 158px; }
-.peca .sheet figcaption { text-align: center; min-height: 0; font-size: .55rem; }
+.peca .sheet figcaption { text-align: center; min-height: 0; font-size: .7rem; }
 /* o pôster largo (16:9) dentro de peça ocupa a coluna inteira: sem isto o
    teto de 158px do contact sheet venceria o .wide por vir depois no arquivo */
 .peca .sheet figure.wide { flex-basis: 100%; max-width: 100%; }
@@ -1309,7 +1309,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .peca-modulos .violeta { background: var(--accent); display: grid; place-items: center; }
 .peca-modulos .violeta > img { position: static; width: 42%; height: auto; object-fit: contain; }
 .peca-modulos span {
-  font-family: var(--mono); font-size: .55rem; letter-spacing: .14em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .14em;
   text-transform: uppercase; color: var(--dim);
 }
 .peca-modulos b { color: var(--accent); font-weight: 400; }
@@ -1343,7 +1343,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .peca-marcas li.alta img { max-height: clamp(52px, 6.4vw, 84px); }
 .peca-marcas span {
-  font-family: var(--mono); font-size: .55rem; letter-spacing: .16em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .16em;
   text-transform: uppercase; color: var(--dim);
   text-align: center; line-height: 1.5;
   /* start e não o center herdado do li: com a fileira de rótulos esticada,
@@ -1377,7 +1377,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .peca-frentes .fio { height: 1px; background: var(--line); }
 .peca-frentes p { font-size: clamp(.8rem, .95vw, .9rem); line-height: 1.55; color: #9d97a8; }
 .peca-frentes b {
-  font-family: var(--mono); font-size: .55rem; letter-spacing: .18em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .18em;
   text-transform: uppercase; color: var(--ink); font-weight: 400;
 }
 
@@ -1385,7 +1385,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .peca-crono { display: flex; gap: clamp(3px, .5vw, 8px); align-items: flex-end; list-style: none; }
 .peca-crono li { flex: 1; display: grid; gap: .45rem; }
 .peca-crono i { display: block; height: clamp(34px, 5vw, 68px); background: #231e31; }
-.peca-crono span { font-family: var(--mono); font-size: .5rem; letter-spacing: .08em; color: #4a4455; }
+.peca-crono span { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; color: var(--dim); }
 .peca-crono li:last-child i { background: var(--accent); }
 .peca-crono li:last-child span { color: var(--accent); }
 
@@ -1437,8 +1437,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   background: var(--accent); transform: scaleX(0); transform-origin: left;
 }
 .peca-fluxo span:not(.no) {
-  font-family: var(--mono); font-size: .55rem; letter-spacing: .14em;
-  text-transform: uppercase; color: #4a4455;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--dim);
 }
 /* estado parado: a chegada fica marcada — composição estática completa */
 .peca-fluxo li:last-child span:not(.no) { color: var(--accent); }
@@ -1455,12 +1455,12 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 @keyframes fluxo-rotulo {
   0%, 30.55%, 61.11% { color: var(--ink); }
-  4.4%, 34.95%, 65.51%, 100% { color: #4a4455; }
+  4.4%, 34.95%, 65.51%, 100% { color: var(--dim); }
 }
 /* a chegada ("no ar") segura o acento mais tempo: é o ponto do fluxo */
 @keyframes fluxo-final {
   0%, 30.55%, 61.11% { color: var(--accent); }
-  9%, 39.55%, 70.11%, 100% { color: #4a4455; }
+  9%, 39.55%, 70.11%, 100% { color: var(--dim); }
 }
 .row.open .peca-fluxo .no {
   animation: fluxo-no 18s linear calc(.8s + var(--e, 0) * .9s) infinite;
@@ -1492,7 +1492,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .peca-entregas { width: 100%; display: grid; gap: clamp(.9rem, 2vw, 1.4rem); }
 .peca-entregas-cab {
   display: flex; justify-content: space-between; gap: 1rem;
-  font-family: var(--mono); font-size: .55rem; letter-spacing: .22em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .22em;
   text-transform: uppercase; color: var(--dim);
   padding-bottom: .55rem; border-bottom: 1px solid var(--line);
 }
@@ -1550,7 +1550,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .entrega-fila { display: grid; justify-items: center; }
 .entrega-fila b {
   grid-area: 1 / 1; font-weight: 400;
-  font-family: var(--mono); font-size: .55rem; letter-spacing: .2em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .2em;
   text-transform: uppercase; color: var(--dim); white-space: nowrap;
   opacity: 0;
 }
@@ -1762,8 +1762,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @keyframes crono-num {
   0%   { color: var(--accent); }
   10%  { color: var(--accent); }
-  12%  { color: #4a4455; }
-  100% { color: #4a4455; }
+  12%  { color: var(--dim); }
+  100% { color: var(--dim); }
 }
 .row.open .peca-crono li span {
   animation: crono-num 10s linear calc(.8s + var(--i, 0) * 1s) infinite;
@@ -1890,7 +1890,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   padding-bottom: .6rem; border-bottom: 1px solid var(--line);
 }
 .proj-meta {
-  font-family: var(--mono); font-size: .62rem; letter-spacing: .18em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .18em;
   text-transform: uppercase; color: var(--dim);
 }
 .proj-idx { color: var(--accent); }     /* número de seção: uso sancionado do acento */
@@ -1929,7 +1929,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .proj-list { min-width: 0; overflow-y: auto; max-height: 100%; }
 .proj-list[hidden] { display: none; }
 .proj-list-cab {
-  font-family: var(--mono); font-size: .58rem; letter-spacing: .22em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .22em;
   text-transform: uppercase; color: var(--dim);
   padding-bottom: .6rem; border-bottom: 1px solid var(--line);
 }
@@ -1941,7 +1941,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   padding: .7rem 0; border-bottom: 1px solid var(--line);
   color: var(--dim); transition: color .25s var(--ease);
 }
-.proj-faixa .n { font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; }
+.proj-faixa .n { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; }
 .proj-faixa .t {
   font-family: var(--body); font-size: .78rem; line-height: 1.35;
   color: inherit; overflow-wrap: anywhere;
@@ -1975,7 +1975,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .proj-exit { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
 .proj-out, .proj-esc, .proj-blind {
-  font-family: var(--mono); font-size: .6rem; letter-spacing: .14em;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .14em;
   text-transform: uppercase; color: var(--dim); text-decoration: none;
 }
 .proj-out { transition: color .25s var(--ease); }
@@ -2004,7 +2004,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .proj-x:active, .proj-out:active, .proj-step:not([disabled]):active { color: var(--accent); transition-duration: 0s; }
 .proj-faixa:not([aria-current="true"]):active { color: var(--ink); transition-duration: 0s; }
 .proj-count {
-  font-family: var(--mono); font-size: .6rem; letter-spacing: .14em; color: var(--dim);
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; color: var(--dim);
   font-variant-numeric: tabular-nums; min-width: 4.4em; text-align: center;
 }
 
@@ -2120,7 +2120,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .foot {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
   padding: 2rem var(--edge); border-top: 1px solid var(--line);
-  font-family: var(--mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2293,7 +2293,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .reel-n {
   position: absolute; left: .5rem; bottom: .45rem;
-  font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; color: var(--accent);
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; color: var(--accent);
 }
 /* triângulo de play no canto: diz "vídeo" sem precisar de ícone */
 .reel-capa::after {
@@ -2362,7 +2362,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* ---------- 1. vitrine ---------- */
 .vitrine { padding: clamp(.4rem, 1.5vh, 1rem) 0 clamp(2.4rem, 6vh, 4.5rem); }
 .vitrine-rot {
-  font-family: var(--mono); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
   color: var(--dim); padding: 0 var(--edge); margin: 0 0 .9rem;
 }
 .vitrine-rot b { color: var(--accent); font-weight: 400; }
@@ -2396,7 +2396,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .vitrine-idx {
   position: absolute; left: .45rem; bottom: .4rem; z-index: 1;
-  font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; color: var(--ink);
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; color: var(--ink);
   text-shadow: 0 0 6px rgba(0, 0, 0, .9); opacity: 0; transition: opacity .3s var(--ease);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -2445,7 +2445,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .previa img.ativa { opacity: 1; }
 .previa-conta {
   position: absolute; right: -.1rem; bottom: -1.5rem;
-  font-family: var(--mono); font-size: .58rem; letter-spacing: .12em; color: var(--accent);
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; color: var(--accent);
 }
 
 /* ---------- 2b. tira de miniaturas (celular) ---------- */
@@ -2467,7 +2467,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .row-tira img:nth-child(4) { transition-delay: .15s; }
   .row-tira img:nth-child(5) { transition-delay: .2s; }
   .row-tira-mais {
-    font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; color: var(--dim);
+    font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; color: var(--dim);
     align-self: center; margin-left: .2rem;
   }
   .row.foco .row-tira img { opacity: 1; filter: none; transform: none; }
@@ -2497,7 +2497,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .cenas-vivas .rail { transform: none; visibility: visible; transition: transform .45s var(--ease); }
   .rail a {
     flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center;
-    gap: .15rem; padding: .45rem 0 .35rem; font-size: .62rem; opacity: .6;
+    gap: .15rem; padding: .45rem 0 .35rem; font-size: .7rem; opacity: .6;
     -webkit-tap-highlight-color: transparent;
   }
   .rail a::before {
@@ -2510,7 +2510,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .rail-nome {
     position: static; transform: none; opacity: 1; pointer-events: none;
     background: none; box-shadow: none; color: inherit;
-    font-size: .5rem; letter-spacing: .06em; max-width: 100%;
+    font-size: .64rem; letter-spacing: 0; max-width: 100%;
     overflow: hidden; text-overflow: ellipsis;
   }
   .rail-nome::before { content: none; }
@@ -2575,7 +2575,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .col h3::before {
   content: counter(comp, decimal-leading-zero);
-  font-family: var(--mono); font-size: .62rem; letter-spacing: .16em; color: var(--accent);
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; color: var(--accent);
   margin-bottom: .9rem;
 }
 /* o fio de acento agora corre no topo da célula, sobre a régua do grid */
@@ -2606,3 +2606,48 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .col + .col { border-top: 1px solid var(--line); border-left: 0; }
   .col h3 { min-height: 0; }
 }
+
+/* ============================================================
+   PROTÓTIPO DE AUDITORIA (dez/2026) — achados das skills de design
+   1. piso de letra: nada abaixo de .7rem (11,2px). As etiquetas mono
+      chegavam a 8px; são o que o recrutador lê (função · canal).
+   2. o cinza #4a4455 (contraste 2,25:1) virou --dim (4,8:1).
+   3. o e-mail é a ação da página: sai da fileira cinza e vira o par
+      do "Vamos conversar", em acento, ocupando a metade vazia.
+   5. celular: o nome do hero cresce até encostar na margem.
+   ============================================================ */
+.end-mail {
+  display: inline-flex; align-items: baseline; gap: .5em; align-self: flex-start;
+  margin-top: clamp(1.4rem, 3.5vh, 2.4rem);
+  font-family: var(--body); font-weight: 500; letter-spacing: -.01em;
+  font-size: clamp(1.25rem, 2.6vw, 2.2rem); line-height: 1.1;
+  color: var(--ink); text-decoration: none;
+  padding-bottom: .18em; border-bottom: 2px solid var(--accent);
+  transition: color .3s var(--ease);
+}
+.end-mail-seta { color: var(--accent); transition: transform .3s var(--ease); }
+.end-mail:hover { color: var(--accent); }
+.end-mail:hover .end-mail-seta { transform: translateX(.25em); }
+.end-mail:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.end-mail:active { color: var(--accent); transition-duration: 0s; }
+.end.cut > .end-mail { transition: opacity .6s var(--ease) .2s, transform .6s var(--ease) .2s; }
+@media (min-width: 901px) {
+  .end {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "big mail" "links mail"; align-content: center; column-gap: 4rem;
+  }
+  .end-big { grid-area: big; }
+  .end-links { grid-area: links; }
+  .end-mail { grid-area: mail; align-self: end; margin-top: 0; margin-bottom: .2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .end.cut > .end-mail, .end-mail-seta { transition: none; }
+}
+@media (max-width: 700px) {
+  .hero-name { font-size: clamp(4rem, 33vw, 10rem); }
+  /* tracking da etiqueta de topo das peças fecha um pouco no celular */
+  .peca-topo { letter-spacing: .14em; }
+}
+/* exceção consciente ao piso: a barra de cenas do celular tem 5 casas de
+   ~78px e COMPETÊNCIAS em mono não cabe a 11px. Fica .64rem sem tracking,
+   com o número da seção acima fazendo o papel de leitura. */
