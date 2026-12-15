@@ -1123,7 +1123,7 @@
       }
       var trilho = document.createElement("div");
       trilho.className = "vitrine-trilho";
-      var copias = semMov.matches ? 1 : 2;
+      var copias = 2; /* sempre duas: com menos-movimento a faixa anda devagar, não para */
       for (var c = 0; c < copias; c++) {
         seq.forEach(function (s) {
           var a = document.createElement("a");
@@ -1144,7 +1144,7 @@
       /* velocidade constante em px/s, qualquer que seja o número de peças */
       trilho.style.setProperty("--vitrine-dur", Math.max(40, seq.length * 4.2) + "s");
       faixa.appendChild(trilho);
-      if (!semMov.matches) {
+      {
         var soltar = function () { faixa.classList.remove("presa"); };
         faixa.addEventListener("pointerdown", function () { faixa.classList.add("presa"); }, { passive: true });
         ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
