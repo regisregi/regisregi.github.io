@@ -173,6 +173,20 @@ automática e um efeito de dobradiça ligado ao scroll via
 `animation-timeline: view()`) e o raciocínio completo do julgamento ficam
 fora do repositório — foram avaliação de processo, não decisão final.
 
+## Escrita: folhas em revisão
+
+Cada texto é uma folha com uma frase dele em serifa grande, um trecho e as
+marcas de caneta de quem relê (sublinhado, círculo, risco, nota à margem).
+
+- **Frases e trechos são citações dos próprios textos**, com a página no pé.
+  Ao trocar, copiar do original. No inglês, a frase fica em português, a nota
+  à mão é a tradução e o trecho vem traduzido.
+- `Newsreader` (serifa) e `Nothing You Could Do` (letra de mão) só existem
+  nesta seção.
+- Marcar uma palavra: `<span class="pena pena-sub|pena-volta|pena-risco">` com
+  o `<svg class="pena-traco">` dentro. Pontuação colada na palavra vai junto,
+  dentro de `.junto`, para não cair sozinha na linha de baixo.
+
 ## Sala de projeção (vídeo dentro do site)
 
 Clicar num pôster abre o vídeo em `<dialog>` nativo em vez de mandar o

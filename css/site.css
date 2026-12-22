@@ -2646,129 +2646,102 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 
 /* ============================================================
-   ESCRITA (dez/2026, pedido do dono)
-   A seção era uma lista igual à de Trabalho e os três textos liam como a
-   mesma coisa. Agora cada um aparece no próprio suporte, para o FORMATO ser
-   lido antes do título: blog = post com as quatro janelas como canais,
-   monografia = volume encadernado com sumário, artigo = página de anais com
-   referência. Por cima, a tese comum e a régua de zoom (década → gênero →
-   série), que é o raciocínio analítico que liga os três.
-   Regras da casa respeitadas: letra mínima .7rem, hover não cobre texto
-   (só sobe o suporte dentro da própria vitrine), animação vale com
-   "menos movimento" ligado.
+   ESCRITA (dez/2026, pedido do dono: menos técnico, mais autoral)
+   Já foi lista e já foi ficha com tabela. Agora cada texto é uma FOLHA em
+   revisão: a frase que o resume em serifa grande, um trecho e a caneta de
+   quem relê (sublinha, circula, risca, anota). A crítica vira o desenho.
+   - As três folhas seguem o mesmo molde e a mesma ordem de leitura.
+   - Serifa e letra de mão só existem nesta seção: é a voz do texto. Nome,
+     seta e link continuam na tipografia da casa.
+   - A caneta é o violeta da casa, escurecido para ler sobre papel.
+   - Os traços se desenham na entrada, nunca no hover (hover não risca nem
+     cobre texto: regra da casa).
    ============================================================ */
-.esc-abre {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end;
-  gap: clamp(1.2rem, 3vw, 3rem); margin: clamp(.6rem, 2.4vh, 1.6rem) 0 clamp(1.6rem, 4vh, 2.6rem);
+#escrita, #writing {
+  --serifa: "Newsreader", Georgia, "Times New Roman", serif;
+  --mao: "Nothing You Could Do", "Segoe Script", cursive;
+  --papel: #e8e6ee; --tinta: #17141d; --tinta-2: #565062; --caneta: #5638d6;
 }
+.esc-abre { margin: clamp(.6rem, 2.4vh, 1.6rem) 0 clamp(2rem, 5vh, 3.4rem); }
 .esc-tese {
-  font-family: var(--body); font-size: clamp(1.05rem, 1.6vw, 1.35rem);
-  line-height: 1.5; color: var(--dim); max-width: 46ch;
+  font-family: var(--serifa); font-size: clamp(1.45rem, 2.7vw, 2.35rem);
+  line-height: 1.28; letter-spacing: -.01em; color: var(--ink); max-width: 34ch;
+  text-wrap: pretty;
 }
-.esc-tese em { font-style: normal; color: var(--ink); }
 
-/* régua de zoom: três paradas ligadas por um fio, a última acesa */
-.esc-zoom {
-  display: flex; margin: 0; padding: 0; list-style: none;
-  font-family: var(--mono); font-size: .72rem; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--dim);
+/* a caneta: palavra marcada + traço. O traço é filho da palavra, então
+   acompanha a quebra de linha em qualquer largura. */
+.pena { position: relative; display: inline-block; white-space: nowrap; }
+.junto { white-space: nowrap; }
+.pena-traco { position: absolute; overflow: visible; pointer-events: none; }
+.pena-traco path {
+  fill: none; stroke: var(--caneta); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+  transition: stroke-dashoffset .9s var(--ease) calc(var(--d, 0s) + var(--t, .5s));
 }
-.esc-zoom li { position: relative; padding: 1.1rem clamp(1rem, 2.2vw, 2rem) 0 0; white-space: nowrap; }
-.esc-zoom li span { display: block; color: var(--accent); margin-bottom: .15rem; }
-.esc-zoom li::before {
-  content: ""; position: absolute; left: 0; right: 0; top: .35rem; height: 1px;
-  background: var(--line); transform-origin: left; transition: transform .9s var(--ease) var(--d, 0s);
-}
-.esc-zoom li::after {
-  content: ""; position: absolute; left: 0; top: calc(.35rem - 3px);
-  width: 7px; height: 7px; border-radius: 50%; background: var(--dim);
-  transition: background .4s var(--ease) var(--d, 0s);
-}
-.esc-zoom li:nth-child(2) { --d: .25s; }
-.esc-zoom li:nth-child(3) { --d: .5s; }
-.esc-zoom li:last-child::before { right: auto; width: 0; }
-.js .esc-abre:not(.in) .esc-zoom li::before { transform: scaleX(0); }
-.esc-abre.in .esc-zoom li::after { background: var(--ink); }
-.esc-abre.in .esc-zoom li:last-child::after { background: var(--accent); }
+.js .cut:not(.in) .pena-traco path { stroke-dashoffset: 1; }
+.pena-sub .pena-traco { left: -2%; bottom: -.12em; width: 104%; height: .24em; }
+.pena-volta { margin-inline: .2em .24em; } /* o círculo não encosta na vizinha */
+.pena-volta .pena-traco { left: -.32em; top: -.06em; width: calc(100% + .64em); height: calc(100% + .14em); }
+.pena-risco .pena-traco { left: -2%; top: 42%; width: 104%; height: .4em; }
+.esc-tese .pena-traco path { stroke: var(--accent); }
 
-/* as três peças */
+/* as três folhas */
 .esc {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.4rem, 2.6vw, 2.6rem); margin: 0; padding: 0; list-style: none;
-  border-top: 1px solid var(--line); padding-top: clamp(1.2rem, 2.4vh, 1.8rem);
+  gap: clamp(1.6rem, 2.8vw, 2.8rem); margin: 0; padding: 0; list-style: none;
 }
 .esc.cut > * { transition: opacity .6s var(--ease) var(--d, 0s), transform .6s var(--ease) var(--d, 0s); }
-.esc.cut > *:nth-child(2) { --d: .1s; }
-.esc.cut > *:nth-child(3) { --d: .2s; }
+.esc.cut > *:nth-child(2) { --d: .14s; }
+.esc.cut > *:nth-child(3) { --d: .28s; }
 .esc-item { position: relative; display: flex; flex-direction: column; min-width: 0; }
-
 .esc-tipo {
-  display: flex; align-items: baseline; gap: .7rem; margin-bottom: .9rem;
-  font-family: var(--mono); font-weight: 700; font-size: .78rem; letter-spacing: .2em;
-  text-transform: uppercase; color: var(--ink);
-}
-.esc-n { font-weight: 400; color: var(--accent); letter-spacing: .1em; }
-
-/* vitrine: o mesmo palco para os três suportes, de formas diferentes */
-.esc-vitrine {
-  position: relative; aspect-ratio: 1 / 1; min-height: 25.5rem; overflow: hidden;
-  display: grid; place-items: center; padding: clamp(1rem, 2vw, 1.6rem);
-  background: #07060a; border: 1px solid var(--line);
-  transition: border-color .35s var(--ease);
-}
-/* linhas de varredura bem fracas: a vitrine é uma tela, não uma foto */
-.esc-vitrine::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
-}
-.esc-vitrine > * { transition: transform .5s var(--ease); }
-
-/* SUPORTE ÚNICO (pedido do dono: padronizar). Os três textos usam o mesmo
-   molde de documento, na mesma ordem de leitura: casa e ano no topo, título,
-   frase de abertura, uma lista de quatro itens (janelas, percurso, caso) e a
-   referência no pé. O que muda é só o conteúdo, para comparar lado a lado. */
-.esc-doc {
-  width: min(100%, 20rem); align-self: stretch; display: flex; flex-direction: column; gap: .6rem;
-  padding: 1rem 1.1rem; background: #0e0c13; border: 1px solid #262033;
-  box-shadow: 6px 6px 0 #14111b; font-family: var(--body);
-}
-.esc-doc-topo {
-  display: flex; justify-content: space-between; align-items: baseline; gap: .8rem;
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: var(--dim);
-  padding-bottom: .55rem; border-bottom: 1px solid #262033;
-}
-.esc-doc-topo b { color: var(--ink); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.esc-doc-topo span { white-space: nowrap; }
-.esc-doc-titulo {
-  font-weight: 700; font-size: clamp(.9rem, 1.2vw, 1rem); line-height: 1.22; color: var(--ink);
-}
-.esc-doc-sub { font-size: .74rem; line-height: 1.4; color: #b3adbd; font-style: italic; }
-.esc-doc-lista { margin-top: auto; }
-.esc-doc-rot {
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--dim); margin-bottom: .35rem;
-}
-.esc-doc-lista ol { display: grid; gap: .28rem; margin: 0; padding: 0; list-style: none; }
-.esc-doc-lista li {
-  display: flex; gap: .6rem; align-items: baseline; padding: .26rem .5rem;
-  border-left: 2px solid #3a3346; background: rgba(255,255,255,.025);
-  font-size: .78rem; line-height: 1.3; color: #c9c4d2;
-  transition: border-color .4s var(--ease) var(--d, 0s);
-}
-.esc-doc-lista li span { font-family: var(--mono); font-size: .7rem; color: var(--dim); min-width: 3.4rem; }
-.esc-doc-lista li:nth-child(2) { --d: .08s; }
-.esc-doc-lista li:nth-child(3) { --d: .16s; }
-.esc-doc-lista li:nth-child(4) { --d: .24s; }
-.esc.in .esc-doc-lista li { border-left-color: var(--accent); }
-.esc-doc-ref {
-  padding-top: .5rem; border-top: 1px solid #262033;
-  font-family: var(--mono); font-size: .7rem; line-height: 1.4; color: var(--dim);
+  margin-bottom: .8rem; font-family: var(--serifa); font-style: italic;
+  font-size: 1.3rem; line-height: 1.2; color: var(--ink);
 }
 
-/* texto sob a vitrine */
+.esc-folha {
+  position: relative; isolation: isolate; min-width: 0; min-height: 30rem;
+  display: flex; flex-direction: column;
+  padding: clamp(1.2rem, 1.8vw, 1.7rem) clamp(1.3rem, 2vw, 1.9rem);
+  background: var(--papel); color: var(--tinta); font-family: var(--serifa);
+  overflow-wrap: break-word; transition: transform .5s var(--ease);
+}
+/* a folha de baixo: é um maço de papel, não um cartão */
+.esc-folha::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; background: #a9a4b8;
+  transform: rotate(-1.1deg); transform-origin: 0 100%; transition: transform .5s var(--ease);
+}
+.esc-folha::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--papel); }
+.esc-cabeco {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem;
+  font-style: italic; font-size: .95rem; line-height: 1.4; color: var(--tinta-2);
+}
+.esc-frase {
+  margin: clamp(1.4rem, 2.4vw, 2.2rem) 0 0; font-size: clamp(2.1rem, 2.75vw, 3rem);
+  line-height: 1.1; letter-spacing: -.02em; text-wrap: balance;
+}
+/* duas frases curtas: o corpo cresce para a folha ter o mesmo peso */
+.esc-artigo .esc-frase { font-size: clamp(2.8rem, 4vw, 4.3rem); line-height: 1.02; }
+.esc-nota {
+  align-self: flex-end; max-width: 21rem; text-wrap: balance; margin: 1.3rem 0 1.5rem; padding-left: .5rem;
+  font-family: var(--mao); font-size: 1.3rem; line-height: 1.4; color: var(--caneta);
+  -webkit-text-stroke: .45px currentColor; /* a fonte é fina demais para ler sobre papel */
+  transform: rotate(-2.5deg); transform-origin: 100% 50%;
+  clip-path: inset(-20% -5% -20% -5%); transition: clip-path 1s var(--ease) calc(var(--d, 0s) + .9s);
+}
+.js .esc:not(.in) .esc-nota { clip-path: inset(-20% 105% -20% -5%); }
+.esc-nota-fonte { display: block; font-size: 1rem; }
+.esc-trecho {
+  margin-top: auto; font-size: 1.08rem; line-height: 1.5; color: var(--tinta);
+  hyphens: auto; --t: 1.3s;
+}
+.esc-folio { margin-top: 1.2rem; font-size: .9rem; line-height: 1.3; color: var(--tinta-2); text-align: right; }
+
+/* texto sob a folha */
 .esc-nome {
   font-family: var(--display); font-size: clamp(1.7rem, 2.6vw, 2.5rem); line-height: 1;
-  text-transform: uppercase; margin: 1.1rem 0 .8rem;
+  text-transform: uppercase; margin: 1.7rem 0 .7rem;
 }
 .esc-link {
   color: var(--ink); text-decoration: underline; text-decoration-thickness: .045em;
@@ -2779,20 +2752,13 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    transparente, então não cobre leitura; só amplia o alvo. */
 .esc-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .esc-link:focus-visible { outline: none; }
-.esc-item:has(.esc-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 6px; }
-
-.esc-ficha {
-  display: grid; gap: .3rem; margin: 0 0 1rem; padding: .7rem 0;
-  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+.esc-item:has(.esc-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 10px; }
+.esc-meta {
+  margin-bottom: .9rem; font-family: var(--serifa); font-style: italic;
+  font-size: 1.12rem; line-height: 1.35; color: var(--ink); text-wrap: balance;
 }
-.esc-ficha div { display: grid; grid-template-columns: 4.6rem 1fr; gap: .8rem; align-items: baseline; }
-.esc-ficha dt {
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--dim);
-}
-.esc-ficha dd { font-size: .88rem; color: var(--ink); }
-.esc-sinopse { font-size: .9rem; line-height: 1.6; color: var(--dim); }
-.esc-sinopse em { font-style: normal; color: #b3adbd; }
+.esc-sinopse { font-size: .92rem; line-height: 1.6; color: #a09aab; }
+.esc-sinopse em { font-style: normal; color: var(--ink); }
 .esc-cta {
   margin-top: auto; padding-top: 1.1rem; display: inline-flex; gap: .5rem; align-items: baseline;
   font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase;
@@ -2800,57 +2766,49 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .esc-seta { display: inline-block; transition: transform .35s var(--ease); }
 
-
-/* hover/toque: o suporte sobe DENTRO da própria vitrine, nada sai dela */
+/* hover: a folha sai do maço. Ela sobe inteira, com o texto junto. */
 @media (hover: hover) and (pointer: fine) {
-  .esc-item:hover .esc-vitrine { border-color: #3a3346; }
-  .esc-item:hover .esc-vitrine > * { transform: translateY(-6px); }
+  .esc-item:hover .esc-folha { transform: translateY(-6px); }
+  .esc-item:hover .esc-folha::before { transform: rotate(-2.2deg) translateY(6px); }
   .esc-item:hover .esc-link { text-decoration-color: var(--accent); }
   .esc-item:hover .esc-cta { color: var(--accent); }
   .esc-item:hover .esc-seta { transform: translate(.15rem, -.15rem); }
 }
 .esc-item:has(.esc-link:focus-visible) .esc-cta { color: var(--accent); }
-.esc-item:active .esc-vitrine > * { transform: translateY(-3px); transition-duration: .1s; }
+.esc-item:active .esc-folha { transform: translateY(-3px); transition-duration: .1s; }
 
-/* tela média: duas colunas não fecham três peças (fica 2+1), e três
-   colunas abaixo de ~1320px espremem os suportes (medido: a página do
-   artigo vazava a vitrine). Então a peça deita: vitrine à esquerda, texto
-   à direita, uma por linha */
-@media (max-width: 1320px) {
-  .esc { grid-template-columns: 1fr; gap: clamp(1.8rem, 4vh, 2.6rem); }
+/* lado a lado: as linhas são da grade de fora, então folha, nome, título e
+   resumo começam na mesma altura nas três colunas */
+@media (min-width: 1181px) {
+  .esc { grid-template-rows: repeat(6, auto); row-gap: 0; }
+  .esc-item { display: grid; grid-row: span 6; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
+}
+/* tela média: três folhas ficariam estreitas demais. Uma por linha, folha
+   à esquerda e texto à direita */
+@media (max-width: 1180px) {
+  .esc { grid-template-columns: minmax(0, 1fr); gap: clamp(2.4rem, 6vh, 3.6rem); }
   .esc-item {
-    display: grid; grid-template-columns: minmax(0, 25.5rem) minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto 1fr auto; column-gap: clamp(1.2rem, 3vw, 2.4rem);
+    display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr; column-gap: clamp(1.6rem, 4vw, 3rem);
   }
   .esc-tipo { grid-column: 1 / -1; }
-  .esc-vitrine { grid-column: 1; grid-row: 2 / span 5; align-self: start; }
-  .esc-nome, .esc-ficha, .esc-sinopse, .esc-cta { grid-column: 2; }
+  .esc-folha { grid-column: 1; grid-row: 2 / span 4; min-height: 27rem; }
+  .esc-nome, .esc-meta, .esc-sinopse, .esc-cta { grid-column: 2; }
   .esc-nome { margin-top: 0; }
+  .esc-cta { margin-top: 0; align-self: start; }
 }
 /* mesmo recuo do índice de Trabalho: o rail de cenas e o timecode ficam
-   fixos à esquerda e a primeira vitrine passava por baixo deles */
+   fixos à esquerda e a primeira folha passava por baixo deles */
 @media not all and (max-width: 860px) {
   .esc-abre, .esc { margin-left: clamp(2rem, 5vw, 5.5rem); }
 }
 @media (max-width: 860px) {
-  .esc-abre { grid-template-columns: 1fr; align-items: start; }
-}
-/* a vitrine é quadrada com piso de 25.5rem: a coluna dela precisa ter essa
-   largura, senão ela vaza por cima do título e da ficha (visto em 1280px).
-   Abaixo de 860px não sobra espaço para as duas colunas: empilha, como no celular. */
-@media (max-width: 860px) {
   .esc-item { display: flex; }
-  /* empilhada, a vitrine ocupa a largura toda: sem o quadrado ela fica
-     na altura do piso (no celular dá o mesmo; no tablet não vira um
-     quadrado de 700px) */
-  .esc-vitrine { align-self: stretch; aspect-ratio: auto; }
-  /* o margin-top: 0 da tela média é para o lado a lado; empilhado, o
-     título voltava colado no pé da vitrine */
-  .esc-nome { margin-top: 1.1rem; }
-  .esc + * { margin-top: 0; }
+  .esc-folha { min-height: 0; }
+  .esc-frase { font-size: clamp(1.9rem, 8.4vw, 2.7rem); }
+  .esc-artigo .esc-frase { font-size: clamp(2.5rem, 12vw, 3.8rem); }
+  .esc-nome { margin-top: 1.7rem; }
 }
-/* celular bem estreito (320): a página do artigo quebra mais linhas */
-@media (max-width: 360px) { .esc-vitrine { min-height: 26rem; } }
 
 /* ============================================================
    QA (dez/2026): o que o teste automático (tools/qa/qa.js) cobra
@@ -2902,11 +2860,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .peca-entregas { grid-template-columns: minmax(0, 1fr); }
 .peca-entregas-cab { flex-wrap: wrap; row-gap: .3rem; }
 
-/* Escrita em 320px: a página do documento media pelo conteúdo (palavra
-   longa no título) e saía da vitrine, cortada pela borda */
-.esc-vitrine { grid-template-columns: minmax(0, 1fr); }
-.esc-doc { min-width: 0; overflow-wrap: break-word; }
-
 /* tira de miniaturas no celular de 320: cinco pôsteres + "+1" passavam
    da tela e a página rolava de lado. As miniaturas encolhem juntas. */
 @media (max-width: 640px) {
@@ -2914,7 +2867,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .row-tira img { flex: 0 1 44px; min-width: 0; }
   .row-tira-mais { flex: none; }
 }
-.esc-doc-topo { flex-wrap: wrap; row-gap: .2rem; }
 
 /* Mellin abaixo de 400px: três casas de ~70px não comportam ORGANIZAÇÃO
    (nem ORGANIZATION) no piso de letra. A régua vira lista: logo à
