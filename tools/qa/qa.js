@@ -108,7 +108,7 @@ function medir(opts) {
   }
   // mídias e caixas que podem cobrir texto
   const caixas = [];
-  for (const e of raiz.querySelectorAll("img, video, svg, canvas, iframe, .mod, .esc-vitrine, .esc-doc")) {
+  for (const e of raiz.querySelectorAll("img, video, svg, canvas, iframe, .mod, .esc-folha")) {
     if (fixo(e) || escondido(e) || rolante(e)) continue;
     const v = recorte(e, e.getBoundingClientRect()); if (v) caixas.push({ e, v });
   }
