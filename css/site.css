@@ -2723,6 +2723,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 /* duas frases curtas: o corpo cresce para a folha ter o mesmo peso */
 .esc-artigo .esc-frase { font-size: clamp(2.8rem, 4vw, 4.3rem); line-height: 1.02; }
+/* em inglês a primeira linha é mais longa: menor, para fechar em duas */
+@media (min-width: 861px) { #writing .esc-artigo .esc-frase { font-size: clamp(2.4rem, 3.4vw, 3.8rem); } }
 .esc-nota {
   align-self: flex-end; max-width: 21rem; text-wrap: balance; margin: 1.3rem 0 1.5rem; padding-left: .5rem;
   font-family: var(--mao); font-size: 1.3rem; line-height: 1.4; color: var(--caneta);
