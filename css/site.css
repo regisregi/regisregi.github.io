@@ -2589,6 +2589,10 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .end-mail:hover .end-mail-seta { transform: translateX(.25em); }
 .end-mail:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .end-mail:active { color: var(--accent); transition-duration: 0s; }
+/* celular de 320px: o endereço inteiro cabe na coluna, sem invadir a margem */
+@media (max-width: 350px) {
+  .end-mail { font-size: 1.15rem; }
+}
 .end.cut > .end-mail { transition: opacity .6s var(--ease) .2s, transform .6s var(--ease) .2s; }
 @media (min-width: 901px) {
   .end {
