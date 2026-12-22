@@ -2066,12 +2066,13 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* abertura de Competências: a tese da IA no fluxo, no mesmo desenho do
    lede de Sobre mas um degrau menor, porque aqui ela apresenta quatro
    colunas e não a seção inteira. O sujeito (IA) leva o acento. */
-.comp-lede {
+.comp-lede, .esc-lede {
   font-family: var(--display); font-size: clamp(1.5rem, 3.2vw, 2.6rem);
   line-height: 1.08; text-transform: uppercase; letter-spacing: -.01em;
   max-width: 30ch; margin: 0 0 clamp(1.6rem, 3.5vh, 2.6rem);
 }
-.comp-lede em { font-style: normal; color: var(--accent); }
+.esc-lede { max-width: 38ch; text-wrap: balance; }
+.comp-lede em, .esc-lede em { font-style: normal; color: var(--accent); }
 
 /* ---------- contato ---------- */
 .end { min-height: 46svh; display: flex; flex-direction: column; justify-content: center; padding: clamp(3rem, 5.5vh, 4.2rem) var(--edge); }
@@ -2655,8 +2656,10 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    revisão: a frase que o resume em serifa grande, um trecho e a caneta de
    quem relê (sublinha, circula, risca, anota). A crítica vira o desenho.
    - As três folhas seguem o mesmo molde e a mesma ordem de leitura.
-   - Serifa e letra de mão só existem nesta seção: é a voz do texto. Nome,
-     seta e link continuam na tipografia da casa.
+   - Serifa e letra de mão só existem DENTRO do papel: é a voz do texto.
+     Tudo em volta usa a gramática das outras seções: lede em display com
+     uma palavra no acento (Sobre, Competências) e colunas abertas por fio,
+     número em mono e título em display.
    - A caneta é o violeta da casa, escurecido para ler sobre papel.
    - Os traços se desenham na entrada, nunca no hover (hover não risca nem
      cobre texto: regra da casa).
@@ -2666,13 +2669,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   --mao: "Nothing You Could Do", "Segoe Script", cursive;
   --papel: #e8e6ee; --tinta: #17141d; --tinta-2: #565062; --caneta: #5638d6;
 }
-.esc-abre { margin: clamp(.6rem, 2.4vh, 1.6rem) 0 clamp(2rem, 5vh, 3.4rem); }
-.esc-tese {
-  font-family: var(--serifa); font-size: clamp(1.45rem, 2.7vw, 2.35rem);
-  line-height: 1.28; letter-spacing: -.01em; color: var(--ink); max-width: 34ch;
-  text-wrap: pretty;
-}
-
 /* a caneta: palavra marcada + traço. O traço é filho da palavra, então
    acompanha a quebra de linha em qualquer largura. */
 .pena { position: relative; display: inline-block; white-space: nowrap; }
@@ -2688,7 +2684,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .pena-volta { margin-inline: .2em .24em; } /* o círculo não encosta na vizinha */
 .pena-volta .pena-traco { left: -.32em; top: -.06em; width: calc(100% + .64em); height: calc(100% + .14em); }
 .pena-risco .pena-traco { left: -2%; top: 42%; width: 104%; height: .4em; }
-.esc-tese .pena-traco path { stroke: var(--accent); }
 
 /* as três folhas */
 .esc {
@@ -2700,9 +2695,16 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .esc.cut > *:nth-child(3) { --d: .28s; }
 .esc-item { position: relative; display: flex; flex-direction: column; min-width: 0; }
 .esc-tipo {
-  margin-bottom: .8rem; font-family: var(--serifa); font-style: italic;
-  font-size: 1.3rem; line-height: 1.2; color: var(--ink);
+  display: flex; align-items: baseline; gap: .7rem; margin-bottom: 1.3rem; padding-top: 1rem;
+  border-top: 1px solid var(--line);
 }
+.esc-n, .esc-escala { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; }
+.esc-n { color: var(--accent); }
+.esc-tipo b {
+  font-family: var(--display); font-weight: 400; font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+  line-height: 1.1; text-transform: uppercase;
+}
+.esc-escala { margin-left: auto; text-transform: uppercase; color: #a09aab; white-space: nowrap; }
 
 .esc-folha {
   position: relative; isolation: isolate; min-width: 0; min-height: 30rem;
@@ -2760,8 +2762,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .esc-link:focus-visible { outline: none; }
 .esc-item:has(.esc-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 10px; }
 .esc-meta {
-  margin-bottom: .9rem; font-family: var(--serifa); font-style: italic;
-  font-size: 1.12rem; line-height: 1.35; color: var(--ink); text-wrap: balance;
+  margin-bottom: .9rem; font-size: 1rem; line-height: 1.4; color: var(--ink); text-wrap: balance;
 }
 .esc-sinopse { font-size: .92rem; line-height: 1.6; color: #a09aab; }
 .esc-sinopse em { font-style: normal; color: var(--ink); }
@@ -2806,7 +2807,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* mesmo recuo do índice de Trabalho: o rail de cenas e o timecode ficam
    fixos à esquerda e a primeira folha passava por baixo deles */
 @media not all and (max-width: 860px) {
-  .esc-abre, .esc { margin-left: clamp(2rem, 5vw, 5.5rem); }
+  .esc { margin-left: clamp(2rem, 5vw, 5.5rem); }
 }
 @media (max-width: 860px) {
   .esc-item { display: flex; }
