@@ -179,8 +179,8 @@ Cada texto é uma folha com uma frase dele em serifa grande, um trecho e as
 marcas de caneta de quem relê (sublinhado, círculo, risco, nota à margem).
 
 - **Frases e trechos são citações dos próprios textos**, com a página no pé.
-  Ao trocar, copiar do original. No inglês, a frase fica em português, a nota
-  à mão é a tradução e o trecho vem traduzido.
+  Ao trocar, copiar do original. No inglês, tudo vem traduzido: frase, nota
+  à mão e trecho.
 - `Newsreader` (serifa) e `Nothing You Could Do` (letra de mão) só existem
   nesta seção.
 - Marcar uma palavra: `<span class="pena pena-sub|pena-volta|pena-risco">` com
