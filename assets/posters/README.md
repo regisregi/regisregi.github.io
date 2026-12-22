@@ -32,6 +32,10 @@ Originais em `D:\Users\regis\Desktop\Régis\CLAUDE\SITE\POSTER\OK`.
 | `serie-502.jpg` | Série 502 | Dafina · Finalização |
 | `era-de-ouro.jpg` | Era de Ouro: O Nascimento dos Super-Heróis | Dafina · Finalização |
 
+**Exceção de tamanho:** `a-estranha-na-cama.jpg` é o pôster oficial da
+Netflix, trocado em 22/12/2026. Fica em 480×711, o tamanho do original
+recebido, sem ampliar. A nota sobre moldura abaixo é da arte anterior.
+
 ## Como foram normalizados
 
 Os originais vinham em proporções de 0,605 a 0,802, e em PNG de até 8,9 MB.
