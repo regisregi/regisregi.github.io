@@ -182,7 +182,8 @@ marcas de caneta de quem relê (sublinhado, círculo, risco, nota à margem).
   Ao trocar, copiar do original. No inglês, tudo vem traduzido: frase, nota
   à mão e trecho.
 - `Newsreader` (serifa) e `Nothing You Could Do` (letra de mão) só existem
-  nesta seção.
+  dentro do papel. Em volta vale a gramática das outras seções: lede em
+  Anton com uma palavra no acento, colunas com fio, número mono e título.
 - Marcar uma palavra: `<span class="pena pena-sub|pena-volta|pena-risco">` com
   o `<svg class="pena-traco">` dentro. Pontuação colada na palavra vai junto,
   dentro de `.junto`, para não cair sozinha na linha de baixo.
