@@ -2909,6 +2909,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   width: 100%; max-width: 100%; height: 100%; height: 100dvh; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: hidden;
   background: var(--bg); color: var(--ink);
+  color-scheme: dark; scrollbar-color: #4a4455 transparent;   /* barra de rolagem clara do Windows não entra */
 }
 .cvw::backdrop { background: #000; }
 .cvw[open] {
