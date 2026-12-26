@@ -12,6 +12,8 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 ├── css/site.css                → estilos do index
 ├── css/style.css               → estilos do Lab NLP (analise.html)
 ├── js/site.js                  → interação do index (assinatura, reveals, rail, índice, contagem)
+├── js/cv.js                    → visualizador do CV (abre o PDF dentro do site)
+├── js/pdfjs/                   → PDF.js da Mozilla, sem alteração; só baixa no clique do CV
 ├── js/analise.js               → motor de NLP + gráficos SVG do Lab
 ├── tools/teaser.sh             → gera os loops de assets/teasers/ a partir do master
 ├── assets/
@@ -28,6 +30,18 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 ├── .nojekyll                   → evita processamento Jekyll no Pages
 └── README.md
 ```
+
+## Visualizador do CV
+
+"Baixar CV" (topo) e "CV em PDF" (fecho) abrem o PDF dentro do site, num
+`<dialog id="cvw">`, com download e contato ao lado. Código em `js/cv.js`,
+estilo no fim do `css/site.css`, textos nos dois HTML. Quem desenha é o PDF.js
+(`js/pdfjs/`, hospedado aqui), baixado só no clique. Páginas, tamanho e links
+saem do próprio arquivo, então trocar o PDF no Drive não exige mexer em nada.
+Sem JS, os links continuam baixando o arquivo.
+
+O contato não envia nada sozinho: o site não tem servidor. A mensagem abre
+pronta no programa de e-mail (ou no Gmail) de quem escreve.
 
 ## CV sincronizado do Drive
 
@@ -307,8 +321,8 @@ Eventos ligados aos gestos que já existem na página:
 | Evento | Gatilho |
 |---|---|
 | `PageView` | carga da página |
-| `Contact` | clique em qualquer link `mailto:` |
-| `Lead` | clique no botão "Baixar CV" |
+| `Contact` | clique em qualquer link `mailto:` ou em "Abrir no Gmail" no visualizador do CV |
+| `Lead` | download do CV (botão "Baixar PDF" do visualizador) |
 | `ViewContent` | abrir uma linha do índice; leva o nome da produção |
 
 `Contact` e `Lead` saem de um único listener no `document`, então valem para

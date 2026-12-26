@@ -13,12 +13,16 @@
  *   4. letra nunca abaixo de .7rem (11,2px);
  *   5. alvo de toque com pelo menos 24px, e 44px nos controles fixos do celular;
  *   6. imagem quebrada, imagem sem alt, link interno (#) sem destino, erro de JS;
- *   7. PT e EN com a mesma estrutura (seções, linhas, imagens por painel).
+ *   7. PT e EN com a mesma estrutura (seções, linhas, imagens por painel);
+ *   8. o CV abre no visualizador: páginas desenhadas, controles inteiros na
+ *      tela e no tamanho de toque, contato acessível, e a página volta ao
+ *      lugar ao fechar.
  *
  * Como rodar (na raiz do repositório):
  *   python3 -m http.server 8080 &      # ou qualquer servidor estático
  *   node tools/qa/qa.js                # BASE=http://localhost:8080 por padrão
  *   node tools/qa/qa.js --rapido       # só 390, 820, 1280 e 1440
+ *   LARGURAS=320,1440 node tools/qa/qa.js   # só essas (para dividir em partes)
  * Sai com código 1 se houver falha. Fotos de cada tamanho ficam em
  * tools/qa/saida/ (fora do git) para conferir de olho.
  */
@@ -28,7 +32,8 @@ const path = require("path");
 
 const BASE = (process.env.BASE || "http://localhost:8080").replace(/\/$/, "");
 const RAPIDO = process.argv.includes("--rapido");
-const LARGURAS = RAPIDO ? [390, 820, 1280, 1440]
+const LARGURAS = process.env.LARGURAS ? process.env.LARGURAS.split(",").map(Number)
+  : RAPIDO ? [390, 820, 1280, 1440]
   : [320, 360, 390, 414, 600, 700, 768, 820, 900, 1024, 1180, 1280, 1366, 1440, 1600, 1920];
 const LINGUAS = [["pt", "/"], ["en", "/en/"]];
 const SAIDA = path.join(__dirname, "saida");
@@ -170,6 +175,46 @@ function medir(opts) {
   const u = new Map(); falhas.forEach(({ el, ...f }) => u.set(f.regra + f.det, f)); return [...u.values()];
 }
 
+/* 8. visualizador do CV (js/cv.js). O PDF chega sozinho do Drive: se um dia
+   vier um que o visualizador não desenha, é aqui que aparece. */
+async function conferirCV(pg, celular, foto) {
+  const f = [];
+  const falha = (regra, det) => f.push({ regra, det });
+  await pg.evaluate(() => window.scrollTo(0, 700));
+  const antes = await pg.evaluate(() => window.scrollY);
+  await pg.locator(".top [data-cv]").click();
+  try { await pg.waitForSelector(".cvw-folha.is-pronta canvas", { timeout: 15000 }); }
+  catch (err) { falha("cv-nao-abre", "nenhuma página do PDF foi desenhada em 15s"); return f; }
+  const gaveta = await pg.locator(".cvw-abre-contato").isVisible();
+  const olhar = (onde) => pg.evaluate(({ onde, min, piso }) => {
+    const r = [];
+    const cx = document.getElementById("cvw");
+    if (cx.scrollWidth > innerWidth + 1) r.push(["cv-sai-da-tela", onde + ": " + cx.scrollWidth + "px numa tela de " + innerWidth]);
+    for (const e of cx.querySelectorAll("a[href], button, input, textarea, p, label, h2, h3")) {
+      if (e.closest(".cvw-folhas") || !e.checkVisibility({ visibilityProperty: true })) continue;
+      const q = e.getBoundingClientRect(), nome = e.className || e.id || e.textContent.trim().slice(0, 20);
+      if (q.left < -1 || q.right > innerWidth + 1) r.push(["cv-sai-da-tela", onde + ": " + nome]);
+      if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth) r.push(["cv-texto-cortado", onde + ": " + nome]);
+      if (e.matches("a, button, input, textarea") && (q.height < min - .5 || q.width < min - .5)) r.push(["toque-pequeno", onde + ": " + nome + " " + Math.round(q.width) + "×" + Math.round(q.height)]);
+      if (parseFloat(getComputedStyle(e).fontSize) < piso - .05) r.push(["letra-pequena", onde + ": " + nome]);
+    }
+    return r;
+  }, { onde, min: celular ? 44 : 24, piso: PISO_LETRA });
+  (await olhar("CV")).forEach((x) => falha(...x));
+  if (foto) await pg.screenshot({ path: foto + "-cv.png" });
+  if (gaveta) {
+    await pg.locator(".cvw-abre-contato").click();
+    (await olhar("contato do CV")).forEach((x) => falha(...x));
+    if (foto) await pg.screenshot({ path: foto + "-cv-contato.png" });
+  }
+  if (!(await pg.locator("#cvw-msg").isVisible())) falha("cv-sem-contato", "o campo de mensagem não aparece");
+  await pg.locator(".cvw-x").click();
+  await pg.waitForTimeout(350);
+  const depois = await pg.evaluate(() => ({ y: window.scrollY, aberto: document.getElementById("cvw").open, preso: document.body.style.position }));
+  if (depois.aberto || depois.preso || Math.abs(depois.y - antes) > 2) falha("cv-nao-fecha", JSON.stringify({ antes, ...depois }));
+  return f;
+}
+
 function estrutura() {
   const q = (s) => document.querySelectorAll(s).length;
   return {
@@ -207,6 +252,7 @@ function estrutura() {
       const anota = (estado, fs_) => fs_.forEach((f) => todas.push({ lingua, w, estado, ...f }));
       anota("página", await pg.evaluate(medir, { celular, piso: PISO_LETRA, sangrias: SANGRIAS }));
       if (w === 390 || w === 820 || w === 1280 || w === 1440) await pg.screenshot({ path: path.join(SAIDA, `${lingua}-${w}.png`), fullPage: true });
+      anota("CV aberto", await conferirCV(pg, celular, w === 390 || w === 820 || w === 1440 ? path.join(SAIDA, `${lingua}-${w}`) : ""));
       // cada linha de Trabalho aberta, uma de cada vez (o site fecha as outras)
       const n = await pg.locator(".row .row-name").count();
       for (let i = 0; i < n; i++) {

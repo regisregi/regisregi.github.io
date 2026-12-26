@@ -2899,3 +2899,158 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @media (max-width: 640px) {
   .end-big { font-size: 19.5vw; }
 }
+
+/* ============================================================
+   VISUALIZADOR DO CV (dez/2026) — js/cv.js
+   O PDF à esquerda, download e contato à direita. No celular o PDF ocupa a
+   tela, as duas ações ficam no pé e o contato sobe como gaveta.
+   ============================================================ */
+.cvw {
+  width: 100%; max-width: 100%; height: 100%; height: 100dvh; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+}
+.cvw::backdrop { background: #000; }
+.cvw[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(19rem, 27vw, 25rem);
+  animation: proj-luz .2s linear both;
+}
+.cvw.is-fechando { animation: proj-luz .16s linear reverse both; }
+
+.cvw-topo {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2.2rem);
+  padding: .5rem clamp(1rem, 3vw, 2.4rem); border-bottom: 1px solid var(--line);
+}
+.cvw-tit { font-family: var(--display); font-size: 1.35rem; line-height: 1; text-transform: uppercase; }
+.cvw-conta, .cvw-zoom-n, .cvw-ficha, .cvw-aviso {
+  font-family: var(--mono); font-size: .75rem; letter-spacing: .06em;
+  font-variant-numeric: tabular-nums; color: #a49daf;
+}
+.cvw-conta { white-space: nowrap; }
+.cvw-zoom { display: flex; align-items: center; margin-left: auto; }
+.cvw-zoom-n { min-width: 3.4em; text-align: center; }
+.cvw-zoom button, .cvw-x, .cvw-lado-x {
+  appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  font-family: var(--mono); font-size: 1.3rem; line-height: 1; color: var(--ink);
+  transition: color .25s var(--ease);
+}
+.cvw-x { margin-right: -.8rem; font-size: 1.6rem; }
+.cvw-zoom button:disabled { opacity: .3; cursor: default; }
+.cvw button:not(:disabled):active, .cvw-lado a:active { color: var(--accent); transition-duration: 0s; }
+
+.cvw-palco {
+  position: relative; overflow: auto; overscroll-behavior: contain;
+  padding: clamp(.6rem, 2vw, 1.6rem); background: #0b0a0f;
+}
+.cvw-palco:focus-visible { outline-offset: -2px; }
+.cvw-folhas { display: flex; flex-direction: column; gap: clamp(.6rem, 1.6vw, 1.4rem); width: max-content; min-width: 100%; }
+.cvw-folha { position: relative; flex: none; margin-inline: auto; background: #000; box-shadow: 0 0 0 1px #2a2536; }
+.cvw-folha canvas { display: block; width: 100%; height: 100%; }
+.cvw-folha.is-pronta canvas { animation: proj-luz .2s linear both; }
+.cvw-aviso { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.cvw-aviso[hidden], .cvw-falha[hidden] { display: none; }
+.cvw-falha { max-width: 26rem; margin: 18vh auto 0; text-align: center; }
+.cvw-falha p + p { margin-top: 1rem; }
+.cvw-falha a, .cvw-falha button {
+  appearance: none; background: none; border: 0; color: var(--ink); cursor: pointer;
+  font: inherit; text-decoration: underline; text-underline-offset: 4px;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem;
+}
+/* links do próprio PDF */
+.cvw-link { position: absolute; z-index: 2; }
+
+/* camada de texto do PDF.js: transparente, só para selecionar e ler em voz
+   alta. Regras copiadas do pdf_viewer.css da mesma versão. */
+.cvw .textLayer {
+  --scale-round-x: 1px; --scale-round-y: 1px;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+  position: absolute; inset: 0; z-index: 1; overflow: clip; line-height: 1; text-align: initial;
+  letter-spacing: normal; -webkit-text-size-adjust: none; text-size-adjust: none;
+  forced-color-adjust: none; transform-origin: 0 0;
+}
+.cvw .textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.cvw .textLayer > :not(.markedContent), .cvw .textLayer .markedContent span:not(.markedContent) {
+  --font-height: 0; --scale-x: 1; --rotate: 0deg;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.cvw .textLayer .markedContent { display: contents; }
+.cvw .textLayer ::selection { background: rgba(164, 139, 255, .45); color: transparent; }
+
+/* lado: baixar e falar */
+.cvw-lado {
+  overflow-y: auto; overscroll-behavior: contain; border-left: 1px solid var(--line);
+  padding: clamp(1.2rem, 2vw, 2rem); display: flex; flex-direction: column; gap: 2rem;
+}
+.cvw-lado:focus { outline: 0; }
+.cvw-cheio, .cvw-vazado {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1rem;
+  font-family: var(--body); font-weight: 600; font-size: 1rem; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+}
+.cvw-cheio { background: var(--ink); color: #000; border: 1px solid var(--ink); }
+.cvw-vazado { appearance: none; background: none; color: var(--ink); border: 1px solid #6d667a; }
+.cvw .cvw-cheio:active { color: #000; background: var(--accent); }
+.cvw-ficha { margin-top: .7rem; }
+.cvw-form { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+.cvw-fale-cab { display: flex; align-items: center; justify-content: space-between; }
+.cvw-fale { font-family: var(--display); font-size: 2.1rem; line-height: 1.05; text-transform: uppercase; }
+.cvw-lado-x { display: none; margin-right: -.8rem; }
+.cvw-form label { display: block; margin: 1.1rem 0 .4rem; font-size: .9rem; color: #b9b3c4; }
+.cvw-form input, .cvw-form textarea {
+  display: block; width: 100%; box-sizing: border-box; padding: .7rem .8rem; border-radius: 0;
+  background: #0b0a0f; color: var(--ink); border: 1px solid #6d667a;
+  font-family: var(--body); font-size: 1rem; line-height: 1.45;   /* 16px: menor que isso o iPhone dá zoom */
+}
+.cvw-form textarea { resize: vertical; min-height: 7.5rem; }
+.cvw-form input:focus-visible, .cvw-form textarea:focus-visible { outline-offset: 0; border-color: var(--accent); }
+.cvw-envio { margin-top: 1rem; display: grid; gap: .3rem; }
+.cvw-gmail, .cvw-outros a, .cvw-copia {
+  appearance: none; background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+  display: flex; align-items: center; min-height: 44px; color: var(--ink);
+  font-family: var(--body); font-size: .95rem; text-decoration: none;
+  transition: color .25s var(--ease);
+}
+.cvw-gmail { justify-content: center; }
+.cvw-nota { font-size: .85rem; line-height: 1.45; color: #a49daf; }
+.cvw-outros { border-top: 1px solid var(--line); padding-top: .8rem; }
+.cvw-copia { width: 100%; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; }
+.cvw-end { user-select: text; -webkit-user-select: text; }
+.cvw-copia-rot { text-decoration: underline; text-underline-offset: 4px; color: #b9b3c4; }
+.cvw-pe { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cvw-cheio:hover { background: var(--accent); border-color: var(--accent); }
+  .cvw-vazado:hover { border-color: var(--accent); color: var(--accent); }
+  .cvw-zoom button:not(:disabled):hover, .cvw-x:hover, .cvw-lado-x:hover,
+  .cvw-gmail:hover, .cvw-outros a:hover, .cvw-copia:hover { color: var(--accent); }
+}
+
+@media (max-width: 860px) {
+  .cvw[open] { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .cvw-topo { gap: .7rem; padding: .2rem 1rem; }
+  .cvw-tit { font-size: 1.1rem; }
+  .cvw-palco { grid-area: 2 / 1; padding: .5rem; }
+  .cvw-pe {
+    grid-area: 3 / 1; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem;
+    padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line);
+  }
+  .cvw-lado {
+    grid-area: 2 / 1; align-self: end; z-index: 3; max-height: 100%; box-sizing: border-box;
+    border-left: 0; border-top: 1px solid #6d667a; background: #000; gap: 1rem; padding: 1rem;
+    visibility: hidden; transform: translateY(100%);
+    transition: transform .3s var(--ease), visibility 0s .3s;
+  }
+  .cvw-lado.is-aberta { visibility: visible; transform: none; transition-delay: 0s; }
+  .cvw-lado .cvw-arquivo { display: none; }
+  .cvw-form { border-top: 0; padding-top: 0; }
+  .cvw-form label { margin-top: .7rem; }
+  .cvw-lado-x { display: grid; }
+}
+@media (max-width: 380px) {
+  .cvw-zoom-n { display: none; }
+  .cvw-pe .cvw-cheio, .cvw-pe .cvw-vazado { padding: 0 .4rem; }
+}

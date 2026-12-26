@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="../css/site.css?v=12f332f9">
+  <link rel="stylesheet" href="../css/site.css?v=c08b98ef">
   <!-- Google Analytics 4 (same block as index.html and analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -133,7 +133,7 @@
            name as text for screen readers; the drawing is a visual
            shortcut, not the information. -->
       <div class="lang" role="group" aria-label="Language"><a class="lang-bt" href="../" hreflang="pt-BR" lang="pt-BR"><svg class="flag" viewBox="0 0 30 21" aria-hidden="true" focusable="false"><rect width="30" height="21" fill="#009C3B"/><path d="M15 2.3 27.7 10.5 15 18.7 2.3 10.5Z" fill="#FFDF00"/><circle cx="15" cy="10.5" r="5.1" fill="#002776"/><clipPath id="bandeira-br"><circle cx="15" cy="10.5" r="5.1"/></clipPath><path d="M9 9.6Q15 14.6 21 9.6" fill="none" stroke="#fff" stroke-width="1.7" clip-path="url(#bandeira-br)"/></svg><span class="visually-hidden">Português</span></a><span class="lang-bt is-on" aria-current="true"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><clipPath id="bandeira-uk"><path d="M30 15h30v15zv15H30zH0V15zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 60 30M60 0 0 30" clip-path="url(#bandeira-uk)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span class="visually-hidden">English · current page</span></span></div>
-      <a class="cv" href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf" download>Download CV</a>
+      <a class="cv" href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf" download data-cv>Download CV</a>
     </div>
   </header>
 
@@ -884,7 +884,7 @@
       <a class="end-mail" href="mailto:regispereiraregi@gmail.com">regispereiraregi@gmail.com<span class="end-mail-seta" aria-hidden="true">→</span></a>
       <div class="end-links">
         <a href="https://www.linkedin.com/in/regisregi" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf" download>CV in PDF ↓</a>
+        <a href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf" download data-cv>CV in PDF ↓</a>
       </div>
     </section>
 
@@ -930,6 +930,59 @@
     <p class="proj-live visually-hidden" role="status" aria-live="polite"></p>
   </dialog>
 
+
+  <!-- CV VIEWER. Clicking "Download CV" opens the PDF here; js/cv.js draws
+       the pages. The PDF is only fetched on click. Every interface string
+       lives here, never in the JS. -->
+  <dialog class="cvw" id="cvw" aria-modal="true" aria-labelledby="cvw-tit">
+    <header class="cvw-topo">
+      <h2 class="cvw-tit" id="cvw-tit">CV</h2>
+      <p class="cvw-conta" aria-hidden="true"></p>
+      <div class="cvw-zoom" role="group" aria-label="Page size">
+        <button type="button" class="cvw-menos" aria-label="Zoom out">&minus;</button>
+        <span class="cvw-zoom-n" aria-live="polite">100%</span>
+        <button type="button" class="cvw-mais" aria-label="Zoom in">+</button>
+      </div>
+      <button type="button" class="cvw-x" aria-label="Close the CV">&times;</button>
+    </header>
+    <div class="cvw-palco" tabindex="0" role="region" aria-label="CV pages">
+      <p class="cvw-aviso" role="status" data-texto="Loading the CV"></p>
+      <div class="cvw-falha" role="alert" hidden>
+        <p>The PDF could not be shown here.</p>
+        <p><button type="button" class="cvw-tentar">Try again</button> <a href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf" target="_blank" rel="noopener">Open in a new tab ↗</a></p>
+      </div>
+      <div class="cvw-folhas" data-pagina="page"></div>
+    </div>
+    <aside class="cvw-lado" id="cvw-lado" tabindex="-1" aria-label="Download and contact" data-assunto="Contact from the portfolio">
+      <div class="cvw-arquivo">
+        <a class="cvw-cheio" href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf" download>Download PDF ↓</a>
+        <p class="cvw-ficha" data-paginas="pages">PDF</p>
+      </div>
+      <form class="cvw-form">
+        <div class="cvw-fale-cab">
+          <h3 class="cvw-fale">Let’s talk.</h3>
+          <button type="button" class="cvw-lado-x" aria-label="Close contact">&times;</button>
+        </div>
+        <label for="cvw-nome">Your name</label>
+        <input id="cvw-nome" name="name" type="text" autocomplete="name">
+        <label for="cvw-msg">Message</label>
+        <textarea id="cvw-msg" name="message" rows="5"></textarea>
+        <p class="cvw-envio">
+          <a class="cvw-vazado cvw-mail" href="mailto:regispereiraregi@gmail.com">Write email →</a>
+          <a class="cvw-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=regispereiraregi@gmail.com" target="_blank" rel="noopener" data-contato>Open in Gmail ↗</a>
+        </p>
+        <p class="cvw-nota">Opens in your email with the message ready. Just check it and send.</p>
+      </form>
+      <div class="cvw-outros">
+        <button type="button" class="cvw-copia" data-email="regispereiraregi@gmail.com" data-feito="Copied"><span class="cvw-end">regispereiraregi@gmail.com</span> <span class="cvw-copia-rot" aria-live="polite">Copy</span></button>
+        <a href="https://www.linkedin.com/in/regisregi" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </aside>
+    <div class="cvw-pe">
+      <a class="cvw-cheio" href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf" download>Download PDF ↓</a>
+      <button type="button" class="cvw-vazado cvw-abre-contato" aria-expanded="false" aria-controls="cvw-lado">Contact</button>
+    </div>
+  </dialog>
 
   <!-- Faixas de cada playlist, extraídas uma vez da própria lista do
        YouTube e assadas aqui como conteúdo. Assim a sala monta o índice
@@ -1022,6 +1075,7 @@
   ]
 }
   </script>
-  <script src="../js/site.js?v=b84ff928"></script>
+  <script src="../js/site.js?v=ace200ed"></script>
+  <script type="module" src="../js/cv.js?v=d5ed9449"></script>
 </body>
 </html>
