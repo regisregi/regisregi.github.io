@@ -2902,65 +2902,83 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 
 /* ============================================================
    VISUALIZADOR DO CV (dez/2026) — js/cv.js
-   O PDF à esquerda, download e contato à direita. No celular o PDF ocupa a
-   tela, as duas ações ficam no pé e o contato sobe como gaveta.
+   O CV se apresenta: as páginas inteiras, lado a lado, correndo na
+   horizontal. Clicar numa página abre a leitura (coluna, em tamanho de
+   texto). A tira termina no contato, um painel no violeta da casa.
    ============================================================ */
 .cvw {
   width: 100%; max-width: 100%; height: 100%; height: 100dvh; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: hidden;
-  background: var(--bg); color: var(--ink);
-  color-scheme: dark; scrollbar-color: #4a4455 transparent;   /* barra de rolagem clara do Windows não entra */
+  --cvw-lado: clamp(1.2rem, 3.4vw, 3.4rem);
+  background: #211c2e; color: var(--ink); color-scheme: dark;
 }
 .cvw::backdrop { background: #000; }
 .cvw[open] {
-  display: grid;
-  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(19rem, 27vw, 25rem);
-  animation: proj-luz .2s linear both;
+  display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  animation: proj-luz .25s linear both;
 }
 .cvw.is-fechando { animation: proj-luz .16s linear reverse both; }
+.cvw [hidden] { display: none; }
 
-.cvw-topo {
-  grid-column: 1 / -1; display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2.2rem);
-  padding: .5rem clamp(1rem, 3vw, 2.4rem); border-bottom: 1px solid var(--line);
+.cvw-topo, .cvw-pe { display: flex; align-items: center; gap: .6rem; padding: .8rem var(--cvw-lado); }
+.cvw-dica { color: #c9c2d6; font-size: .95rem; }
+.cvw-dica-toque { display: none; }
+@media (hover: none) { .cvw-dica-toque { display: inline; } .cvw-dica-mouse { display: none; } }
+.cvw-acoes { margin-left: auto; display: flex; align-items: center; gap: .6rem; }
+.cvw-topo a, .cvw-topo button, .cvw-pe button {
+  appearance: none; background: none; border: 0; cursor: pointer; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.15rem;
+  font-family: var(--body); font-weight: 600; font-size: 1rem; color: var(--ink);
+  transition: background-color .25s var(--ease), color .25s var(--ease);
 }
-.cvw-tit { font-family: var(--display); font-size: 1.35rem; line-height: 1; text-transform: uppercase; }
-.cvw-conta, .cvw-zoom-n, .cvw-ficha, .cvw-aviso {
-  font-family: var(--mono); font-size: .75rem; letter-spacing: .06em;
-  font-variant-numeric: tabular-nums; color: #a49daf;
+.cvw-topo .cvw-baixar { background: var(--ink); color: #000; }
+.cvw-topo .cvw-conversar { background: var(--accent); color: #000; }
+.cvw-topo .cvw-voltar { padding: 0; }
+.cvw-topo .cvw-x { width: 44px; padding: 0; font-size: 1.9rem; font-weight: 400; line-height: 1; margin-right: -.7rem; }
+.cvw-pe { padding-block: .6rem 1rem; }
+.cvw-nome {
+  font-family: var(--display); font-size: clamp(1.2rem, 2vw, 1.7rem); line-height: 1.15; text-transform: uppercase;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.cvw-conta { white-space: nowrap; }
-.cvw-zoom { display: flex; align-items: center; margin-left: auto; }
-.cvw-zoom-n { min-width: 3.4em; text-align: center; }
-.cvw-zoom button, .cvw-x, .cvw-lado-x {
-  appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
-  width: 44px; height: 44px; display: grid; place-items: center;
-  font-family: var(--mono); font-size: 1.3rem; line-height: 1; color: var(--ink);
-  transition: color .25s var(--ease);
+.cvw-conta { margin-left: auto; padding-right: .6rem; color: #c9c2d6; font-size: .95rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cvw-pe button { width: 44px; padding: 0; font-size: 1.5rem; }
+.cvw-pe button:disabled { opacity: .3; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .cvw-topo .cvw-baixar:hover { background: var(--accent); }
+  .cvw-topo .cvw-conversar:hover { background: #cdbfff; }
+  .cvw-topo .cvw-voltar:hover, .cvw-topo .cvw-x:hover, .cvw-pe button:not(:disabled):hover { color: var(--accent); }
 }
-.cvw-x { margin-right: -.8rem; font-size: 1.6rem; }
-.cvw-zoom button:disabled { opacity: .3; cursor: default; }
-.cvw button:not(:disabled):active, .cvw-lado a:active { color: var(--accent); transition-duration: 0s; }
 
-.cvw-palco {
-  position: relative; overflow: auto; overscroll-behavior: contain;
-  padding: clamp(.6rem, 2vw, 1.6rem); background: #0b0a0f;
+/* a tira */
+.cvw-palco { position: relative; overflow: auto hidden; overscroll-behavior: contain; scrollbar-width: none; }
+.cvw-palco::-webkit-scrollbar { display: none; }
+.cvw-palco:focus { outline: 0; }
+.cvw-palco:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cvw-folhas {
+  display: flex; align-items: center; gap: clamp(.9rem, 1.8vw, 1.8rem);
+  width: max-content; height: 100%; padding-inline: var(--cvw-lado);
 }
-.cvw-palco:focus-visible { outline-offset: -2px; }
-.cvw-folhas { display: flex; flex-direction: column; gap: clamp(.6rem, 1.6vw, 1.4rem); width: max-content; min-width: 100%; }
-.cvw-folha { position: relative; flex: none; margin-inline: auto; background: #000; box-shadow: 0 0 0 1px #2a2536; }
+.cvw-folha { position: relative; flex: none; background: #000; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
 .cvw-folha canvas { display: block; width: 100%; height: 100%; }
-.cvw-folha.is-pronta canvas { animation: proj-luz .2s linear both; }
-.cvw-aviso { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
-.cvw-aviso[hidden], .cvw-falha[hidden] { display: none; }
-.cvw-falha { max-width: 26rem; margin: 18vh auto 0; text-align: center; }
-.cvw-falha p + p { margin-top: 1rem; }
+.cvw-folha.is-pronta canvas { animation: proj-luz .25s linear both; }
+/* entrada: as páginas chegam da direita, uma atrás da outra, uma vez só */
+@keyframes cvw-chega { from { opacity: 0; transform: translateX(14vw); } to { opacity: 1; transform: none; } }
+.cvw-folhas.is-chegando .cvw-folha { animation: cvw-chega .7s var(--ease) calc(var(--i) * 90ms) both; }
+@media (hover: none) { .cvw-palco { scroll-snap-type: x mandatory; } .cvw-folha, .cvw-fim { scroll-snap-align: center; } }
+
+/* a leitura: a mesma lista vira coluna */
+.cvw.is-lendo .cvw-palco { overflow: auto; scroll-snap-type: none; scrollbar-width: thin; scrollbar-color: #6d667a transparent; }
+.cvw.is-lendo .cvw-folhas { flex-direction: column; height: auto; min-width: 100%; box-sizing: border-box; padding-block: .4rem 2rem; }
+.cvw.is-lendo .cvw-folha { cursor: zoom-out; user-select: text; -webkit-user-select: text; }
+
+.cvw-aviso { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.05rem; color: #c9c2d6; font-variant-numeric: tabular-nums; }
+.cvw-falha { width: min(26rem, 84vw); }
+.cvw-falha p + p { margin-top: .6rem; }
 .cvw-falha a, .cvw-falha button {
-  appearance: none; background: none; border: 0; color: var(--ink); cursor: pointer;
-  font: inherit; text-decoration: underline; text-underline-offset: 4px;
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem;
+  appearance: none; background: none; border: 0; color: var(--ink); cursor: pointer; font: inherit; padding: 0; margin-right: 1.2rem;
+  text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px;
 }
-/* links do próprio PDF */
-.cvw-link { position: absolute; z-index: 2; }
+.cvw-link { position: absolute; z-index: 2; cursor: pointer; }
 
 /* camada de texto do PDF.js: transparente, só para selecionar e ler em voz
    alta. Regras copiadas do pdf_viewer.css da mesma versão. */
@@ -2982,76 +3000,41 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .cvw .textLayer .markedContent { display: contents; }
 .cvw .textLayer ::selection { background: rgba(164, 139, 255, .45); color: transparent; }
 
-/* lado: baixar e falar */
-.cvw-lado {
-  overflow-y: auto; overscroll-behavior: contain; border-left: 1px solid var(--line);
-  padding: clamp(1.2rem, 2vw, 2rem); display: flex; flex-direction: column; gap: 2rem;
+/* o fim da tira: contato */
+.cvw-fim {
+  flex: none; box-sizing: border-box; display: flex; flex-direction: column; overflow-y: auto;
+  width: var(--cvw-fim-l, min(34rem, 88vw)); height: var(--cvw-fim-a, 100%);
+  padding: clamp(1.3rem, 2.6vw, 2.6rem); background: var(--accent); color: #000; color-scheme: light;
 }
-.cvw-lado:focus { outline: 0; }
-.cvw-cheio, .cvw-vazado {
-  display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1rem;
-  font-family: var(--body); font-weight: 600; font-size: 1rem; text-decoration: none; white-space: nowrap; cursor: pointer;
-  transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+.cvw-fala { font-family: var(--display); font-size: clamp(2.7rem, min(5vw, 9.5vh), 5.2rem); line-height: 1.02; text-transform: uppercase; }
+.cvw-fim textarea {
+  flex: 1 1 7rem; min-height: 6rem; width: 100%; box-sizing: border-box; margin: 1.6rem 0 1.2rem; padding: 1rem 1.1rem; resize: none;
+  background: #c3b3ff; border: 0; border-radius: 0; color: #000;
+  font-family: var(--body); font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.35;
 }
-.cvw-cheio { background: var(--ink); color: #000; border: 1px solid var(--ink); }
-.cvw-vazado { appearance: none; background: none; color: var(--ink); border: 1px solid #6d667a; }
-.cvw .cvw-cheio:active { color: #000; background: var(--accent); }
-.cvw-ficha { margin-top: .7rem; }
-.cvw-form { border-top: 1px solid var(--line); padding-top: 1.6rem; }
-.cvw-fale-cab { display: flex; align-items: center; justify-content: space-between; }
-.cvw-fale { font-family: var(--display); font-size: 2.1rem; line-height: 1.05; text-transform: uppercase; }
-.cvw-lado-x { display: none; margin-right: -.8rem; }
-.cvw-form label { display: block; margin: 1.1rem 0 .4rem; font-size: .9rem; color: #b9b3c4; }
-.cvw-form input, .cvw-form textarea {
-  display: block; width: 100%; box-sizing: border-box; padding: .7rem .8rem; border-radius: 0;
-  background: #0b0a0f; color: var(--ink); border: 1px solid #6d667a;
-  font-family: var(--body); font-size: 1rem; line-height: 1.45;   /* 16px: menor que isso o iPhone dá zoom */
+.cvw-fim textarea::placeholder { color: #2f2549; opacity: 1; }
+.cvw-fim textarea:focus-visible { outline: 2px solid #000; outline-offset: 0; }
+.cvw-fim :is(a, button):focus-visible { outline-color: #000; }
+.cvw-envio, .cvw-outros { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; }
+.cvw-fim :is(a, button) {
+  appearance: none; background: none; border: 0; padding: 0; cursor: pointer; color: #000; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 44px; font-family: var(--body); font-weight: 600; font-size: 1rem;
 }
-.cvw-form textarea { resize: vertical; min-height: 7.5rem; }
-.cvw-form input:focus-visible, .cvw-form textarea:focus-visible { outline-offset: 0; border-color: var(--accent); }
-.cvw-envio { margin-top: 1rem; display: grid; gap: .3rem; }
-.cvw-gmail, .cvw-outros a, .cvw-copia {
-  appearance: none; background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
-  display: flex; align-items: center; min-height: 44px; color: var(--ink);
-  font-family: var(--body); font-size: .95rem; text-decoration: none;
-  transition: color .25s var(--ease);
-}
-.cvw-gmail { justify-content: center; }
-.cvw-nota { font-size: .85rem; line-height: 1.45; color: #a49daf; }
-.cvw-outros { border-top: 1px solid var(--line); padding-top: .8rem; }
-.cvw-copia { width: 100%; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; }
-.cvw-end { user-select: text; -webkit-user-select: text; }
-.cvw-copia-rot { text-decoration: underline; text-underline-offset: 4px; color: #b9b3c4; }
-.cvw-pe { display: none; }
+.cvw-fim .cvw-mail { background: #000; color: #fff; padding: 0 1.3rem; min-height: 52px; font-size: 1.1rem; }
+.cvw-fim .cvw-gmail { min-height: 52px; }
+.cvw-outros { margin-top: .4rem; }
 @media (hover: hover) and (pointer: fine) {
-  .cvw-cheio:hover { background: var(--accent); border-color: var(--accent); }
-  .cvw-vazado:hover { border-color: var(--accent); color: var(--accent); }
-  .cvw-zoom button:not(:disabled):hover, .cvw-x:hover, .cvw-lado-x:hover,
-  .cvw-gmail:hover, .cvw-outros a:hover, .cvw-copia:hover { color: var(--accent); }
+  .cvw-fim :is(a, button):not(.cvw-mail):hover { text-decoration: underline; text-underline-offset: 4px; }
+  .cvw-fim .cvw-mail:hover { background: #fff; color: #000; }
 }
-
-@media (max-width: 860px) {
-  .cvw[open] { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
-  .cvw-topo { gap: .7rem; padding: .2rem 1rem; }
-  .cvw-tit { font-size: 1.1rem; }
-  .cvw-palco { grid-area: 2 / 1; padding: .5rem; }
-  .cvw-pe {
-    grid-area: 3 / 1; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem;
-    padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line);
-  }
-  .cvw-lado {
-    grid-area: 2 / 1; align-self: end; z-index: 3; max-height: 100%; box-sizing: border-box;
-    border-left: 0; border-top: 1px solid #6d667a; background: #000; gap: 1rem; padding: 1rem;
-    visibility: hidden; transform: translateY(100%);
-    transition: transform .3s var(--ease), visibility 0s .3s;
-  }
-  .cvw-lado.is-aberta { visibility: visible; transform: none; transition-delay: 0s; }
-  .cvw-lado .cvw-arquivo { display: none; }
-  .cvw-form { border-top: 0; padding-top: 0; }
-  .cvw-form label { margin-top: .7rem; }
-  .cvw-lado-x { display: grid; }
-}
-@media (max-width: 380px) {
-  .cvw-zoom-n { display: none; }
-  .cvw-pe .cvw-cheio, .cvw-pe .cvw-vazado { padding: 0 .4rem; }
+@media (max-width: 640px) {
+  .cvw-topo { flex-wrap: wrap; padding-block: .4rem; }
+  .cvw-dica { order: 2; width: 100%; min-height: 44px; display: flex; align-items: center; }
+  .cvw-acoes { width: 100%; }
+  .cvw-x { margin-left: auto; }
+  .cvw-topo .cvw-voltar { order: 2; width: 100%; justify-content: flex-start; }
+  .cvw-topo a, .cvw-topo button { padding: 0 .9rem; }
+  .cvw-pe { padding-bottom: calc(.7rem + env(safe-area-inset-bottom, 0px)); }
+  .cvw-folhas { padding-inline: 6vw; }
+  .cvw.is-lendo .cvw-folhas { padding-inline: 0; }
 }

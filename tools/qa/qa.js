@@ -185,29 +185,37 @@ async function conferirCV(pg, celular, foto) {
   await pg.locator(".top [data-cv]").click();
   try { await pg.waitForSelector(".cvw-folha.is-pronta canvas", { timeout: 15000 }); }
   catch (err) { falha("cv-nao-abre", "nenhuma página do PDF foi desenhada em 15s"); return f; }
-  const gaveta = await pg.locator(".cvw-abre-contato").isVisible();
+  await pg.waitForTimeout(1700);        // a entrada das páginas
   const olhar = (onde) => pg.evaluate(({ onde, min, piso }) => {
     const r = [];
     const cx = document.getElementById("cvw");
     if (cx.scrollWidth > innerWidth + 1) r.push(["cv-sai-da-tela", onde + ": " + cx.scrollWidth + "px numa tela de " + innerWidth]);
-    for (const e of cx.querySelectorAll("a[href], button, input, textarea, p, label, h2, h3")) {
-      if (e.closest(".cvw-folhas") || !e.checkVisibility({ visibilityProperty: true })) continue;
+    for (const e of cx.querySelectorAll("a[href], button, textarea, p, h3")) {
+      // as páginas do PDF e, na tira, o painel de contato ainda fora da tela
+      if (e.closest(".cvw-folha") || (onde !== "contato do CV" && e.closest(".cvw-fim")) || !e.checkVisibility({ visibilityProperty: true })) continue;
       const q = e.getBoundingClientRect(), nome = e.className || e.id || e.textContent.trim().slice(0, 20);
-      if (q.left < -1 || q.right > innerWidth + 1) r.push(["cv-sai-da-tela", onde + ": " + nome]);
-      if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth) r.push(["cv-texto-cortado", onde + ": " + nome]);
-      if (e.matches("a, button, input, textarea") && (q.height < min - .5 || q.width < min - .5)) r.push(["toque-pequeno", onde + ": " + nome + " " + Math.round(q.width) + "×" + Math.round(q.height)]);
+      if (q.left < -1 || q.right > innerWidth + 1 || q.top < -1 || q.bottom > innerHeight + 1) r.push(["cv-sai-da-tela", onde + ": " + nome]);
+      if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth && !e.matches(".cvw-nome")) r.push(["cv-texto-cortado", onde + ": " + nome]);
+      if (e.matches("a, button, textarea") && (q.height < min - .5 || q.width < min - .5)) r.push(["toque-pequeno", onde + ": " + nome + " " + Math.round(q.width) + "×" + Math.round(q.height)]);
       if (parseFloat(getComputedStyle(e).fontSize) < piso - .05) r.push(["letra-pequena", onde + ": " + nome]);
     }
     return r;
   }, { onde, min: celular ? 44 : 24, piso: PISO_LETRA });
   (await olhar("CV")).forEach((x) => falha(...x));
   if (foto) await pg.screenshot({ path: foto + "-cv.png" });
-  if (gaveta) {
-    await pg.locator(".cvw-abre-contato").click();
-    (await olhar("contato do CV")).forEach((x) => falha(...x));
-    if (foto) await pg.screenshot({ path: foto + "-cv-contato.png" });
-  }
-  if (!(await pg.locator("#cvw-msg").isVisible())) falha("cv-sem-contato", "o campo de mensagem não aparece");
+  // leitura: a página clicada cresce, e "ver todas" volta para a tira
+  const larg = () => pg.locator(".cvw-folha").first().evaluate((e) => e.offsetWidth);
+  const antesL = await larg();
+  await pg.locator(".cvw-folha").first().click({ position: { x: 20, y: 20 } });
+  await pg.waitForTimeout(500);
+  if ((await larg()) <= antesL) falha("cv-nao-amplia", "a página clicada não cresceu");
+  (await olhar("leitura do CV")).forEach((x) => falha(...x));
+  await pg.locator(".cvw-voltar").click();
+  await pg.waitForTimeout(500);
+  await pg.locator(".cvw-conversar").click();
+  await pg.waitForTimeout(1600);
+  (await olhar("contato do CV")).forEach((x) => falha(...x));
+  if (foto) await pg.screenshot({ path: foto + "-cv-contato.png" });
   await pg.locator(".cvw-x").click();
   await pg.waitForTimeout(350);
   const depois = await pg.evaluate(() => ({ y: window.scrollY, aberto: document.getElementById("cvw").open, preso: document.body.style.position }));

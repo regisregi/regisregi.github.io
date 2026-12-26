@@ -933,53 +933,44 @@
        desenha as páginas. O PDF só é baixado no clique. Todo texto de
        interface mora aqui, nunca no JS. -->
   <dialog class="cvw" id="cvw" aria-modal="true" aria-labelledby="cvw-tit">
+    <h2 class="visually-hidden" id="cvw-tit">Currículo de Régis Regi</h2>
     <header class="cvw-topo">
-      <h2 class="cvw-tit" id="cvw-tit">Currículo</h2>
-      <p class="cvw-conta" aria-hidden="true"></p>
-      <div class="cvw-zoom" role="group" aria-label="Tamanho da página">
-        <button type="button" class="cvw-menos" aria-label="Diminuir">&minus;</button>
-        <span class="cvw-zoom-n" aria-live="polite">100%</span>
-        <button type="button" class="cvw-mais" aria-label="Aumentar">+</button>
+      <button type="button" class="cvw-voltar" hidden>← Ver todas as páginas</button>
+      <p class="cvw-dica"><span class="cvw-dica-mouse">Clique numa página para ler</span><span class="cvw-dica-toque">Toque na página para ler</span></p>
+      <div class="cvw-acoes">
+        <a class="cvw-baixar" href="assets/RE_GIS_REGI_PORTFOLIO_CV_2026.pdf" download aria-label="Baixar o PDF">Baixar ↓</a>
+        <button type="button" class="cvw-conversar">Vamos conversar</button>
+        <button type="button" class="cvw-x" aria-label="Fechar o currículo">&times;</button>
       </div>
-      <button type="button" class="cvw-x" aria-label="Fechar o currículo">&times;</button>
     </header>
     <div class="cvw-palco" tabindex="0" role="region" aria-label="Páginas do currículo">
-      <p class="cvw-aviso" role="status" data-texto="Carregando o currículo"></p>
-      <div class="cvw-falha" role="alert" hidden>
-        <p>Não deu para mostrar o PDF aqui.</p>
-        <p><button type="button" class="cvw-tentar">Tentar de novo</button> <a href="assets/RE_GIS_REGI_PORTFOLIO_CV_2026.pdf" target="_blank" rel="noopener">Abrir em nova aba ↗</a></p>
-      </div>
-      <div class="cvw-folhas" data-pagina="página"></div>
-    </div>
-    <aside class="cvw-lado" id="cvw-lado" tabindex="-1" aria-label="Baixar e entrar em contato" data-assunto="Contato pelo portfólio">
-      <div class="cvw-arquivo">
-        <a class="cvw-cheio" href="assets/RE_GIS_REGI_PORTFOLIO_CV_2026.pdf" download>Baixar PDF ↓</a>
-        <p class="cvw-ficha" data-paginas="páginas">PDF</p>
-      </div>
-      <form class="cvw-form">
-        <div class="cvw-fale-cab">
-          <h3 class="cvw-fale">Vamos conversar.</h3>
-          <button type="button" class="cvw-lado-x" aria-label="Fechar o contato">&times;</button>
+      <p class="cvw-aviso" role="status" data-texto="Abrindo o currículo"></p>
+      <div class="cvw-folhas" data-pagina="Página">
+        <div class="cvw-falha" role="alert" hidden>
+          <p>Não deu para mostrar o PDF aqui.</p>
+          <p><button type="button" class="cvw-tentar">Tentar de novo</button> <a href="assets/RE_GIS_REGI_PORTFOLIO_CV_2026.pdf" target="_blank" rel="noopener">Abrir em nova aba ↗</a></p>
         </div>
-        <label for="cvw-nome">Seu nome</label>
-        <input id="cvw-nome" name="name" type="text" autocomplete="name">
-        <label for="cvw-msg">Mensagem</label>
-        <textarea id="cvw-msg" name="message" rows="5"></textarea>
-        <p class="cvw-envio">
-          <a class="cvw-vazado cvw-mail" href="mailto:regispereiraregi@gmail.com">Escrever e-mail →</a>
-          <a class="cvw-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=regispereiraregi@gmail.com" target="_blank" rel="noopener" data-contato>Abrir no Gmail ↗</a>
-        </p>
-        <p class="cvw-nota">Abre no seu e-mail com a mensagem pronta. É só conferir e enviar.</p>
-      </form>
-      <div class="cvw-outros">
-        <button type="button" class="cvw-copia" data-email="regispereiraregi@gmail.com" data-feito="Copiado"><span class="cvw-end">regispereiraregi@gmail.com</span> <span class="cvw-copia-rot" aria-live="polite">Copiar</span></button>
-        <a href="https://www.linkedin.com/in/regisregi" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <form class="cvw-fim" data-assunto="Contato pelo portfólio" data-email="regispereiraregi@gmail.com">
+          <h3 class="cvw-fala">Gostou?<br>Me escreva.</h3>
+          <label class="visually-hidden" for="cvw-msg">Sua mensagem</label>
+          <textarea id="cvw-msg" name="message" placeholder="Conte sobre a vaga, o projeto ou a ideia."></textarea>
+          <p class="cvw-envio">
+            <a class="cvw-mail" href="mailto:regispereiraregi@gmail.com">Enviar por e-mail →</a>
+            <a class="cvw-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=regispereiraregi@gmail.com" target="_blank" rel="noopener" data-contato>Enviar pelo Gmail ↗</a>
+          </p>
+          <p class="cvw-outros">
+            <button type="button" class="cvw-copia" data-feito="E-mail copiado" aria-live="polite">Copiar e-mail</button>
+            <a href="https://www.linkedin.com/in/regisregi" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </p>
+        </form>
       </div>
-    </aside>
-    <div class="cvw-pe">
-      <a class="cvw-cheio" href="assets/RE_GIS_REGI_PORTFOLIO_CV_2026.pdf" download>Baixar PDF ↓</a>
-      <button type="button" class="cvw-vazado cvw-abre-contato" aria-expanded="false" aria-controls="cvw-lado">Contato</button>
     </div>
+    <footer class="cvw-pe">
+      <p class="cvw-nome" aria-hidden="true"></p>
+      <p class="cvw-conta" aria-hidden="true"></p>
+      <button type="button" class="cvw-ant" aria-label="Página anterior">←</button>
+      <button type="button" class="cvw-prox" aria-label="Próxima página">→</button>
+    </footer>
   </dialog>
 
   <!-- Faixas de cada playlist, extraídas uma vez da própria lista do
