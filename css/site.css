@@ -2934,7 +2934,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .cvw-topo .cvw-baixar { background: var(--ink); color: #000; }
 .cvw-topo .cvw-conversar { background: var(--accent); color: #000; }
 .cvw-topo .cvw-voltar { padding: 0; }
-.cvw-topo .cvw-x { width: 44px; padding: 0; font-size: 1.9rem; font-weight: 400; line-height: 1; margin-right: -.7rem; }
+.cvw-topo .cvw-x { flex: none; width: 44px; padding: 0; font-size: 1.9rem; font-weight: 400; line-height: 1; margin-right: -.7rem; }
 .cvw-pe { padding-block: .6rem 1rem; }
 .cvw-nome {
   font-family: var(--display); font-size: clamp(1.2rem, 2vw, 1.7rem); line-height: 1.15; text-transform: uppercase;
@@ -3037,4 +3037,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .cvw-pe { padding-bottom: calc(.7rem + env(safe-area-inset-bottom, 0px)); }
   .cvw-folhas { padding-inline: 6vw; }
   .cvw.is-lendo .cvw-folhas { padding-inline: 0; }
+}
+@media (max-width: 380px) {
+  .cvw-acoes { gap: .4rem; }
+  .cvw-topo .cvw-acoes :is(.cvw-baixar, .cvw-conversar) { padding: 0 .65rem; }
 }
