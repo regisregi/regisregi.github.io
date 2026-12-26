@@ -55,8 +55,8 @@ jobs:
 
           # arquivo -> (prefixo do caminho no HTML, lista de assets)
           PAGINAS = {
-              'index.html':    ('',     ['css/tokens.css', 'css/site.css', 'js/site.js']),
-              'en/index.html': ('../',  ['css/tokens.css', 'css/site.css', 'js/site.js']),
+              'index.html':    ('',     ['css/tokens.css', 'css/site.css', 'js/site.js', 'js/cv.js']),
+              'en/index.html': ('../',  ['css/tokens.css', 'css/site.css', 'js/site.js', 'js/cv.js']),
               'analise.html':  ('',     ['css/style.css', 'js/analise.js']),
           }
 

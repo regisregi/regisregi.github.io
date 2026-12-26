@@ -68,15 +68,17 @@
 
   if (META_PIXEL.ATIVO) { carregarPixel(); }
 
-  /* Contact: clique em qualquer e-mail da página. Lead: download do CV.
+  /* Contact: clique em qualquer e-mail da página (ou no atalho do Gmail, no
+     visualizador do CV). Lead: download do CV de verdade. O clique que só
+     abre o visualizador chega aqui já com preventDefault e não conta.
      Um listener só no documento cobre os dois idiomas e qualquer link novo
      que apareça depois, sem precisar religar nada. */
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a") : null;
     if (!a) { return; }
-    if (a.protocol === "mailto:") {
+    if (a.protocol === "mailto:" || a.hasAttribute("data-contato")) {
       pixel("Contact");
-    } else if (a.classList.contains("cv")) {
+    } else if (a.hasAttribute("download") && !e.defaultPrevented) {
       pixel("Lead", { content_name: "CV em PDF" });
     }
   });
