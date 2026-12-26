@@ -21,9 +21,9 @@ concurrency:
 
 env:
   PT_ID: 1rFvt5moub2Rd0O8FeGOeOcEiWTjZURKF
-  PT_DESTINO: assets/RE_GIS_REGI_PORTFOLIO_CV_2026.pdf
+  PT_DESTINO: assets/RE_GIS_REGI_PORTFOLIO_CV_2027.pdf
   EN_ID: 1S0qfqp_BYDKn0aHgk310AkM2K1fFjfAw
-  EN_DESTINO: assets/RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf
+  EN_DESTINO: assets/RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf
 
 jobs:
   sincronizar:
@@ -86,8 +86,12 @@ jobs:
             if cmp -s "$novo" "$destino"; then
               echo "${idioma}: idêntico ao que já está no repositório, nada a fazer"
             else
+              # o nome com 2026 já circulou em links diretos: segue no ar,
+              # sempre com o mesmo conteúdo do arquivo atual
+              antigo="${destino/CV_2027/CV_2026}"
               cp "$novo" "$destino"
-              git add "$destino"
+              cp "$novo" "$antigo"
+              git add "$destino" "$antigo"
               mudou=1
               echo "${idioma}: atualizado"
             fi

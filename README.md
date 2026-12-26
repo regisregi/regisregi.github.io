@@ -1,4 +1,4 @@
-# Régis Regi · Portfólio 2026
+# Régis Regi · Portfólio 2027
 
 Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como **user site** (`regisregi.github.io`) com domínio próprio `regisregi.com`. O conceito visual é **minimalista em preto absoluto**: o trabalho vira um índice tipográfico gigante, com um único acento violeta, rail lateral de cenas e um efeito assinatura na abertura (o nome entra letra a letra). As quatro cores de frente de atuação (coordenação, roteiro, edição, curadoria) aparecem apenas nos pontos sob o nome, como identidade herdada das trilhas de NLE.
 
@@ -15,8 +15,8 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 ├── js/analise.js               → motor de NLP + gráficos SVG do Lab
 ├── tools/teaser.sh             → gera os loops de assets/teasers/ a partir do master
 ├── assets/
-│   ├── RE_GIS_REGI_PORTFOLIO_CV_2026.pdf    → CV em português, linkado em "Baixar CV"
-│   ├── RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf → CV em inglês, linkado em "Download CV" (/en/)
+│   ├── RE_GIS_REGI_PORTFOLIO_CV_2027.pdf    → CV em português, linkado em "Baixar CV"
+│   ├── RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf → CV em inglês, linkado em "Download CV" (/en/)
 │   ├── og-regis-regi-2.jpg / -2-en.jpg      → imagens de compartilhamento 1200x630 (pt / en)
 │   ├── posters/                             → pôsteres e marcas dos painéis (ver posters/README.md)
 │   └── favicon.svg
@@ -31,11 +31,14 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 
 ## CV sincronizado do Drive
 
-Os dois currículos, `assets/RE_GIS_REGI_PORTFOLIO_CV_2026.pdf` (português) e
-`assets/RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf` (inglês), são mantidos iguais aos
+Os dois currículos, `assets/RE_GIS_REGI_PORTFOLIO_CV_2027.pdf` (português) e
+`assets/RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf` (inglês), são mantidos iguais aos
 arquivos do Google Drive pelo workflow `.github/workflows/atualiza-cv.yml`. Os
 caminhos nunca mudam, então os botões de CV continuam apontando para o mesmo
 lugar e o site serve os PDFs localmente, sem depender do Drive no clique.
+
+Os mesmos PDFs também ficam no nome antigo (`..._CV_2026.pdf` e
+`..._CV_2026_EN.pdf`), para não quebrar links diretos que já circularam.
 
 Roda a cada 6 horas e também no botão **Run workflow** da aba Actions, para
 usar logo depois de atualizar o Drive sem esperar a próxima rodada.
@@ -70,7 +73,7 @@ O português vive em `/` e o inglês em `/en/`, cada um com URL própria e HTML 
 - Os ids das seções são traduzidos (`about`, `work`, `skills`, `writing`, `contact`). O scrollspy do `js/site.js` lê esses ids do próprio rail, então não há lista de ids fixa no código e o mesmo script serve aos dois idiomas.
 - As classes de cor de trilha (`dot-roteiro`, `dot-curadoria`) seguem em português nos dois: são nomes de classe do CSS, não texto visível.
 - Ao editar um trabalho, editar nos dois arquivos. São páginas independentes de propósito.
-- Cada idioma tem o seu CV em PDF: o português linka `RE_GIS_REGI_PORTFOLIO_CV_2026.pdf` e o inglês `RE_GIS_REGI_PORTFOLIO_CV_2026_EN.pdf`.
+- Cada idioma tem o seu CV em PDF: o português linka `RE_GIS_REGI_PORTFOLIO_CV_2027.pdf` e o inglês `RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf`.
 - Cada idioma tem a sua imagem de compartilhamento: `og-regis-regi-2.jpg` e `og-regis-regi-2-en.jpg`.
 
 ## Busca (SEO)
