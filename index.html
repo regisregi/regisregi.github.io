@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="css/site.css?v=3de693b1">
+  <link rel="stylesheet" href="css/site.css?v=4a34ba41">
   <!-- Google Analytics 4 (mesmo bloco em analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -803,7 +803,11 @@
       <div class="comp-abre cut"><p class="comp-lede"><em>IA</em> acelera o fluxo. O critério continua humano.</p></div>
       <div class="cols cut">
         <div class="col col-ia">
-          <!-- por quê (a intenção), como (o método) e onde (os usos, por etapa do fluxo) -->
+          <!-- por quê (a intenção), como (o método) e onde (os usos, por etapa do fluxo).
+               Cada etapa abre com uma tela que mostra o que a lista diz: entrada, IA
+               prepara, pessoa decide. O HTML traz a tela no estado final; quem toca a
+               cena é o js/ia.js. As telas são ilustração (aria-hidden): o que elas
+               mostram está dito na frase .ia-simples e na lista. -->
           <div class="ia-topo">
             <div class="ia-porque">
               <h3>IA na pós-produção</h3>
@@ -820,9 +824,23 @@
               </dl>
             </div>
           </div>
+          <div class="ia-pratica">
+            <p class="ia-chave">Em cada etapa, a <em>IA prepara</em> e uma <strong>pessoa decide</strong>.</p>
+            <button type="button" class="ia-pausa" data-retomar="Retomar animações" hidden>Pausar animações</button>
+          </div>
           <div class="ia-etapas">
             <div class="ia-etapa">
               <h4>Ingest &amp; organização</h4>
+              <div class="ia-tela" data-cena="ingest" aria-hidden="true">
+                <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
+                <div class="ia-cena">
+                  <p class="ia-arq" style="--torto:7"><span class="ia-pasta">CAM_A/</span><span class="ia-nome" data-de="Entrevista FINAL (2).MOV">entrevista_final_2.mov</span><i class="ia-v"></i></p>
+                  <p class="ia-arq" style="--torto:4.5"><span class="ia-pasta">DRONE/</span><span class="ia-nome" data-de="drone%20praia NOVO.mp4">drone_praia_novo.mp4</span><i class="ia-v"></i></p>
+                  <p class="ia-arq" style="--torto:6"><span class="ia-pasta">AUDIO/</span><span class="ia-nome" data-de="Áudio rua 3!!.WAV">audio_rua_3.wav</span><i class="ia-v"></i></p>
+                  <p class="ia-rodape"><span class="ia-nota ia-humano" data-sim="simulação · 3 a mover" data-botao="Executar"><i class="ia-v"></i><span>3 movidos · 0 sobrescritos</span></span></p>
+                </div>
+              </div>
+              <p class="ia-simples">Cada arquivo ganha nome padrão e pasta certa antes de a edição começar.</p>
               <ul>
                 <li><b>Padronização de arquivos</b> <span>Scripts criados com IA padronizam os nomes e registram o original de cada mídia</span></li>
                 <li><b>Organização de proxies</b> <span>Proxies espelham a estrutura dos brutos, com simulação e relatório antes de mover</span></li>
@@ -830,6 +848,15 @@
             </div>
             <div class="ia-etapa">
               <h4>Decupagem</h4>
+              <div class="ia-tela" data-cena="decupagem" aria-hidden="true">
+                <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
+                <div class="ia-cena">
+                  <p class="ia-busca" data-fonte="entrevista_final_2.mov"><i class="ia-lupa"></i><span class="ia-termo">fez sentido</span><span class="ia-achou">1 fala</span><span class="ia-ouve"><i></i><i></i><i></i></span></p>
+                  <p class="ia-fala"><span>No começo ninguém acreditava.</span> <span class="ia-achada">Foi no segundo dia que tudo fez sentido.</span> <span>Dali em diante, foi só seguir.</span></p>
+                  <p class="ia-tags"><span>virada</span><span>tom positivo</span></p>
+                </div>
+              </div>
+              <p class="ia-simples">Horas de entrevista viram texto. Achar uma fala passa a ser uma busca.</p>
               <ul>
                 <li><b>Transcrição com Whisper</b> <span>Entrevistas em texto pesquisável, para achar a fala sem rever todo o bruto</span></li>
                 <li><b>Decupagem por tema e tom</b> <span>LLM classifica as falas e devolve sequências prontas para abrir no Premiere</span></li>
@@ -838,6 +865,16 @@
             </div>
             <div class="ia-etapa">
               <h4>Montagem</h4>
+              <div class="ia-tela" data-cena="montagem" aria-hidden="true">
+                <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
+                <div class="ia-cena">
+                  <p class="ia-cab"><span>ritmo da trilha</span><span class="ia-destino">→ Premiere</span></p>
+                  <div class="ia-batidas"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i></div>
+                  <div class="ia-seq"><span class="ia-take" style="--x:0;--w:4" data-solto="0.5,3.2" data-ia="0,4">T1</span><span class="ia-take" style="--x:4;--w:3" data-solto="4.7,2.6" data-ia="4,4">T2</span><span class="ia-take" style="--x:7;--w:5" data-solto="8.5,3.4" data-ia="8,4">T3</span><span class="ia-take" style="--x:12;--w:4" data-solto="12.8,2.7" data-ia="12,4">T4</span><i class="ia-corte" style="--x:7"></i></div>
+                  <p class="ia-rodape"><span class="ia-nota">takes no ritmo</span><span class="ia-nota ia-humano"><i class="ia-v"></i>ajuste do editor</span></p>
+                </div>
+              </div>
+              <p class="ia-simples">O primeiro corte nasce no ritmo da trilha. O&nbsp;acabamento é do editor.</p>
               <ul>
                 <li><b>Edição baseada em texto</b> <span>Primeiro corte montado direto na transcrição</span></li>
                 <li><b>Pré-seleção no ritmo da trilha</b> <span>Takes sugeridos e encaixados no BPM, prontos para o editor lapidar</span></li>
@@ -846,6 +883,17 @@
             </div>
             <div class="ia-etapa">
               <h4>Imagem &amp; som</h4>
+              <div class="ia-tela" data-cena="imagem" aria-hidden="true">
+                <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
+                <div class="ia-cena">
+                  <div class="ia-lado">
+                  <div class="ia-quadro"><svg viewBox="0 0 160 90" focusable="false"><path class="ia-fundo" d="M0 64h160M18 64V22h30v42M33 22v42M118 64V34h28v30M112 34l20-12 20 12"/><path class="ia-figura" d="M80 21a13 13 0 1 1-.01 0zM46 90c0-21 13-33 34-33s34 12 34 33z"/><path class="ia-contorno" pathLength="100" d="M80 21a13 13 0 1 1-.01 0zM46 90c0-21 13-33 34-33s34 12 34 33"/></svg></div>
+                  <div class="ia-som"><span class="ia-eixo">voz</span><span class="ia-eixo">ruído</span><span class="ia-pontos"><i class="v" style="--mx:8;--my:62;--sx:6;--sy:25;--n:0"></i><i class="r" style="--mx:14;--my:30;--sx:6;--sy:75;--n:1"></i><i class="v" style="--mx:22;--my:18;--sx:20.6;--sy:25;--n:2"></i><i class="r" style="--mx:29;--my:58;--sx:20.6;--sy:75;--n:3"></i><i class="v" style="--mx:37;--my:80;--sx:35.2;--sy:25;--n:4"></i><i class="r" style="--mx:43;--my:12;--sx:35.2;--sy:75;--n:5"></i><i class="v" style="--mx:49;--my:35;--sx:49.8;--sy:25;--n:6"></i><i class="r" style="--mx:56;--my:88;--sx:49.8;--sy:75;--n:7"></i><i class="v" style="--mx:63;--my:70;--sx:64.4;--sy:25;--n:8"></i><i class="r" style="--mx:70;--my:40;--sx:64.4;--sy:75;--n:9"></i><i class="v" style="--mx:78;--my:22;--sx:79;--sy:25;--n:10"></i><i class="r" style="--mx:84;--my:82;--sx:79;--sy:75;--n:11"></i><i class="v" style="--mx:91;--my:55;--sx:93.6;--sy:25;--n:12"></i><i class="r" style="--mx:95;--my:15;--sx:93.6;--sy:75;--n:13"></i></span></div>
+                  </div>
+                  <p class="ia-rodape"><span class="ia-nota" data-de="bruto">máscara · voz limpa</span><span class="ia-ajuste"><span>cor</span><span class="ia-trilho"><i></i></span></span></p>
+                </div>
+              </div>
+              <p class="ia-simples">A pessoa é recortada do fundo para a cor, e a voz se separa do ruído.</p>
               <ul>
                 <li><b>Magic Mask</b> <span>Máscaras de pessoas e objetos para a cor, no DaVinci Resolve</span></li>
                 <li><b>Voice Isolation</b> <span>Diálogo separado do ruído da locação</span></li>
@@ -855,6 +903,17 @@
             </div>
             <div class="ia-etapa">
               <h4>Legendas &amp; QC</h4>
+              <div class="ia-tela" data-cena="legendas" aria-hidden="true">
+                <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
+                <div class="ia-cena">
+                  <div class="ia-quadro ia-quadro-leg"><span class="ia-ouve"><i></i><i></i><i></i></span>
+                  <p class="ia-leg"><span class="ia-lingua">PT</span><span class="ia-linha">Foi ali que <b class="ia-duvida" data-de="agente">a gente</b> entendeu o filme.</span></p>
+                  <p class="ia-leg ia-leg-en"><span class="ia-lingua">EN</span><span class="ia-linha">That's when we understood the film.</span></p>
+                  </div>
+                  <p class="ia-qc"><span><i class="ia-v"></i><span>sincronia</span></span><span><i class="ia-v"></i><span>loudness</span></span><span class="ia-humano" data-de="1 dúvida"><i class="ia-v"></i><span>revisão</span></span></p>
+                </div>
+              </div>
+              <p class="ia-simples">A legenda chega traduzida e conferida. A&nbsp;revisão final é de uma pessoa.</p>
               <ul>
                 <li><b>Legendas e tradução</b> <span>Geração e tradução assistidas, para chegar mais cedo à revisão</span></li>
                 <li><b>QC assistido</b> <span>Conferência de legendas e loudness (LUFS) antes da entrega</span></li>
@@ -862,6 +921,16 @@
             </div>
             <div class="ia-etapa">
               <h4>Coordenação</h4>
+              <div class="ia-tela" data-cena="coordenacao" aria-hidden="true">
+                <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
+                <div class="ia-cena">
+                  <p class="ia-lin ia-lin-cab"><span>peça</span><span>etapa</span><span>dono</span><span>status</span></p>
+                  <p class="ia-lin" data-de="— cor do filme fechou"><span>Filme</span><span>COR</span><span>Ana</span><span><i class="ia-v"></i>feito</span></p>
+                  <p class="ia-lin" data-de="— mix do teaser fica pra amanhã"><span>Teaser</span><span>MIX</span><span>Leo</span><span>amanhã</span></p>
+                  <p class="ia-lin" data-de="— e a legenda da entrevista?"><span>Entrevista</span><span>LEG</span><span class="ia-humano" data-de="sem dono">Bia</span><span class="ia-humano" data-de="?">hoje</span></p>
+                </div>
+              </div>
+              <p class="ia-simples">Os recados do dia viram relatório: quem faz o quê, e em que etapa.</p>
               <ul>
                 <li><b>Relatórios de fluxo com LLM</b> <span>Status do dia com responsável, etapa e prioridade de cada pendência</span></li>
                 <li><b>Automação sob medida</b> <span>Rotinas criadas com IA para tirar da equipe as tarefas repetitivas</span></li>
@@ -1134,5 +1203,6 @@
   </script>
   <script src="js/site.js?v=91129b8b"></script>
   <script type="module" src="js/cv.js?v=ec59e970"></script>
+  <script type="module" src="js/ia.js?v=f0307db3"></script>
 </body>
 </html>

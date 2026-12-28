@@ -13,6 +13,7 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 ├── css/style.css               → estilos do Lab NLP (analise.html)
 ├── js/site.js                  → interação do index (assinatura, reveals, rail, índice, contagem)
 ├── js/cv.js                    → visualizador do CV (abre o PDF dentro do site)
+├── js/ia.js                    → telas animadas do bloco "IA na pós-produção" (Competências)
 ├── js/pdfjs/                   → PDF.js da Mozilla, sem alteração; só baixa no clique do CV
 ├── js/analise.js               → motor de NLP + gráficos SVG do Lab
 ├── tools/teaser.sh             → gera os loops de assets/teasers/ a partir do master
@@ -234,6 +235,39 @@ ficam embaixo, nas mesmas três colunas.
   QA compara a contagem de itens entre os dois.
 - "Relatórios de fluxo com LLM" mora neste bloco, não em Operação & gestão.
 
+### As telas de cada etapa (dez/2026)
+
+Pedido do dono: a lista serve a quem é da área; para quem não é, a seção era
+chata. Cada etapa ganhou uma tela que **mostra** o que a lista diz, sempre em
+três tempos: a entrada como ela chega, a IA preparando (violeta) e uma pessoa
+decidindo (branco, com o cursor). É a regra "Critério" do método posta em
+movimento, seis vezes. Embaixo de cada tela há uma frase para leigo
+(`.ia-simples`); a lista aprovada continua inteira, depois do fio.
+
+- **O HTML traz cada tela no estado final** (a pessoa já decidiu). É o que
+  fica sem JS, fora da vez da tela e o que o `qa.js` mede. O `js/ia.js` só
+  volta a cena ao começo, toca e repõe o HTML como veio.
+- **Uma tela por vez, e só as que estão à vista.** No computador elas se
+  revezam na ordem do fluxo; no celular toca a que está na tela. O mouse
+  sobre a etapa ou o toque na tela pede a vez. "Pausar animações" para tudo.
+- **O texto das cenas mora no HTML**, nas duas línguas (o texto de chegada
+  no próprio elemento, o de partida em `data-de`, `data-sim`, `data-botao`,
+  `data-fonte`). O JS não tem texto. Nomes de arquivo, falas e pessoas das
+  cenas são inventados: nenhum cliente, nenhum projeto.
+- **Texto nunca fica por cima de texto**: quando um texto vira outro, é o
+  mesmo elemento que troca de conteúdo, letra a letra. Cursor e varredura
+  são caixas sem texto. Nada desce de `.7rem`, e a tela tem altura fixa: a
+  animação não empurra o resto da página.
+- **O violeta dentro das telas é estado ativo**: marca o que a IA está
+  fazendo naquele momento; o branco marca a decisão da pessoa. É o uso de
+  "estado ativo" previsto no `tokens.css`, não cor de enfeite.
+- **Fuga do que o site já tem**: nada de trilho com nós (fluxo da Porta),
+  barra enchendo (entregas da Mellin) nem onda de áudio (playlist).
+- **Com "menos movimento" ligado as telas tocam igual**, como o resto do
+  site (ver o bloco MOVIMENTO no `site.css`): aqui nada pisca nem treme.
+- **`tools/qa/telas-ia.js` confere as animações em movimento** (o `qa.js` só
+  vê o estado final). Ver "Controle de qualidade".
+
 ## Sala de projeção (vídeo dentro do site)
 
 Clicar num pôster abre o vídeo em `<dialog>` nativo em vez de mandar o
@@ -410,9 +444,23 @@ node tools/qa/qa.js --rapido   # 390, 820, 1280 e 1440
 Relatório em `tools/qa/saida/relatorio.md` e fotos de 390, 820, 1280 e 1440
 (página inteira e cada linha aberta) em `tools/qa/saida/`.
 
+As telas animadas do bloco de IA (Competências) têm conferência própria. O
+`qa.js` mede onde as coisas param; ali o texto troca em movimento, e um
+defeito só aparece no meio da cena, numa largura ou numa língua:
+
+```bash
+node tools/qa/telas-ia.js            # 16 larguras, PT e EN, ~6 min
+node tools/qa/telas-ia.js --rapido   # 320, 390, 700, 1024 e 1440 (o que roda no GitHub)
+```
+
+Ele toca as seis cenas e, a cada ~90 ms, procura texto sobre texto, texto
+cortado ou fora da tela, letra abaixo do piso, etapa mudando de altura e
+cena que não termina igual ao HTML. Mudou texto de cena? Rode antes do PR.
+
 No GitHub: o workflow **QA do site** (`.github/workflows/qa.yml`) roda em todo
 pull request e em todo push na `main`, escreve o relatório no resumo da
-execução e anexa as fotos como artefato. Vermelho = não mergear.
+execução e anexa as fotos como artefato. Depois roda o `telas-ia.js --rapido`.
+Vermelho = não mergear.
 
 ## Para testar localmente
 
