@@ -1,0 +1,179 @@
+/* Passada geral no site NO AR (tools/qa/no-ar.js)
+ *
+ * POR QUE EXISTE: em 28/12/2026 Competências ficou em branco no celular e o
+ * qa.js deu verde. Ele mede o layout numa tela alta, antes de publicar. Este
+ * abre o site publicado e faz o que um visitante faz, em PT e EN, em quatro
+ * telas (computador, notebook baixo, celular alto e celular BAIXO):
+ *
+ *   em-branco       chegar numa seção pelo menu, ou rolando, e não ver nada
+ *   menu            item do menu que não leva à seção
+ *   linha / sala    trabalho que não abre; vídeo que não abre ou não fecha
+ *   movimento       cena de canvas, tela de IA ou teaser que não anda
+ *   cv              PDF que não abre no visualizador ou folhas que faltam
+ *   endereco        link direto (#porta...) que não abre a linha
+ *   idioma          PT|EN que não troca de página
+ *   imagem / rede / erro-js / video-fora-do-ar
+ *
+ * Como rodar (uns 2 min):
+ *   node tools/qa/no-ar.js                         # https://regisregi.com
+ *   BASE=http://localhost:8080 node tools/qa/no-ar.js
+ *   TELAS=celular-baixo LINGUAS=pt node tools/qa/no-ar.js
+ * Sai com código 1 se achar algo. Fotos em tools/qa/saida/no-ar-*.png.
+ * Instagram e LinkedIn recusam robô: esses links só se conferem à mão.
+ */
+const { chromium } = require("playwright");
+const fs = require("fs");
+const path = require("path");
+const BASE = (process.env.BASE || "https://regisregi.com").replace(/\/$/, "");
+const SAIDA = path.join(__dirname, "saida");
+fs.mkdirSync(SAIDA, { recursive: true });
+const TELAS = { "computador": [1440, 900], "notebook-baixo": [1366, 620], "celular-alto": [390, 844], "celular-baixo": [360, 560] };
+const quais = (process.env.TELAS || Object.keys(TELAS).join(",")).split(",");
+const linguas = (process.env.LINGUAS || "pt,en").split(",");
+const falhas = [];
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+/* fora do teste: medição de visita e os players (o que importa é a sala abrir) */
+const FORA = /google-analytics|googletagmanager|facebook/;
+const PLAYER = /youtube|spotify|instagram/;
+
+/* blocos que esperam a rolagem e estão na tela sem ter aparecido */
+const embranco = () => [...document.querySelectorAll(".cut:not(.in)")].filter((e) => {
+  const q = e.getBoundingClientRect();
+  return Math.min(q.bottom, innerHeight * .92) - Math.max(q.top, 0) > 180;
+}).map((e) => ((e.closest("section") || {}).id || "?") + " ." + e.className);
+
+async function passada(navegador, lingua, tela) {
+  const [w, h] = TELAS[tela], celular = w < 700;
+  const onde = lingua.toUpperCase() + " · " + tela;
+  const falha = (regra, det) => falhas.push(onde + " · " + regra + " · " + det);
+  const url = BASE + (lingua === "en" ? "/en/" : "/");
+  const ctx = await navegador.newContext({ viewport: { width: w, height: h }, hasTouch: celular, isMobile: celular, reducedMotion: "reduce" });
+  await ctx.route(FORA, (r) => r.abort());
+  await ctx.route((u) => PLAYER.test(u.hostname), (r) => r.fulfill({ body: "ok", contentType: "text/html" }));
+  const pg = await ctx.newPage();
+  pg.on("pageerror", (e) => falha("erro-js", e.message));
+  pg.on("response", (r) => { if (r.status() >= 400) { falha("rede", r.status() + " " + r.url()); } });
+  await pg.goto(url, { waitUntil: "load" });
+  await pg.evaluate(() => document.fonts.ready);
+  const ir = async (y) => { await pg.evaluate((v) => window.scrollTo({ top: v, behavior: "instant" }), y); };
+
+  /* 1. menu, com a página ainda virgem: é assim que o visitante chega */
+  const menu = celular ? ".rail" : ".top-nav";
+  const secoes = await pg.evaluate((m) => [...document.querySelectorAll(m + " a")].map((a) => a.dataset.sec), menu);
+  if (secoes.length < 5) { falha("menu", "só " + secoes.length + " itens"); }
+  for (const id of secoes) {
+    if (celular) { await ir(h * 2); await espera(700); }      // a barra do pé entra depois da abertura
+    try { await pg.locator(menu + ' a[data-sec="' + id + '"]').click({ timeout: 5000 }); }
+    catch (e) { falha("menu", id + " não recebe o clique"); continue; }
+    for (let a = -1, k = 0; k < 40; k++) { await espera(150); const y = await pg.evaluate(() => scrollY); if (y === a) { break; } a = y; }
+    await espera(600);
+    const r = await pg.evaluate((i) => { const q = document.getElementById(i).getBoundingClientRect(); return { top: q.top, fim: scrollY + innerHeight >= document.documentElement.scrollHeight - 4 }; }, id);
+    if (!r.fim && (r.top < -10 || r.top > 160)) { falha("menu", id + " parou a " + Math.round(r.top) + "px do topo"); }
+    for (const b of await pg.evaluate(embranco)) { falha("em-branco", "pelo menu, em " + id + ": " + b); }
+  }
+  /* 2. rolando do começo ao fim, com a página recarregada */
+  await pg.goto(url, { waitUntil: "load" });
+  const vistos = new Set();
+  for (let y = 0; y < await pg.evaluate(() => document.documentElement.scrollHeight); y += Math.round(h * .6)) {
+    await ir(y); await espera(150);
+    for (const b of await pg.evaluate(embranco)) { vistos.add(b); }
+  }
+  vistos.forEach((b) => falha("em-branco", "rolando: " + b));
+  await espera(1100);
+  (await pg.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth && i.offsetWidth).map((i) => i.src))).forEach((s) => falha("imagem", s));
+
+  /* 3. cada trabalho, e cada vídeo dentro dele */
+  const n = await pg.locator(".row").count();
+  for (let i = 0; i < n; i++) {
+    const linha = pg.locator(".row").nth(i), nome = "linha " + (i + 1);
+    await linha.locator("button.row-name").evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+    await linha.locator("button.row-name").click();
+    await espera(600);
+    if (!await linha.evaluate((e) => e.classList.contains("open") && e.querySelector(".panel").offsetHeight > 100)) { falha("linha", nome + " não abriu"); continue; }
+    for (const tela2d of await linha.locator("canvas").all()) {
+      await tela2d.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      const foto = () => tela2d.evaluate((c) => c.toDataURL().length + c.toDataURL().slice(-2000));
+      await espera(1200); const a = await foto(); await espera(700);
+      if (a === await foto()) { falha("movimento", nome + ": cena parada"); }
+    }
+    for (const a of await linha.locator('.panel a[aria-haspopup="dialog"]').all()) {
+      if (!await a.isVisible()) { continue; }
+      await a.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      await a.click(); await espera(150);
+      const sala = await pg.evaluate(() => { const d = document.querySelector("dialog[open]"); return !!(d && d.querySelector("iframe") && d.querySelector(".proj-title").textContent); });
+      if (!sala) { falha("sala", nome + ": " + await a.getAttribute("href")); }
+      await pg.keyboard.press("Escape"); await espera(600);
+      if (await pg.evaluate(() => !!document.querySelector("dialog[open]") || document.body.style.position === "fixed")) { falha("sala", nome + ": não fechou"); }
+    }
+    const teasers = await linha.locator("a[data-teaser]").all();
+    if (teasers.length) {
+      const t = teasers[0];
+      await t.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      let toca = false;                                      // rede lenta: espera até 10s antes de reprovar
+      for (let k = 0; k < 20 && !toca; k++) { if (!celular && k % 6 === 0) { await pg.mouse.move(2, h / 2); await t.hover(); } await espera(500); toca = await linha.evaluate((e) => [...e.querySelectorAll("video.teaser")].some((v) => !v.paused && v.currentTime > .3)); }
+      if (!toca) { falha("movimento", nome + ": nenhum teaser toca"); }
+    }
+    (await linha.evaluate((e) => [...e.querySelectorAll("img")].filter((x) => x.complete && !x.naturalWidth && x.offsetWidth).map((x) => x.src))).forEach((s) => falha("imagem", nome + ": " + s));
+  }
+  /* 4. telas de IA */
+  const ia = pg.locator(".ia-tela").first();
+  await ia.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  const estados = new Set();
+  for (let k = 0; k < 14; k++) { await espera(500); estados.add(await pg.evaluate(() => [...document.querySelectorAll(".ia-tela")].map((e) => e.innerHTML + e.className).join())); }
+  if (estados.size < 3) { falha("movimento", "telas de IA paradas"); }
+
+  /* 5. CV */
+  await ir(0); await espera(300);
+  await pg.locator("header .cv").click();
+  try {
+    await pg.waitForSelector(".cvw-folha.is-pronta canvas", { timeout: 20000 });
+    const f = await pg.locator(".cvw-folha").count();
+    if (f < 2) { falha("cv", f + " folha(s)"); }
+  } catch (e) { falha("cv", "não abriu em 20s"); }
+  await espera(1500);
+  await pg.screenshot({ path: path.join(SAIDA, "no-ar-" + lingua + "-" + tela + "-cv.png") });
+  await pg.keyboard.press("Escape"); await espera(700);
+
+  /* 6. endereços diretos e troca de idioma */
+  const ids = await pg.evaluate(() => [...document.querySelectorAll(".row .panel")].map((p) => p.id.replace(/^p-/, "")));
+  await Promise.all([0, 1, 2].map(async (t) => {
+    const q = await ctx.newPage();
+    for (let i = t; i < ids.length; i += 3) {
+      await q.goto("about:blank"); await q.goto(url + "#" + ids[i], { waitUntil: "load" }); await espera(800);
+      if (!await q.evaluate((x) => { const r = document.getElementById("p-" + x).closest(".row"), t = r.getBoundingClientRect().top; return r.classList.contains("open") && t > -80 && t < innerHeight; }, ids[i])) { falha("endereco", "#" + ids[i]); }
+    }
+    await q.close();
+  }));
+  await ir(0); await espera(300);
+  await pg.locator("header a.lang-bt").click();
+  await pg.waitForLoadState();
+  const outra = await pg.evaluate(() => document.documentElement.lang.slice(0, 2));
+  if (outra === lingua) { falha("idioma", "continuou em " + outra); }
+  await ctx.close();
+  console.log("✓ passou por " + onde);
+}
+
+/* vídeo apagado ou privado perde a miniatura; endereço vem do próprio HTML */
+async function videos() {
+  const ids = new Set();
+  for (const u of ["/", "/en/"]) {
+    const html = await (await fetch(BASE + u)).text();
+    for (const m of html.matchAll(/(?:watch\?v=|"id":\s*")([\w-]{11})"/g)) { ids.add(m[1]); }
+  }
+  await Promise.all([...ids].map(async (id) => {
+    const r = await fetch("https://i.ytimg.com/vi/" + id + "/hqdefault.jpg").catch(() => ({ status: 0 }));
+    if (r.status !== 200) { falhas.push("vídeo · video-fora-do-ar · " + id + " (" + r.status + ")"); }
+  }));
+  console.log("✓ " + ids.size + " vídeos do YouTube conferidos");
+}
+
+(async () => {
+  const navegador = await chromium.launch(process.env.HTTPS_PROXY && !/localhost/.test(BASE) ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
+  const fila = linguas.flatMap((l) => quais.map((t) => [l, t]));
+  const passa = async () => { let x; while ((x = fila.shift())) { try { await passada(navegador, ...x); } catch (e) { falhas.push(x.join(" · ") + " · parou no meio · " + e.message.split("\n")[0]); } } };
+  await Promise.all([videos().catch((e) => falhas.push("vídeos · não conferidos · " + e.message)), passa(), passa(), passa(), passa()]);
+  await navegador.close();
+  const u = [...new Set(falhas)];
+  console.log(u.length ? "\n" + u.length + " problema(s):\n- " + u.join("\n- ") : "\nTudo certo no ar ✓");
+  process.exit(u.length ? 1 : 0);
+})();

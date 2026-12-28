@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="../css/site.css?v=7f320ad8">
+  <link rel="stylesheet" href="../css/site.css?v=e9e88c6d">
   <!-- Google Analytics 4 (same block as index.html and analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -326,7 +326,7 @@
           <span class="row-meta">Post Coordinator · 3 sketches a week</span>
           <span class="row-plus" aria-hidden="true"></span>
           <div class="panel" id="p-porta" data-tela="Porta dos Fundos"><div><div class="panel-inner">
-            <div class="peca peca--lado">
+            <div class="peca peca--humor">
               <span class="peca-indice" aria-hidden="true">03</span>
               <p class="peca-topo">Post coordination · weekly comedy</p>
               <div class="peca-cabeca">
@@ -344,6 +344,9 @@
                   <!-- televisão: o mesmo desenho do favicon (tubo com antenas)
                        virado moldura. A antena e o gabinete são pseudo-elementos;
                        o clique continua sendo o <a> de sempre, com data-embed. -->
+                  <!-- a cena é desenhada no js/site.js (bloco PORTA DOS FUNDOS) -->
+                  <div class="humor" data-base="../assets/posters/porta-esquete-base.jpg" data-letreiro="../assets/posters/porta-esquete-letreiro.webp">
+                  <ol class="humor-ilhas" aria-hidden="true"><li><span>Edit</span><i></i></li><li><span>Motion</span><i></i></li><li><span>Finishing</span><i></i></li></ol>
                   <div class="tv">
                     <span class="tv-antena" aria-hidden="true"></span>
                     <figure class="tv-tubo">
@@ -352,19 +355,12 @@
                         <span class="tv-varre" aria-hidden="true"></span>
                         <span class="tv-play" aria-hidden="true"></span>
                       </a>
-                      <figcaption><span class="tv-luz" aria-hidden="true"></span>Dia da Mulher<span class="tv-canal">On air</span></figcaption>
+                      <figcaption><span class="tv-luz" aria-hidden="true"></span><span class="tv-nome">Dia da Mulher</span><span class="tv-semana" aria-hidden="true"><i></i><i></i><i></i></span><span class="tv-canal">On air</span></figcaption>
                     </figure>
                   </div>
+                  <canvas role="img" aria-label="Animation: three sketches move through edit, motion and finishing at the same time; on every beat one is ready, drops into the TV and goes on air."></canvas>
+                  </div>
                 </div>
-              </div>
-              <div class="peca-maquina">
-                <ol class="peca-fluxo">
-                    <li><span class="no" aria-hidden="true"></span><span>Script</span></li>
-                    <li><span class="no" aria-hidden="true"></span><span>Shoot</span></li>
-                    <li><span class="no" aria-hidden="true"></span><span>Edit</span></li>
-                    <li><span class="no" aria-hidden="true"></span><span>Post</span></li>
-                    <li><span class="no" aria-hidden="true"></span><span>On air</span></li>
-                  </ol>
               </div>
             </div>
           </div></div></div>
@@ -1302,7 +1298,7 @@
   ]
 }
   </script>
-  <script src="../js/site.js?v=a950f0ab"></script>
+  <script src="../js/site.js?v=b1610812"></script>
   <script type="module" src="../js/cv.js?v=ec59e970"></script>
   <script type="module" src="../js/ia.js?v=f0307db3"></script>
 </body>
