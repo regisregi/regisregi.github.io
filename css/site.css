@@ -2238,14 +2238,16 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .tela {
   --alt: clamp(150px, 15.5vw, 230px);
-  display: block; width: min-content; text-decoration: none; color: var(--dim);
+  /* largura fechada, sem depender da imagem nem da fonte que ainda vão chegar:
+     a faixa não pode mudar de tamanho andando (ver site.js, bloco 1) */
+  display: block; width: calc(var(--alt) * 2 / 3); text-decoration: none; color: var(--dim);
   -webkit-tap-highlight-color: transparent;
 }
 .tela-caixa {
-  position: relative; display: block; height: var(--alt); aspect-ratio: 2 / 3;
+  position: relative; display: block; height: var(--alt);
   overflow: hidden; background: var(--line);
 }
-.tela.deitado .tela-caixa { aspect-ratio: 16 / 9; }
+.tela.deitado { width: calc(var(--alt) * 16 / 9); }
 .tela-caixa img {
   display: block; width: 100%; height: 100%; object-fit: cover;
   transition: transform .6s var(--ease), filter .4s var(--ease), opacity .4s var(--ease);

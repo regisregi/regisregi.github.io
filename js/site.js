@@ -1141,7 +1141,7 @@
         var src = im.getAttribute("src") || "";
         if (!src || vistos[src] || /\/marcas\//.test(src) || im.closest(".reel-casa") || im.closest(".app")) { return; }
         vistos[src] = true;
-        imgs.push({ src: src, alt: im.getAttribute("alt") || "" });
+        imgs.push({ src: src, alt: im.getAttribute("alt") || "", deitado: im.hasAttribute("data-deitado") });
       });
       var idx = row.querySelector(".row-idx");
       linhas.push({ row: row, id: painel.id, idx: idx ? idx.textContent.trim() : "", imgs: imgs });
@@ -1182,7 +1182,7 @@
           var alvo = im.getAttribute("data-alvo");
           linhas.forEach(function (l) {
             if (l.id === alvo) {
-              (l.extras = l.extras || []).push({ src: im.getAttribute("src"), alt: im.getAttribute("alt") || "", tela: im.getAttribute("data-tela") || "" });
+              (l.extras = l.extras || []).push({ src: im.getAttribute("src"), alt: im.getAttribute("alt") || "", tela: im.getAttribute("data-tela") || "", deitado: im.hasAttribute("data-deitado") });
             }
           });
         });
@@ -1242,9 +1242,11 @@
           if (s.im) {
             var im = document.createElement("img");
             im.src = s.im.src; im.alt = s.im.alt; im.decoding = "async";
-            im.addEventListener("load", function () {
-              if (im.naturalWidth > im.naturalHeight) { a.classList.add("deitado"); }
-            });
+            /* o formato vem do HTML (data-deitado), nunca do load: a faixa
+               anda em % da própria largura, e tela que alarga com ela em
+               movimento faz o Safari do iPhone piscar entre a posição velha
+               e a nova (vídeo do dono, 28/12/2026) */
+            if (s.im.deitado) { a.classList.add("deitado"); }
             caixa.appendChild(im);
           } else {
             a.classList.add("tela--nome");
@@ -1270,6 +1272,23 @@
       velha.hidden = true;
       faixa.appendChild(trilho);
       marcas.classList.add("marcas--telas");
+      /* largura que muda mesmo assim (girar o iPad, redimensionar): recomeça
+         a animação com a medida nova, do ponto em que estava. */
+      if ("ResizeObserver" in window && trilho.getAnimations) {
+        var larguraFaixa = trilho.offsetWidth;
+        new ResizeObserver(function () {
+          var nova = trilho.offsetWidth;
+          if (!nova || nova === larguraFaixa) { return; }
+          larguraFaixa = nova;
+          var anda = trilho.getAnimations()[0];
+          var ponto = anda ? anda.currentTime : 0;
+          trilho.style.animationName = "none";
+          void trilho.offsetWidth;
+          trilho.style.animationName = "";
+          anda = trilho.getAnimations()[0];
+          if (anda) { anda.currentTime = ponto; }
+        }).observe(trilho);
+      }
       /* fora da tela a faixa não anima: economia de bateria no celular */
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (es) {
