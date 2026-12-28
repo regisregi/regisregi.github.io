@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="../css/site.css?v=f4300b72">
+  <link rel="stylesheet" href="../css/site.css?v=3de693b1">
   <!-- Google Analytics 4 (same block as index.html and analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -96,6 +96,7 @@
           "Screenwriting",
           "Editing",
           "Content curation",
+          "AI in post-production",
           "Television criticism"
         ],
         "sameAs": [
@@ -803,9 +804,72 @@
            escalonamento das colunas (.cols.cut > *:nth-child). -->
       <div class="comp-abre cut"><p class="comp-lede"><em>AI</em> accelerates the pipeline. Judgment stays human.</p></div>
       <div class="cols cut">
-        <div class="col">
-          <h3>AI in post-production</h3>
-          <ul><li>Whisper transcription</li><li>LLM-assisted logging by theme</li><li>Text-based editing</li><li>Magic Mask · Voice Isolation</li><li>Assisted subtitle translation</li><li>Assisted QC · subtitles · LUFS</li></ul>
+        <div class="col col-ia">
+          <!-- por quê (a intenção), como (o método) e onde (os usos, por etapa do fluxo) -->
+          <div class="ia-topo">
+            <div class="ia-porque">
+              <h3>AI in post-production</h3>
+              <p class="ia-intencao">I use AI to make post-production easier and faster. It takes on the repetitive work and gives time back for what needs a human eye and a decision. Every tool is adopted with a clear purpose and tested first, always aiming at what is best for teams, workflows and processes.</p>
+            </div>
+            <div class="ia-metodo">
+              <h4 class="ia-rotulo">Method</h4>
+              <dl>
+                <div class="ia-regra"><dt>Focus</dt><dd>Every tool solves a real workflow bottleneck. Nothing is added for novelty.</dd></div>
+                <div class="ia-regra"><dt>Judgment</dt><dd>AI suggests and prepares. Choices, cuts and approvals stay with people.</dd></div>
+                <div class="ia-regra"><dt>Process</dt><dd>Dry run before executing, validation before delivering.</dd></div>
+                <div class="ia-regra"><dt>Organization</dt><dd>Every automation leaves a report and a log. Source media is never overwritten.</dd></div>
+                <div class="ia-regra"><dt>Innovation</dt><dd>Custom tools, built with AI and refined with every project.</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="ia-etapas">
+            <div class="ia-etapa">
+              <h4>Ingest &amp; organization</h4>
+              <ul>
+                <li><b>File standardization</b> <span>AI-built scripts standardize file names and log the original of every media file</span></li>
+                <li><b>Proxy management</b> <span>Proxies mirror the source folder structure, with a dry run and report before anything moves</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Logging</h4>
+              <ul>
+                <li><b>Whisper transcription</b> <span>Interviews as searchable text, to find a line without rewatching the footage</span></li>
+                <li><b>Logging by theme and tone</b> <span>An LLM sorts the soundbites and returns sequences ready to open in Premiere</span></li>
+                <li><b>Footage analysis</b> <span>Takes screened for focus, energy and composition, so the edit starts from the best</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Editing</h4>
+              <ul>
+                <li><b>Text-based editing</b> <span>First cut assembled straight from the transcript</span></li>
+                <li><b>Selects on the beat</b> <span>Suggested takes placed to the BPM, ready for the editor to refine</span></li>
+                <li><b>Premiere integration</b> <span>Selects reach the timeline via XML, with cuts and markers</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Picture &amp; sound</h4>
+              <ul>
+                <li><b>Magic Mask</b> <span>People and objects masked for color, in DaVinci Resolve</span></li>
+                <li><b>Voice Isolation</b> <span>Dialogue separated from location noise</span></li>
+                <li><b>Still selection</b> <span>The best frames in the footage, with source timecode</span></li>
+                <li><b>Image finishing</b> <span>Light, color, cutouts and expansion with Adobe Firefly, always with a realistic result</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Subtitles &amp; QC</h4>
+              <ul>
+                <li><b>Subtitles and translation</b> <span>Assisted creation and translation, to reach review sooner</span></li>
+                <li><b>Assisted QC</b> <span>Subtitle and loudness (LUFS) checks before delivery</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Coordination</h4>
+              <ul>
+                <li><b>LLM-assisted workflow reports</b> <span>Daily status with the owner, stage and priority of every open item</span></li>
+                <li><b>Custom automation</b> <span>Routines built with AI to take repetitive tasks off the team</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
         <div class="col">
           <h3>Editing &amp; finishing</h3>
@@ -813,7 +877,7 @@
         </div>
         <div class="col">
           <h3>Operations &amp; management</h3>
-          <ul><li>Master scheduling</li><li>Asset management</li><li>Pipeline standardization</li><li>LLM-assisted workflow reports</li><li>Streaming delivery specs</li></ul>
+          <ul><li>Master scheduling</li><li>Asset management</li><li>Pipeline standardization</li><li>Streaming delivery specs</li></ul>
         </div>
         <div class="col">
           <h3>Content &amp; editorial</h3>
