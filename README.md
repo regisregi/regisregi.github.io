@@ -130,11 +130,16 @@ Não há aviso de cookies no site. Se o tráfego da UE/LGPD virar preocupação,
 ## Topo do site: menu, glitch e faixa de marcas
 
 A barra fixa tem três grupos de texto na mesma linha de base: seções à
-esquerda, nome no eixo da página, idioma e CV à direita. No computador o nome
-pequeno só entra quando o nome gigante sai da tela (classe `nome-em-cena` no
-`<html>`, posta por `js/site.js`). Até 860px as seções somem da barra, porque
-já estão na barra de cenas do pé, e o nome fica fixo à esquerda. O LinkedIn
-mora no contato e no visualizador do CV, não no topo.
+esquerda, nome no meio, e idioma, LinkedIn e CV à direita. No computador o
+nome pequeno só entra quando o nome gigante sai da tela (classe `nome-em-cena`
+no `<html>`, posta por `js/site.js`); a partir de 1200px ele cai no eixo da
+página, abaixo disso fica no meio do vão entre os grupos, e de 861 a 959px não
+entra, por falta de espaço. Até 860px as seções somem da barra, porque já estão
+na barra de cenas do pé, e o nome fica fixo à esquerda.
+
+O LinkedIn fica no topo por decisão do dono: a palavra com a seta no computador
+e no tablet, o ícone no celular (até 640px), de pé na linha de base do texto.
+Abaixo de 360px o idioma mostra só a língua para a qual dá para trocar.
 
 Duas peças novas na hero, escolhidas entre variantes prototipadas:
 
