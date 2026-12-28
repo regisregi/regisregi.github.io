@@ -235,6 +235,18 @@ ficam embaixo, nas mesmas três colunas.
   QA compara a contagem de itens entre os dois.
 - "Relatórios de fluxo com LLM" mora neste bloco, não em Operação & gestão.
 
+### O ofício, sem IA (dez/2026)
+
+Pedido do dono: listar mais coisas nas três frentes de baixo, para mostrar que
+ele também sabe trabalhar sem IA. Elas têm abertura própria (`.oficio-abre`)
+e oito itens cada (`.oficio-lista`): o nome da competência e uma linha dizendo
+**onde** ele fez.
+
+- Só entra fato que já está em Trabalho, Sobre, Escrita ou no CV. Aqui cliente
+  e obra podem ser citados; nas campanhas políticas, nunca o candidato.
+- Nada de IA nesta metade: "Análise de roteiro com NLP" saiu daqui por isso.
+- Etiqueta (`.oficio > ul` do pé) é só para ferramenta e formação.
+
 ### As telas de cada etapa (dez/2026)
 
 Pedido do dono: a lista serve a quem é da área; para quem não é, a seção era

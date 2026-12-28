@@ -2649,7 +2649,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   font-size: clamp(.92rem, 1.08vw, 1rem); line-height: 1.5; color: #b3adbd;
   text-wrap: pretty; transition: color .3s var(--ease);
 }
-.col-ia + .col { border-left: 0; padding-left: 0; }
+.oficio-abre + .col { border-left: 0; padding-left: 0; }
 .col-ia ~ .col { border-top: 1px solid var(--line); }
 /* os usos, pelas etapas do fluxo */
 .ia-etapas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2689,7 +2689,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @media (max-width: 860px) {
   .cols { grid-template-columns: minmax(0, 1fr); }
   .col-ia ~ .col {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start;
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start;
     padding: 1.4rem 0 1.6rem; border-left: 0;
   }
   .col-ia ~ .col h3 { min-height: 0; margin-bottom: 0; }
@@ -2704,6 +2704,48 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .ia-etapas { grid-template-columns: minmax(0, 1fr); }
   .ia-etapa:nth-child(n) { border-left: 0; padding: 1.25rem 0 1.45rem; }
   .col-ia ul { gap: .8rem; }
+}
+
+/* ---------- o ofício, sem IA (dez/2026) ----------
+   Pedido do dono: a parte de baixo estava magrinha ao lado do bloco de IA e
+   ele quer mostrar que também sabe trabalhar sem ela. As três frentes ganham
+   abertura própria e a mesma lista do bloco de cima (nome e uma linha), só
+   que aqui a linha diz ONDE ele fez. Etiqueta fica só para ferramenta e
+   formação, no pé de cada frente. */
+.oficio-abre {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end;
+  border-top: 1px solid var(--line); padding: clamp(2.6rem, 5vw, 4.4rem) 0 clamp(1.6rem, 3vw, 2.4rem);
+}
+.oficio-lede {
+  grid-column: 1 / 3; padding-right: clamp(1rem, 1.8vw, 1.8rem);
+  font-family: var(--display); font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1.04;
+  text-transform: uppercase; letter-spacing: -.005em; color: var(--ink); text-wrap: balance;
+}
+.oficio-lede em { font-style: normal; color: var(--accent); }
+.oficio-abre .ia-intencao { padding-left: clamp(1rem, 1.8vw, 1.8rem); }
+.oficio { display: flex; flex-direction: column; }
+@media not all and (max-width: 860px) {
+  .col-ia ~ .col { display: flex; flex-direction: column; }
+  .col-ia ~ .col .oficio { flex: 1; }
+}
+.col .oficio-lista { display: grid; gap: 0; margin-bottom: 1.6rem; }
+.col .oficio-lista li {
+  padding: .78rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0;
+  font-size: .88rem; line-height: 1.45; color: #a39cae;
+}
+.oficio-lista b { display: block; font-weight: 600; font-size: 1.02rem; line-height: 1.3; color: var(--ink); }
+.oficio-lista span { display: block; margin-top: .15rem; max-width: 44ch; text-wrap: pretty; }
+/* etiquetas no pé: alinhadas entre as três frentes mesmo com listas de alturas diferentes */
+.oficio .ia-rotulo { margin-top: auto; margin-bottom: .8rem; }
+@media (hover: hover) and (pointer: fine) {
+  .col:hover .oficio-lista li { color: #a39cae; border-color: var(--line); }
+  .col .oficio-lista li:hover { color: var(--ink); }
+}
+@media (max-width: 860px) {
+  .oficio-abre { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 2.4rem 0 1.6rem; }
+  .oficio-lede { grid-column: auto; padding-right: 0; }
+  .oficio-abre .ia-intencao { padding-left: 0; }
+  .col .oficio-lista li:first-child { border-top: 0; padding-top: 0; }
 }
 
 /* ---------- IA na pós: as telas (dez/2026) ----------
