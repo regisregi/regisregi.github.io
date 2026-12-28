@@ -1186,6 +1186,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   text-transform: uppercase; color: var(--dim);
 }
 .peca-topo b { color: var(--ink); font-weight: 400; }
+/* a linha quebra antes do algarismo fantasma, em vez de passar por cima dele */
+.panel-inner .peca-indice + .peca-topo { padding-right: calc(clamp(4.4rem, 10vw, 9rem) * .95); }
 
 .peca h3 {
   font-family: var(--display); font-weight: 400;
@@ -3412,6 +3414,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .peca--campanhas .peca-corpo { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(2.5rem, 4vw, 4rem); align-items: start; }
   .peca--campanhas .peca-visual { margin-top: -9rem; }
   .peca--campanhas .peca-indice { display: none; }
+  .panel-inner .peca--campanhas .peca-indice + .peca-topo { padding-right: 0; }
 }
 /* no celular e no tablet a cena vem antes do texto */
 @media (max-width: 999.98px) { .peca--campanhas .peca-visual { order: -1; } }
@@ -3581,5 +3584,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .peca--humor .peca-corpo { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(2.5rem, 4vw, 4rem); align-items: start; }
   .peca--humor .peca-visual { margin-top: -9rem; }
   .peca--humor .peca-indice { display: none; }
+  .panel-inner .peca--humor .peca-indice + .peca-topo { padding-right: 0; }
 }
 @media (max-width: 999.98px) { .peca--humor .peca-visual { order: -1; } }

@@ -98,7 +98,6 @@ function medir(opts) {
   const textos = [];
   for (const e of todos) {
     if (fixo(e) || escondido(e) || rolante(e)) continue;
-    if (e.closest("[aria-hidden=true]") && e.closest(".peca-indice")) continue; // número gigante de fundo
     const nos = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
     if (!nos.length) continue;
     const c = cs(e);
