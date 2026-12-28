@@ -9,6 +9,7 @@
  *   menu            item do menu que não leva à seção, ou fim da página com a seção errada marcada
  *   linha / sala    trabalho que não abre; vídeo que não abre ou não fecha
  *   movimento       cena de canvas, tela de IA ou teaser que não anda
+ *   faixa           "Exibido em" que muda de largura enquanto carrega (pisca no iPhone)
  *   cv              PDF que não abre no visualizador ou folhas que faltam
  *   endereco        link direto (#porta...) que não abre a linha
  *   idioma          PT|EN que não troca de página
@@ -53,8 +54,17 @@ async function passada(navegador, lingua, tela) {
   const pg = await ctx.newPage();
   pg.on("pageerror", (e) => falha("erro-js", e.message));
   pg.on("response", (r) => { if (r.status() >= 400) { falha("rede", r.status() + " " + r.url()); } });
+  /* a faixa anda em % da própria largura: se ela muda carregando, o Safari pisca */
+  await pg.addInitScript(() => {
+    window.__faixa = [];
+    const olha = () => { const t = document.querySelector(".telas-trilho"); if (t && t.offsetWidth && window.__faixa.indexOf(t.offsetWidth) < 0) { window.__faixa.push(t.offsetWidth); } requestAnimationFrame(olha); };
+    olha();
+  });
   await pg.goto(url, { waitUntil: "load" });
   await pg.evaluate(() => document.fonts.ready);
+  await espera(300);
+  const larguras = await pg.evaluate(() => window.__faixa);
+  if (larguras.length !== 1) { falha("faixa", larguras.length ? "mudou de largura carregando: " + larguras.join(" > ") + "px" : "não foi montada"); }
   const ir = async (y) => { await pg.evaluate((v) => window.scrollTo({ top: v, behavior: "instant" }), y); };
 
   /* 1. menu, com a página ainda virgem: é assim que o visitante chega */

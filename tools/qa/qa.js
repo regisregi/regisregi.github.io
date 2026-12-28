@@ -19,6 +19,8 @@
  *      lugar ao fechar.
  *   9. no celular baixo (560px de altura), tocar em cada cena da barra do pé
  *      mostra o conteúdo dela na hora, e os nomes da barra cabem inteiros.
+ *  10. a faixa "Exibido em" nasce do tamanho final: com imagens e fontes
+ *      atrasadas, a largura dela não muda depois que começou a andar.
  *
  * Como rodar (na raiz do repositório):
  *   python3 -m http.server 8080 &      # ou qualquer servidor estático
@@ -248,6 +250,41 @@ async function conferirChegada(navegador, w, rota) {
   return f;
 }
 
+/* 10. faixa "Exibido em" com a rede lenta. Em 28/12/2026 o dono filmou a faixa
+   piscando no iPhone: ela anda em % da própria largura, as telas deitadas só
+   alargavam quando a imagem chegava, e o Safari alternava entre a posição
+   velha e a nova. O resto do QA não via: congela a animação, isenta a faixa e
+   só mede depois de tudo carregado. O Chromium não pisca, então aqui se
+   reprova a CAUSA: largura diferente antes e depois de as imagens chegarem. */
+async function conferirFaixa(navegador, w, rota) {
+  const f = [];
+  const ctx = await navegador.newContext({ viewport: { width: w, height: 844 }, reducedMotion: "reduce" });
+  const pg = await ctx.newPage();
+  let solta; const chegou = new Promise((r) => { solta = r; });
+  await pg.route((u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), (r) => r.abort());
+  await pg.route((u) => /\/assets\/posters\//.test(u.href) || /\.(woff2?|ttf|otf)$/.test(u.pathname), async (r) => { await chegou; await r.continue().catch(() => {}); });
+  await pg.goto(BASE + rota, { waitUntil: "domcontentloaded" });
+  const mede = () => pg.evaluate(() => { const t = document.querySelector(".telas-trilho"); return t && { w: t.offsetWidth, x: new DOMMatrix(getComputedStyle(t).transform).e }; });
+  const antes = await mede();
+  if (!antes) { f.push({ regra: "faixa-ausente", det: "a faixa Exibido em não foi montada" }); solta(); await ctx.close(); return f; }
+  solta();
+  await pg.waitForLoadState("load");
+  await pg.evaluate(() => Promise.all([document.fonts.ready, ...[...document.querySelectorAll(".telas-trilho img")].map((i) => i.decode().catch(() => {}))]));
+  await pg.waitForTimeout(100);
+  const depois = await mede();
+  if (Math.abs(depois.w - antes.w) > 1) f.push({ regra: "faixa-muda-de-largura", det: "Exibido em: " + antes.w + "px antes das imagens, " + depois.w + "px depois" });
+  await pg.waitForTimeout(400);
+  if ((await mede()).x >= depois.x) f.push({ regra: "faixa-parada", det: "Exibido em não anda" });
+  (await pg.evaluate(() => [...document.querySelectorAll(".telas-trilho ul:first-child .tela")].flatMap((a) => {
+    const r = [], i = a.querySelector("img");
+    if (i && i.naturalWidth && (i.naturalWidth > i.naturalHeight) !== a.classList.contains("deitado")) r.push(["faixa-formato-errado", "data-deitado não bate com a imagem: " + i.getAttribute("src")]);
+    for (const e of a.querySelectorAll(".tela-nome, .tela-grande")) { const g = document.createRange(); g.selectNodeContents(e); if (g.getBoundingClientRect().width > a.offsetWidth + 1) r.push(["texto-cortado", "nome maior que a tela da faixa: " + e.textContent]); }
+    return r;
+  }))).forEach(([regra, det]) => f.push({ regra, det }));
+  await ctx.close();
+  return f;
+}
+
 function estrutura() {
   const q = (s) => document.querySelectorAll(s).length;
   return {
@@ -306,6 +343,7 @@ function estrutura() {
         if (w === 390 || w === 1280) { const row = b.locator("xpath=ancestor::li[1]"); await row.screenshot({ path: path.join(SAIDA, `${lingua}-${w}-linha-${idx}.png`) }); }
       }
       await b_fecha(pg);
+      anota("faixa Exibido em, rede lenta", await conferirFaixa(navegador, w, rota));
       if (celular) anota("chegada pela barra do pé", await conferirChegada(navegador, w, rota));
       erros.forEach((e) => todas.push({ lingua, w, estado: "console", regra: "erro-js", det: e }));
       await ctx.close();

@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="css/site.css?v=2ef70046">
+  <link rel="stylesheet" href="css/site.css?v=dd867899">
   <!-- Google Analytics 4 (mesmo bloco em analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -171,18 +171,20 @@
         <span class="marcas-rot" aria-hidden="true">Exibido em</span>
         <div class="marcas-faixa">
           <!-- telas extras: material que não mora em painel (promos e episódios
-               no YouTube). <template> não baixa nada até o JS usar. -->
+               no YouTube). <template> não baixa nada até o JS usar.
+               data-deitado = imagem mais larga que alta: a faixa precisa
+               saber ANTES de a imagem chegar (ver site.js, bloco 1). -->
           <template class="telas-extra">
-            <img src="assets/posters/frames/302-maternidade.jpg" alt="Promo 302 · Maternidade" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img src="assets/posters/frames/302-superacao-de-trauma.jpg" alt="Promo 302 · Superação de trauma" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img src="assets/posters/frames/302-a-forca-da-arte.jpg" alt="Promo 302 · A força da arte" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img src="assets/posters/frames/502-masculinidade-toxica.jpg" alt="Promo 502 · Masculinidade tóxica" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img src="assets/posters/frames/502-preconceito.jpg" alt="Promo 502 · Preconceito" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img src="assets/posters/frames/502-corpo-masculino.jpg" alt="Promo 502 · Corpo masculino" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img src="assets/posters/frames/era-de-ouro-ep1.jpg" alt="Era de Ouro · Ep. 1" data-tela="A&amp;E" data-alvo="p-dafinae">
-            <img src="assets/posters/frames/era-de-ouro-ep2.jpg" alt="Era de Ouro · Ep. 2" data-tela="A&amp;E" data-alvo="p-dafinae">
-            <img src="assets/posters/frames/era-de-ouro-ep3.jpg" alt="Era de Ouro · Ep. 3" data-tela="A&amp;E" data-alvo="p-dafinae">
-            <img src="assets/posters/frames/era-de-ouro-ep4.jpg" alt="Era de Ouro · Ep. 4" data-tela="A&amp;E" data-alvo="p-dafinae">
+            <img data-deitado src="assets/posters/frames/302-maternidade.jpg" alt="Promo 302 · Maternidade" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img data-deitado src="assets/posters/frames/302-superacao-de-trauma.jpg" alt="Promo 302 · Superação de trauma" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img data-deitado src="assets/posters/frames/302-a-forca-da-arte.jpg" alt="Promo 302 · A força da arte" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img data-deitado src="assets/posters/frames/502-masculinidade-toxica.jpg" alt="Promo 502 · Masculinidade tóxica" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img data-deitado src="assets/posters/frames/502-preconceito.jpg" alt="Promo 502 · Preconceito" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img data-deitado src="assets/posters/frames/502-corpo-masculino.jpg" alt="Promo 502 · Corpo masculino" data-tela="Canal Brasil" data-alvo="p-dafinae">
+            <img data-deitado src="assets/posters/frames/era-de-ouro-ep1.jpg" alt="Era de Ouro · Ep. 1" data-tela="A&amp;E" data-alvo="p-dafinae">
+            <img data-deitado src="assets/posters/frames/era-de-ouro-ep2.jpg" alt="Era de Ouro · Ep. 2" data-tela="A&amp;E" data-alvo="p-dafinae">
+            <img data-deitado src="assets/posters/frames/era-de-ouro-ep3.jpg" alt="Era de Ouro · Ep. 3" data-tela="A&amp;E" data-alvo="p-dafinae">
+            <img data-deitado src="assets/posters/frames/era-de-ouro-ep4.jpg" alt="Era de Ouro · Ep. 4" data-tela="A&amp;E" data-alvo="p-dafinae">
           </template>
           <!-- cada canal leva à subseção de Trabalho mais relevante para ele:
                data-alvo é o id do painel, e js/site.js abre a linha e rola até
@@ -349,7 +351,7 @@
                     <span class="tv-antena" aria-hidden="true"></span>
                     <figure class="tv-tubo">
                       <a href="https://www.youtube.com/watch?v=h26072NTKvQ" target="_blank" rel="noopener" data-embed="yt" data-id="h26072NTKvQ">
-                        <img src="assets/posters/porta-esquete.jpg" alt="Frame da esquete Dia da Mulher, do Porta dos Fundos" loading="lazy" decoding="async">
+                        <img data-deitado src="assets/posters/porta-esquete.jpg" alt="Frame da esquete Dia da Mulher, do Porta dos Fundos" loading="lazy" decoding="async">
                         <span class="tv-varre" aria-hidden="true"></span>
                         <span class="tv-play" aria-hidden="true"></span>
                       </a>
@@ -770,7 +772,7 @@
                 <div class="peca-visual">
                   <ul class="peca-modulos">
                     <li>
-                      <span class="mod"><img src="assets/posters/maracutaia/azo.jpg" alt="Azo em set gravado para a Maracutaia.fm" loading="lazy" decoding="async"></span>
+                      <span class="mod"><img data-deitado src="assets/posters/maracutaia/azo.jpg" alt="Azo em set gravado para a Maracutaia.fm" loading="lazy" decoding="async"></span>
                       <span><b>001</b> Azo</span>
                     </li>
                     <li>
@@ -778,11 +780,11 @@
                       <span><b>·</b> Identidade visual</span>
                     </li>
                     <li>
-                      <span class="mod circ"><img src="assets/posters/maracutaia/caiao.jpg" alt="Caiao em set gravado para a Maracutaia.fm" loading="lazy" decoding="async"></span>
+                      <span class="mod circ"><img data-deitado src="assets/posters/maracutaia/caiao.jpg" alt="Caiao em set gravado para a Maracutaia.fm" loading="lazy" decoding="async"></span>
                       <span><b>002</b> Caiao</span>
                     </li>
                     <li>
-                      <span class="mod arco"><img src="assets/posters/maracutaia/marta-supernova.jpg" alt="Marta Supernova em set gravado para a Maracutaia.fm" loading="lazy" decoding="async"></span>
+                      <span class="mod arco"><img data-deitado src="assets/posters/maracutaia/marta-supernova.jpg" alt="Marta Supernova em set gravado para a Maracutaia.fm" loading="lazy" decoding="async"></span>
                       <span><b>003</b> Marta Supernova</span>
                     </li>
                     <li>
@@ -790,7 +792,7 @@
                       <span><b>·</b> maracutaia.fm</span>
                     </li>
                     <li>
-                      <span class="mod dee"><img src="assets/posters/maracutaia/rafael-nao-existe.jpg" alt="Rafael Não Existe em set gravado para a Maracutaia.fm" loading="lazy" decoding="async"></span>
+                      <span class="mod dee"><img data-deitado src="assets/posters/maracutaia/rafael-nao-existe.jpg" alt="Rafael Não Existe em set gravado para a Maracutaia.fm" loading="lazy" decoding="async"></span>
                       <span><b>004</b> Rafael Não Existe</span>
                     </li>
                   </ul>
@@ -1252,7 +1254,7 @@
   ]
 }
   </script>
-  <script src="js/site.js?v=20f9b637"></script>
+  <script src="js/site.js?v=093435f7"></script>
   <script type="module" src="js/cv.js?v=ec59e970"></script>
   <script type="module" src="js/ia.js?v=f0307db3"></script>
 </body>
