@@ -2564,32 +2564,119 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 
 /* ---------- IA na pós, bloco próprio (dez/2026) ----------
-   Pedido do dono: listar tudo o que ele faz com IA na edição e na pós. A
-   lista não cabia numa célula de etiquetas, então a IA ocupa a largura toda,
-   dividida nas etapas do fluxo, e as outras três frentes ficam embaixo, nas
-   mesmas três colunas. Nunca sobra célula órfã: 3 colunas no computador, uma
-   por linha (título ao lado das etiquetas) até 860px, empilhado no celular. */
-.col.col-ia { grid-column: 1 / -1; padding-left: 0; padding-right: 0; padding-bottom: 0; }
-.col-ia h3 { font-size: clamp(1.9rem, 3.4vw, 3rem); min-height: 0; }
+   Pedido do dono: listar tudo o que ele faz com IA na edição e na pós, com a
+   intenção de uso à frente da lista, e ser lido por um empregador como quem
+   usa IA com foco, critério, processo, organização e olhar de inovação.
+   O bloco ocupa a largura toda e responde, nesta ordem, o que um empregador
+   pergunta: por quê (a intenção, sob o título), como (o método, cinco
+   regras) e onde (os usos, pelas etapas do fluxo). As outras três frentes
+   ficam embaixo, nas mesmas três colunas, e o fio do primeiro terço desce
+   do topo do bloco até o fim da seção.
+   Grade sem célula órfã: 3 colunas no computador; abaixo de 1100px o topo
+   empilha; até 860px as etapas vão a 2 colunas e cada frente ocupa uma
+   linha (título ao lado das etiquetas); no celular, tudo em uma coluna. */
+.col.col-ia { grid-column: 1 / -1; padding: 0; }
+/* o fio de acento que acende no topo de cada célula: aqui ele corre o bloco
+   inteiro, então sai do título e passa para a própria célula */
+.col-ia h3::after { content: none; }
+.col-ia::before {
+  content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 100%;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0); transform-origin: left; opacity: 0; pointer-events: none;
+}
+.cols.cut.in .col-ia::before {
+  animation: sec-fio .8s var(--ease) forwards;
+  animation-delay: calc(var(--d, 0s) + .18s);
+}
+.ia-topo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ia-porque, .ia-metodo {
+  padding: clamp(1.4rem, 2.6vw, 2.2rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1.7rem, 3vw, 2.5rem);
+}
+.ia-porque { padding-left: 0; }
+.ia-metodo { grid-column: 2 / -1; border-left: 1px solid var(--line); }
+.col-ia h3 {
+  font-size: clamp(1.9rem, 3.2vw, 3rem); min-height: 0; text-wrap: balance;
+  margin-bottom: clamp(1rem, 1.7vw, 1.5rem);
+}
+.ia-intencao {
+  max-width: 46ch; font-size: clamp(1rem, 1.22vw, 1.16rem); line-height: 1.55;
+  color: var(--ink); text-wrap: pretty;
+}
+/* rótulos em mono: o do método e os das etapas falam a mesma língua */
+.ia-rotulo, .ia-etapa h4 {
+  font-family: var(--mono); font-weight: 400; font-size: .74rem; line-height: 1;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0;
+}
+.ia-rotulo { margin-bottom: 1.05rem; }
+.ia-etapa h4 { margin-bottom: 1.2rem; }
+/* o método: uma palavra em display e a regra ao lado, linha a linha */
+.ia-regra {
+  display: grid; grid-template-columns: minmax(0, 9.6rem) minmax(0, 1fr);
+  column-gap: clamp(1rem, 2vw, 2rem); align-items: baseline;
+  padding: .82rem 0; border-top: 1px solid var(--line);
+}
+.ia-regra:last-child { padding-bottom: 0; }
+/* as cinco regras entram em sequência: o violeta varre o fio de cada linha e
+   some, deixando o fio de sempre. Mesmo gesto do fio no topo das células. */
+.ia-regra { position: relative; }
+.ia-regra::before {
+  content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 100%;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0); transform-origin: left; opacity: 0; pointer-events: none;
+}
+.cols.cut.in .ia-regra::before {
+  animation: ia-fio .9s var(--ease) both;
+  animation-delay: calc(.35s + var(--i, 0) * .09s);
+}
+.ia-regra:nth-child(2) { --i: 1; }
+.ia-regra:nth-child(3) { --i: 2; }
+.ia-regra:nth-child(4) { --i: 3; }
+.ia-regra:nth-child(5) { --i: 4; }
+@keyframes ia-fio {
+  0% { transform: scaleX(0); opacity: .9; }
+  60% { opacity: .9; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.ia-regra dt {
+  font-family: var(--display); font-size: clamp(1.1rem, 1.4vw, 1.32rem); line-height: 1.1;
+  text-transform: uppercase; letter-spacing: .01em; color: var(--ink);
+  transition: color .3s var(--ease);
+}
+.ia-regra dd {
+  font-size: clamp(.92rem, 1.08vw, 1rem); line-height: 1.5; color: #b3adbd;
+  text-wrap: pretty; transition: color .3s var(--ease);
+}
 .col-ia + .col { border-left: 0; padding-left: 0; }
 .col-ia ~ .col { border-top: 1px solid var(--line); }
+/* os usos, pelas etapas do fluxo */
 .ia-etapas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ia-etapa {
   border-top: 1px solid var(--line); border-left: 1px solid var(--line);
-  padding: clamp(1.2rem, 2vw, 1.7rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1.5rem, 2.6vw, 2.2rem);
+  padding: clamp(1.3rem, 2.1vw, 1.8rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1.6rem, 2.7vw, 2.3rem);
 }
 .ia-etapa:nth-child(3n+1) { border-left: 0; padding-left: 0; }
-.ia-etapa h4 {
-  font-family: var(--mono); font-weight: 400; font-size: .74rem; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--accent); margin: 0 0 1.1rem;
-}
 .col-ia ul { display: grid; gap: 1rem; }
-.col-ia li { padding: 0; border: 0; border-radius: 0; font-size: .88rem; line-height: 1.45; color: #a39cae; }
+.col-ia li {
+  padding: 0; border: 0; border-radius: 0; font-size: .88rem; line-height: 1.45; color: #a39cae;
+}
 .col-ia li b { display: block; font-weight: 600; font-size: 1.02rem; line-height: 1.3; color: var(--ink); }
 .col-ia li span { display: block; margin-top: .15rem; max-width: 38ch; text-wrap: pretty; }
 @media (hover: hover) and (pointer: fine) {
+  /* o bloco é grande demais para o título acender com o mouse em qualquer
+     ponto dele: quem responde é a regra ou a etapa sob o cursor */
   .col-ia:hover h3 { color: var(--ink); }
   .col-ia:hover li { color: #a39cae; }
+  .ia-regra:hover dt { color: var(--accent); }
+  .ia-regra:hover dd, .col-ia .ia-etapa:hover li { color: var(--ink); }
+}
+@media (max-width: 1099px) {
+  .ia-topo { grid-template-columns: minmax(0, 1fr); }
+  .ia-porque { padding-right: 0; padding-bottom: clamp(1.4rem, 2.6vw, 2rem); }
+  .ia-intencao { max-width: 62ch; }
+  .ia-metodo {
+    grid-column: auto; border-left: 0; border-top: 1px solid var(--line);
+    padding-left: 0; padding-right: 0;
+  }
 }
 @media (max-width: 860px) {
   .cols { grid-template-columns: minmax(0, 1fr); }
@@ -2606,8 +2693,11 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @media (max-width: 640px) {
   .col-ia ~ .col { display: block; }
   .col-ia ~ .col h3 { margin-bottom: 1.1rem; }
+  .ia-porque { padding-top: 1.4rem; }
+  .ia-metodo { padding-top: 1.3rem; padding-bottom: 1.5rem; }
+  .ia-regra { grid-template-columns: minmax(0, 1fr); row-gap: .3rem; padding: .8rem 0; }
   .ia-etapas { grid-template-columns: minmax(0, 1fr); }
-  .ia-etapa:nth-child(n) { border-left: 0; padding: 1.2rem 0 1.4rem; }
+  .ia-etapa:nth-child(n) { border-left: 0; padding: 1.25rem 0 1.45rem; }
   .col-ia ul { gap: .8rem; }
 }
 

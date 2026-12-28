@@ -218,6 +218,22 @@ marcas de caneta de quem relê (sublinhado, círculo, risco, nota à margem).
   o `<svg class="pena-traco">` dentro. Pontuação colada na palavra vai junto,
   dentro de `.junto`, para não cair sozinha na linha de baixo.
 
+## Competências: IA na pós-produção
+
+O bloco de IA ocupa a largura toda de Competências e responde três perguntas,
+nesta ordem: por quê (a intenção, sob o título), como (o método, cinco
+regras) e onde (os usos, pelas etapas do fluxo). As outras três frentes
+ficam embaixo, nas mesmas três colunas.
+
+- **Só entra uso real.** Cada linha foi confirmada pelo dono (dez/2026). Para
+  incluir outra, confirmar com ele antes. Nenhum cliente é citado no bloco.
+- **O método tem cinco regras**: foco, critério, processo, organização e
+  inovação. É assim que o dono quer ser lido por um empregador; o texto de
+  cada regra pode mudar, a lista não.
+- PT e EN têm a mesma estrutura (`.ia-topo`, `.ia-metodo`, `.ia-etapas`) e o
+  QA compara a contagem de itens entre os dois.
+- "Relatórios de fluxo com LLM" mora neste bloco, não em Operação & gestão.
+
 ## Sala de projeção (vídeo dentro do site)
 
 Clicar num pôster abre o vídeo em `<dialog>` nativo em vez de mandar o

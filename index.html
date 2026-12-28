@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="css/site.css?v=96fcf1e4">
+  <link rel="stylesheet" href="css/site.css?v=3de693b1">
   <!-- Google Analytics 4 (mesmo bloco em analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -95,6 +95,7 @@
           "Roteiro",
           "Edição",
           "Curadoria de conteúdo",
+          "Inteligência artificial na pós-produção",
           "Crítica de televisão"
         ],
         "sameAs": [
@@ -802,52 +803,68 @@
       <div class="comp-abre cut"><p class="comp-lede"><em>IA</em> acelera o fluxo. O critério continua humano.</p></div>
       <div class="cols cut">
         <div class="col col-ia">
-          <h3>IA na pós-produção</h3>
+          <!-- por quê (a intenção), como (o método) e onde (os usos, por etapa do fluxo) -->
+          <div class="ia-topo">
+            <div class="ia-porque">
+              <h3>IA na pós-produção</h3>
+              <p class="ia-intencao">Uso IA para facilitar e agilizar a pós-produção. Ela assume o trabalho repetitivo e devolve tempo para o que pede olhar e decisão. Cada ferramenta entra com propósito claro e teste prévio, sempre pensando no melhor para as equipes, os fluxos e os processos.</p>
+            </div>
+            <div class="ia-metodo">
+              <h4 class="ia-rotulo">Método</h4>
+              <dl>
+                <div class="ia-regra"><dt>Foco</dt><dd>Cada ferramenta resolve um gargalo real do fluxo. Nada entra por novidade.</dd></div>
+                <div class="ia-regra"><dt>Critério</dt><dd>A IA sugere e prepara. Escolha, corte e aprovação continuam com pessoas.</dd></div>
+                <div class="ia-regra"><dt>Processo</dt><dd>Simulação antes de executar, validação antes de entregar.</dd></div>
+                <div class="ia-regra"><dt>Organização</dt><dd>Cada automação deixa relatório e histórico. O bruto nunca é sobrescrito.</dd></div>
+                <div class="ia-regra"><dt>Inovação</dt><dd>Ferramentas próprias, desenvolvidas com IA e aprimoradas a cada projeto.</dd></div>
+              </dl>
+            </div>
+          </div>
           <div class="ia-etapas">
             <div class="ia-etapa">
               <h4>Ingest &amp; organização</h4>
               <ul>
-                <li><b>Nomes em ordem</b> <span>Script renomeia o material baixado e guarda o registro do nome antigo</span></li>
-                <li><b>Proxies no lugar</b> <span>Cada proxy volta para a mesma pasta do seu bruto, com simulação antes de mover</span></li>
+                <li><b>Padronização de arquivos</b> <span>Scripts criados com IA padronizam os nomes e registram o original de cada mídia</span></li>
+                <li><b>Organização de proxies</b> <span>Proxies espelham a estrutura dos brutos, com simulação e relatório antes de mover</span></li>
               </ul>
             </div>
             <div class="ia-etapa">
               <h4>Decupagem</h4>
               <ul>
-                <li><b>Transcrição com Whisper</b> <span>A entrevista vira texto pesquisável</span></li>
-                <li><b>Falas por tema e tom</b> <span>LLM separa as sonoras, que voltam ao Premiere em sequências cortadas</span></li>
-                <li><b>Leitura do bruto</b> <span>Miniaturas em folhas de contato: a IA avalia cada take e aponta os melhores trechos</span></li>
+                <li><b>Transcrição com Whisper</b> <span>Entrevistas em texto pesquisável, para achar a fala sem rever todo o bruto</span></li>
+                <li><b>Decupagem por tema e tom</b> <span>LLM classifica as falas e devolve sequências prontas para abrir no Premiere</span></li>
+                <li><b>Análise de material bruto</b> <span>Triagem dos takes por foco, energia e composição, para a edição partir dos melhores</span></li>
               </ul>
             </div>
             <div class="ia-etapa">
               <h4>Montagem</h4>
               <ul>
-                <li><b>Edição baseada em texto</b> <span>O corte começa pela fala, na transcrição</span></li>
-                <li><b>Select no BPM</b> <span>Takes escolhidos por energia, foco e quadro, encaixados no compasso da trilha</span></li>
-                <li><b>XML para o Premiere</b> <span>A seleção já chega montada na timeline, pronta para o corte fino</span></li>
+                <li><b>Edição baseada em texto</b> <span>Primeiro corte montado direto na transcrição</span></li>
+                <li><b>Pré-seleção no ritmo da trilha</b> <span>Takes sugeridos e encaixados no BPM, prontos para o editor lapidar</span></li>
+                <li><b>Integração com o Premiere</b> <span>A seleção chega à timeline por XML, com cortes e marcadores</span></li>
               </ul>
             </div>
             <div class="ia-etapa">
               <h4>Imagem &amp; som</h4>
               <ul>
-                <li><b>Magic Mask</b> <span>Recorte de pessoas e objetos para a cor</span></li>
-                <li><b>Voice Isolation</b> <span>Voz separada do ruído da locação</span></li>
-                <li><b>Garimpo de stills</b> <span>Os melhores frames do bruto, com o timecode da fonte</span></li>
-                <li><b>Tratamento de foto</b> <span>Luz, cor, recorte e expansão com Adobe Firefly</span></li>
+                <li><b>Magic Mask</b> <span>Máscaras de pessoas e objetos para a cor, no DaVinci Resolve</span></li>
+                <li><b>Voice Isolation</b> <span>Diálogo separado do ruído da locação</span></li>
+                <li><b>Seleção de stills</b> <span>Os melhores frames do bruto, com o timecode da fonte</span></li>
+                <li><b>Tratamento de imagem</b> <span>Luz, cor, recorte e expansão com Adobe Firefly, sempre com resultado realista</span></li>
               </ul>
             </div>
             <div class="ia-etapa">
               <h4>Legendas &amp; QC</h4>
               <ul>
-                <li><b>Legendas e tradução</b> <span>Primeira versão com IA, revisão minha</span></li>
-                <li><b>QC assistido</b> <span>Conferência de legendas e de loudness em LUFS</span></li>
+                <li><b>Legendas e tradução</b> <span>Geração e tradução assistidas, para chegar mais cedo à revisão</span></li>
+                <li><b>QC assistido</b> <span>Conferência de legendas e loudness (LUFS) antes da entrega</span></li>
               </ul>
             </div>
             <div class="ia-etapa">
               <h4>Coordenação</h4>
               <ul>
-                <li><b>Relatórios de fluxo com LLM</b> <span>O dia da equipe vira pendência com dono, etapa e prioridade</span></li>
-                <li><b>Ferramentas próprias</b> <span>Scripts e rotinas que crio com IA para o que se repete na ilha</span></li>
+                <li><b>Relatórios de fluxo com LLM</b> <span>Status do dia com responsável, etapa e prioridade de cada pendência</span></li>
+                <li><b>Automação sob medida</b> <span>Rotinas criadas com IA para tirar da equipe as tarefas repetitivas</span></li>
               </ul>
             </div>
           </div>
