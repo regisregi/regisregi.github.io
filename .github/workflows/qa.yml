@@ -46,6 +46,11 @@ jobs:
       - name: Roda o QA
         run: node tools/qa/qa.js
 
+      # o qa.js mede onde as coisas param; as telas do bloco de IA trocam
+      # texto em movimento, e ali o defeito só aparece no meio da cena
+      - name: Confere as telas de IA em movimento
+        run: node tools/qa/telas-ia.js --rapido
+
       - name: Guarda as fotos
         if: always()
         uses: actions/upload-artifact@v4

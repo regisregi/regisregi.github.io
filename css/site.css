@@ -2573,8 +2573,9 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    ficam embaixo, nas mesmas três colunas, e o fio do primeiro terço desce
    do topo do bloco até o fim da seção.
    Grade sem célula órfã: 3 colunas no computador; abaixo de 1100px o topo
-   empilha; até 860px as etapas vão a 2 colunas e cada frente ocupa uma
-   linha (título ao lado das etiquetas); no celular, tudo em uma coluna. */
+   empilha e as etapas vão a 2 colunas (a tela de cada etapa precisa de
+   largura); até 860px cada frente ocupa uma linha (título ao lado das
+   etiquetas); no celular, tudo em uma coluna. */
 .col.col-ia { grid-column: 1 / -1; padding: 0; }
 /* o fio de acento que acende no topo de cada célula: aqui ele corre o bloco
    inteiro, então sai do título e passa para a própria célula */
@@ -2608,7 +2609,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0;
 }
 .ia-rotulo { margin-bottom: 1.05rem; }
-.ia-etapa h4 { margin-bottom: 1.2rem; }
+.ia-etapa h4 { margin-bottom: .95rem; }
 /* o método: uma palavra em display e a regra ao lado, linha a linha */
 .ia-regra {
   display: grid; grid-template-columns: minmax(0, 9.6rem) minmax(0, 1fr);
@@ -2655,7 +2656,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   padding: clamp(1.3rem, 2.1vw, 1.8rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1.6rem, 2.7vw, 2.3rem);
 }
 .ia-etapa:nth-child(3n+1) { border-left: 0; padding-left: 0; }
-.col-ia ul { display: grid; gap: 1rem; }
+.col-ia ul { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.05rem; }
 .col-ia li {
   padding: 0; border: 0; border-radius: 0; font-size: .88rem; line-height: 1.45; color: #a39cae;
 }
@@ -2677,6 +2678,11 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
     grid-column: auto; border-left: 0; border-top: 1px solid var(--line);
     padding-left: 0; padding-right: 0;
   }
+  .ia-pratica { padding-right: 0; }
+  .ia-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ia-etapa:nth-child(n) { border-left: 1px solid var(--line); padding-left: clamp(1rem, 1.8vw, 1.8rem); }
+  .ia-etapa:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .ia-etapa:nth-child(even) { padding-right: 0; }
 }
 @media (max-width: 860px) {
   .cols { grid-template-columns: minmax(0, 1fr); }
@@ -2686,9 +2692,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   }
   .col-ia ~ .col h3 { min-height: 0; margin-bottom: 0; }
   .col-ia ~ .col h3::after { top: calc(-1.4rem - 1px); }
-  .ia-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ia-etapa:nth-child(n) { border-left: 1px solid var(--line); padding-left: clamp(1rem, 1.8vw, 1.8rem); }
-  .ia-etapa:nth-child(odd) { border-left: 0; padding-left: 0; }
 }
 @media (max-width: 640px) {
   .col-ia ~ .col { display: block; }
@@ -2699,6 +2702,329 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .ia-etapas { grid-template-columns: minmax(0, 1fr); }
   .ia-etapa:nth-child(n) { border-left: 0; padding: 1.25rem 0 1.45rem; }
   .col-ia ul { gap: .8rem; }
+}
+
+/* ---------- IA na pós: as telas (dez/2026) ----------
+   Pedido do dono: a lista serve a quem é da área; para quem não é, a seção
+   era chata. Cada etapa ganha uma tela que MOSTRA o que a lista diz, sempre
+   em três tempos: a entrada como ela chega, a IA preparando (violeta) e uma
+   pessoa decidindo (branco, com o cursor). É a regra "Critério" do método
+   posta em movimento, seis vezes. Embaixo da tela, uma frase para leigo; a
+   lista continua inteira, depois do fio.
+   O HTML traz cada tela no estado FINAL (a pessoa já decidiu): é o que fica
+   sem JS, fora da vez da tela e para o QA. Quem volta ao começo e toca a
+   cena é o js/ia.js, uma tela por vez, só com a tela à vista.
+   Regras da casa aqui dentro: nenhum texto fica por cima de outro (quando um
+   texto vira outro, é o MESMO elemento que troca de conteúdo), cursor e
+   varredura são caixas sem texto, e nada desce de .7rem.
+   Fuga do que o site já usa: nada de trilho com nós (fluxo da Porta), barra
+   enchendo (entregas) nem onda de áudio (playlist). */
+.ia-pratica {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem;
+  border-top: 1px solid var(--line);
+  padding: clamp(1rem, 1.7vw, 1.35rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1rem, 1.7vw, 1.35rem) 0;
+}
+/* a chave de leitura das seis telas: violeta prepara, branco decide */
+.ia-chave { font-size: clamp(1rem, 1.22vw, 1.16rem); line-height: 1.4; color: #b3adbd; }
+.ia-chave em { font-style: normal; color: var(--accent); }
+.ia-chave strong { font-weight: 600; color: var(--ink); }
+.ia-pausa {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 2rem; padding: .45rem .8rem;
+  font-family: var(--mono); font-size: .7rem; line-height: 1; letter-spacing: .1em; text-transform: uppercase;
+  color: #b3adbd; background: none; border: 1px solid var(--line); border-radius: 0; cursor: pointer;
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.ia-pausa[hidden] { display: none; }
+/* o desenho do botão: duas barras (pausar) ou um triângulo (retomar) */
+.ia-pausa::before {
+  content: ""; width: .5rem; height: .62rem;
+  border-left: 2px solid currentColor; border-right: 2px solid currentColor;
+}
+.ia-pausa.parado::before {
+  width: 0; height: 0; border: 0; border-left: .55rem solid currentColor;
+  border-top: .32rem solid transparent; border-bottom: .32rem solid transparent;
+}
+.ia-pausa:active { color: var(--accent); transition-duration: 0s; }
+@media (hover: hover) and (pointer: fine) {
+  .ia-pausa:hover { color: var(--ink); border-color: #3a3348; }
+}
+
+/* a frase para quem não é da área: o que a etapa faz, sem jargão */
+.ia-simples {
+  max-width: 34ch; margin-bottom: 1.15rem;
+  font-size: clamp(1rem, 1.16vw, 1.1rem); line-height: 1.4; color: var(--ink); text-wrap: pretty;
+}
+
+/* ---- a tela ---- */
+.ia-tela {
+  position: relative; container-type: inline-size;
+  display: flex; flex-direction: column; height: 12.5rem; margin-bottom: 1.05rem;
+  border: 1px solid var(--line); overflow: hidden;
+  background: radial-gradient(120% 95% at 100% 0%, rgba(164, 139, 255, .13), transparent 60%), #060509;
+  font-family: var(--mono); font-size: .72rem; line-height: 1.5; color: #b3adbd;
+  transition: border-color .6s var(--ease), box-shadow .6s var(--ease);
+}
+/* malha de pontos, mais visível perto do canto da luz */
+.ia-tela::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(rgba(164, 139, 255, .3) 1px, transparent 1.3px) 0 0 / 14px 14px;
+  -webkit-mask-image: radial-gradient(115% 100% at 100% 0%, #000, transparent 72%);
+          mask-image: radial-gradient(115% 100% at 100% 0%, #000, transparent 72%);
+}
+/* a tela da vez acende */
+.ia-tela.viva {
+  border-color: rgba(164, 139, 255, .55);
+  box-shadow: 0 0 0 1px rgba(164, 139, 255, .07), 0 22px 60px -34px rgba(164, 139, 255, .7);
+}
+.ia-tela.viva .ia-cena { opacity: 1; }
+.ia-tela p { margin: 0; }
+.ia-tela i { font-style: normal; }
+
+/* os três tempos, sempre à vista: o da vez acende na cor de quem age */
+.ia-fases {
+  position: relative; display: flex; align-items: center; gap: .35rem; padding: .62rem .7rem 0;
+  font-size: .7rem; line-height: 1; text-transform: uppercase; white-space: nowrap; color: var(--dim);
+}
+.ia-fases span { display: inline-flex; align-items: center; transition: color .4s var(--ease); }
+.ia-fases span + span::before {
+  content: ""; width: .45rem; height: 1px; margin-right: .35rem; background: var(--dim); opacity: .6;
+}
+.ia-fases span:nth-child(3) { color: var(--ink); }
+.ia-tela[data-fase] .ia-fases span { color: var(--dim); }
+.ia-tela[data-fase="1"] .ia-fases span:nth-child(1) { color: #d6d0e0; }
+.ia-tela[data-fase="2"] .ia-fases span:nth-child(2) { color: var(--accent); }
+.ia-tela[data-fase="3"] .ia-fases span:nth-child(3) { color: var(--ink); }
+
+.ia-cena {
+  position: relative; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: center; gap: .5rem;
+  padding: .45rem .7rem .7rem; font-size: clamp(.72rem, 3.6cqi, .92rem);
+  opacity: .8; transition: opacity .5s var(--ease);
+}
+.ia-oculto { visibility: hidden; }
+.ia-tela .ia-some { display: none; }
+/* visto: dois traços, para ter o mesmo desenho em qualquer sistema */
+.ia-v {
+  display: inline-block; width: .62em; height: .34em; margin: 0 .6em .2em .12em; vertical-align: middle;
+  border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg);
+}
+.ia-rodape {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  min-height: 1.7rem; padding-top: .4rem; border-top: 1px solid rgba(164, 139, 255, .16); white-space: nowrap;
+}
+.ia-nota { transition: color .4s var(--ease); }
+.ia-nota.nova, .ia-destino.nova { color: var(--accent); }
+.ia-humano { color: var(--ink); }
+/* o que a IA marcou para uma pessoa resolver */
+.ia-sinal { color: var(--accent); text-decoration: underline dotted; text-underline-offset: .22em; }
+
+/* varredura: a IA passando pelo material (caixa sem texto, posta pelo JS) */
+.ia-varre { position: absolute; left: 0; right: 0; top: 1.75rem; bottom: 0; overflow: hidden; pointer-events: none; }
+.ia-varre i {
+  position: absolute; inset: 0; opacity: 0; transform: translateY(-100%);
+  background: linear-gradient(to bottom, transparent 55%, rgba(164, 139, 255, .12));
+  border-bottom: 1px solid var(--accent); box-shadow: 0 1px 14px rgba(164, 139, 255, .65);
+}
+.ia-tela.varrendo .ia-varre i { animation: ia-varre var(--varre, 1.4s) cubic-bezier(.45, 0, .55, 1) both; }
+@keyframes ia-varre {
+  0% { opacity: 0; transform: translateY(-100%); }
+  10%, 88% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(0); }
+}
+/* cursor: a pessoa. Também é caixa sem texto, posta pelo JS */
+.ia-cursor {
+  position: absolute; left: 0; top: 0; z-index: 3; width: 13px; height: 19px; pointer-events: none; opacity: 0;
+  filter: drop-shadow(0 0 1px #000) drop-shadow(0 3px 5px rgba(0, 0, 0, .9));
+  transition: transform .62s cubic-bezier(.3, .1, .2, 1), opacity .25s linear;
+}
+.ia-cursor::before {
+  content: ""; position: absolute; inset: 0; background: var(--ink);
+  clip-path: polygon(0 0, 0 80%, 23% 62%, 42% 100%, 60% 92%, 42% 56%, 74% 56%);
+  transition: transform .12s linear; transform-origin: 0 0;
+}
+.ia-cursor.aperta::before { transform: scale(.82); }
+.ia-cursor::after {
+  content: ""; position: absolute; left: -11px; top: -11px; width: 22px; height: 22px;
+  border: 1px solid var(--ink); border-radius: 50%; opacity: 0;
+}
+.ia-cursor.toque::after { animation: ia-toque .5s ease-out both; }
+@keyframes ia-toque { 0% { opacity: .9; transform: scale(.25); } 100% { opacity: 0; transform: scale(1); } }
+/* botão de mentira que a pessoa aperta numa cena */
+.ia-botao {
+  padding: .28rem .6rem; line-height: 1; color: var(--ink); border: 1px solid var(--ink);
+  transition: background-color .15s linear, color .15s linear;
+}
+.ia-botao.apertado { background: var(--ink); color: #060509; }
+
+/* ---- 1. ingest: nome solto vira nome padrão, na pasta certa ---- */
+.ia-arq { display: grid; grid-template-columns: 7ch minmax(0, 1fr) auto; align-items: center; white-space: nowrap; }
+.ia-pasta { color: var(--dim); }
+.ia-nome { overflow: hidden; color: #d6d0e0; transition: color .5s var(--ease), transform .55s var(--ease); }
+.ia-arq .ia-v { margin: 0 .2em .2em .6em; color: var(--ink); }
+/* entrada: cada nome num recuo, como chegam; a IA alinha ao renomear */
+.ia-arq[data-e="bruto"] .ia-nome { color: var(--dim); transform: translateX(calc(var(--torto, 0) * -1ch)); }
+/* a pasta só aparece depois que o nome chegou à coluna dele */
+.ia-arq[data-e="bruto"] .ia-pasta, .ia-arq[data-e="novo"] .ia-pasta, .ia-arq[data-e] .ia-v { visibility: hidden; }
+.ia-arq[data-e="novo"] .ia-nome, .ia-arq[data-e="pasta"] .ia-nome, .ia-arq[data-e="pasta"] .ia-pasta { color: var(--accent); }
+
+/* ---- 2. decupagem: a fala vira texto, e o texto vira busca ---- */
+.ia-busca {
+  display: flex; align-items: center; gap: .55rem; min-height: 1.75rem; padding: 0 .55rem;
+  border: 1px solid rgba(164, 139, 255, .22); white-space: nowrap; transition: border-color .3s var(--ease);
+}
+.ia-busca.ativa { border-color: var(--ink); }
+/* lupa de busca; com o arquivo tocando, vira o triângulo de tocar */
+.ia-lupa {
+  position: relative; flex: none; width: .62rem; height: .62rem; margin-bottom: .12rem;
+  border: 1.5px solid currentColor; border-radius: 50%;
+}
+.ia-lupa::after {
+  content: ""; position: absolute; left: 92%; top: 92%; width: .32rem; height: 1.5px;
+  background: currentColor; transform: rotate(45deg); transform-origin: 0 50%;
+}
+.ia-busca.fonte .ia-lupa {
+  width: 0; height: 0; margin: 0 .1rem 0 0; border: 0; border-radius: 0;
+  border-left: .52rem solid currentColor; border-top: .32rem solid transparent; border-bottom: .32rem solid transparent;
+}
+.ia-busca.fonte .ia-lupa::after { content: none; }
+.ia-termo { color: var(--ink); min-width: 0; overflow: hidden; }
+.ia-busca.fonte .ia-termo { color: #b3adbd; }
+.ia-achou { margin-left: auto; color: var(--accent); }
+/* três pontos: o arquivo está tocando / alguém está falando */
+.ia-ouve { display: none; margin-left: auto; gap: .22rem; }
+.ia-busca.fonte .ia-ouve, .ia-quadro-leg.fala .ia-ouve { display: inline-flex; }
+.ia-ouve i { width: .26rem; height: .26rem; border-radius: 50%; background: var(--accent); animation: ia-ouve 1s ease-in-out infinite; }
+.ia-ouve i:nth-child(2) { animation-delay: .16s; }
+.ia-ouve i:nth-child(3) { animation-delay: .32s; }
+@keyframes ia-ouve { 0%, 100% { opacity: .25; transform: none; } 40% { opacity: 1; transform: translateY(-.14rem); } }
+.ia-fala {
+  font-family: var(--body); font-size: clamp(.8rem, 4cqi, 1rem); line-height: 1.5; color: var(--dim);
+  transition: color .4s var(--ease);
+}
+.ia-fala.crua { color: #b3adbd; }
+.ia-achada {
+  color: var(--ink); background: rgba(164, 139, 255, .26);
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .08em 0;
+  transition: color .3s var(--ease), background-color .3s var(--ease);
+}
+.ia-fala.crua .ia-achada { color: inherit; background: none; }
+.ia-fala.crua .ia-achada.acesa { color: var(--ink); background: rgba(164, 139, 255, .14); box-shadow: 0 1px 0 var(--accent); }
+/* palavra a palavra: o lugar de cada uma já está reservado */
+.ia-p { opacity: 0; }
+.ia-p.dita { opacity: 1; animation: ia-dita .55s linear both; }
+@keyframes ia-dita { 0% { opacity: 0; color: var(--accent); } 25% { opacity: 1; color: var(--accent); } 100% { opacity: 1; } }
+.ia-tags { display: flex; gap: .4rem; white-space: nowrap; }
+.ia-tags span {
+  padding: .26rem .5rem; font-size: .7rem; line-height: 1; text-transform: uppercase;
+  color: var(--accent); border: 1px solid rgba(164, 139, 255, .4);
+}
+
+/* ---- 3. montagem: os takes soltos encaixam nas batidas da trilha ---- */
+.ia-cab { display: flex; justify-content: space-between; gap: .75rem; white-space: nowrap; color: var(--dim); }
+.ia-destino { color: #b3adbd; transition: color .4s var(--ease); }
+.ia-batidas { position: relative; height: .5rem; }
+.ia-batidas i {
+  position: absolute; top: 50%; left: calc(var(--i) * 6.25%); width: 3px; height: 3px; margin: -1.5px 0 0 0;
+  border-radius: 50%; background: #4b4462;
+}
+.ia-batidas i:nth-child(4n+1) { width: 5px; height: 5px; margin: -2.5px 0 0 -1px; background: #8f86a6; }
+.ia-batidas.batendo i { animation: ia-bate 1.6s linear infinite; animation-delay: calc(var(--i) * .1s); }
+@keyframes ia-bate { 0%, 12%, 100% { background: #4b4462; box-shadow: none; } 4% { background: var(--accent); box-shadow: 0 0 8px var(--accent); } }
+.ia-seq { position: relative; height: 2.3rem; }
+.ia-take {
+  position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 6.25%); width: calc(var(--w) * 6.25% - 3px);
+  display: flex; align-items: center; padding-left: .45rem; overflow: hidden; font-size: .7rem; line-height: 1;
+  color: #d6d0e0; background: rgba(164, 139, 255, .13); border: 1px solid rgba(164, 139, 255, .6);
+  transition: left .55s var(--ease), width .55s var(--ease), border-color .4s var(--ease), background-color .4s var(--ease), color .4s var(--ease);
+}
+.ia-seq.solta .ia-take { color: var(--dim); background: none; border-color: #3a3348; }
+/* o corte que o editor moveu: a marca da pessoa na sequência */
+.ia-corte {
+  position: absolute; top: -.3rem; bottom: -.3rem; left: calc(var(--x) * 6.25% - 2px); width: 2px; z-index: 1;
+  background: var(--ink); transition: left .55s var(--ease);
+}
+
+/* ---- 4. imagem & som: a pessoa sai do fundo, a voz sai do ruído ---- */
+.ia-lado { display: grid; grid-template-columns: min(48%, 9.6rem) minmax(0, 1fr); gap: .8rem; align-items: stretch; }
+.ia-quadro { position: relative; border: 1px solid #2b2540; background: #0b0911; overflow: hidden; }
+.ia-quadro svg { display: block; width: 100%; height: auto; }
+.ia-fundo { fill: none; stroke: #221d30; stroke-width: 1.5; transition: stroke .7s var(--ease); }
+.ia-figura { fill: #d6d0e0; transition: fill .7s var(--ease); }
+.ia-contorno {
+  fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round;
+  stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.45, 0, .55, 1);
+}
+.ia-quadro[data-e="bruto"] .ia-fundo { stroke: #4b4462; }
+.ia-quadro[data-e="bruto"] .ia-figura { fill: #2b2540; }
+.ia-quadro[data-e="bruto"] .ia-contorno { stroke-dashoffset: 100; transition: none; }
+.ia-quadro[data-e="mascara"] .ia-figura { fill: rgba(164, 139, 255, .32); }
+.ia-som { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr 1fr; column-gap: .6rem; align-items: center; }
+.ia-eixo { line-height: 1; color: var(--accent); }
+.ia-eixo + .ia-eixo { color: var(--dim); }
+.ia-pontos { position: relative; grid-column: 2; grid-row: 1 / 3; align-self: stretch; }
+.ia-pontos i {
+  position: absolute; left: calc(var(--sx) * 1%); top: calc(var(--sy) * 1%); width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%; background: var(--accent);
+  transition: left .9s var(--ease), top .9s var(--ease), opacity .9s var(--ease), background-color .9s var(--ease);
+  transition-delay: calc(var(--n) * 28ms);
+}
+.ia-pontos i.r { background: #6a6280; opacity: .45; }
+.ia-som.misturado .ia-pontos i { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); background: #8f86a6; opacity: 1; }
+.ia-ajuste { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); transition: color .4s var(--ease); }
+.ia-trilho { position: relative; width: 3.4rem; height: 1px; background: #4b4462; }
+.ia-trilho i {
+  position: absolute; top: -4px; left: calc(var(--p, .74) * 100% - 4.5px); width: 9px; height: 9px;
+  border-radius: 50%; background: var(--ink); transition: left .7s var(--ease), background-color .4s var(--ease);
+}
+.ia-ajuste.espera { color: var(--dim); }
+.ia-ajuste.espera .ia-trilho i { background: #6a6280; }
+
+/* ---- 5. legendas & QC: a fala vira legenda, a legenda é conferida ---- */
+.ia-quadro-leg {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: .12rem; min-height: 5.3rem; padding: .5rem .6rem;
+  background:
+    linear-gradient(to top, rgba(11, 9, 17, .92) 30%, transparent 85%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'%3E%3Cpath fill='none' stroke='%23261f38' stroke-width='1.5' d='M0 64h160M16 64V20h34v44M33 20v44M112 34l20-12 20 12M118 64V34h28v30'/%3E%3Cpath fill='%232b2540' d='M80 21a13 13 0 1 1-.01 0zM46 90c0-21 13-33 34-33s34 12 34 33z'/%3E%3C/svg%3E") center bottom / auto 118% no-repeat,
+    #0b0911;
+}
+.ia-quadro-leg .ia-ouve { position: absolute; left: .6rem; top: .55rem; margin: 0; }
+.ia-leg { display: flex; justify-content: center; align-items: baseline; gap: .55rem; }
+.ia-lingua { font-size: .7rem; color: var(--accent); }
+.ia-linha { font-family: var(--body); font-size: clamp(.8rem, 4cqi, 1rem); line-height: 1.35; color: var(--ink); }
+.ia-leg-en .ia-linha { color: #a39cae; }
+.ia-leg.vazia { visibility: hidden; }
+.ia-duvida { font-weight: 400; }
+.ia-duvida.ia-sinal { color: var(--accent); }
+.ia-qc { display: flex; flex-wrap: wrap; gap: 0 .85rem; white-space: nowrap; }
+.ia-qc > span { display: inline-flex; align-items: center; }
+.ia-qc .ia-v { margin-left: 0; margin-right: .5em; color: var(--accent); }
+.ia-qc .ia-humano .ia-v { color: var(--ink); }
+/* pendente: um ponto vazado no lugar do visto */
+.ia-qc .pendente { color: var(--dim); }
+.ia-qc .pendente .ia-v, .ia-qc .alerta .ia-v {
+  width: .42em; height: .42em; margin: 0 .62em 0 .1em; border: 1.5px solid currentColor; border-radius: 50%; transform: none;
+}
+.ia-qc .alerta { color: var(--accent); }
+.ia-qc .alerta .ia-v { background: var(--accent); border-color: var(--accent); }
+
+/* ---- 6. coordenação: os recados do dia viram relatório com dono ---- */
+.ia-lin { display: grid; grid-template-columns: 10ch 5ch 8ch minmax(0, 1fr); column-gap: 1ch; white-space: nowrap; color: #d6d0e0; }
+.ia-lin > span { min-width: 0; overflow: hidden; }
+.ia-lin-cab { font-size: .7rem; text-transform: uppercase; color: var(--dim); padding-bottom: .3rem; border-bottom: 1px solid rgba(164, 139, 255, .16); }
+.ia-lin .ia-v { margin: 0 .5em .2em .1em; color: var(--accent); }
+.ia-lin .ia-humano { color: var(--ink); }
+.ia-lin .ia-humano.ia-sinal { color: var(--accent); }
+.ia-recado { grid-column: 1 / -1; font-family: var(--body); font-size: clamp(.8rem, 4cqi, 1rem); line-height: 1.4; color: #a39cae; }
+.ia-lin.nova > span { animation: ia-celula .5s var(--ease) both; animation-delay: calc(var(--k, 0) * 80ms); }
+@keyframes ia-celula { 0% { opacity: 0; color: var(--accent); } 40% { opacity: 1; color: var(--accent); } 100% { opacity: 1; } }
+/* o gesto de cada etapa: quem responde ao mouse é a etapa sob o cursor */
+@media (hover: hover) and (pointer: fine) {
+  .ia-etapa:hover .ia-tela { border-color: rgba(164, 139, 255, .55); }
+  .ia-etapa:hover .ia-cena { opacity: 1; }
+}
+@media (max-width: 640px) {
+  .ia-pratica { padding: 1.05rem 0 1.1rem; }
+  .ia-tela { height: 12.2rem; }
 }
 
 /* ============================================================
