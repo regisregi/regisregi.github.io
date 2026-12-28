@@ -712,7 +712,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .tv:hover .tv-tubo img { transform: scale(1.02); filter: saturate(1.06); }
 
 /* linhas de varredura: a textura do tubo. Fixas, sem animação — o
-   movimento desta subseção já é a esteira de produção logo abaixo, e a
+   movimento desta subseção já é a cena das três ilhas logo acima, e a
    casa dá um corte por bloco. */
 .tv-varre {
   position: absolute; inset: 0; pointer-events: none; border-radius: 5px;
@@ -1404,83 +1404,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .peca-onda i { flex: 1; display: block; background: #2f2942; border-radius: 99px; }
 .peca-onda i.acesa { background: var(--accent); }
 
-/* ---- material 7: fluxo semanal (Porta dos Fundos) ----
-   O pipeline da entrega semanal como trilho de cinco etapas: roteiro,
-   gravação, edição, pós, no ar. Um pulso de acento atravessa o trilho
-   acendendo nó, fio e rótulo em sequência — e atravessa TRÊS vezes por
-   ciclo, com uma respirada depois da terceira: são as três esquetes da
-   semana, o ritmo que o painel inteiro descreve. Ciclo de 18s com
-   travessias em 0%, 30.6% e 61.1% (5,5s cada) e 5s de silêncio no fim;
-   o mesmo keyframe serve todos os nós porque quem estagia é o delay
-   (.9s por etapa, índice --e posto no LI por nth-child e herdado por
-   nó, fio e rótulo). Estado parado: trilho desenhado, "no ar" aceso —
-   é o que fica para menos-movimento e para quem chega sem JS. */
-.peca-fluxo {
-  list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: .5rem; margin-top: .6rem;
-  /* width explícita: colunas minmax(0,1fr) têm base zero, e sem isto a
-     grade colapsa para a largura do conteúdo em vez de abrir o trilho */
-  width: 100%;
-}
-.peca-fluxo li { position: relative; display: grid; gap: .6rem; justify-items: start; min-width: 0; }
-.peca-fluxo li:nth-child(2) { --e: 1; }
-.peca-fluxo li:nth-child(3) { --e: 2; }
-.peca-fluxo li:nth-child(4) { --e: 3; }
-.peca-fluxo li:nth-child(5) { --e: 4; }
-/* nó: mesmo quadradinho das frentes de atuação da hero */
-.peca-fluxo .no {
-  display: block; width: 9px; height: 9px; border-radius: 2px;
-  background: #2f2942;
-}
-/* trilho entre um nó e o próximo */
-.peca-fluxo li:not(:last-child)::before {
-  content: ""; position: absolute; left: 17px; right: 7px; top: 4px; height: 1px;
-  background: var(--line);
-}
-/* fio de acento que varre o trilho quando o pulso passa */
-.peca-fluxo li:not(:last-child)::after {
-  content: ""; position: absolute; left: 17px; right: 7px; top: 4px; height: 1px;
-  background: var(--accent); transform: scaleX(0); transform-origin: left;
-}
-.peca-fluxo span:not(.no) {
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--dim);
-}
-/* estado parado: a chegada fica marcada — composição estática completa */
-.peca-fluxo li:last-child span:not(.no) { color: var(--accent); }
-
-@keyframes fluxo-no {
-  0%, 30.55%, 61.11% { background: var(--accent); transform: scale(1.55); }
-  2.8%, 33.35%, 63.91% { background: var(--accent); transform: none; }
-  4.4%, 34.95%, 65.51%, 100% { background: #2f2942; transform: none; }
-}
-@keyframes fluxo-fio {
-  0%, 30.55%, 61.11% { transform: scaleX(0); opacity: 1; }
-  4.9%, 35.45%, 66.01% { transform: scaleX(1); opacity: 1; }
-  6%, 36.55%, 67.11%, 100% { transform: scaleX(1); opacity: 0; }
-}
-@keyframes fluxo-rotulo {
-  0%, 30.55%, 61.11% { color: var(--ink); }
-  4.4%, 34.95%, 65.51%, 100% { color: var(--dim); }
-}
-/* a chegada ("no ar") segura o acento mais tempo: é o ponto do fluxo */
-@keyframes fluxo-final {
-  0%, 30.55%, 61.11% { color: var(--accent); }
-  9%, 39.55%, 70.11%, 100% { color: var(--dim); }
-}
-.row.open .peca-fluxo .no {
-  animation: fluxo-no 18s linear calc(.8s + var(--e, 0) * .9s) infinite;
-}
-.row.open .peca-fluxo li:not(:last-child)::after {
-  animation: fluxo-fio 18s linear calc(.8s + var(--e, 0) * .9s) infinite;
-}
-.row.open .peca-fluxo span:not(.no) {
-  animation: fluxo-rotulo 18s linear calc(.8s + var(--e, 0) * .9s) infinite;
-}
-.row.open .peca-fluxo li:last-child span:not(.no) {
-  animation-name: fluxo-final;
-}
-
 /* ---- material 8: entregas em andamento (Mellin) ----
    As três marcas como três ENTREGAS correndo em paralelo, cada uma com a
    régua de status da pós rodando embaixo, no ciclo natural da ilha:
@@ -1623,19 +1546,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   animation: entrega-fio 12s linear calc(var(--f, 0s) - 12s) infinite;
 }
 
-/* a FAIXA DE MÁQUINA: chão preto próprio para o trilho do fluxo, no pé
-   da peça — sangria total, fio de separação, o pulso corre em superfície
-   limpa. Classe própria (.peca-maquina) para qualquer peça usar; as
-   margens negativas são o padding do cartão, mesmo clamp. */
-.peca-maquina {
-  margin: .4rem calc(-1 * clamp(1.35rem, 3.2vw, 2.9rem))
-          calc(-1 * clamp(1.35rem, 3.2vw, 2.9rem));
-  padding: clamp(1rem, 2.2vw, 1.6rem) clamp(1.35rem, 3.2vw, 2.9rem);
-  background: var(--bg);
-  border-top: 1px solid var(--line);
-}
-.peca-maquina .peca-fluxo { margin-top: 0; }
-
 /* ---------- animação das peças ----------
    A peça só existe depois que a linha abre, então a entrada é one-shot,
    presa em .row.open: nada anima em repouso, nada fica em laço, e o texto
@@ -1715,15 +1625,15 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* material: cada item entra depois do texto, em fila. O :nth-child(n+7)
    trava a fila: sem ele o sétimo pôster em diante cai no atraso zero e
    entra junto com o primeiro, quebrando a leitura de fileira. */
-.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .peca-fluxo li, .entrega) {
+.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .entrega) {
   --d: calc(.18s + var(--i, 0) * 50ms);
   animation: peca-entra .5s var(--ease) var(--d) both;
 }
-.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .peca-fluxo li, .entrega):nth-child(2) { --i: 1; }
-.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .peca-fluxo li, .entrega):nth-child(3) { --i: 2; }
-.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .peca-fluxo li, .entrega):nth-child(4) { --i: 3; }
-.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .peca-fluxo li, .entrega):nth-child(5) { --i: 4; }
-.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .peca-fluxo li, .entrega):nth-child(n+6) { --i: 5; }
+.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .entrega):nth-child(2) { --i: 1; }
+.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .entrega):nth-child(3) { --i: 2; }
+.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .entrega):nth-child(4) { --i: 3; }
+.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .entrega):nth-child(5) { --i: 4; }
+.row.open .peca :is(.sheet figure, .peca-modulos li, .peca-marcas li, .peca-frentes li, .entrega):nth-child(n+6) { --i: 5; }
 
 /* fill BACKWARDS e não both: com both a animação segura transform: none no
    fim e passa na frente do :hover, que morreria em silêncio. Backwards só
@@ -2719,7 +2629,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    Regras da casa aqui dentro: nenhum texto fica por cima de outro (quando um
    texto vira outro, é o MESMO elemento que troca de conteúdo), cursor e
    varredura são caixas sem texto, e nada desce de .7rem.
-   Fuga do que o site já usa: nada de trilho com nós (fluxo da Porta), barra
+   Fuga do que o site já usou: nada de trilho com nós (antigo fluxo da Porta), barra
    enchendo (entregas) nem onda de áudio (playlist). */
 .ia-pratica {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem;
@@ -3099,17 +3009,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   :is(#trabalho, #work) .work:has(.row:not(.open):hover):not(:has(.row.open)) .row:not(:hover),
   :is(#trabalho, #work):has(.row:not(.open):hover):not(:has(.row.open)) .work-dica { opacity: .28; }
   :is(#trabalho, #work) .work-dica { transition: opacity .35s var(--ease); }
-}
-
-/* fluxo da Porta dos Fundos no celular: com o piso de .7rem e o tracking
-   largo, GRAVAÇÃO invadia EDIÇÃO. Antes o celular descia um degrau abaixo
-   do piso (.62rem); agora o piso vale em todo lugar e quem cede é a
-   posição: os rótulos pares descem uma linha, como legenda de cronograma,
-   e cada um ganha o dobro de largura. */
-@media (max-width: 640px) {
-  .peca-fluxo span:not(.no) { letter-spacing: .02em; white-space: nowrap; }
-  .peca-fluxo li:nth-child(even) span:not(.no) { position: relative; top: 1.9em; }
-  .peca-fluxo { padding-bottom: 2em; }
 }
 
 /* ============================================================
@@ -3642,3 +3541,45 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 @media (max-width: 999.98px) { .peca--app .peca-visual { order: -1; } }
 @media (max-width: 640px) { .app { --w: 52cqw; --lado: 56%; } }
+
+/* ============================================================
+   PORTA DOS FUNDOS (dez/2026) · material 7: a linha de produção do humor
+   Três ilhas em cima (edição, motion, finalização) trabalham em esquetes
+   diferentes ao mesmo tempo; a que fica pronta cai na TV do vídeo e vai ao
+   ar. O HTML dá as caixas, o <canvas> (medido no JS) desenha (js/site.js, bloco
+   PORTA DOS FUNDOS) e não recebe clique: a TV continua sendo o link.
+   Sem JS, as ilhas não aparecem e sobra a TV com o vídeo.
+   ============================================================ */
+.humor { position: relative; }
+.humor canvas { position: absolute; left: 0; top: 0; width: 100%; height: 0; pointer-events: none; }
+.humor-ilhas { display: none; list-style: none; margin: 0 0 clamp(.7rem, 1.4vw, 1.1rem); padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1.2vw, 1rem); }
+.humor.viva .humor-ilhas { display: grid; }
+.humor-ilhas span {
+  display: block; margin-bottom: .55rem; white-space: nowrap;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim);
+}
+.humor-ilhas i { display: block; aspect-ratio: 16 / 9; border-radius: 3px; background: #15111f; }
+@media (max-width: 640px) { .humor-ilhas span { letter-spacing: 0; } }
+
+/* no ar: a borda acende na chegada, as três luzes contam a semana, e o nome
+   da esquete só aparece quando é ela que está na tela */
+.tv.chegou .tv-tubo { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(0,0,0,.6) inset, 0 0 60px -8px var(--accent); }
+.tv-nome { transition: opacity .2s linear; }
+.tv.outra .tv-nome { opacity: 0; }
+.tv-semana { display: flex; gap: 5px; margin-left: auto; }
+.tv-semana i { width: 6px; height: 6px; border-radius: 50%; background: #2f2942; transition: background .2s linear; }
+.tv-semana i.on { background: var(--accent); }
+.tv-semana + .tv-canal { margin-left: .2rem; }
+.tv-nome, .tv-canal { white-space: nowrap; }
+@media (max-width: 640px) { .tv.chegou .tv-tubo { box-shadow: 0 0 0 1px rgba(0,0,0,.6) inset, 0 0 22px -6px var(--accent); } }
+@media (max-width: 400px) { .humor .tv-tubo figcaption { letter-spacing: .04em; } }
+.humor:not(.viva) .tv-semana { display: none; }
+.humor:not(.viva) .tv-canal { margin-left: auto; }
+.tv.mira .tv-nome { opacity: 1; }
+
+@media (min-width: 1000px) {
+  .peca--humor .peca-corpo { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(2.5rem, 4vw, 4rem); align-items: start; }
+  .peca--humor .peca-visual { margin-top: -9rem; }
+  .peca--humor .peca-indice { display: none; }
+}
+@media (max-width: 999.98px) { .peca--humor .peca-visual { order: -1; } }
