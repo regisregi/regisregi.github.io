@@ -44,8 +44,6 @@ const PISO_LETRA = 11.2;           // .7rem
    Para incluir outra, o motivo vai junto — senão o teste vira peneira. */
 const SANGRIAS = [
   ".row-plus",                 // o + da linha encosta na régua da direita (optical alignment)
-  ".peca-maquina",             // faixa do fluxo da Porta: margem negativa = padding do cartão
-  ".peca-fluxo li > span",     // rótulos do fluxo invadem a casa vizinha, que está em outra altura
 ];
 fs.mkdirSync(SAIDA, { recursive: true });
 
