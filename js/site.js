@@ -176,9 +176,14 @@
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        /* 12% do bloco, ou 120px dele. Só a porcentagem deixava bloco comprido
+           em branco: no celular Competências passa de 4.800px, 12% disso não
+           cabe na tela e o conteúdo nunca aparecia. */
+        if (e.isIntersecting && (e.intersectionRatio >= 0.12 || e.intersectionRect.height >= 120)) {
+          e.target.classList.add("in"); io.unobserve(e.target);
+        }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.1, 0.12], rootMargin: "0px 0px -8% 0px" });
     cuts.forEach(function (c) { io.observe(c); });
   } else {
     cuts.forEach(function (c) { c.classList.add("in"); });

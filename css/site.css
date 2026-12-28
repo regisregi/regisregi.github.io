@@ -2472,7 +2472,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   }
   .cenas-vivas .rail { transform: none; visibility: visible; transition: transform .45s var(--ease); }
   .rail a {
-    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center;
+    /* base pelo conteúdo: com cinco casas iguais, "Competências" saía cortada */
+    flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center;
     gap: .15rem; padding: .45rem 0 .35rem; font-size: .7rem; opacity: .6;
     -webkit-tap-highlight-color: transparent;
   }
