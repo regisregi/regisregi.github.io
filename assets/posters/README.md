@@ -110,7 +110,7 @@ Cada painel tem sua textura, sempre decorativa e sempre com `aria-hidden`:
 | Maracutaia.fm | tira de quatro fotos dos sets, com o nome do artista |
 | Porta dos Fundos | frase repetida, cortada por uma chapa sólida |
 | Dafina · Formatos | algarismos 01/02/03 atrás de cada frente |
-| Descomplica | cronômetro de dez casas, a última no acento |
+| Descomplica | telas reais do app em cena sobre o cronômetro de dez casas |
 | Mulheres que Escrevem | onda de áudio de 46 barras, trecho aceso |
 
 ### `marcas/`
@@ -128,3 +128,14 @@ Quatro frames dos sets (Azo, Caiao, Marta Supernova, Rafael Não Existe) em
 480×360, tratados com casamento de cor em CIELAB tendo os dois primeiros como
 referência, mais grão e vinheta iguais para os quatro. Os frames originais
 traziam marca d'água queimada no topo e no rodapé; o recorte tira as duas.
+
+### `dez-segundos/`
+
+Telas reais do app 10 Segundos, material de terceiros creditado no painel.
+`inicio`, `ao-vivo`, `conversa`, `nivel` e as medalhas vêm do portfólio da
+designer Bruna Freitas (brunafreitas.com); `pergunta`, `alternativa-*`,
+`certa` e `resultado`, da matéria do TechTudo de 23/10/2019 (reprodução de
+Helito Beggiora). São camadas soltas: quem monta a cena é o `site.css`
+(material 10). Retoques: saiu a foto de perfil da tela inicial e saíram as
+setas vermelhas que a matéria desenhou por cima; a conversa foi separada do
+fundo para poder subir fala por fala.
