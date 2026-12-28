@@ -2519,11 +2519,10 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    listas cinza do mesmo peso, rótulo em mono miúdo e, entre 860 e 1100px,
    três colunas e uma órfã embaixo. Agora é uma régua de quatro células no
    mesmo desenho do panorama (fio em cima, fio entre células), com número,
-   título em display e as habilidades como etiquetas. Grade fixa: 4 lado a
-   lado, 2×2 no meio, 1 no celular, nunca 3+1. Só CSS: o HTML segue igual
-   nos dois idiomas. */
+   título em display e as habilidades como etiquetas. A grade (IA na largura
+   toda, três frentes embaixo) está no bloco "IA na pós", logo adiante. */
 .cols {
-  grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
   border-top: 1px solid var(--line); counter-reset: comp;
 }
 .col {
@@ -2563,16 +2562,53 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @media not all and (max-width: 860px) {
   .cols { margin-left: clamp(2rem, 5vw, 5.5rem); }
 }
-@media (max-width: 1099px) {
-  .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .col:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .col:nth-child(n+3) { border-top: 1px solid var(--line); }
+
+/* ---------- IA na pós, bloco próprio (dez/2026) ----------
+   Pedido do dono: listar tudo o que ele faz com IA na edição e na pós. A
+   lista não cabia numa célula de etiquetas, então a IA ocupa a largura toda,
+   dividida nas etapas do fluxo, e as outras três frentes ficam embaixo, nas
+   mesmas três colunas. Nunca sobra célula órfã: 3 colunas no computador, uma
+   por linha (título ao lado das etiquetas) até 860px, empilhado no celular. */
+.col.col-ia { grid-column: 1 / -1; padding-left: 0; padding-right: 0; padding-bottom: 0; }
+.col-ia h3 { font-size: clamp(1.9rem, 3.4vw, 3rem); min-height: 0; }
+.col-ia + .col { border-left: 0; padding-left: 0; }
+.col-ia ~ .col { border-top: 1px solid var(--line); }
+.ia-etapas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ia-etapa {
+  border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  padding: clamp(1.2rem, 2vw, 1.7rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1.5rem, 2.6vw, 2.2rem);
+}
+.ia-etapa:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+.ia-etapa h4 {
+  font-family: var(--mono); font-weight: 400; font-size: .74rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 1.1rem;
+}
+.col-ia ul { display: grid; gap: 1rem; }
+.col-ia li { padding: 0; border: 0; border-radius: 0; font-size: .88rem; line-height: 1.45; color: #a39cae; }
+.col-ia li b { display: block; font-weight: 600; font-size: 1.02rem; line-height: 1.3; color: var(--ink); }
+.col-ia li span { display: block; margin-top: .15rem; max-width: 38ch; text-wrap: pretty; }
+@media (hover: hover) and (pointer: fine) {
+  .col-ia:hover h3 { color: var(--ink); }
+  .col-ia:hover li { color: #a39cae; }
+}
+@media (max-width: 860px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .col-ia ~ .col {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start;
+    padding: 1.4rem 0 1.6rem; border-left: 0;
+  }
+  .col-ia ~ .col h3 { min-height: 0; margin-bottom: 0; }
+  .col-ia ~ .col h3::after { top: calc(-1.4rem - 1px); }
+  .ia-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ia-etapa:nth-child(n) { border-left: 1px solid var(--line); padding-left: clamp(1rem, 1.8vw, 1.8rem); }
+  .ia-etapa:nth-child(odd) { border-left: 0; padding-left: 0; }
 }
 @media (max-width: 640px) {
-  .cols { grid-template-columns: 1fr; }
-  .col, .col:nth-child(odd) { padding: 1.4rem 0 1.6rem; border-left: 0; }
-  .col + .col { border-top: 1px solid var(--line); border-left: 0; }
-  .col h3 { min-height: 0; }
+  .col-ia ~ .col { display: block; }
+  .col-ia ~ .col h3 { margin-bottom: 1.1rem; }
+  .ia-etapas { grid-template-columns: minmax(0, 1fr); }
+  .ia-etapa:nth-child(n) { border-left: 0; padding: 1.2rem 0 1.4rem; }
+  .col-ia ul { gap: .8rem; }
 }
 
 /* ============================================================

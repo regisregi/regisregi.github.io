@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="css/site.css?v=f4300b72">
+  <link rel="stylesheet" href="css/site.css?v=96fcf1e4">
   <!-- Google Analytics 4 (mesmo bloco em analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -801,9 +801,56 @@
            escalonamento das colunas (.cols.cut > *:nth-child). -->
       <div class="comp-abre cut"><p class="comp-lede"><em>IA</em> acelera o fluxo. O critério continua humano.</p></div>
       <div class="cols cut">
-        <div class="col">
+        <div class="col col-ia">
           <h3>IA na pós-produção</h3>
-          <ul><li>Transcrição com Whisper</li><li>Decupagem por tema com LLM</li><li>Edição baseada em texto</li><li>Magic Mask · Voice Isolation</li><li>Legendas e tradução assistidas</li><li>QC assistido · legendas · LUFS</li></ul>
+          <div class="ia-etapas">
+            <div class="ia-etapa">
+              <h4>Ingest &amp; organização</h4>
+              <ul>
+                <li><b>Nomes em ordem</b> <span>Script renomeia o material baixado e guarda o registro do nome antigo</span></li>
+                <li><b>Proxies no lugar</b> <span>Cada proxy volta para a mesma pasta do seu bruto, com simulação antes de mover</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Decupagem</h4>
+              <ul>
+                <li><b>Transcrição com Whisper</b> <span>A entrevista vira texto pesquisável</span></li>
+                <li><b>Falas por tema e tom</b> <span>LLM separa as sonoras, que voltam ao Premiere em sequências cortadas</span></li>
+                <li><b>Leitura do bruto</b> <span>Miniaturas em folhas de contato: a IA avalia cada take e aponta os melhores trechos</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Montagem</h4>
+              <ul>
+                <li><b>Edição baseada em texto</b> <span>O corte começa pela fala, na transcrição</span></li>
+                <li><b>Select no BPM</b> <span>Takes escolhidos por energia, foco e quadro, encaixados no compasso da trilha</span></li>
+                <li><b>XML para o Premiere</b> <span>A seleção já chega montada na timeline, pronta para o corte fino</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Imagem &amp; som</h4>
+              <ul>
+                <li><b>Magic Mask</b> <span>Recorte de pessoas e objetos para a cor</span></li>
+                <li><b>Voice Isolation</b> <span>Voz separada do ruído da locação</span></li>
+                <li><b>Garimpo de stills</b> <span>Os melhores frames do bruto, com o timecode da fonte</span></li>
+                <li><b>Tratamento de foto</b> <span>Luz, cor, recorte e expansão com Adobe Firefly</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Legendas &amp; QC</h4>
+              <ul>
+                <li><b>Legendas e tradução</b> <span>Primeira versão com IA, revisão minha</span></li>
+                <li><b>QC assistido</b> <span>Conferência de legendas e de loudness em LUFS</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Coordenação</h4>
+              <ul>
+                <li><b>Relatórios de fluxo com LLM</b> <span>O dia da equipe vira pendência com dono, etapa e prioridade</span></li>
+                <li><b>Ferramentas próprias</b> <span>Scripts e rotinas que crio com IA para o que se repete na ilha</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
         <div class="col">
           <h3>Edição &amp; finalização</h3>
@@ -811,7 +858,7 @@
         </div>
         <div class="col">
           <h3>Operação &amp; gestão</h3>
-          <ul><li>Cronograma macro</li><li>Gestão de ativos</li><li>Padronização de pipeline</li><li>Relatórios de fluxo com LLM</li><li>Padrões de streaming</li></ul>
+          <ul><li>Cronograma macro</li><li>Gestão de ativos</li><li>Padronização de pipeline</li><li>Padrões de streaming</li></ul>
         </div>
         <div class="col">
           <h3>Conteúdo &amp; editorial</h3>

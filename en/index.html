@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="../css/site.css?v=f4300b72">
+  <link rel="stylesheet" href="../css/site.css?v=96fcf1e4">
   <!-- Google Analytics 4 (same block as index.html and analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -803,9 +803,56 @@
            escalonamento das colunas (.cols.cut > *:nth-child). -->
       <div class="comp-abre cut"><p class="comp-lede"><em>AI</em> accelerates the pipeline. Judgment stays human.</p></div>
       <div class="cols cut">
-        <div class="col">
+        <div class="col col-ia">
           <h3>AI in post-production</h3>
-          <ul><li>Whisper transcription</li><li>LLM-assisted logging by theme</li><li>Text-based editing</li><li>Magic Mask · Voice Isolation</li><li>Assisted subtitle translation</li><li>Assisted QC · subtitles · LUFS</li></ul>
+          <div class="ia-etapas">
+            <div class="ia-etapa">
+              <h4>Ingest &amp; organization</h4>
+              <ul>
+                <li><b>Clean file names</b> <span>A script renames downloaded media and logs every original name</span></li>
+                <li><b>Proxies in place</b> <span>Each proxy goes back to the same folder as its source, with a dry run before anything moves</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Logging</h4>
+              <ul>
+                <li><b>Whisper transcription</b> <span>Interviews become searchable text</span></li>
+                <li><b>Soundbites by theme and tone</b> <span>An LLM sorts the soundbites, which return to Premiere as cut sequences</span></li>
+                <li><b>Reading the rushes</b> <span>Thumbnails on contact sheets: AI rates each take and flags the best moments</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Editing</h4>
+              <ul>
+                <li><b>Text-based editing</b> <span>The cut starts from speech, in the transcript</span></li>
+                <li><b>Selects on the beat</b> <span>Takes picked for energy, focus and framing, placed on the bars of the track</span></li>
+                <li><b>XML for Premiere</b> <span>Selects arrive already on the timeline, ready for the fine cut</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Picture &amp; sound</h4>
+              <ul>
+                <li><b>Magic Mask</b> <span>People and objects isolated for color</span></li>
+                <li><b>Voice Isolation</b> <span>Voice separated from location noise</span></li>
+                <li><b>Still selection</b> <span>The best frames in the rushes, with source timecode</span></li>
+                <li><b>Photo finishing</b> <span>Light, color, cutouts and expansion with Adobe Firefly</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Subtitles &amp; QC</h4>
+              <ul>
+                <li><b>Subtitles and translation</b> <span>First pass by AI, reviewed by me</span></li>
+                <li><b>Assisted QC</b> <span>Checks on subtitles and on loudness in LUFS</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h4>Coordination</h4>
+              <ul>
+                <li><b>LLM-assisted workflow reports</b> <span>The team’s day becomes tasks with an owner, a stage and a priority</span></li>
+                <li><b>Custom tools</b> <span>Scripts and routines I build with AI for whatever repeats in the edit suite</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
         <div class="col">
           <h3>Editing &amp; finishing</h3>
@@ -813,7 +860,7 @@
         </div>
         <div class="col">
           <h3>Operations &amp; management</h3>
-          <ul><li>Master scheduling</li><li>Asset management</li><li>Pipeline standardization</li><li>LLM-assisted workflow reports</li><li>Streaming delivery specs</li></ul>
+          <ul><li>Master scheduling</li><li>Asset management</li><li>Pipeline standardization</li><li>Streaming delivery specs</li></ul>
         </div>
         <div class="col">
           <h3>Content &amp; editorial</h3>
