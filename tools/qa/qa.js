@@ -17,6 +17,8 @@
  *   8. o CV abre no visualizador: páginas desenhadas, controles inteiros na
  *      tela e no tamanho de toque, contato acessível, e a página volta ao
  *      lugar ao fechar.
+ *   9. no celular baixo (560px de altura), tocar em cada cena da barra do pé
+ *      mostra o conteúdo dela na hora, e os nomes da barra cabem inteiros.
  *
  * Como rodar (na raiz do repositório):
  *   python3 -m http.server 8080 &      # ou qualquer servidor estático
@@ -223,6 +225,32 @@ async function conferirCV(pg, celular, foto) {
   return f;
 }
 
+/* 9. blocos que entram com a rolagem (.cut). Em dez/2026 Competências cresceu
+   e, em celular, ficou em branco: a revelação pedia 12% do bloco na tela, mais
+   do que a tela tem. A página de cima é alta (844px) e não pegava; aqui a tela
+   é baixa, como a de um celular pequeno com a barra do navegador. */
+async function conferirChegada(navegador, w, rota) {
+  const f = [];
+  const ctx = await navegador.newContext({ viewport: { width: w, height: 560 }, reducedMotion: "reduce", hasTouch: true, isMobile: true });
+  const pg = await ctx.newPage();
+  await pg.route((u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), (r) => r.abort());
+  await pg.goto(BASE + rota, { waitUntil: "load" });
+  await pg.evaluate(() => document.fonts.ready);
+  for (const id of await pg.evaluate(() => [...document.querySelectorAll(".rail a")].map((a) => a.dataset.sec))) {
+    await pg.evaluate((i) => document.getElementById(i).scrollIntoView({ behavior: "instant" }), id);
+    await pg.waitForTimeout(400);
+    const vazios = await pg.evaluate(() => [...document.querySelectorAll(".cut:not(.in)")].filter((e) => {
+      const q = e.getBoundingClientRect();
+      return Math.min(q.bottom, innerHeight * .92) - Math.max(q.top, 0) > 180;
+    }).map((e) => e.className));
+    vazios.forEach((c) => f.push({ regra: "bloco-em-branco", det: "#" + id + ": ." + c + " está na tela e não apareceu" }));
+  }
+  (await pg.evaluate(() => [...document.querySelectorAll(".rail-nome")].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim())))
+    .forEach((n) => f.push({ regra: "texto-cortado", det: "barra do pé: " + n }));
+  await ctx.close();
+  return f;
+}
+
 function estrutura() {
   const q = (s) => document.querySelectorAll(s).length;
   return {
@@ -281,6 +309,7 @@ function estrutura() {
         if (w === 390 || w === 1280) { const row = b.locator("xpath=ancestor::li[1]"); await row.screenshot({ path: path.join(SAIDA, `${lingua}-${w}-linha-${idx}.png`) }); }
       }
       await b_fecha(pg);
+      if (celular) anota("chegada pela barra do pé", await conferirChegada(navegador, w, rota));
       erros.forEach((e) => todas.push({ lingua, w, estado: "console", regra: "erro-js", det: e }));
       await ctx.close();
     }
