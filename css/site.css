@@ -951,7 +951,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 :is(#trabalho, #work) .work.cut.in .row:nth-child(9)  { --sweep-i: 8; }
 :is(#trabalho, #work) .work.cut.in .row:nth-child(10) { --sweep-i: 9; }
 :is(#trabalho, #work) .work.cut.in .row:nth-child(11) { --sweep-i: 10; }
-:is(#trabalho, #work) .work.cut.in .row:nth-child(n+12) { --sweep-i: 11; }
+:is(#trabalho, #work) .work.cut.in .row:nth-child(12) { --sweep-i: 11; }
+:is(#trabalho, #work) .work.cut.in .row:nth-child(n+13) { --sweep-i: 12; }
 
 :is(#trabalho, #work) .work.cut.in .row-name {
   animation: varre-nome .38s var(--ease);
@@ -3481,3 +3482,36 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .cvw-acoes { gap: .4rem; }
   .cvw-topo .cvw-acoes :is(.cvw-baixar, .cvw-conversar) { padding: 0 .65rem; }
 }
+
+/* ============================================================
+   CAMPANHAS DE TV (dez/2026) · material 9: sete dias no ar
+   Um <canvas> tocado pelo js/site.js (bloco CAMPANHAS): o bruto chega solto,
+   os quadros se encaixam, a luz da finalização passa, a peça vai ao ar e
+   ocupa o dia dela na semana. Cada dia corre mais que o anterior: a pressão
+   é o ritmo. As quatro palavras embaixo dizem em que etapa a cena está.
+   ============================================================ */
+.row-marca--txt {
+  display: flex; align-items: center;
+  font-family: var(--display); font-size: clamp(1.7rem, 2.9vw, 2.35rem);
+  line-height: 1; color: var(--ink); opacity: .82; transition: opacity .3s var(--ease);
+}
+.row:hover .row-marca--txt, .row:focus-within .row-marca--txt, .row.open .row-marca--txt { opacity: 1; }
+
+.no-ar canvas { display: block; width: 100%; aspect-ratio: 10 / 7; }
+.no-ar ol { display: flex; justify-content: space-between; gap: .4rem; list-style: none; margin: .9rem 0 0; padding: 0; }
+.no-ar li {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--dim); transition: color .15s linear;
+}
+.no-ar li.agora { color: var(--ink); }
+.no-ar li:last-child.agora { color: var(--accent); }
+@media (max-width: 640px) { .no-ar li { letter-spacing: 0; } }
+.peca--campanhas .peca-ficha { flex-direction: column; }
+/* em tela larga a cena sobe até a altura do título e ocupa o lado direito */
+@media (min-width: 1000px) {
+  .peca--campanhas .peca-corpo { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(2.5rem, 4vw, 4rem); align-items: start; }
+  .peca--campanhas .peca-visual { margin-top: -9rem; }
+  .peca--campanhas .peca-indice { display: none; }
+}
+/* no celular e no tablet a cena vem antes do texto */
+@media (max-width: 999.98px) { .peca--campanhas .peca-visual { order: -1; } }

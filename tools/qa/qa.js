@@ -294,7 +294,7 @@ function estrutura() {
   const grupos = new Map();
   for (const f of todas) { const k = f.lingua + "|" + f.estado + "|" + f.regra + "|" + f.det; if (!grupos.has(k)) grupos.set(k, { ...f, ws: [] }); grupos.get(k).ws.push(f.w); }
   const linhas = [...grupos.values()].map((g) => `- **${g.regra}** · ${g.lingua.toUpperCase()} · ${g.estado} · ${g.ws.length === LARGURAS.length ? "todas as larguras" : g.ws.join(", ") + "px"}\n  ${g.det}`);
-  const md = `# QA do site\n\n${LARGURAS.length} larguras × 2 línguas × página + ${12} linhas abertas.\n\n` + (linhas.length ? `## ${linhas.length} falha(s)\n\n${linhas.join("\n")}\n` : "## Tudo certo ✓\n");
+  const md = `# QA do site\n\n${LARGURAS.length} larguras × 2 línguas × página + ${13} linhas abertas.\n\n` + (linhas.length ? `## ${linhas.length} falha(s)\n\n${linhas.join("\n")}\n` : "## Tudo certo ✓\n");
   fs.writeFileSync(path.join(SAIDA, "relatorio.md"), md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
   console.log(md);

@@ -416,7 +416,7 @@ esticou o mosaico da Maracutaia; cada um tinha olhado só o tamanho de tela
 da própria mudança. O `tools/qa/qa.js` olha todos.
 
 O que ele faz: abre o site em **16 larguras** (320 a 1920), nas **duas
-línguas**, com a página fechada e com **cada uma das 12 linhas de Trabalho
+línguas**, com a página fechada e com **cada uma das 13 linhas de Trabalho
 aberta**, e reprova:
 
 | regra | o que pega |
