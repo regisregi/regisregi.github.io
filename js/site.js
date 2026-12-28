@@ -214,20 +214,28 @@
     stats.forEach(function (s) { seen.observe(s); });
   }
 
-  /* rail: cena ativa. aria-current acompanha a classe, para o leitor de
-     tela saber em que cena está sem depender da cor. */
+  /* topo: o nome pequeno espera o gigante da abertura sair de cena */
+  var nomeGrande = document.querySelector(".hero-name");
+  if (nomeGrande && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      document.documentElement.classList.toggle("nome-em-cena", es[es.length - 1].isIntersecting);
+    }, { rootMargin: "-75px 0px 0px 0px" }).observe(nomeGrande);
+  }
+
+  /* cena ativa no rail e no menu do topo. aria-current acompanha a classe,
+     para o leitor de tela saber em que cena está sem depender da cor. */
   var railLinks = {};
-  document.querySelectorAll(".rail a").forEach(function (a) { railLinks[a.dataset.sec] = a; });
+  document.querySelectorAll(".rail a, .top-nav a").forEach(function (a) {
+    (railLinks[a.dataset.sec] = railLinks[a.dataset.sec] || []).push(a);
+  });
   if ("IntersectionObserver" in window) {
     var spy = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) { return; }
         Object.keys(railLinks).forEach(function (k) {
-          railLinks[k].classList.remove("on");
-          railLinks[k].removeAttribute("aria-current");
+          railLinks[k].forEach(function (a) { a.classList.remove("on"); a.removeAttribute("aria-current"); });
         });
-        var link = railLinks[e.target.id];
-        if (link) { link.classList.add("on"); link.setAttribute("aria-current", "true"); }
+        (railLinks[e.target.id] || []).forEach(function (a) { a.classList.add("on"); a.setAttribute("aria-current", "true"); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     /* abertura e panorama como sentinelas sem link: quando uma delas entra

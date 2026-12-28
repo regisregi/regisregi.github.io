@@ -104,122 +104,93 @@ dl, dt, dd { margin: 0; }
   font-variant-numeric: tabular-nums; margin-top: .5rem; opacity: .45;
 }
 .tc-vivo .rail-tc { display: block; }
-@media (max-width: 860px) { .rail { display: none; } }
+/* abaixo de 1100px a margem é mais estreita que o rail e os números caíam
+   sobre o texto da abertura. O menu do topo já leva às mesmas seções. (Até
+   860px o rail volta como barra de cenas: bloco ESPELHO.) */
+@media (max-width: 1100px) { .rail { display: none; } }
 
-/* ---------- topo ---------- */
+/* ---------- topo ----------
+   Três grupos, uma linha de base e um só corpo de letra. À esquerda, para
+   onde ir (as seções, pelo nome); no eixo da página, quem é; à direita, o
+   que levar (idioma e CV). Tudo é texto na mesma fonte: ícone e bandeira
+   ao lado do mono nunca assentavam na mesma linha.
+   As pontas encostam na margem --edge, a mesma do resto da página.
+   O LinkedIn mora no contato e no visualizador do CV: no topo ele levava a
+   visita para fora antes de ela ver o trabalho. */
 .top {
   position: fixed; top: 0; left: 0; right: 0; z-index: 30;
-  display: flex; align-items: center; justify-content: space-between;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline;
+  column-gap: clamp(1rem, 2.4vw, 2rem);
   padding: 1.4rem var(--edge);
-  /* barra sólida atrás do cabeçalho (pedido do dono): antes o texto ficava
-     legível por mix-blend-mode: difference, mas SOBRE o conteúdo, e ao
-     rolar tudo se sobrepunha. Preto quase cheio + blur: em cima do fundo
-     preto a barra desaparece (como deve), e quando pôster ou texto passa
-     por baixo ela segura a leitura com vidro escuro, sem inversão. Quem
-     não tem backdrop-filter fica com o rgba .88, que já cobre. */
+  /* preto quase cheio + blur: sobre o fundo preto a barra desaparece, e
+     quando pôster ou texto passa por baixo ela segura a leitura. Quem não
+     tem backdrop-filter fica com o rgba .88, que já cobre. */
   background: rgba(0, 0, 0, .88);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  font-family: var(--mono); font-size: .76rem; line-height: 1.5;
+  letter-spacing: .06em; text-transform: uppercase;
 }
-.top .wm {
-  font-family: var(--mono); font-weight: 700; font-size: .8rem;
-  letter-spacing: .24em; text-transform: uppercase; color: #fff; text-decoration: none;
-  /* o nome é assinatura: nunca quebra em duas linhas, nem na tela mais
-     estreita — abaixo o letter-spacing cede antes de a palavra ceder */
-  white-space: nowrap;
+/* área de clique de 24px (44px no celular, abaixo) sem mexer no desenho */
+.top a, .top .lang-bt {
+  display: inline-flex; align-items: center; min-height: 24px;
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+  transition: color .25s var(--ease), opacity .25s var(--ease);
 }
+.top a:focus-visible { outline-offset: 4px; }
+
+.top-nav { display: flex; gap: clamp(1rem, 1.9vw, 1.8rem); }
+.top-nav a { opacity: .72; }
+.top-nav a:focus-visible { opacity: 1; }
+/* cena ativa: mesmo violeta do rail e da barra de cenas */
+.top-nav a.on { opacity: 1; color: var(--accent); }
+
+.top .wm { font-weight: 700; letter-spacing: .2em; margin-right: -.2em; }
+
+.top-end { display: flex; align-items: baseline; justify-content: flex-end; gap: clamp(1.2rem, 2.4vw, 2rem); }
+.top .lang { display: flex; align-items: baseline; }
+.top .lang-bt { justify-content: center; min-width: 24px; padding: 0 .6rem; }
+.top a.lang-bt { opacity: .72; }
+.top a.lang-bt:focus-visible { opacity: 1; }
+.top .lang-bt.is-on { font-weight: 700; }
+/* fio entre os dois idiomas: diz que é um par, uma escolha entre dois */
+.top .lang-bt + .lang-bt { position: relative; margin-left: 1px; }
+.top .lang-bt + .lang-bt::before {
+  content: ""; position: absolute; left: -1px; top: 50%; width: 1px; height: .8em;
+  margin-top: -.4em; background: var(--dim);
+}
+/* o CV é a única ação do topo: é o único item sublinhado */
 .top .cv {
-  font-family: var(--mono); font-weight: 700; font-size: .72rem;
-  letter-spacing: .12em; text-transform: uppercase; color: #fff;
-  text-decoration: none; border-bottom: 1px solid #fff; padding-bottom: 2px;
-}
-/* seletor de idioma: as duas bandeiras sempre na tela, a da página atual
-   acesa e com o fio de acento embaixo, a outra em meia-luz esperando o
-   clique. Chip de raio 2px com fio interno branco a 18%: unifica as duas
-   na mesma moldura, define a borda da verde e tira o ar de figurinha
-   colada da inglesa, que é quase toda branca. Altura em clamp para ficar
-   proporcional ao mono do cabeçalho, não maior que ele. */
-/* dois grupos no topo: à esquerda o nome com o LinkedIn colado nele (o
-   ícone pertence à assinatura, não à barra de ações), à direita idioma e
-   CV. O gap da esquerda é menor de propósito — o ícone é aposto do nome,
-   não item de lista. */
-.top-start { display: flex; align-items: center; gap: clamp(.65rem, 1.8vw, 1rem); }
-.top-end { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); }
-.top .lang { display: flex; align-items: center; gap: .5rem; margin: 0; }
-.top .lang-bt {
-  display: inline-block; vertical-align: middle; position: relative;
-  padding: .4rem .15rem; line-height: 0; text-decoration: none;
-  transition: transform .25s var(--ease);
-}
-.top .lang-bt .flag {
-  display: block; width: auto; height: clamp(13px, 1.5vw, 16px);
-  border-radius: 2px; overflow: hidden;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
-  /* em repouso as duas ficam apagadas em cinza — cor de terceiro não
-     compete com a paleta da casa; a cor cheia é recompensa do hover.
-     Quem diz qual idioma está no ar é o fio de acento embaixo, não a
-     saturação: por isso ele é obrigatório aqui. */
-  filter: grayscale(1) opacity(.5);
-  transition: filter .3s var(--ease);
-}
-/* a do idioma atual fica um degrau acima, ainda em cinza */
-.top .lang-bt.is-on .flag { filter: grayscale(1) opacity(.8); }
-/* fio de acento sob a bandeira da página atual: o mesmo gesto de estado
-   ativo que o rail e a sala de projeção usam */
-.top .lang-bt.is-on::after {
-  content: ""; position: absolute; left: .15rem; right: .15rem; bottom: .12rem;
-  height: 1px; background: var(--accent);
+  font-weight: 700; text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 5px;
 }
 @media (hover: hover) and (pointer: fine) {
-  /* cor cheia no hover, nas duas: a bandeira acende ao ser mirada */
-  .top .lang-bt:hover .flag { filter: none; }
-  .top a.lang-bt:hover { transform: translateY(-1px); }
-}
-.top .lang-bt:focus-visible .flag { filter: none; }
-.top a.lang-bt:focus-visible { outline-offset: 4px; }
-/* sem hover não há como revelar a cor: no toque as duas já entram
-   coloridas, a inativa um pouco mais discreta */
-@media (hover: none) {
-  .top .lang-bt .flag { filter: opacity(.6); }
-  .top .lang-bt.is-on .flag { filter: none; }
-}
-/* LinkedIn: marca de terceiro entra em BRANCO monocromático, a mesma regra
-   que normaliza as logos dos clientes — o azul da marca sobre o preto
-   quebraria a unidade e daria ar de botão de rede social colado. Altura um
-   fio acima da bandeira para compensar o peso ótico do glifo vazado. */
-.top .social {
-  /* inline-block e não block: assim o ícone senta na MESMA LINHA do nome
-     mesmo que o .top-start perca o display:flex (CSS velho em cache, por
-     exemplo). O flex do grupo é refinamento, não requisito — sem ele o
-     vertical-align segura o alinhamento. */
-  display: inline-block; vertical-align: middle;
-  padding: .4rem .15rem; line-height: 0; color: #fff;
-  opacity: .7; transition: opacity .25s var(--ease), transform .25s var(--ease);
-}
-.top .social svg {
-  display: block; width: auto; height: clamp(14px, 1.6vw, 17px); fill: currentColor;
-}
-@media (hover: hover) and (pointer: fine) {
-  .top .social:hover { opacity: 1; transform: translateY(-1px); }
-}
-.top .social:focus-visible { opacity: 1; outline-offset: 4px; }
-
-/* tela estreita: nome, LinkedIn, bandeiras e CV numa linha só. O que cede
-   é o tracking e o respiro entre grupos, nunca a posição do ícone — ele é
-   aposto do nome e acompanha o nome onde quer que ele esteja. */
-@media (max-width: 430px) {
-  .top { padding-left: 1rem; padding-right: 1rem; }
-  .top .wm { letter-spacing: .12em; font-size: .72rem; }
-  .top .cv { letter-spacing: .06em; font-size: .7rem; }
-  .top-start { gap: .45rem; }
-  .top-end { gap: .8rem; }
-  .top .lang { gap: .3rem; }
+  .top-nav a:hover, .top a.lang-bt:hover { opacity: 1; }
+  .top a:hover { color: var(--accent); }
 }
 
-/* alvo de toque maior no celular, e press seco como o resto da casa */
-@media (hover: none) {
-  .top .lang-bt, .top .social { padding: .6rem .35rem; -webkit-tap-highlight-color: transparent; }
-  .top a.lang-bt:active .flag { filter: none; transition-duration: 0s; }
-  .top .social:active { opacity: 1; transition-duration: 0s; }
+/* computador: o nome pequeno só entra quando o gigante sai de cena (classe
+   posta por js/site.js). Os dois moram no mesmo eixo, então um rende o
+   outro. Sem JS a classe não existe e o nome fica sempre à vista. */
+@media not all and (max-width: 860px) {
+  .top .wm { transition: opacity .3s var(--ease), visibility 0s; }
+  .nome-em-cena .top .wm { opacity: 0; visibility: hidden; transition: opacity .2s var(--ease), visibility 0s linear .2s; }
+}
+/* tablet e celular: as seções já estão na barra de cenas do pé. O nome vem
+   para a margem esquerda e fica. */
+@media (max-width: 860px) {
+  .top { grid-template-columns: auto 1fr; }
+  .top-nav { display: none; }
+}
+@media (max-width: 640px) {
+  .top { padding-top: .55rem; padding-bottom: .55rem; }
+  .top a, .top .lang-bt { min-height: 44px; -webkit-tap-highlight-color: transparent; }
+  .top .lang-bt { min-width: 44px; }
+  .top .wm { letter-spacing: .12em; margin-right: -.12em; }
+  .top-end { gap: .6rem; }
+}
+@media (max-width: 360px) {
+  .top { font-size: .7rem; column-gap: .5rem; }
+  .top-end { gap: .2rem; }
 }
 
 /* ---------- hero ---------- */
@@ -234,7 +205,7 @@ dl, dt, dd { margin: 0; }
       tela cheia na leitura, mas
       deixa a faixa "Exibido em" espiar por baixo — o vazio vira convite a
       rolar em vez de margem morta.
-   2. Sai o justify-content: center. A sobrelinha ancora no topo, o nome
+   2. Sai o justify-content: center. O nome
       flutua no terço superior e o rodapé (lede + "role") ancora embaixo,
       pelas duas margens automáticas. É a estrutura de cartaz: o conteúdo
       usa o quadro em vez de se encolher no meio dele.
@@ -282,17 +253,9 @@ dl, dt, dd { margin: 0; }
    o teto lê svh, duas alturas que podem divergir no celular, e o degrau
    redistribuía 12 a 16px entre as folgas ao cruzar a razão redimensionando. */
 @media (min-width: 701px) {
-  .hero-roles { margin-bottom: clamp(0px, calc(74svh - 60vw), clamp(1.2rem, 3vh, 2.2rem)); }
+  .hero-pe { margin-bottom: clamp(0px, calc(74svh - 60vw), clamp(1.2rem, 3vh, 2.2rem)); }
 }
 
-.hero-eyebrow {
-  display: flex; gap: 1.5rem; flex-wrap: wrap;
-  /* a folga cresce com a LARGURA tambem, nao so com a altura: o nome escala em
-     15vw e o agudo do E sobe .247em acima da caixa alta, entao em tela larga e
-     baixa (1280x720, 1920x1080) a margem so em vh deixava o acento encostar
-     nesta linha. Medido: folga passou de -11.4px para +11.5px em 1280x720. */
-  margin-bottom: max(clamp(2rem, 5vh, 3.2rem), clamp(1.6rem, 4.6vw, 4.6rem));
-}
 .hero-name {
   /* flow-root: impede que o margin-top negativo de .ln (abaixo) colapse para fora
      e arraste o h1 inteiro para cima. Sem isso o nome sobe .28em e desalinha o hero. */
@@ -326,7 +289,7 @@ dl, dt, dd { margin: 0; }
    No celular seguem duas linhas na grade à esquerda: em coluna estreita
    não há ar para ler um eixo central, e a condensada em uma linha ficaria
    pequena demais. Acima de 701px o nome vira objeto centrado — ~45% da
-   tela, ar generoso dos dois lados — enquanto sobrelinha, frentes e
+   tela, ar generoso dos dois lados — enquanto as frentes e o
    rodapé do hero continuam na grade. É a gramática de cartaz: o objeto
    central só ganha destaque porque o resto obedece à margem.
 
@@ -366,7 +329,6 @@ dl, dt, dd { margin: 0; }
 /* competências logo abaixo do nome, com as cores de frente */
 .hero-roles {
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;
-  margin-top: clamp(1.2rem, 3vh, 2rem);
   font-family: var(--mono); font-size: clamp(.7rem, 1vw, .82rem);
   letter-spacing: .08em; text-transform: uppercase; color: var(--ink);
 }
@@ -379,12 +341,24 @@ dl, dt, dd { margin: 0; }
 .dot-edicao { background: var(--edicao); }
 .dot-curadoria { background: var(--curadoria); }
 .hero-roles .sep { color: var(--dim); opacity: .5; }
+/* pé do nome: o que ele faz encosta na margem esquerda, onde circula na
+   direita, as mesmas duas pontas do topo. Sem largura para os dois, o
+   segundo desce uma linha. */
+.hero-pe {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .9rem 2rem; margin-top: clamp(1.2rem, 3vh, 2rem);
+}
 
-/* âncora de cima do hero: a sobrelinha fica no topo, o nome flutua, e a
+/* âncora de cima do hero: o nome flutua sob o topo fixo, e a
    folga se divide entre esta margem e a da faixa "Exibido em" (abaixo,
    na regra de .marcas). O rodapé do hero (lede e "role") saiu a pedido
    do dono; a faixa passou a ser o pé do quadro. */
-.hero-name { margin-top: auto; }
+.hero-name {
+  margin-top: auto;
+  /* o agudo do É sobe .247em acima da caixa alta: .26em reserva o espaço
+     dele e o resto é o respiro até o topo fixo, em qualquer corpo */
+  padding-top: calc(.26em + clamp(1rem, 3.2vh, 2.2rem));
+}
 
 /* ---------- glitch do nome: "corte de fita" ----------
    Duas fatias do nome saltam na lateral em amarelo (roteiro) e violeta
@@ -455,7 +429,7 @@ dl, dt, dd { margin: 0; }
 /* margin-top: auto é a âncora de baixo do hero (a de cima é .hero-name):
    com o rodapé do hero fora, a faixa é o pé do quadro e divide a folga
    com o nome. O mínimo entre frentes e faixa em janela alta continua
-   sendo a rampa de margin-bottom de .hero-roles. */
+   sendo a rampa de margin-bottom de .hero-pe. */
 .marcas { display: flex; align-items: stretch; margin-top: auto; }
 .marcas-rot {
   flex: 0 0 auto; display: flex; align-items: center;
@@ -2824,26 +2798,11 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* alvos de toque: 24px no mínimo em qualquer tela (WCAG 2.5.8) e 44px nos
    controles fixos do celular. A área cresce, o desenho não: margem
    negativa devolve o espaço, então nada se mexe na barra. */
-.top .wm, .top .cv, .end-links a, .rail a {
+.end-links a, .rail a {
   display: inline-flex; align-items: center; min-height: 24px;
 }
 .rail a { margin-block: -3px; }
-.top .wm, .top .cv { margin-block: -2px; }
 .end-links a { margin-block: -2px; }
-/* o CV sublinhava com border-bottom, que desceria junto com a caixa maior:
-   o fio vira sublinhado de texto, no mesmo lugar e espessura */
-.top .cv { border-bottom: 0; padding-bottom: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.top .social { min-width: 24px; min-height: 24px; display: inline-flex; align-items: center; justify-content: center; }
-.top .lang-bt { min-width: 24px; min-height: 24px; display: inline-flex; align-items: center; justify-content: center; }
-@media (max-width: 640px) {
-  .top { padding-top: .55rem; padding-bottom: .55rem; }
-  .top .wm, .top .cv, .top .social, .top .lang-bt { min-height: 44px; }
-  .top .social, .top .lang-bt { min-width: 44px; }
-  .top-start { gap: .1rem; }
-  .top .lang { gap: 0; }
-  .top-end { gap: .35rem; }
-}
-
 /* Mellin no celular: ORGANIZAÇÃO no tracking de .2em passava da célula */
 @media (max-width: 640px) {
   .entrega-fila b { letter-spacing: .04em; }
@@ -2885,12 +2844,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .entrega-fila { justify-items: start; }
   .entrega::after { display: none; }
 }
-/* com a caixa de toque de 44px, o fio da bandeira ativa descia para o pé
-   da caixa: ele volta a sentar logo abaixo da bandeira */
-@media (max-width: 640px) {
-  .top .lang-bt.is-on::after { left: 50%; right: auto; width: 22px; transform: translateX(-50%); bottom: calc(50% - 12px); }
-}
-
 /* fecho no celular: no computador "Vamos conversar." é o maior texto do
    site; no celular encolhia para 38px, menor que o nome do topo, e o fim
    perdia a força. Agora a palavra mais longa (CONVERSAR.) ocupa a largura

@@ -85,7 +85,7 @@ O português vive em `/` e o inglês em `/en/`, cada um com URL própria e HTML 
 
 - Os dois arquivos se apontam com `hreflang` (`pt-BR`, `en` e `x-default` no português), e o seletor `PT` / `EN` fica no cabeçalho.
 - CSS, JS e assets são compartilhados. A página em `/en/` referencia tudo com `../`.
-- Os ids das seções são traduzidos (`about`, `work`, `skills`, `writing`, `contact`). O scrollspy do `js/site.js` lê esses ids do próprio rail, então não há lista de ids fixa no código e o mesmo script serve aos dois idiomas.
+- Os ids das seções são traduzidos (`about`, `work`, `skills`, `writing`, `contact`). O scrollspy do `js/site.js` lê esses ids do próprio rail e do menu do topo, então não há lista de ids fixa no código e o mesmo script serve aos dois idiomas.
 - As classes de cor de trilha (`dot-roteiro`, `dot-curadoria`) seguem em português nos dois: são nomes de classe do CSS, não texto visível.
 - Ao editar um trabalho, editar nos dois arquivos. São páginas independentes de propósito.
 - Cada idioma tem o seu CV em PDF: o português linka `RE_GIS_REGI_PORTFOLIO_CV_2027.pdf` e o inglês `RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf`.
@@ -127,7 +127,14 @@ Para ver `projeto` como dimensão nos relatórios, é preciso registrá-la uma v
 
 Não há aviso de cookies no site. Se o tráfego da UE/LGPD virar preocupação, avaliar um banner de consentimento.
 
-## Topo do site: glitch e faixa de marcas
+## Topo do site: menu, glitch e faixa de marcas
+
+A barra fixa tem três grupos de texto na mesma linha de base: seções à
+esquerda, nome no eixo da página, idioma e CV à direita. No computador o nome
+pequeno só entra quando o nome gigante sai da tela (classe `nome-em-cena` no
+`<html>`, posta por `js/site.js`). Até 860px as seções somem da barra, porque
+já estão na barra de cenas do pé, e o nome fica fixo à esquerda. O LinkedIn
+mora no contato e no visualizador do CV, não no topo.
 
 Duas peças novas na hero, escolhidas entre variantes prototipadas:
 
@@ -137,7 +144,7 @@ Duas peças novas na hero, escolhidas entre variantes prototipadas:
   de 3,5s. As cópias nascem de `content: attr(data-txt)`, então o HTML
   carrega o `data-txt` em cada `.ln` com o mesmo texto visível — se um dia
   o nome mudar, mudar os dois juntos ou o glitch mostra o nome antigo.
-- **Faixa de marcas com rótulo fixo** (`.marcas` logo abaixo do `.hero-foot`).
+- **Faixa de marcas com rótulo fixo** (`.marcas` logo abaixo do `.hero-pe`).
   Rolagem infinita sem JavaScript: a lista de marcas existe duas vezes dentro
   de `.marcas-trilho` e a faixa anda `-50%`, então o ponto de emenda cai onde
   a segunda cópia começa e o laço não salta. A segunda cópia é
@@ -304,7 +311,7 @@ Cada recurso visual tem duas faces, uma para o mouse e outra para o dedo, e as d
 |---|---|---|
 | Vitrine "Na tela" | faixa de pôsteres e frames sob o panorama; mouse em cima pausa e destaca | mesma faixa, menor; dedo pousado pausa |
 | Prévia do trabalho | passar o mouse numa linha fechada faz o material dela seguir o cursor | a linha que cruza o meio da tela acende a tira de miniaturas |
-| Navegação por cenas | rail lateral com timecode | barra de cenas no pé da tela, depois da abertura |
+| Navegação por cenas | menu no topo e, acima de 1100px, rail lateral com timecode | barra de cenas no pé da tela, depois da abertura |
 | Material do painel | contact sheet em grade | fita deslizável com encaixe |
 
 Tudo sai das imagens que já estão dentro de cada painel de Trabalho. Pôster novo entra no painel e aparece sozinho na vitrine, na prévia e na tira, nos dois idiomas. Clicar numa peça da vitrine abre a linha certa pelo mesmo caminho do "Exibido em" (`data-alvo`).
