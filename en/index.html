@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="../css/site.css?v=79455440">
+  <link rel="stylesheet" href="../css/site.css?v=f4300b72">
   <!-- Google Analytics 4 (same block as index.html and analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -123,16 +123,21 @@
   </nav>
 
   <header class="top">
-    <div class="top-start">
-      <a class="wm" href="#top">Régis Regi</a>
-      <a class="social" href="https://www.linkedin.com/in/regisregi/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM5 8H0v16h5V8Zm7.98 0H8.02v16h4.97v-8.4c0-4.67 6.03-5.05 6.03 0V24h4.99V13.87c0-7.88-8.93-7.6-11.02-3.72V8Z"/></svg><span class="visually-hidden">Régis Regi on LinkedIn</span></a>
-    </div>
+    <!-- three groups on one baseline: where to go (sections), who (the
+         name, on the page axis, which only shows once the big opening name
+         has scrolled away) and what to take (language, LinkedIn and CV). Below 861px
+         the sections live in the scene bar at the foot of the screen. -->
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#about" data-sec="about">About</a>
+      <a href="#work" data-sec="work">Work</a>
+      <a href="#skills" data-sec="skills">Skills</a>
+      <a href="#writing" data-sec="writing">Writing</a>
+      <a href="#contact" data-sec="contact">Contact</a>
+    </nav>
+    <a class="wm" href="#top">Régis Regi</a>
     <div class="top-end">
-      <!-- language switch: both flags always on screen. A flag is a country,
-           not a language — which is why each button carries the language
-           name as text for screen readers; the drawing is a visual
-           shortcut, not the information. -->
-      <div class="lang" role="group" aria-label="Language"><a class="lang-bt" href="../" hreflang="pt-BR" lang="pt-BR"><svg class="flag" viewBox="0 0 30 21" aria-hidden="true" focusable="false"><rect width="30" height="21" fill="#009C3B"/><path d="M15 2.3 27.7 10.5 15 18.7 2.3 10.5Z" fill="#FFDF00"/><circle cx="15" cy="10.5" r="5.1" fill="#002776"/><clipPath id="bandeira-br"><circle cx="15" cy="10.5" r="5.1"/></clipPath><path d="M9 9.6Q15 14.6 21 9.6" fill="none" stroke="#fff" stroke-width="1.7" clip-path="url(#bandeira-br)"/></svg><span class="visually-hidden">Português</span></a><span class="lang-bt is-on" aria-current="true"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><clipPath id="bandeira-uk"><path d="M30 15h30v15zv15H30zH0V15zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 60 30M60 0 0 30" clip-path="url(#bandeira-uk)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span class="visually-hidden">English · current page</span></span></div>
+      <div class="lang" role="group" aria-label="Language"><a class="lang-bt" href="../" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">PT</span><span class="visually-hidden">Português</span></a><span class="lang-bt is-on" aria-current="true"><span aria-hidden="true">EN</span><span class="visually-hidden">English · current page</span></span></div>
+      <a class="social" href="https://www.linkedin.com/in/regisregi/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM5 8H0v16h5V8Zm7.98 0H8.02v16h4.97v-8.4c0-4.67 6.03-5.05 6.03 0V24h4.99V13.87c0-7.88-8.93-7.6-11.02-3.72V8Z"/></svg><span class="social-txt">LinkedIn <span aria-hidden="true">↗</span></span></a>
       <a class="cv" href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf" download data-cv>Download CV</a>
     </div>
   </header>
@@ -141,10 +146,6 @@
 
     <!-- HERO -->
     <section class="hero" aria-label="Opening">
-      <div class="hero-eyebrow">
-        <span class="mono">Rio de Janeiro</span>
-        <span class="mono">Streaming · TV · Features</span>
-      </div>
       <!-- the space between the two .ln nodes is required and does NOT show on
            screen: both spans are display:block, so the text node between them
            is not rendered. Without it the h1 extracts as "RégisRegi", glued,
@@ -153,15 +154,18 @@
            "Régis Regi". Same reason for the contact h2. -->
       <h1 class="hero-name"><span class="ln" data-txt="Régis">Régis</span> <span class="ln" data-txt="Regi">Regi</span></h1>
 
-      <p class="hero-roles">
-        <span><span class="dot dot-coord" aria-hidden="true"></span>Post-Production Coordinator</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span><span class="dot dot-roteiro" aria-hidden="true"></span>Screenwriter</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span><span class="dot dot-edicao" aria-hidden="true"></span>Editor</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span><span class="dot dot-curadoria" aria-hidden="true"></span>Curator</span>
-      </p>
+      <div class="hero-pe">
+        <p class="hero-roles">
+          <span><span class="dot dot-coord" aria-hidden="true"></span>Post-Production Coordinator</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span><span class="dot dot-roteiro" aria-hidden="true"></span>Screenwriter</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span><span class="dot dot-edicao" aria-hidden="true"></span>Editor</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span><span class="dot dot-curadoria" aria-hidden="true"></span>Curator</span>
+        </p>
+        <p class="hero-onde mono">Streaming · TV · Features</p>
+      </div>
 
       <div class="marcas">
         <span class="marcas-rot" aria-hidden="true">Featured in</span>
@@ -1066,7 +1070,7 @@
   ]
 }
   </script>
-  <script src="../js/site.js?v=ace200ed"></script>
+  <script src="../js/site.js?v=91129b8b"></script>
   <script type="module" src="../js/cv.js?v=ec59e970"></script>
 </body>
 </html>
