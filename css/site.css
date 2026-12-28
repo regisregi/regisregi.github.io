@@ -3544,3 +3544,14 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .peca-semana li:nth-child(1) { --v: 3; }
 .peca-semana li:nth-child(2) { --v: 2; }
 .peca-semana li:nth-child(3) { --v: 1; }
+
+/* em tela larga o quadro sobe para o lado do texto: embaixo ele ficava fora
+   da tela num notebook, e é a primeira coisa que a linha tem para mostrar */
+@media (min-width: 1100px) {
+  .peca--semana .peca-corpo { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+  .peca--semana .peca-semana { margin-top: 0; }
+  .peca--semana .peca-semana li { font-size: clamp(2.6rem, 3.9vw, 3.9rem); }
+  .peca--semana .peca-ficha { flex-direction: column; }
+}
+/* BROADCASTER + WEDNESDAY não cabem em 320px no tamanho normal */
+@media (max-width: 350px) { .peca-semana li { font-size: 1.3rem; } }
