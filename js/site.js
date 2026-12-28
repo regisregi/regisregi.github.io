@@ -1110,7 +1110,8 @@
     var mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
 
     /* material de cada linha: pôsteres, frames de reel e fotos de set.
-       Logos (marcas/, reel-casa) ficam de fora: a logo já está na linha. */
+       Logos (marcas/, reel-casa) ficam de fora: a logo já está na linha.
+       As telas do 10 Segundos (.app) também: são camadas soltas de uma cena. */
     var linhas = [];
     Array.prototype.forEach.call(lista.querySelectorAll(":scope > .row"), function (row) {
       var painel = row.querySelector(".panel");
@@ -1119,7 +1120,7 @@
       var imgs = [];
       Array.prototype.forEach.call(painel.querySelectorAll(".peca-visual img, .sheet img"), function (im) {
         var src = im.getAttribute("src") || "";
-        if (!src || vistos[src] || /\/marcas\//.test(src) || im.closest(".reel-casa")) { return; }
+        if (!src || vistos[src] || /\/marcas\//.test(src) || im.closest(".reel-casa") || im.closest(".app")) { return; }
         vistos[src] = true;
         imgs.push({ src: src, alt: im.getAttribute("alt") || "" });
       });

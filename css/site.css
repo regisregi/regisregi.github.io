@@ -3515,3 +3515,129 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 /* no celular e no tablet a cena vem antes do texto */
 @media (max-width: 999.98px) { .peca--campanhas .peca-visual { order: -1; } }
+
+/* ============================================================
+   DESCOMPLICA (dez/2026) · material 10: o app 10 Segundos em cena
+   Telas reais do app (assets/posters/dez-segundos). Duas voltas do
+   cronômetro de baixo contam uma edição: na primeira, a chamada das 21h e o
+   ao vivo com a conversa subindo; na segunda, a pergunta entra no 10, a
+   resposta acende e o nível sobe. Tudo dura 20s e parte do mesmo .8s do
+   .peca-crono: mudar um tempo aqui pede conferir o par.
+   ============================================================ */
+.app { --w: min(46cqw, 268px); --lado: 68%; position: relative; display: grid; justify-items: center; }
+.fone {
+  grid-area: 1 / 1; position: relative; width: var(--w); padding: calc(var(--w) * .022);
+  background: #101314; border-radius: calc(var(--w) * .115); box-shadow: inset 0 0 0 1px #3d4548;
+}
+.fone:not(.fone--ao-vivo) { opacity: 0; }
+.tela-app { position: relative; aspect-ratio: 427 / 980; overflow: hidden; border-radius: calc(var(--w) * .096); background: #fff; }
+.tela-app > img { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.tela-app .conversa { position: absolute; left: 0; top: 74.9%; width: 77.3%; aspect-ratio: 330 / 222; overflow: hidden; }
+.conversa img { display: block; width: 100%; height: auto; }
+.tela-app .alt { left: 3.5%; width: 93%; }
+.tela-app .alt-1 { top: 69.7%; }
+.tela-app .alt-2 { top: 75%; }
+.tela-app .alt-3 { top: 80.3%; }
+.tela-app .resultado { top: 86.2%; }
+.sino { position: absolute; left: 80.2%; top: 27.3%; width: 12.6%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 2px #fff; opacity: 0; }
+.medalha { position: absolute; z-index: 4; width: min(17cqw, 92px); height: auto; opacity: 0; }
+.medalha:nth-of-type(1) { left: 7%; top: 10%; }
+.medalha:nth-of-type(2) { right: 6%; top: 21%; }
+.medalha:nth-of-type(3) { left: 2%; top: 42%; }
+.medalha:nth-of-type(4) { right: 2%; top: 53%; }
+.medalha:nth-of-type(5) { left: 9%; top: 73%; }
+.app-credito { font-family: var(--mono); font-size: .7rem; line-height: 1.7; color: var(--dim); }
+.panel-inner .app-credito { font-size: .7rem; color: var(--dim); max-width: none; }
+.app-credito a { display: inline-block; padding-block: .25rem; color: var(--ink); }
+
+.row.open :is(.fone, .app img, .sino) { animation: 20s linear .8s infinite both; }
+.row.open .app .fone { animation-timing-function: cubic-bezier(.65, 0, .2, 1); }
+.row.open .app .fone--inicio { animation-name: fone-inicio; }
+.row.open .app .fone--ao-vivo { animation-name: fone-ao-vivo; }
+.row.open .app .fone--pergunta { animation-name: fone-pergunta; }
+.row.open .app .fone--nivel { animation-name: fone-nivel; }
+.row.open .app .sala { animation-name: app-sala; }
+.row.open .app .conversa img { animation-name: app-conversa; animation-timing-function: var(--ease); }
+.row.open .app .sino { animation-name: app-sino; animation-timing-function: ease-out; }
+.row.open .tela-app > img:first-child:not(.sala) { animation: none; }
+.row.open .app .alt-1 { animation-name: app-alt-1; animation-timing-function: var(--ease); }
+.row.open .app .alt-2 { animation-name: app-alt-2; animation-timing-function: var(--ease); }
+.row.open .app .alt-3 { animation-name: app-alt-3; animation-timing-function: var(--ease); }
+.row.open .app .certa { animation-name: app-certa; animation-timing-function: var(--ease); }
+.row.open .app .resultado { animation-name: app-resultado; animation-timing-function: var(--ease); }
+.row.open .app .medalha { animation-name: app-medalha; animation-timing-function: var(--ease); }
+.row.open .app .medalha:nth-of-type(2) { animation-delay: .92s; }
+.row.open .app .medalha:nth-of-type(3) { animation-delay: 1.04s; }
+.row.open .app .medalha:nth-of-type(4) { animation-delay: 1.16s; }
+.row.open .app .medalha:nth-of-type(5) { animation-delay: 1.28s; }
+/* a última casa só acende na vez dela, também na primeira volta */
+.row.open .peca-crono li:last-child i { background: #231e31; }
+.row.open .peca-crono li:last-child span { color: var(--dim); }
+
+@keyframes fone-inicio {
+  0%, 11.5% { transform: translateX(0) scale(1); opacity: 1; filter: brightness(1); z-index: 3; }
+  15%, 46.5% { transform: translateX(calc(var(--lado) * -1)) scale(.8); opacity: 1; filter: brightness(.34); z-index: 2; }
+  50%, 81.5% { transform: translateX(0) scale(.62); opacity: 0; filter: brightness(.34); z-index: 1; }
+  85%, 96.5% { transform: translateX(var(--lado)) scale(.8); opacity: 1; filter: brightness(.34); z-index: 2; }
+  100% { transform: translateX(0) scale(1); opacity: 1; filter: brightness(1); z-index: 3; }
+}
+@keyframes fone-ao-vivo {
+  0%, 11.5% { transform: translateX(var(--lado)) scale(.8); opacity: 1; filter: brightness(.34); z-index: 2; }
+  15%, 46.5% { transform: translateX(0) scale(1); opacity: 1; filter: brightness(1); z-index: 3; }
+  50%, 81.5% { transform: translateX(calc(var(--lado) * -1)) scale(.8); opacity: 1; filter: brightness(.34); z-index: 2; }
+  85%, 96.5% { transform: translateX(0) scale(.62); opacity: 0; filter: brightness(.34); z-index: 1; }
+  100% { transform: translateX(var(--lado)) scale(.8); opacity: 1; filter: brightness(.34); z-index: 2; }
+}
+@keyframes fone-pergunta {
+  0%, 11.5% { transform: translateX(0) scale(.62); opacity: 0; filter: brightness(.34); z-index: 1; }
+  15%, 46.5% { transform: translateX(var(--lado)) scale(.8); opacity: 1; filter: brightness(.34); z-index: 2; }
+  50%, 81.5% { transform: translateX(0) scale(1); opacity: 1; filter: brightness(1); z-index: 3; }
+  85%, 96.5% { transform: translateX(calc(var(--lado) * -1)) scale(.8); opacity: 1; filter: brightness(.34); z-index: 2; }
+  100% { transform: translateX(0) scale(.62); opacity: 0; filter: brightness(.34); z-index: 1; }
+}
+@keyframes fone-nivel {
+  0%, 11.5% { transform: translateX(calc(var(--lado) * -1)) scale(.8); opacity: 1; filter: brightness(.34); z-index: 2; }
+  15%, 46.5% { transform: translateX(0) scale(.62); opacity: 0; filter: brightness(.34); z-index: 1; }
+  50%, 81.5% { transform: translateX(var(--lado)) scale(.8); opacity: 1; filter: brightness(.34); z-index: 2; }
+  85%, 96.5% { transform: translateX(0) scale(1); opacity: 1; filter: brightness(1); z-index: 3; }
+  100% { transform: translateX(calc(var(--lado) * -1)) scale(.8); opacity: 1; filter: brightness(.34); z-index: 2; }
+}
+@keyframes app-sala {
+  0%, 12% { transform: scale(1.14); transform-origin: 50% 40%; animation-timing-function: var(--ease); }
+  19% { transform: scale(1); transform-origin: 50% 40%; }
+  50%, 100% { transform: scale(1.03); transform-origin: 50% 40%; }
+}
+/* a conversa sobe uma fala por vez; os três acertos vêm em rajada */
+@keyframes app-conversa {
+  0%, 17% { transform: translateY(100%); }
+  19%, 22% { transform: translateY(86%); }
+  24%, 27% { transform: translateY(70.7%); }
+  29%, 35% { transform: translateY(47.3%); }
+  37%, 38% { transform: translateY(31.5%); }
+  40%, 41% { transform: translateY(15.3%); }
+  43%, 100% { transform: none; }
+}
+@keyframes app-sino {
+  0%, 2% { opacity: 1; transform: none; }
+  6% { opacity: 0; transform: scale(1.9); }
+  6.1% { opacity: 1; transform: none; }
+  10%, 100% { opacity: 0; transform: scale(1.9); }
+}
+@keyframes app-alt-1 { 0%, 53% { opacity: 0; transform: translateY(60%); } 55.5%, 100% { opacity: 1; transform: none; } }
+@keyframes app-alt-2 { 0%, 55% { opacity: 0; transform: translateY(60%); } 57.5%, 100% { opacity: 1; transform: none; } }
+@keyframes app-alt-3 { 0%, 57% { opacity: 0; transform: translateY(60%); } 59.5%, 100% { opacity: 1; transform: none; } }
+@keyframes app-certa { 0%, 73.9% { opacity: 0; transform: none; } 74% { opacity: 1; transform: scale(1.06); } 77%, 100% { opacity: 1; transform: none; } }
+@keyframes app-resultado { 0%, 75% { transform: translateY(102%); } 78%, 100% { transform: none; } }
+@keyframes app-medalha {
+  0%, 84% { opacity: 0; transform: scale(.2) rotate(-40deg); }
+  87%, 95% { opacity: 1; transform: none; }
+  97%, 100% { opacity: 0; transform: scale(.6); }
+}
+
+@media (min-width: 1000px) {
+  .peca--app .peca-corpo { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2.5rem, 4vw, 4rem); align-items: start; }
+  .peca--app .peca-visual { margin-top: -9rem; }
+  .peca--app .peca-indice { display: none; }
+}
+@media (max-width: 999.98px) { .peca--app .peca-visual { order: -1; } }
+@media (max-width: 640px) { .app { --w: 52cqw; --lado: 56%; } }
