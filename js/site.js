@@ -1476,12 +1476,14 @@
     function predios(g, r, base, cor, luz) {
       for (var x = -10; x < FW;) {
         var l = 60 + r() * 80, h = 130 + r() * 260;
-        g.fillStyle = cor; g.fillRect(x, base - h, l, h + 300);
+        g.fillStyle = cor; g.fillRect(x, base - h, l + 1, h + 300);
+        /* a quina separa um prédio do outro; fresta entre eles deixava o sol vazar */
+        g.fillStyle = "rgba(164,139,255,.4)"; g.fillRect(x, base - h, 3, h + 300);
         g.fillStyle = luz;
         for (var yy = base - h + 20; yy < base - 20; yy += 28) {
           for (var xx = x + 12; xx < x + l - 16; xx += 22) { if (r() < 0.42) { g.fillRect(xx, yy, 10, 14); } }
         }
-        x += l + 4;
+        x += l;
       }
     }
     function sol(g, x, y, raio, cor) { g.fillStyle = cor; g.beginPath(); g.arc(x, y, raio, 0, 7); g.fill(); }
