@@ -2,11 +2,11 @@
  *
  * POR QUE EXISTE: em 28/12/2026 Competências ficou em branco no celular e o
  * qa.js deu verde. Ele mede o layout numa tela alta, antes de publicar. Este
- * abre o site publicado e faz o que um visitante faz, em PT e EN, em quatro
- * telas (computador, notebook baixo, celular alto e celular BAIXO):
+ * abre o site publicado e faz o que um visitante faz, em PT e EN, em cinco
+ * telas (computador, notebook baixo, tablet, celular alto e celular BAIXO):
  *
  *   em-branco       chegar numa seção pelo menu, ou rolando, e não ver nada
- *   menu            item do menu que não leva à seção
+ *   menu            item do menu que não leva à seção, ou fim da página com a seção errada marcada
  *   linha / sala    trabalho que não abre; vídeo que não abre ou não fecha
  *   movimento       cena de canvas, tela de IA ou teaser que não anda
  *   cv              PDF que não abre no visualizador ou folhas que faltam
@@ -27,7 +27,7 @@ const path = require("path");
 const BASE = (process.env.BASE || "https://regisregi.com").replace(/\/$/, "");
 const SAIDA = path.join(__dirname, "saida");
 fs.mkdirSync(SAIDA, { recursive: true });
-const TELAS = { "computador": [1440, 900], "notebook-baixo": [1366, 620], "celular-alto": [390, 844], "celular-baixo": [360, 560] };
+const TELAS = { "computador": [1440, 900], "notebook-baixo": [1366, 620], "tablet": [820, 1180], "celular-alto": [390, 844], "celular-baixo": [360, 560] };
 const quais = (process.env.TELAS || Object.keys(TELAS).join(",")).split(",");
 const linguas = (process.env.LINGUAS || "pt,en").split(",");
 const falhas = [];
@@ -43,7 +43,7 @@ const embranco = () => [...document.querySelectorAll(".cut:not(.in)")].filter((e
 }).map((e) => ((e.closest("section") || {}).id || "?") + " ." + e.className);
 
 async function passada(navegador, lingua, tela) {
-  const [w, h] = TELAS[tela], celular = w < 700;
+  const [w, h] = TELAS[tela], celular = w < 861;   // até 860 o menu é a barra do pé
   const onde = lingua.toUpperCase() + " · " + tela;
   const falha = (regra, det) => falhas.push(onde + " · " + regra + " · " + det);
   const url = BASE + (lingua === "en" ? "/en/" : "/");
@@ -79,6 +79,10 @@ async function passada(navegador, lingua, tela) {
     for (const b of await pg.evaluate(embranco)) { vistos.add(b); }
   }
   vistos.forEach((b) => falha("em-branco", "rolando: " + b));
+  /* no fim da página o menu tem de marcar a última seção (no tablet parava em Escrita) */
+  await ir(1e7); await espera(500);
+  const marcada = await pg.evaluate((m) => (document.querySelector(m + " a.on") || { dataset: {} }).dataset.sec, menu);
+  if (marcada !== secoes[secoes.length - 1]) { falha("menu", "no fim da página marca " + marcada); }
   await espera(1100);
   (await pg.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth && i.offsetWidth).map((i) => i.src))).forEach((s) => falha("imagem", s));
 

@@ -234,14 +234,28 @@
     (railLinks[a.dataset.sec] = railLinks[a.dataset.sec] || []).push(a);
   });
   if ("IntersectionObserver" in window) {
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) { return; }
-        Object.keys(railLinks).forEach(function (k) {
-          railLinks[k].forEach(function (a) { a.classList.remove("on"); a.removeAttribute("aria-current"); });
+    /* a cena é a que cruza o meio da tela, menos no fim da página: Contato é
+       curto e, em tela alta (tablet), nunca chega ao meio. Sem o fim, o menu
+       ficava parado em Escrita com o e-mail na tela. */
+    var noMeio = "", noFim = false, itens = document.querySelectorAll(".rail a"), ultima = itens.length ? itens[itens.length - 1].dataset.sec : "";
+    var marca = function () {
+      var cena = noFim ? ultima : noMeio;
+      Object.keys(railLinks).forEach(function (k) {
+        railLinks[k].forEach(function (a) {
+          a.classList.toggle("on", k === cena);
+          if (k === cena) { a.setAttribute("aria-current", "true"); } else { a.removeAttribute("aria-current"); }
         });
-        (railLinks[e.target.id] || []).forEach(function (a) { a.classList.add("on"); a.setAttribute("aria-current", "true"); });
       });
+    };
+    var verFim = function () {
+      var f = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      if (f !== noFim) { noFim = f; marca(); }
+    };
+    window.addEventListener("scroll", verFim, { passive: true });
+    window.addEventListener("resize", verFim, { passive: true });
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { noMeio = e.target.id; } });
+      marca();
     }, { rootMargin: "-45% 0px -50% 0px" });
     /* abertura e panorama como sentinelas sem link: quando uma delas entra
        na faixa, o rail é limpo e nenhuma cena fica marcada. Sem isto, quem
