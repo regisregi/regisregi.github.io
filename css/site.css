@@ -58,37 +58,36 @@ dl, dt, dd { margin: 0; }
   transition: opacity .3s var(--ease), color .3s var(--ease);
 }
 .rail a::before {
-  content: ""; display: inline-block; width: 14px; height: 1px;
-  margin-right: .5rem; vertical-align: middle; background: currentColor;
+  content: ""; display: inline-block; width: 7px; height: 1px;
+  margin-right: .35rem; vertical-align: middle; background: currentColor;
   transition: width .3s var(--ease);
 }
 .rail a.on { opacity: 1; color: var(--accent); }
-.rail a.on::before { width: 26px; }
-/* o rail só mostrava 01..05, a meia opacidade e sem hover: o principal
-   controle de navegação do computador não dizia o nome da cena. O nome
-   aparece no hover e no foco, ao lado do número, e fica no HTML para o
-   leitor de tela ("01 Sobre", não "zero um"). Absoluto e sem eventos de
-   ponteiro para não alargar a área do link; fundo da cor da página para
-   não brigar com o texto que estiver atrás. */
+.rail a.on::before { width: 13px; }
+/* o rail inteiro cabe na margem da página (--edge) e nunca pisa no conteúdo,
+   que começa todo no mesmo eixo. Por isso o nome da cena não abre mais ao
+   lado do número: quem acende é o nome no menu do topo, sempre à vista. O
+   nome fica no HTML para o leitor de tela ("01 Sobre", não "zero um") e
+   aparece escrito na barra de cenas do celular. */
 .rail a { position: relative; }
 .rail a:focus-visible { opacity: 1; }
 .rail-nome {
-  position: absolute; left: calc(100% + .7rem); top: 50%; transform: translateY(-50%);
-  white-space: nowrap; pointer-events: none; opacity: 0;
-  color: var(--ink); background: var(--bg); box-shadow: 0 0 0 .35rem var(--bg);
-  text-transform: uppercase; transition: opacity .2s var(--ease);
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  white-space: nowrap; pointer-events: none; opacity: 0; text-transform: uppercase;
 }
-/* ponte invisível sobre o vão de .7rem: o ponteiro vai do número ao nome
-   sem perder o :hover. Herda o pointer-events do rótulo, então só existe
-   enquanto ele está à vista. */
-.rail-nome::before { content: ""; position: absolute; right: 100%; top: 0; bottom: 0; width: .7rem; }
-/* "calado" é o Esc (js/site.js): some o nome sem tirar foco nem ponteiro */
-.rail:not(.calado) a:focus-visible .rail-nome { opacity: 1; }
-/* hover só com mouse: no toque (iPad deitado mostra o rail) o :hover
-   grudava depois do toque e o nome ficava aceso sobre o conteúdo */
+.rail:has(a:nth-of-type(1):focus-visible) ~ .top .top-nav a:nth-of-type(1),
+.rail:has(a:nth-of-type(2):focus-visible) ~ .top .top-nav a:nth-of-type(2),
+.rail:has(a:nth-of-type(3):focus-visible) ~ .top .top-nav a:nth-of-type(3),
+.rail:has(a:nth-of-type(4):focus-visible) ~ .top .top-nav a:nth-of-type(4),
+.rail:has(a:nth-of-type(5):focus-visible) ~ .top .top-nav a:nth-of-type(5) { color: var(--accent); }
+/* hover só com mouse: no toque o :hover gruda depois do toque */
 @media (hover: hover) and (pointer: fine) {
-  .rail a:hover { opacity: 1; }
-  .rail:not(.calado) a:hover .rail-nome { opacity: 1; pointer-events: auto; }
+  .rail a:hover { opacity: 1; color: var(--accent); }
+  .rail:has(a:nth-of-type(1):hover) ~ .top .top-nav a:nth-of-type(1),
+  .rail:has(a:nth-of-type(2):hover) ~ .top .top-nav a:nth-of-type(2),
+  .rail:has(a:nth-of-type(3):hover) ~ .top .top-nav a:nth-of-type(3),
+  .rail:has(a:nth-of-type(4):hover) ~ .top .top-nav a:nth-of-type(4),
+  .rail:has(a:nth-of-type(5):hover) ~ .top .top-nav a:nth-of-type(5) { color: var(--accent); }
 }
 /* playhead do rail: timecode que corre com a rolagem, 3px = 1 quadro a 24fps,
    pintado por js/site.js. O rail diz QUAL cena; o timecode dá a posição
@@ -102,12 +101,14 @@ dl, dt, dd { margin: 0; }
 .rail-tc {
   display: none; font-size: .7rem; letter-spacing: .08em; color: var(--dim);
   font-variant-numeric: tabular-nums; margin-top: .5rem; opacity: .45;
+  /* de pé: deitado media 85px e passava por cima dos pôsteres da abertura */
+  writing-mode: vertical-rl;
 }
 .tc-vivo .rail-tc { display: block; }
-/* abaixo de 1100px a margem é mais estreita que o rail e os números caíam
-   sobre o texto da abertura. O menu do topo já leva às mesmas seções. (Até
+/* abaixo de 1280px a margem estreita e o número do rail encostava no número
+   da linha de Trabalho ("02 02"). O menu do topo já leva às mesmas seções. (Até
    860px o rail volta como barra de cenas: bloco ESPELHO.) */
-@media (max-width: 1100px) { .rail { display: none; } }
+@media (max-width: 1279px) { .rail { display: none; } }
 
 /* ---------- topo ----------
    Três grupos, uma linha de base e um só corpo de letra. À esquerda, para
@@ -515,21 +516,34 @@ dl, dt, dd { margin: 0; }
 
 /* ---------- estatísticas ---------- */
 .stats-band { padding: 0 var(--edge) clamp(1.3rem, 3vh, 2.2rem); }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
-.stat { display: flex; flex-direction: column; padding: clamp(1.4rem, 3vw, 2.4rem) 1rem clamp(.4rem, 2vw, 1rem) 0; }
-.stat + .stat { padding-left: clamp(1rem, 2vw, 2rem); border-left: 1px solid var(--line); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--vao); border-top: 1px solid var(--line); }
+.stat { display: flex; flex-direction: column; padding: clamp(1.4rem, 3vw, 2.4rem) 0 clamp(.4rem, 2vw, 1rem); }
+/* colunas iguais em toda a página: o vão é um só (--vao), o texto encosta no
+   eixo da coluna e o fio corre no meio do vão. Com recuo por dentro da célula
+   a primeira coluna saía mais larga e nenhuma caía sobre a da seção seguinte. */
+.stat, .ia-prova, .ia-etapa, .ia-regra, .col { position: relative; }
+.stat + .stat::after, .ia-prova + .ia-prova::after, .ia-etapa + .ia-etapa::after, .col-ia ~ .col + .col::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--vao) / -2);
+  width: 1px; background: var(--line); pointer-events: none;
+}
 .stat dd { font-family: var(--display); font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; color: var(--ink); order: -1; font-variant-numeric: tabular-nums; }
 .stat dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-top: .7rem; }
 @media (max-width: 720px) {
-  .stats { grid-template-columns: 1fr 1fr; }
-  .stat:nth-child(odd) { border-left: none; padding-left: 0; }
-  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(odd)::after { content: none; }
+  .stat:nth-child(n+3)::before {
+    content: ""; position: absolute; top: 0; left: 0; right: calc(var(--vao) * -1); height: 1px; background: var(--line);
+  }
+  .stat:nth-child(4)::before { right: 0; }
 }
 
 /* ---------- blocos ---------- */
 section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
-.head { display: flex; align-items: baseline; gap: 1.2rem; margin-bottom: clamp(1.3rem, 2.6vh, 1.8rem); }
-.head .n { font-family: var(--mono); font-size: .8rem; color: var(--accent); }
+/* número em cima e título embaixo, os dois no eixo da margem. Lado a lado, o
+   número empurrava o título para dentro e a frase de abertura, na margem,
+   começava antes dele. */
+.head { display: grid; justify-items: start; gap: .9rem; margin-bottom: clamp(1.3rem, 2.6vh, 1.8rem); }
+.head .n { font-family: var(--mono); font-size: .8rem; line-height: 1; letter-spacing: .1em; color: var(--accent); }
 .head h2 {
   font-family: var(--display); font-size: clamp(2.2rem, 6vw, 5rem);
   line-height: 1; text-transform: uppercase; letter-spacing: -.01em;
@@ -552,15 +566,12 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .head + .about, .head + .comp-abre { margin-top: clamp(.6rem, 2.4vh, 1.6rem); }
 
 /* dica de leitura no topo de Trabalho: diz quantas linhas há e que cada
-   uma abre. Alinhada ao recuo da lista para cair sobre a coluna de índice. */
+   uma abre. */
 .work-dica {
   font-family: var(--mono); font-size: .72rem; letter-spacing: .14em;
   text-transform: uppercase; color: var(--dim); margin: 0 0 clamp(.9rem, 2vh, 1.3rem);
 }
 .work-dica b { color: var(--accent); font-weight: 400; }
-@media not all and (max-width: 860px) {
-  .work-dica { margin-left: clamp(2rem, 5vw, 5.5rem); }
-}
 
 /* ---------- sobre ---------- */
 .about { display: grid; gap: clamp(1.8rem, 3.4vw, 3rem); }
@@ -577,8 +588,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 .sobre-lede em { font-style: normal; color: var(--accent); }
 .sobre-tres {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: clamp(1.4rem, 3vw, 2.8rem);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.8rem, 3vw, 2.6rem) var(--vao);
 }
 .sobre-rotulo {
   font-family: var(--mono); font-size: .7rem; letter-spacing: .18em;
@@ -593,10 +604,10 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* quatro frentes: em tela média, duas por linha para a coluna não
    apertar abaixo de ~36 caracteres */
 @media (max-width: 1199px) {
-  .sobre-tres { grid-template-columns: repeat(2, 1fr); }
+  .sobre-tres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 860px) {
-  .sobre-tres { grid-template-columns: 1fr; gap: 1.6rem; }
+@media (max-width: 640px) {
+  .sobre-tres { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
 }
 
 /* ---------- caixa da playlist (Maracutaia) ----------
@@ -756,14 +767,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 
 
 /* ---------- índice de trabalho ---------- */
-/* o índice recua da margem para os números não competirem com o rail de
-   cenas, que fica fixo à esquerda. A consulta é o complemento exato da que
-   esconde o rail, senão larguras fracionárias entre 860 e 861 ficariam com
-   rail visível e lista sem recuo, que é justamente a colisão a evitar. */
 .work { border-top: 1px solid var(--line); }
-@media not all and (max-width: 860px) {
-  .work { margin-left: clamp(2rem, 5vw, 5.5rem); }
-}
 .row {
   display: grid; grid-template-columns: 2.6rem 1fr auto 1.6rem; align-items: baseline;
   gap: .8rem 1.2rem; padding: clamp(.85rem, 1.6vh, 1.15rem) 0;
@@ -1134,7 +1138,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    seta de Escrita: quer dizer uma coisa só. Decorativa para o leitor de
    tela (texto alternativo vazio); motor sem a sintaxe fica com a primeira
    declaração e só mostra a seta. */
-.sheet a[target] + figcaption::after { content: " \2197"; content: " \2197" / ""; }
+/* espaço que não quebra: a seta nunca cai sozinha na linha de baixo */
+.sheet a[target] + figcaption::after { content: "\00a0\2197"; content: "\00a0\2197" / ""; }
 /* e, pelo mesmo motivo, some de quem passou a abrir a sala */
 .peca-cta[aria-haspopup="dialog"] span[aria-hidden],
 .playlist[aria-haspopup="dialog"] .playlist-seta { display: none; }
@@ -1158,9 +1163,9 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   /* sem borda de caixa por decisão do dono: a peça se sustenta pelos
      próprios chãos (chapa, textura, faixa) e pelo fio de acento do topo,
      que segue sendo o sinal de "abriu" */
-  padding: clamp(1.35rem, 3.2vw, 2.9rem);
+  padding: clamp(1.35rem, 3.2vw, 2.9rem) 0;
   display: grid; gap: clamp(1rem, 2vw, 1.6rem);
-  width: 100%; max-width: 1240px; margin-inline: auto;
+  width: 100%;
   /* minmax(0,1fr) e não 1fr: com min-width:auto, as fileiras internas de
      auto-fit somam a largura mínima das colunas e esticam o bloco para fora
      da tela em vez de quebrar. */
@@ -1175,7 +1180,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* algarismo do índice, fantasma, atrás do cabeçalho: repete a numeração das
    linhas de Trabalho e dá profundidade sem custar cor */
 .peca-indice {
-  position: absolute; top: .04em; right: clamp(.7rem, 2.4vw, 2rem); z-index: -1;
+  position: absolute; top: .04em; right: 0; z-index: -1;
   font-family: var(--display); font-size: clamp(4.4rem, 10vw, 9rem);
   line-height: .78; letter-spacing: -.05em; color: #141120;
   pointer-events: none;
@@ -1233,7 +1238,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
      diferença reabre (medido: 45px num 1600). Com 360px a diferença fica
      em 18px de 1440 a 1920, e em 1280 o teto nem chega a morder, porque
      ali a coluna já mede 355px. */
-  .peca--lado .peca-visual { max-width: 360px; }
+  .peca--lado .peca-visual { width: 100%; max-width: 360px; justify-self: end; }
 }
 
 
@@ -1289,9 +1294,9 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    Reaproveita o .sheet do contact sheet para o JS da sala de projeção não
    precisar de seletor novo; só a caixa muda, porque dentro da peça a fileira
    alinha à esquerda em vez de centralizar. */
-.peca .sheet { justify-content: center; max-width: none; padding-top: 0; margin: 0; }
+.peca .sheet { justify-content: flex-start; max-width: none; padding-top: 0; margin: 0; }
 .peca .sheet figure { flex: 1 1 104px; max-width: 158px; }
-.peca .sheet figcaption { text-align: center; min-height: 0; font-size: .7rem; }
+.peca .sheet figcaption { text-align: left; min-height: 0; font-size: .7rem; }
 /* o pôster largo (16:9) dentro de peça ocupa a coluna inteira: sem isto o
    teto de 158px do contact sheet venceria o .wide por vir depois no arquivo */
 .peca .sheet figure.wide { flex-basis: 100%; max-width: 100%; }
@@ -1427,6 +1432,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   text-transform: uppercase; color: var(--dim);
   padding-bottom: .55rem; border-bottom: 1px solid var(--line);
 }
+/* a régua corre a largura das três casas, não a medida de leitura do texto */
+.panel-inner .peca-entregas-cab { max-width: none; }
 .peca-entregas-cab b { color: var(--accent); font-weight: 400; }
 .peca-entregas ul {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1471,7 +1478,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 /* fio do payoff: cresce sob o palco quando a entrega fica no ar */
 .entrega::after {
-  content: ""; position: absolute; left: 12%; right: 12%;
+  content: ""; position: absolute; left: 0; right: 0;
   top: calc(clamp(64px, 8vw, 104px) + .1rem); height: 1px;
   background: var(--accent); transform: scaleX(1); transform-origin: left;
   opacity: .35;
@@ -2404,7 +2411,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
     font-size: .64rem; letter-spacing: 0; max-width: 100%;
     overflow: hidden; text-overflow: ellipsis;
   }
-  .rail-nome::before { content: none; }
   .rail-tc { display: none !important; }
   /* o rodapé não fica debaixo da barra */
   .foot { padding-bottom: calc(2rem + 3.6rem + env(safe-area-inset-bottom)); }
@@ -2438,15 +2444,13 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    título em display e as habilidades como etiquetas. A grade (IA na largura
    toda, três frentes embaixo) está no bloco "IA na pós", logo adiante. */
 .cols {
-  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--vao);
   border-top: 1px solid var(--line); counter-reset: comp;
 }
 .col {
-  position: relative; padding: clamp(1.4rem, 2.6vw, 2.2rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1.6rem, 3vw, 2.4rem);
+  padding: clamp(1.4rem, 2.6vw, 2.2rem) 0 clamp(1.6rem, 3vw, 2.4rem);
   transition: background-color .4s var(--ease);
 }
-.col:first-child { padding-left: 0; }
-.col + .col { border-left: 1px solid var(--line); }
 .col h3 {
   counter-increment: comp;
   font-family: var(--display); font-size: clamp(1.35rem, 2vw, 1.9rem); line-height: 1;
@@ -2462,7 +2466,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   margin-bottom: .9rem;
 }
 /* o fio de acento agora corre no topo da célula, sobre a régua do grid */
-.col h3::after { bottom: auto; top: calc(-1 * clamp(1.4rem, 2.6vw, 2.2rem) - 1px); }
+.col h3::after { bottom: auto; top: calc(-1 * clamp(1.4rem, 2.6vw, 2.2rem)); }
 .col ul { display: flex; flex-wrap: wrap; gap: .45rem; }
 .col li {
   padding: .42rem .7rem; font-size: .8rem; line-height: 1.25; color: #b3adbd;
@@ -2472,11 +2476,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @media (hover: hover) and (pointer: fine) {
   .col:hover h3 { color: var(--accent); }
   .col:hover li { color: var(--ink); border-color: #3a3348; }
-}
-/* mesmo recuo do índice de Trabalho: o rail fixo à esquerda não pisa nas
-   etiquetas e as duas grades começam no mesmo x */
-@media not all and (max-width: 860px) {
-  .cols { margin-left: clamp(2rem, 5vw, 5.5rem); }
 }
 
 /* ---------- IA na pós, bloco próprio (dez/2026) ----------
@@ -2506,7 +2505,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   animation-delay: calc(var(--d, 0s) + .18s);
 }
 .ia-topo {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--vao); align-items: start;
   padding: clamp(1.4rem, 2.6vw, 2.2rem) 0 clamp(1.5rem, 2.7vw, 2.3rem);
 }
 .col-ia h3 {
@@ -2514,7 +2513,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   margin-bottom: 0;
 }
 .ia-intencao {
-  grid-column: 2 / -1; max-width: 76ch; padding-left: clamp(1rem, 1.8vw, 1.8rem); font-size: clamp(1rem, 1.22vw, 1.16rem); line-height: 1.55;
+  grid-column: 2 / -1; max-width: 76ch; font-size: clamp(1rem, 1.22vw, 1.16rem); line-height: 1.55;
   color: var(--ink); text-wrap: pretty;
 }
 /* rótulos em mono: o do método e os das etapas falam a mesma língua */
@@ -2551,10 +2550,11 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    cinco regras ficam lado a lado, no desenho do panorama */
 .ia-metodo { border-top: 1px solid var(--line); padding: clamp(1.3rem, 2.1vw, 1.8rem) 0 clamp(1.6rem, 2.7vw, 2.3rem); }
 @media not all and (max-width: 860px) {
-  .ia-metodo dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .ia-metodo .ia-regra { display: block; border-top: 0; border-left: 1px solid var(--line); padding: .1rem clamp(.8rem, 1.4vw, 1.4rem) .1rem; }
-  .ia-metodo .ia-regra:first-child { border-left: 0; padding-left: 0; }
-  .ia-metodo .ia-regra:last-child { padding-right: 0; }
+  .ia-metodo dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(1.2rem, 2.4vw, 2.4rem); }
+  .ia-metodo .ia-regra { display: block; border-top: 0; padding: .1rem 0; }
+  .ia-metodo .ia-regra + .ia-regra::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: clamp(-1.2rem, -1.2vw, -.6rem); width: 1px; background: var(--line);
+  }
   .ia-metodo .ia-regra::before { top: -.55rem; }
   .ia-metodo .ia-regra dt { margin-bottom: .55rem; }
 }
@@ -2572,15 +2572,18 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   font-size: clamp(.92rem, 1.08vw, 1rem); line-height: 1.5; color: #b3adbd;
   text-wrap: pretty; transition: color .3s var(--ease);
 }
-.col-ia + .col { border-left: 0; padding-left: 0; }
-.col-ia ~ .col { border-top: 1px solid var(--line); }
-/* os usos, pelas etapas do fluxo */
-.ia-etapas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ia-etapa {
-  border-top: 1px solid var(--line); border-left: 1px solid var(--line);
-  padding: clamp(1.3rem, 2.1vw, 1.8rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1.6rem, 2.7vw, 2.3rem);
+/* o fio de cima atravessa o vão: régua contínua, sem degrau entre colunas */
+.col-ia ~ .col::before, .ia-etapa::before, .ia-prova::before {
+  content: ""; position: absolute; top: 0; left: 0; right: calc(var(--vao) * -1); height: 1px;
+  background: var(--line); pointer-events: none;
 }
-.ia-etapa:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+.col-ia ~ .col:last-child::before, .ia-etapa:nth-child(3n)::before, .ia-prova:last-child::before { right: 0; }
+/* os usos, pelas etapas do fluxo */
+.ia-etapas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--vao); }
+.ia-etapa {
+  padding: clamp(1.3rem, 2.1vw, 1.8rem) 0 clamp(1.6rem, 2.7vw, 2.3rem);
+}
+.ia-etapa:nth-child(3n+1)::after { content: none; }
 .col-ia ul { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.05rem; }
 .col-ia li {
   padding: 0; border: 0; border-radius: 0; font-size: .88rem; line-height: 1.45; color: #a39cae;
@@ -2597,21 +2600,23 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 @media (max-width: 1099px) {
   .ia-topo { grid-template-columns: minmax(0, 1fr); }
-  .ia-intencao { grid-column: auto; max-width: 68ch; margin-top: clamp(1rem, 1.7vw, 1.5rem); padding-left: 0; }
-  .ia-pratica { padding-right: 0; }
+  .ia-intencao { grid-column: auto; max-width: 68ch; margin-top: clamp(1rem, 1.7vw, 1.5rem); }
   .ia-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ia-etapa:nth-child(n) { border-left: 1px solid var(--line); padding-left: clamp(1rem, 1.8vw, 1.8rem); }
-  .ia-etapa:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .ia-etapa:nth-child(even) { padding-right: 0; }
+  .ia-etapa:nth-child(even)::after { content: ""; }
+  .ia-etapa:nth-child(odd)::after { content: none; }
+  .ia-etapa:nth-child(odd)::before { right: calc(var(--vao) * -1); }
+  .ia-etapa:nth-child(even)::before { right: 0; }
 }
 @media (max-width: 860px) {
   .cols { grid-template-columns: minmax(0, 1fr); }
   .col-ia ~ .col {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start;
-    padding: 1.4rem 0 1.6rem; border-left: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--vao); align-items: start;
+    padding: 1.4rem 0 1.6rem;
   }
+  .col-ia ~ .col + .col::after { content: none; }
+  .col-ia ~ .col::before { right: 0; }
   .col-ia ~ .col h3 { min-height: 0; margin-bottom: 0; }
-  .col-ia ~ .col h3::after { top: calc(-1.4rem - 1px); }
+  .col-ia ~ .col h3::after { top: -1.4rem; }
 }
 @media (max-width: 640px) {
   .col-ia ~ .col { display: block; }
@@ -2619,7 +2624,9 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .ia-topo { padding-top: 1.4rem; }
   .ia-regra { grid-template-columns: minmax(0, 1fr); row-gap: .3rem; padding: .8rem 0; }
   .ia-etapas { grid-template-columns: minmax(0, 1fr); }
-  .ia-etapa:nth-child(n) { border-left: 0; padding: 1.25rem 0 1.45rem; }
+  .ia-etapa:nth-child(n) { padding: 1.25rem 0 1.45rem; }
+  .ia-etapa:nth-child(n)::before { right: 0; }
+  .ia-etapa:nth-child(n)::after { content: none; }
   .col-ia ul { gap: .8rem; }
 }
 
@@ -2641,7 +2648,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .ia-pratica {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem;
   border-top: 1px solid var(--line);
-  padding: clamp(1rem, 1.7vw, 1.35rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1rem, 1.7vw, 1.35rem) 0;
+  padding: clamp(1rem, 1.7vw, 1.35rem) 0;
 }
 /* a chave de leitura das telas: violeta prepara, branco decide */
 .ia-chave { font-size: clamp(1rem, 1.22vw, 1.16rem); line-height: 1.4; color: #b3adbd; }
@@ -2929,7 +2936,10 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* ---- 6. coordenação: os recados do dia viram relatório com dono ---- */
 .ia-lin { display: grid; grid-template-columns: 10ch 5ch 8ch minmax(0, 1fr); column-gap: 1ch; white-space: nowrap; color: #d6d0e0; }
 .ia-lin > span { min-width: 0; overflow: hidden; }
-.ia-lin-cab { font-size: .7rem; text-transform: uppercase; color: var(--dim); padding-bottom: .3rem; border-bottom: 1px solid rgba(164, 139, 255, .16); }
+/* o corpo menor fica no texto, não na linha: a grade é em ch, e com .7rem na
+   linha as colunas do cabeçalho saíam mais estreitas que as da tabela */
+.ia-lin-cab > span { font-size: .7rem; }
+.ia-lin-cab { text-transform: uppercase; color: var(--dim); padding-bottom: .3rem; border-bottom: 1px solid rgba(164, 139, 255, .16); }
 .ia-lin .ia-v { margin: 0 .5em .2em .1em; color: var(--accent); }
 .ia-lin .ia-humano { color: var(--ink); }
 .ia-lin .ia-humano.ia-sinal { color: var(--accent); }
@@ -3056,7 +3066,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* as três folhas */
 .esc {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.6rem, 2.8vw, 2.8rem); margin: 0; padding: 0; list-style: none;
+  gap: var(--vao); margin: 0; padding: 0; list-style: none;
 }
 .esc.cut > * { transition: opacity .6s var(--ease) var(--d, 0s), transform .6s var(--ease) var(--d, 0s); }
 .esc.cut > *:nth-child(2) { --d: .14s; }
@@ -3171,11 +3181,6 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .esc-nome, .esc-meta, .esc-sinopse, .esc-cta { grid-column: 2; }
   .esc-nome { margin-top: 0; }
   .esc-cta { margin-top: 0; align-self: start; }
-}
-/* mesmo recuo do índice de Trabalho: o rail de cenas e o timecode ficam
-   fixos à esquerda e a primeira folha passava por baixo deles */
-@media not all and (max-width: 860px) {
-  .esc { margin-left: clamp(2rem, 5vw, 5.5rem); }
 }
 @media (max-width: 860px) {
   .esc-item { display: flex; }
@@ -3613,25 +3618,23 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 /* a abertura dos dois grupos (gestão e etapas da pós): título de um lado,
    frase do outro, na mesma grade de três do resto do bloco */
 .ia-abre {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--vao); align-items: start;
   padding: clamp(1.5rem, 2.5vw, 2.2rem) 0 clamp(1.4rem, 2.3vw, 2rem);
 }
 .ia-abre h4 {
-  margin: 0; padding-right: 1rem; font-family: var(--display); font-weight: 400;
+  margin: 0; font-family: var(--display); font-weight: 400;
   font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.1; text-transform: uppercase; color: var(--ink); text-wrap: balance;
 }
 .ia-abre p {
-  grid-column: 2 / -1; max-width: 68ch; margin-top: .3rem; padding-left: clamp(1rem, 1.8vw, 1.8rem);
+  grid-column: 2 / -1; max-width: 68ch; margin-top: .3rem;
   font-size: clamp(1rem, 1.16vw, 1.1rem); line-height: 1.55; color: #b3adbd; text-wrap: pretty;
 }
 .ia-gestao > .ia-abre p { color: var(--ink); }
 /* ---- a experiência: a palavra da frase acima, o número, o que foi e onde ---- */
 .ia-experiencia { padding-bottom: clamp(1.4rem, 2.3vw, 2rem); }
 .ia-experiencia .ia-rotulo { margin-bottom: .95rem; }
-.ia-provas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.ia-prova { border-top: 1px solid var(--line); border-left: 1px solid var(--line); padding: 1.1rem clamp(1rem, 1.5vw, 1.5rem) .3rem; }
-.ia-prova:first-child { border-left: 0; padding-left: 0; }
-.ia-prova:last-child { padding-right: 0; }
+.ia-provas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--vao); }
+.ia-prova { padding: 1.1rem 0 .3rem; }
 .ia-prova dt {
   font-family: var(--mono); font-size: .74rem; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: #b3adbd;
   transition: color .3s var(--ease);
@@ -3661,9 +3664,9 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .ia-abre p { grid-column: auto; }
   /* dois a dois, com o número ao lado do texto: cabe numa tela só */
   .ia-provas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ia-prova:nth-child(n) { padding: .85rem clamp(1rem, 1.8vw, 1.8rem) .9rem; }
-  .ia-prova:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .ia-prova:nth-child(even) { padding-right: 0; }
+  .ia-prova { padding: .85rem 0 .9rem; }
+  .ia-prova:nth-child(odd)::after { content: none; }
+  .ia-prova:nth-child(even)::before { right: 0; }
   .ia-prova dd { display: grid; grid-template-columns: 3.9rem minmax(0, 1fr); align-items: start; margin-top: .6rem; }
   .ia-prova b { grid-row: 1 / 3; font-size: 3rem; line-height: .95; }
   .ia-prova dd > span { margin-top: 0; }
@@ -3671,9 +3674,10 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 @media (max-width: 640px) {
   .ia-abre { grid-template-columns: minmax(0, 1fr); padding: 1.4rem 0 1.5rem; }
-  .ia-abre p { margin-top: .8rem; padding-left: 0; }
+  .ia-abre p { margin-top: .8rem; }
   .ia-provas { grid-template-columns: minmax(0, 1fr); }
-  .ia-prova:nth-child(n) { border-left: 0; padding: .85rem 0 .9rem; }
+  .ia-prova:nth-child(n)::before { right: 0; }
+  .ia-prova:nth-child(n)::after { content: none; }
 }
 
 /* ---- o painel de coordenação ----
@@ -3683,7 +3687,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    a pessoa mexeu. O HTML é o estado final; quem toca a cena é o js/ia.js.
    Com largura, tudo cabe numa altura de notebook: cronograma e financeiro lado
    a lado, fila e relatório embaixo. */
-.ia-gestao .ia-painel { border-left: 0; padding: clamp(1.1rem, 2vw, 1.7rem) 0 clamp(1.3rem, 2.2vw, 1.9rem); }
+.ia-gestao .ia-painel { padding: clamp(1.1rem, 2vw, 1.7rem) 0 clamp(1.3rem, 2.2vw, 1.9rem); }
+.ia-gestao .ia-painel::before { right: 0; }
 .ia-painel .ia-simples { max-width: 78ch; margin: 0; color: #b3adbd; }
 .ia-mesa { height: auto; margin-bottom: 1.1rem; }
 .ia-mesa .ia-fases { flex-wrap: wrap; row-gap: .55rem; padding: .7rem .95rem; }
@@ -3857,10 +3862,13 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   text-transform: none; color: #8d8699; text-wrap: pretty;
 }
 .ia-frentes td {
-  padding: .95rem clamp(1rem, 2.4vw, 2.4rem) 1rem clamp(1rem, 1.8vw, 1.8rem); font-size: clamp(.96rem, 1.12vw, 1.04rem); line-height: 1.5;
+  padding: .95rem calc(var(--vao) / 3) 1rem; font-size: clamp(.96rem, 1.12vw, 1.04rem); line-height: 1.5;
   color: #b3adbd; text-wrap: pretty;
 }
-.ia-frentes thead th + th { padding-left: clamp(1rem, 1.8vw, 1.8rem); }
+/* terços da tabela sobre as três colunas do bloco: o recuo de cada célula é a
+   parte do vão que cabe a ela, e o texto cai no mesmo x das etapas */
+.ia-frentes thead th + th { padding-left: calc(var(--vao) / 3); }
+.ia-frentes td + td, .ia-frentes thead th + th + th { padding-left: calc(var(--vao) * 2 / 3); }
 .ia-frentes td + td { color: var(--ink); padding-right: 0; }
 @media (hover: hover) and (pointer: fine) { .ia-frentes tr:hover th[scope="row"] { color: var(--accent); } }
 @media (min-width: 641px) and (max-width: 1099px) { .ia-frentes thead th:first-child { width: 27%; } }
@@ -3878,4 +3886,29 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   }
   .ia-frentes thead th + th::before { top: calc(50% - .25rem); }
   .ia-frentes td + td::before, .ia-frentes thead th:nth-child(3)::before { background: var(--ink); }
+}
+
+/* ============================================================
+   ALINHAMENTO (29/12/2026)
+   Um eixo só. Título, frase de abertura e conteúdo de todas as seções
+   começam na margem --edge; colunas usam o mesmo vão (--vao); o que se abre
+   numa linha de Trabalho começa debaixo do nome dela. tools/qa/qa.js cobra.
+   ============================================================ */
+/* computador e tablet: o projeto pende do nome, como num índice impresso */
+@media not all and (max-width: 860px) {
+  .peca { padding-left: calc(2.6rem + clamp(96px, 10vw, 132px) + 2.4rem); }
+}
+/* linha aberta: o nome fica no eixo do que abriu embaixo dele */
+.row.open .row-name { transform: none; }
+/* tablet deitado: o recuo tira largura do painel. As fileiras de pôster
+   continuam numa linha só (sem um órfão embaixo) e o título das peças de duas
+   colunas não encosta na cena ao lado */
+@media (min-width: 861px) and (max-width: 1199px) {
+  .peca .sheet figure { flex-basis: 78px; }
+  .peca .sheet--reels figure { flex-basis: 64px; }
+  .peca:is(.peca--humor, .peca--campanhas, .peca--app) h3 { font-size: clamp(1.95rem, 3.8vw, 3.5rem); }
+}
+/* título menor, cena sobe menos: ela para na altura do título */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .peca:is(.peca--humor, .peca--campanhas, .peca--app) .peca-visual { margin-top: -7.7rem; }
 }

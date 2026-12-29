@@ -28,5 +28,6 @@
 
   /* ritmo */
   --edge: clamp(1.5rem, 6vw, 6rem);   /* margem lateral única de toda a página */
+  --vao: clamp(1.5rem, 3.2vw, 3rem);  /* vão único entre colunas, em toda seção */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
