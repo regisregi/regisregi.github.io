@@ -343,16 +343,24 @@
      o transform. Sem o desconto, quem chegava pelo "Exibido em" ou por
      #dot parava 24px acima, com o nome debaixo da barra. */
   function alvoDe(row) {
-    var cs = getComputedStyle(row);
-    var margem = parseFloat(cs.scrollMarginTop) || 0;
-    var dy = 0;
-    if (cs.transform && cs.transform !== "none") {
-      try {
-        var Matriz = window.DOMMatrixReadOnly || window.WebKitCSSMatrix;
-        if (Matriz) { dy = new Matriz(cs.transform).m42; }
-      } catch (err) {}
-    }
-    return Math.max(0, row.getBoundingClientRect().top - dy + window.pageYOffset - margem);
+    var margem = parseFloat(getComputedStyle(row).scrollMarginTop) || 0;
+    return Math.max(0, row.getBoundingClientRect().top - desvioDe(row) + window.pageYOffset - margem);
+  }
+  function desvioDe(el) {
+    var tr = getComputedStyle(el).transform;
+    if (!tr || tr === "none") { return 0; }
+    try {
+      var Matriz = window.DOMMatrixReadOnly || window.WebKitCSSMatrix;
+      return Matriz ? new Matriz(tr).m42 : 0;
+    } catch (err) { return 0; }
+  }
+  /* o mesmo para uma seção (#gestao): o respiro é o do salto nativo, com o
+     scroll-padding do html, e quem ainda pode estar 24px abaixo é o bloco
+     da revelação que a contém. */
+  function alvoDaSecao(sec) {
+    var bloco = sec.closest(".cut > *");
+    var recuo = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    return Math.max(0, alvoDe(sec) - (bloco && bloco !== sec ? desvioDe(bloco) : 0) - recuo);
   }
 
   function selar(row) {
@@ -388,13 +396,21 @@
       else if (location.hash === "#" + k) { history.replaceState(history.state, "", location.pathname + location.search); }
     } catch (err) {}
   }
-  function linhaDoHash() {
+  function chaveDoHash() {
     var k = "";
     try { k = decodeURIComponent((location.hash || "").slice(1)); } catch (err) {}
-    if (!k || !/^[a-z0-9-]+$/i.test(k)) { return null; }
-    var p = document.getElementById("p-" + k);
+    return /^[a-z0-9-]+$/i.test(k) ? k : "";
+  }
+  function linhaDoHash() {
+    var k = chaveDoHash();
+    var p = k ? document.getElementById("p-" + k) : null;
     var r = p && p.classList.contains("panel") ? p.closest(".row") : null;
     return r && rows.indexOf(r) >= 0 ? r : null;
+  }
+  function secaoDoHash() {
+    var k = chaveDoHash();
+    var el = k ? document.getElementById(k) : null;
+    return el && !el.closest(".panel, dialog") ? el : null;
   }
 
   /* medição: abrir o painel não gera navegação, então o Analytics não
@@ -614,13 +630,20 @@
     var row = painel && painel.closest(".row");
     if (!row || rows.indexOf(row) < 0) { return; }
     e.preventDefault();
-    chegarEAbrir(row, "exibido_em", a, false);
+    chegarEAbrir(row, a.getAttribute("data-origem") || "exibido_em", a, false);
   });
 
   /* quem chega com o endereço de um trabalho (regisregi.com/#dot) cai na
      linha já aberta. Como fontes e imagens ainda podem empurrar a página
-     depois do boot, o pouso é refeito no load, a menos que a pessoa já
-     tenha mexido na página.
+     depois do boot, o pouso é refeito no load e quando as fontes assentam,
+     a menos que a pessoa já tenha mexido na página.
+
+     O endereço de uma SEÇÃO (regisregi.com/#gestao) passa pelo mesmo
+     acerto. Quem rola ali é o navegador: descia devagar até um alvo medido
+     antes de as fontes chegarem, a página encolhia uns 300px no caminho e a
+     chegada passava do título. Por isso, durante a chegada, a rolagem suave
+     do html fica desligada (cortar por cima de uma rolagem em curso soma as
+     duas no Chrome) e volta quando tudo assentou.
 
      Recarga, aba restaurada pelo celular ou voltar sem cache NÃO são
      chegada: o endereço ainda é o da linha que a pessoa deixou aberta. A
@@ -636,17 +659,31 @@
       tipo = nav ? nav.type : (pf && pf.navigation ? ["navigate", "reload", "back_forward"][pf.navigation.type] || "" : "");
     } catch (err) {}
     var retorno = tipo === "reload" || tipo === "back_forward" || document.wasDiscarded === true;
+    var secao = row || retorno ? null : secaoDoHash();
     if (row && retorno) {
       abrirLinha(row, false, true);
-    } else if (row) {
-      chegarEAbrir(row, "link", null, true);
+    } else if (row || secao) {
+      var raiz = document.documentElement.style;
+      if (row) { chegarEAbrir(row, "link", null, true); }
+      else { raiz.scrollBehavior = "auto"; }
       var firme = true;
       var soltar = function () { firme = false; };
       ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
         window.addEventListener(ev, soltar, { passive: true, once: true });
       });
+      var pousar = function () {
+        if (!firme) { return; }
+        if (secao) { saltoSeco(alvoDaSecao(secao)); }
+        else if (row.classList.contains("open")) { saltoSeco(alvoDe(row)); }
+      };
+      var assentar = function () {
+        pousar();
+        window.setTimeout(function () { pousar(); if (secao) { raiz.scrollBehavior = ""; } }, 300);
+      };
       window.addEventListener("load", function () {
-        if (firme && row.classList.contains("open")) { saltoSeco(alvoDe(row)); }
+        pousar();
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(assentar); }
+        else { assentar(); }
       });
     }
     window.addEventListener("hashchange", function () {

@@ -3,7 +3,7 @@
  * POR QUE EXISTE: o qa.js mede onde as coisas PARAM. As telas do bloco "IA na
  * pós-produção" (js/ia.js) trocam texto, movem caixas e passam um cursor por
  * cima da cena; um defeito ali só aparece no meio do movimento, e só numa
- * largura ou numa língua. Este script toca as seis cenas, em PT e EN, em cada
+ * largura ou numa língua. Este script toca todas as cenas, em PT e EN, em cada
  * largura, e a cada ~90 ms confere as regras da casa:
  *
  *   texto-sobre-texto  dois textos de elementos diferentes se cruzando (>2px)
@@ -20,6 +20,7 @@
  *   node tools/qa/telas-ia.js              # 16 larguras, PT e EN, ~6 min
  *   node tools/qa/telas-ia.js --rapido     # 320, 390, 700, 1024 e 1440, ~2 min
  *   LARGURAS=320 LINGUAS=en node tools/qa/telas-ia.js
+ *   CENAS=0 node tools/qa/telas-ia.js  # só a primeira tela (o painel), ~2 min
  * Sai com código 1 se achar algo. Mudou texto de cena? Rode antes do PR: é o
  * texto mais comprido, na tela mais estreita, que estoura.
  */
@@ -29,13 +30,14 @@ const LARG = (process.env.LARGURAS || (RAPIDO ? '320,390,700,1024,1440' : '320,3
 const LING = (process.env.LINGUAS || 'pt,en').split(',');
 const BASE = (process.env.BASE || 'http://localhost:8080').replace(/\/$/, '');
 const JUNTOS = +(process.env.JUNTOS || 6);
+const CENAS = process.env.CENAS ? process.env.CENAS.split(',').map(Number) : null;   // null = todas
 
 function naPagina(k) {
   const tela = document.querySelectorAll('.ia-tela')[k];
   const cena = tela.querySelector('.ia-cena');
   const etapa = tela.closest('.ia-etapa');
   /* retrato do que se vê: textos (onde, cor) e as caixas que as cenas mexem */
-  const CAIXAS = '.ia-take, .ia-corte, .ia-trilho i, .ia-pontos i, .ia-v, .ia-busca, .ia-tags span, .ia-quadro, .ia-nota, .ia-botao, .ia-figura, .ia-fundo, .ia-contorno, .ia-lupa, .ia-ajuste, .ia-achada, .ia-qc > span, .ia-fases span';
+  const CAIXAS = '.mesa-b, .mesa-m, .mesa-c, .mesa-diz, .mesa-tag, .mesa-item, .mesa-fio, .mesa-c5 > span, .mesa-ordem b, .ia-take, .ia-corte, .ia-trilho i, .ia-pontos i, .ia-v, .ia-busca, .ia-tags span, .ia-quadro, .ia-nota, .ia-botao, .ia-figura, .ia-fundo, .ia-contorno, .ia-lupa, .ia-ajuste, .ia-achada, .ia-qc > span, .ia-fases span';
   function retrato() {
     const out = [];
     const w = document.createTreeWalker(tela, NodeFilter.SHOW_TEXT);
@@ -170,7 +172,9 @@ function naPagina(k) {
     await p.goto(BASE + (l === 'pt' ? '/' : '/en/'));
     await p.waitForTimeout(400);
     if (process.env.CSS) { await p.addStyleTag({ content: process.env.CSS }); }   // para provar que a conferência pega defeito
-    for (let k = 0; k < 6; k++) {
+    const quantas = await p.locator('.ia-tela').count();
+    for (let k = 0; k < quantas; k++) {
+      if (CENAS && !CENAS.includes(k)) { continue; }
       await p.evaluate(() => { const bt = document.querySelector('.ia-pausa'); if (!bt.classList.contains('parado')) { bt.click(); } });
       await p.locator('.ia-tela').nth(k).evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await p.mouse.move(2, 2);

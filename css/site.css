@@ -2484,10 +2484,10 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    intenção de uso à frente da lista, e ser lido por um empregador como quem
    usa IA com foco, critério, processo, organização e olhar de inovação.
    O bloco ocupa a largura toda e responde, nesta ordem, o que um empregador
-   pergunta: por quê (a intenção, sob o título), como (o método, cinco
-   regras) e onde (os usos, pelas etapas do fluxo). As outras três frentes
-   ficam embaixo, nas mesmas três colunas, e o fio do primeiro terço desce
-   do topo do bloco até o fim da seção.
+   pergunta: por quê (a intenção, ao lado do título), onde (os usos: primeiro
+   a gestão, no fim deste arquivo) e como (o método, cinco regras), e então
+   as etapas da pós. As outras três frentes ficam embaixo, nas mesmas três
+   colunas.
    Grade sem célula órfã: 3 colunas no computador; abaixo de 1100px o topo
    empilha e as etapas vão a 2 colunas (a tela de cada etapa precisa de
    largura); até 860px cada frente ocupa uma linha (título ao lado das
@@ -2505,27 +2505,25 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   animation: sec-fio .8s var(--ease) forwards;
   animation-delay: calc(var(--d, 0s) + .18s);
 }
-.ia-topo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ia-porque, .ia-metodo {
-  padding: clamp(1.4rem, 2.6vw, 2.2rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1.7rem, 3vw, 2.5rem);
+.ia-topo {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
+  padding: clamp(1.4rem, 2.6vw, 2.2rem) 0 clamp(1.5rem, 2.7vw, 2.3rem);
 }
-.ia-porque { padding-left: 0; }
-.ia-metodo { grid-column: 2 / -1; border-left: 1px solid var(--line); }
 .col-ia h3 {
-  font-size: clamp(1.9rem, 3.2vw, 3rem); min-height: 0; text-wrap: balance;
-  margin-bottom: clamp(1rem, 1.7vw, 1.5rem);
+  font-size: clamp(1.9rem, 3vw, 2.8rem); line-height: 1.1; min-height: 0; text-wrap: balance;
+  margin-bottom: 0;
 }
 .ia-intencao {
-  max-width: 46ch; font-size: clamp(1rem, 1.22vw, 1.16rem); line-height: 1.55;
+  grid-column: 2 / -1; max-width: 76ch; padding-left: clamp(1rem, 1.8vw, 1.8rem); font-size: clamp(1rem, 1.22vw, 1.16rem); line-height: 1.55;
   color: var(--ink); text-wrap: pretty;
 }
 /* rótulos em mono: o do método e os das etapas falam a mesma língua */
-.ia-rotulo, .ia-etapa h4 {
+.ia-rotulo, .ia-etapa h4, .ia-etapa h5 {
   font-family: var(--mono); font-weight: 400; font-size: .74rem; line-height: 1;
   letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0;
 }
 .ia-rotulo { margin-bottom: 1.05rem; }
-.ia-etapa h4 { margin-bottom: .95rem; }
+.ia-etapa h4, .ia-etapa h5 { margin-bottom: .95rem; }
 /* o método: uma palavra em display e a regra ao lado, linha a linha */
 .ia-regra {
   display: grid; grid-template-columns: minmax(0, 9.6rem) minmax(0, 1fr);
@@ -2549,6 +2547,17 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .ia-regra:nth-child(3) { --i: 2; }
 .ia-regra:nth-child(4) { --i: 3; }
 .ia-regra:nth-child(5) { --i: 4; }
+/* depois da gestão e antes das etapas: vale para as duas. Com largura, as
+   cinco regras ficam lado a lado, no desenho do panorama */
+.ia-metodo { border-top: 1px solid var(--line); padding: clamp(1.3rem, 2.1vw, 1.8rem) 0 clamp(1.6rem, 2.7vw, 2.3rem); }
+@media not all and (max-width: 860px) {
+  .ia-metodo dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ia-metodo .ia-regra { display: block; border-top: 0; border-left: 1px solid var(--line); padding: .1rem clamp(.8rem, 1.4vw, 1.4rem) .1rem; }
+  .ia-metodo .ia-regra:first-child { border-left: 0; padding-left: 0; }
+  .ia-metodo .ia-regra:last-child { padding-right: 0; }
+  .ia-metodo .ia-regra::before { top: -.55rem; }
+  .ia-metodo .ia-regra dt { margin-bottom: .55rem; }
+}
 @keyframes ia-fio {
   0% { transform: scaleX(0); opacity: .9; }
   60% { opacity: .9; }
@@ -2588,12 +2597,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 @media (max-width: 1099px) {
   .ia-topo { grid-template-columns: minmax(0, 1fr); }
-  .ia-porque { padding-right: 0; padding-bottom: clamp(1.4rem, 2.6vw, 2rem); }
-  .ia-intencao { max-width: 62ch; }
-  .ia-metodo {
-    grid-column: auto; border-left: 0; border-top: 1px solid var(--line);
-    padding-left: 0; padding-right: 0;
-  }
+  .ia-intencao { grid-column: auto; max-width: 68ch; margin-top: clamp(1rem, 1.7vw, 1.5rem); padding-left: 0; }
   .ia-pratica { padding-right: 0; }
   .ia-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ia-etapa:nth-child(n) { border-left: 1px solid var(--line); padding-left: clamp(1rem, 1.8vw, 1.8rem); }
@@ -2612,8 +2616,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @media (max-width: 640px) {
   .col-ia ~ .col { display: block; }
   .col-ia ~ .col h3 { margin-bottom: 1.1rem; }
-  .ia-porque { padding-top: 1.4rem; }
-  .ia-metodo { padding-top: 1.3rem; padding-bottom: 1.5rem; }
+  .ia-topo { padding-top: 1.4rem; }
   .ia-regra { grid-template-columns: minmax(0, 1fr); row-gap: .3rem; padding: .8rem 0; }
   .ia-etapas { grid-template-columns: minmax(0, 1fr); }
   .ia-etapa:nth-child(n) { border-left: 0; padding: 1.25rem 0 1.45rem; }
@@ -2625,7 +2628,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    era chata. Cada etapa ganha uma tela que MOSTRA o que a lista diz, sempre
    em três tempos: a entrada como ela chega, a IA preparando (violeta) e uma
    pessoa decidindo (branco, com o cursor). É a regra "Critério" do método
-   posta em movimento, seis vezes. Embaixo da tela, uma frase para leigo; a
+   posta em movimento, tela a tela. Embaixo da tela, uma frase para leigo; a
    lista continua inteira, depois do fio.
    O HTML traz cada tela no estado FINAL (a pessoa já decidiu): é o que fica
    sem JS, fora da vez da tela e para o QA. Quem volta ao começo e toca a
@@ -2640,7 +2643,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   border-top: 1px solid var(--line);
   padding: clamp(1rem, 1.7vw, 1.35rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1rem, 1.7vw, 1.35rem) 0;
 }
-/* a chave de leitura das seis telas: violeta prepara, branco decide */
+/* a chave de leitura das telas: violeta prepara, branco decide */
 .ia-chave { font-size: clamp(1rem, 1.22vw, 1.16rem); line-height: 1.4; color: #b3adbd; }
 .ia-chave em { font-style: normal; color: var(--accent); }
 .ia-chave strong { font-weight: 600; color: var(--ink); }
@@ -3589,3 +3592,290 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .panel-inner .peca--humor .peca-indice + .peca-topo { padding-right: 0; }
 }
 @media (max-width: 999.98px) { .peca--humor .peca-visual { order: -1; } }
+
+/* ---------- IA: gestão primeiro (dez/2026) ----------
+   Pedido do dono: o bloco de IA abre pela gestão, completa e com
+   credibilidade, porque ele se posiciona para vagas de coordenação e
+   gerenciamento. A primeira versão (três telas pequenas) foi recusada:
+   "achei pobre". Esta responde o que uma vaga dessas pergunta, nesta ordem:
+     1. já fez?     .ia-experiencia  prazo, orçamento, equipe e entrega, cada
+                                     um com o trabalho que o comprova
+     2. como faz?   .ia-mesa         o painel: um pedido chega, prazo e gasto
+                                     se refazem, ele acha a saída, a equipe
+                                     recebe a fila e a liderança, o resumo
+     3. e a IA?     .ia-frentes      seis frentes: o que ela prepara, o que
+                                     ele decide
+   Nenhuma célula vazia em nenhuma largura: foi o vazio ao lado do título que
+   ele viu no print da versão recusada. */
+.ia-gestao, .ia-producao { border-top: 1px solid var(--line); }
+/* regisregi.com/#gestao: o título para logo abaixo do topo fixo */
+.ia-gestao { scroll-margin-top: 2.9rem; }
+/* a abertura dos dois grupos (gestão e etapas da pós): título de um lado,
+   frase do outro, na mesma grade de três do resto do bloco */
+.ia-abre {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
+  padding: clamp(1.5rem, 2.5vw, 2.2rem) 0 clamp(1.4rem, 2.3vw, 2rem);
+}
+.ia-abre h4 {
+  margin: 0; padding-right: 1rem; font-family: var(--display); font-weight: 400;
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.1; text-transform: uppercase; color: var(--ink); text-wrap: balance;
+}
+.ia-abre p {
+  grid-column: 2 / -1; max-width: 68ch; margin-top: .3rem; padding-left: clamp(1rem, 1.8vw, 1.8rem);
+  font-size: clamp(1rem, 1.16vw, 1.1rem); line-height: 1.55; color: #b3adbd; text-wrap: pretty;
+}
+.ia-gestao > .ia-abre p { color: var(--ink); }
+/* ---- a experiência: a palavra da frase acima, o número, o que foi e onde ---- */
+.ia-experiencia { padding-bottom: clamp(1.4rem, 2.3vw, 2rem); }
+.ia-experiencia .ia-rotulo { margin-bottom: .95rem; }
+.ia-provas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ia-prova { border-top: 1px solid var(--line); border-left: 1px solid var(--line); padding: 1.1rem clamp(1rem, 1.5vw, 1.5rem) .3rem; }
+.ia-prova:first-child { border-left: 0; padding-left: 0; }
+.ia-prova:last-child { padding-right: 0; }
+.ia-prova dt {
+  font-family: var(--mono); font-size: .74rem; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: #b3adbd;
+  transition: color .3s var(--ease);
+}
+.ia-prova dd { display: flex; flex-direction: column; margin: .8rem 0 0; }
+.ia-prova b {
+  font-family: var(--display); font-weight: 400; font-size: clamp(3.2rem, 5vw, 4.4rem); line-height: 1; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ia-prova dd > span { margin-top: .7rem; font-size: clamp(.95rem, 1.08vw, 1.02rem); line-height: 1.42; color: var(--ink); text-wrap: pretty; }
+.ia-prova dd > .ia-onde {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 .9rem; margin-top: .35rem;
+  font-family: var(--mono); font-size: .74rem; line-height: 1.5; color: #8d8699;
+}
+.ia-onde a {
+  display: inline-flex; align-items: center; min-height: 1.6rem; color: var(--ink);
+  text-decoration: underline; text-decoration-color: #4b4462; text-underline-offset: .3em; text-decoration-thickness: 1px;
+  transition: color .3s var(--ease), text-decoration-color .3s var(--ease);
+}
+.ia-onde a:active { color: var(--accent); transition-duration: 0s; }
+@media (hover: hover) and (pointer: fine) {
+  .ia-prova:hover dt { color: var(--accent); }
+  .ia-onde a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+}
+@media (max-width: 1099px) {
+  .ia-abre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ia-abre p { grid-column: auto; }
+  /* dois a dois, com o número ao lado do texto: cabe numa tela só */
+  .ia-provas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ia-prova:nth-child(n) { padding: .85rem clamp(1rem, 1.8vw, 1.8rem) .9rem; }
+  .ia-prova:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .ia-prova:nth-child(even) { padding-right: 0; }
+  .ia-prova dd { display: grid; grid-template-columns: 3.9rem minmax(0, 1fr); align-items: start; margin-top: .6rem; }
+  .ia-prova b { grid-row: 1 / 3; font-size: 3rem; line-height: .95; }
+  .ia-prova dd > span { margin-top: 0; }
+  .ia-prova dd > .ia-onde { margin-top: .2rem; }
+}
+@media (max-width: 640px) {
+  .ia-abre { grid-template-columns: minmax(0, 1fr); padding: 1.4rem 0 1.5rem; }
+  .ia-abre p { margin-top: .8rem; padding-left: 0; }
+  .ia-provas { grid-template-columns: minmax(0, 1fr); }
+  .ia-prova:nth-child(n) { border-left: 0; padding: .85rem 0 .9rem; }
+}
+
+/* ---- o painel de coordenação ----
+   Uma tela só, na largura toda: cronograma macro, financeiro, fila do dia e
+   relatório. Mesma gramática das outras telas (entrada, IA prepara, pessoa
+   decide) e a mesma regra de cor: violeta é o que a IA aponta, branco é o que
+   a pessoa mexeu. O HTML é o estado final; quem toca a cena é o js/ia.js.
+   Com largura, tudo cabe numa altura de notebook: cronograma e financeiro lado
+   a lado, fila e relatório embaixo. */
+.ia-gestao .ia-painel { border-left: 0; padding: clamp(1.1rem, 2vw, 1.7rem) 0 clamp(1.3rem, 2.2vw, 1.9rem); }
+.ia-painel .ia-simples { max-width: 78ch; margin: 0; color: #b3adbd; }
+.ia-mesa { height: auto; margin-bottom: 1.1rem; }
+.ia-mesa .ia-fases { flex-wrap: wrap; row-gap: .55rem; padding: .7rem .95rem; }
+.mesa-ex { margin-left: auto; font-weight: 400; text-transform: none; color: var(--dim); }
+.ia-mesa .ia-cena {
+  display: grid; gap: 0; padding: 0; opacity: .94; font-size: clamp(.72rem, 1.18cqi, .84rem);
+  grid-template-columns: minmax(0, 1fr); grid-template-areas: "recado" "crono" "fin" "rel";
+}
+.mesa-recado { grid-area: recado; } .mesa-crono { grid-area: crono; } .mesa-fin { grid-area: fin; }
+.mesa-fila { grid-area: fila; display: none; } .mesa-rel { grid-area: rel; }
+.ia-mesa .ia-cena > * { min-width: 0; border-top: 1px solid rgba(164, 139, 255, .16); padding: .75rem .7rem; }
+.ia-mesa .mesa-tit {
+  display: flex; align-items: center; justify-content: space-between; gap: .3rem 1rem; margin-bottom: .5rem;
+  font-size: .7rem; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: #d6d0e0;
+}
+.mesa-tit > span + span { color: var(--dim); letter-spacing: 0; text-transform: none; }
+
+/* o pedido que chega */
+.mesa-recado { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; }
+.mesa-de { padding: .28rem .5rem; font-weight: 400; font-size: .7rem; line-height: 1; text-transform: uppercase; color: #d6d0e0; border: 1px solid #4b4462; }
+.mesa-msg { flex: 1 1 14rem; font-family: var(--body); font-size: clamp(.92rem, 1.5cqi, 1.06rem); line-height: 1.4; color: var(--ink); }
+.mesa-tag { padding: .28rem .5rem; font-size: .7rem; line-height: 1; white-space: nowrap; color: var(--accent); border: 1px solid rgba(164, 139, 255, .5); }
+
+/* cronograma macro: 24 semanas, uma linha por etapa */
+.mesa-plano { position: relative; --rot: 14.4ch; --n: 24; --linha: 1.24rem; }
+.mesa-l { display: grid; grid-template-columns: var(--rot) minmax(0, 1fr); align-items: center; height: var(--linha); white-space: nowrap; color: #a39cae; }
+.mesa-l.critica { color: var(--ink); }
+.mesa-f { position: relative; align-self: stretch; border-top: 1px solid rgba(164, 139, 255, .1); }
+.mesa-l:not(.mesa-cab):not(.mesa-pe) .mesa-f {
+  background:
+    repeating-linear-gradient(90deg, rgba(164, 139, 255, .16) 0 1px, transparent 1px calc(100% / 6)),
+    repeating-linear-gradient(90deg, rgba(164, 139, 255, .055) 0 1px, transparent 1px calc(100% / 24));
+}
+.mesa-cab, .mesa-pe { color: var(--dim); }
+.mesa-cab > span:first-child, .mesa-cab i, .mesa-pe i { font-size: .7rem; line-height: 1; }
+.mesa-cab .mesa-f { border-top-color: transparent; }
+.mesa-cab i, .mesa-pe i { position: absolute; top: 50%; left: calc(var(--x) * 100% / var(--n)); transform: translateY(-50%); }
+.mesa-pe i { transform: translate(-50%, -50%); color: #b3adbd; }
+.mesa-pe i + i { color: var(--ink); }
+.mesa-b {
+  position: absolute; top: calc(var(--linha) * .22); bottom: calc(var(--linha) * .22);
+  left: calc(var(--x) * 100% / var(--n) + 1px); width: calc(var(--w) * 100% / var(--n) - 2px);
+  background: rgba(164, 139, 255, .15); border: 1px solid rgba(164, 139, 255, .42);
+}
+.critica .mesa-b, .mesa-leg .mesa-b { background: rgba(164, 139, 255, .52); border-color: #a48bff; }
+.mesa-m, .mesa-c {
+  position: absolute; top: 50%; left: calc(var(--x) * 100% / var(--n)); width: .62rem; height: .62rem;
+  margin: -.31rem 0 0 -.31rem; transform: rotate(45deg); background: var(--accent); border: 1px solid var(--accent);
+}
+.mesa-c { width: .46rem; height: .46rem; margin: -.23rem 0 0 -.23rem; border-color: rgba(164, 139, 255, .75); background: rgba(164, 139, 255, .55); }
+.mesa-n { background: #060509; }
+.mesa-b, .mesa-m, .mesa-diz {
+  transition: left .6s var(--ease), right .6s var(--ease), width .6s var(--ease),
+    background-color .4s var(--ease), border-color .4s var(--ease), color .3s var(--ease);
+}
+.mesa-b.nova, .critica .mesa-b.nova { background: rgba(164, 139, 255, .9); }
+/* a barra que a pessoa puxou */
+.mesa-b.ia-mao, .critica .mesa-b.ia-mao { border-color: var(--ink); background: rgba(244, 242, 248, .24); }
+.mesa-diz {
+  position: absolute; z-index: 1; top: .1rem; bottom: .1rem; right: calc(100% - var(--x) * 100% / var(--n) + .7rem);
+  display: flex; align-items: center; padding-left: .5em; line-height: 1; background: #060509;
+}
+/* o que já passou, de leve; e as duas linhas que mandam no plano */
+.mesa-plano::before {
+  content: ""; position: absolute; top: var(--linha); bottom: var(--linha); left: var(--rot);
+  width: calc((100% - var(--rot)) * var(--hoje) / var(--n)); background: rgba(164, 139, 255, .045); pointer-events: none;
+}
+.mesa-fio { position: absolute; top: var(--linha); bottom: calc(var(--linha) * .85); width: 0; border-left: 1px solid; pointer-events: none; }
+.mesa-hoje { left: calc(var(--rot) + (100% - var(--rot)) * var(--hoje) / var(--n)); border-color: #7a7192; }
+.mesa-prazo { left: calc(var(--rot) + (100% - var(--rot)) * var(--prazo) / var(--n)); border-left-style: dashed; border-color: var(--ink); opacity: .8; }
+.mesa-leg { display: inline-flex; align-items: center; }
+.mesa-leg i { position: static; flex: none; margin: 0 .5rem 0 0; }
+.mesa-leg .mesa-b { width: 1.2rem; height: .55rem; }
+.mesa-leg .mesa-m { width: .46rem; height: .46rem; margin: 0 .6rem 0 1.1rem; }
+
+/* financeiro: saldo = orçado − previsto; número sempre à direita */
+.mesa-c5 {
+  display: grid; grid-template-columns: minmax(0, 1fr) 6ch 6ch 8ch 7ch; column-gap: .8ch; align-items: center;
+  min-height: 1.32rem; white-space: nowrap; color: #b3adbd; border-top: 1px solid rgba(164, 139, 255, .1);
+}
+.mesa-c5 > span + span { text-align: right; transition: color .3s var(--ease); }
+.mesa-c5 > span:first-child { color: #d6d0e0; }
+.mesa-c5-cab { border-top: 0; }
+.mesa-c5-cab > span, .mesa-c5-cab > span:first-child { font-size: .7rem; color: var(--dim); }
+.mesa-c5.mesa-c5-total { border-top-color: rgba(164, 139, 255, .6); color: var(--ink); }
+.mesa-c5.mesa-c5-total > span:first-child { color: var(--ink); }
+.mesa-c5 .ia-saldo { color: #b3adbd; }
+.mesa-c5-total .ia-saldo, .mesa-c5 .ia-saldo.ia-humano { color: var(--ink); }
+.mesa-c5 .nova, .mesa-c5 .ia-saldo.ia-sinal { color: var(--accent); }
+/* cabe o botão que a cena põe aqui: o painel não pode mudar de altura */
+.ia-mesa .ia-rodape { min-height: 1.9rem; margin-top: .5rem; }
+
+/* a fila do dia: a tarefa nova entra no alto e empurra as outras */
+.mesa-ordem { overflow: hidden; }
+.mesa-ordem p { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); align-items: start; height: 2.95rem; padding-top: .5rem; border-top: 1px solid rgba(164, 139, 255, .1); }
+.mesa-ordem b { font-weight: 400; line-height: 1.35; color: var(--accent); }
+/* fundo próprio: ao descer, a tarefa passa por cima do fio, e não o contrário */
+.mesa-item { display: block; background: #060509; transition: transform .55s var(--ease); }
+.mesa-item > span { display: block; line-height: 1.35; }
+.mesa-item > span:first-child { font-family: var(--body); font-size: clamp(.86rem, 1.3cqi, .95rem); color: #d6d0e0; }
+.mesa-item > span + span { font-size: .7rem; color: #8d8699; }
+.nova-tarefa .mesa-item > span:first-child { color: var(--ink); }
+
+/* o relatório que sobe para a liderança */
+.ia-mesa .mesa-txt { max-width: 92ch; margin-bottom: .5rem; font-family: var(--body); font-size: clamp(.9rem, 1.32cqi, 1rem); line-height: 1.48; color: var(--ink); text-wrap: pretty; }
+
+/* celular e janela estreita: um embaixo do outro, sem a fila do dia */
+@container (max-width: 679px) {
+  .ia-mesa .ia-fases, .ia-mesa .ia-cena > * { padding: .65rem .7rem; }
+  .mesa-plano { --linha: 1.16rem; }
+  .mesa-c5 { min-height: 1.25rem; }
+}
+@container (max-width: 420px) {
+  .mesa-leg .mesa-m, .mesa-leg .mesa-m + span { display: none; }
+}
+/* o nome do item não pode invadir a coluna do número: sai o "gasto" */
+@container (max-width: 340px) {
+  .mesa-c5 { grid-template-columns: minmax(0, 1fr) 6ch 8ch 7ch; column-gap: .5ch; font-size: .7rem; }
+  .mesa-c5 > span:nth-child(3) { display: none; }
+}
+@container (max-width: 300px) {
+  .ia-mesa .ia-fases, .ia-mesa .ia-cena > * { padding-inline: .55rem; }
+  .ia-mesa .mesa-leg, .mesa-rel .ia-nota:first-child { display: none; }
+}
+/* tablet: o financeiro divide a linha com a fila do dia */
+@container (min-width: 680px) {
+  .ia-mesa .ia-cena {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-areas: "recado recado" "crono crono" "fin fila" "rel rel";
+  }
+  .ia-mesa .ia-cena > * { padding: .75rem .95rem; }
+  .ia-mesa .ia-cena > .mesa-recado { padding: .6rem .95rem; }
+  .ia-mesa .ia-cena > .mesa-fila { display: block; border-left: 1px solid rgba(164, 139, 255, .16); }
+}
+/* computador: o painel inteiro numa tela */
+@container (min-width: 800px) {
+  .ia-mesa .ia-cena {
+    grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr);
+    grid-template-areas: "recado recado" "crono fin" "fila rel";
+  }
+  .ia-mesa .ia-fases { padding: .58rem .95rem; }
+  .ia-mesa .ia-cena > * { padding: clamp(.58rem, 1.05cqi, .8rem) .95rem; }
+  .ia-mesa .ia-cena > .mesa-recado { padding: .5rem .95rem; }
+  .mesa-plano { --linha: clamp(1.14rem, 2.05cqi, 1.5rem); }
+  .ia-mesa .ia-cena > .mesa-fin, .ia-mesa .ia-cena > .mesa-rel, .ia-mesa .ia-cena > .mesa-fila { display: flex; flex-direction: column; }
+  .ia-mesa .ia-cena > .mesa-fin, .ia-mesa .ia-cena > .mesa-rel { border-left: 1px solid rgba(164, 139, 255, .16); }
+  .ia-mesa .ia-cena > .mesa-fila { border-left: 0; }
+  .mesa-c5 { flex: 1 1 auto; }
+  .ia-mesa .mesa-rel .ia-rodape { margin-top: auto; }
+  .mesa-ordem { flex: 1; display: grid; grid-auto-rows: minmax(1.75rem, 1fr); }
+  .mesa-ordem p { height: auto; padding-top: 0; align-items: center; }
+  .mesa-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; white-space: nowrap; }
+}
+
+/* ---- as seis frentes: o que a IA prepara, o que ele decide ---- */
+.ia-frentes { width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 1px solid var(--line); }
+.ia-frentes th, .ia-frentes td { text-align: left; vertical-align: top; font-weight: 400; }
+.ia-frentes thead th {
+  padding: 1rem 1rem .9rem 0; font-family: var(--mono); font-size: .74rem; line-height: 1; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--dim);
+}
+.ia-frentes thead th:nth-child(2) { color: var(--accent); }
+.ia-frentes thead th:nth-child(3) { color: var(--ink); }
+.ia-frentes tbody tr { border-top: 1px solid var(--line); }
+.ia-frentes tbody th {
+  padding: .95rem 1rem 1rem 0; font-family: var(--display); font-size: clamp(1.25rem, 1.75vw, 1.65rem); line-height: 1.1;
+  text-transform: uppercase; letter-spacing: .01em; color: var(--ink); transition: color .3s var(--ease);
+}
+.ia-frentes tbody th span {
+  display: block; margin-top: .4rem; font-family: var(--mono); font-size: .74rem; line-height: 1.45; letter-spacing: 0;
+  text-transform: none; color: #8d8699; text-wrap: pretty;
+}
+.ia-frentes td {
+  padding: .95rem clamp(1rem, 2.4vw, 2.4rem) 1rem clamp(1rem, 1.8vw, 1.8rem); font-size: clamp(.96rem, 1.12vw, 1.04rem); line-height: 1.5;
+  color: #b3adbd; text-wrap: pretty;
+}
+.ia-frentes thead th + th { padding-left: clamp(1rem, 1.8vw, 1.8rem); }
+.ia-frentes td + td { color: var(--ink); padding-right: 0; }
+@media (hover: hover) and (pointer: fine) { .ia-frentes tr:hover th[scope="row"] { color: var(--accent); } }
+@media (min-width: 641px) and (max-width: 1099px) { .ia-frentes thead th:first-child { width: 27%; } }
+/* celular: cada frente vira um bloco; violeta é a IA, branco é ele */
+@media (max-width: 640px) {
+  .ia-frentes, .ia-frentes thead, .ia-frentes tbody, .ia-frentes tr, .ia-frentes tbody th, .ia-frentes td { display: block; }
+  .ia-frentes thead tr { display: flex; gap: 1.4rem; padding: 1.1rem 0 1rem; }
+  .ia-frentes thead th:first-child { display: none; }
+  .ia-frentes tbody tr { padding: 1rem 0 1.05rem; }
+  .ia-frentes tbody th { padding: 0 0 .65rem; }
+  .ia-frentes td, .ia-frentes thead th + th { position: relative; padding: 0 0 0 1.15rem; }
+  .ia-frentes td + td { margin-top: .4rem; }
+  .ia-frentes td::before, .ia-frentes thead th + th::before {
+    content: ""; position: absolute; left: 0; top: .48em; width: .5rem; height: .5rem; background: var(--accent);
+  }
+  .ia-frentes thead th + th::before { top: calc(50% - .25rem); }
+  .ia-frentes td + td::before, .ia-frentes thead th:nth-child(3)::before { background: var(--ink); }
+}
