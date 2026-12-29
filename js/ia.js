@@ -1,6 +1,6 @@
 /* RÉGIS REGI · portfólio — telas de IA (Competências)
-   Cada etapa do bloco "IA na pós-produção" tem uma tela que mostra, em três
-   tempos, o que a lista ao lado diz: a ENTRADA como ela chega, a IA
+   A gestão abre o bloco com o painel de coordenação, e cada etapa da pós tem
+   uma tela. Todas mostram, em três tempos, o que o texto ao lado diz: a ENTRADA como ela chega, a IA
    PREPARANDO (violeta) e uma PESSOA DECIDINDO (branco, com o cursor). É a
    regra "Critério" do método em movimento: a IA sugere, a decisão é de gente.
 
@@ -357,77 +357,99 @@ function armar() {
       await f.espera(500);
     },
 
-    /* 7. cronograma: etapas atropeladas entram em ordem; uma pessoa dá mais um
-          dia à montagem e a planilha refaz as datas de tudo o que vem depois */
-    async cronograma(f) {
-      const plano = f.um(".ia-gantt"), barras = f.todos(".ia-tarefa"), notas = f.todos(".ia-nota");
-      const final = barras.map((b) => [b.style.getPropertyValue("--x"), b.style.getPropertyValue("--w")]);
-      const poe = (b, par) => { b.style.setProperty("--x", par[0]); b.style.setProperty("--w", par[1]); };
-      plano.classList.add("solta");
-      for (const b of barras) { poe(b, b.dataset.solto.split(",")); }
-      barras[1].classList.remove("ia-mao");
-      for (const n of notas) { n.classList.add("ia-oculto"); }
-      f.fase(1); await f.espera(1500);
+    /* 7. o painel de coordenação. O canal pede mais uma rodada de notas: a IA
+          lê o pedido, empurra o que depende do corte e mostra o estrago no
+          prazo e no gasto; quem coordena puxa o som para antes, libera a
+          reserva, e a fila do dia e o relatório saem dessa decisão */
+    async mesa(f) {
+      const partes = (v) => { const [x, w] = v.split(","); return { x, w }; };
+      const poe = (e, v) => { const p = partes(v); e.style.setProperty("--x", p.x); if (p.w) { e.style.setProperty("--w", p.w); } };
+      const mexe = f.todos(".mesa-plano [data-a]:not(.mesa-diz)"), marco = mexe[mexe.length - 1];
+      const fim = new Map(mexe.map((e) => [e, e.style.getPropertyValue("--x") + (e.style.getPropertyValue("--w") ? "," + e.style.getPropertyValue("--w") : "")]));
+      const diz = f.um(".mesa-diz"), dizTxt = diz.querySelector("span"), visto = diz.querySelector(".ia-v"), noPrazo = dizTxt.textContent;
+      const som = f.um(".ia-mao"), rodadas = f.todos(".nova-rodada"), tag = f.um(".mesa-tag");
+      const contas = f.todos(".mesa-fin [data-a]"), certo = contas.map((c) => c.textContent), estouro = f.um(".mesa-fin .ia-humano[data-a]");
+      const [refeito, cobre] = f.todos(".mesa-fin .ia-nota"), [rascunho, enviado] = f.todos(".mesa-rel .ia-nota");
+      const itens = f.todos(".mesa-item"), nova = f.um(".nova-tarefa .mesa-item"), ultimoN = f.um(".mesa-ordem p:last-child b");
+      const recado = fatia(f.um(".mesa-msg")), relato = fatia(f.um(".mesa-txt"));
 
-      f.fase(2); f.varre(1700);
-      await f.espera(350);
-      plano.classList.remove("solta");
-      for (const b of barras) { poe(b, b.dataset.ia.split(",")); await f.espera(330); }
-      await f.espera(1000);
-
-      f.fase(3);
-      await f.aponta(barras[1], 1, .5); f.segura();
-      barras[1].classList.add("ia-mao");
-      await f.espera(220);
-      poe(barras[1], final[1]);
-      await f.arrasta(barras[1].parentNode.getBoundingClientRect().width / 10, 650);
-      f.solta();
-      for (const b of barras.slice(2)) { b.classList.add("nova"); }
-      for (let i = 2; i < barras.length; i++) { poe(barras[i], final[i]); await f.espera(300); }
-      notas[0].classList.remove("ia-oculto"); notas[0].classList.add("nova");
+      /* antes do pedido: tudo no prazo, saldo inteiro, três tarefas na fila */
+      for (const e of mexe) { poe(e, e.dataset.a); }
+      poe(diz, diz.dataset.a);
+      som.classList.remove("ia-mao"); diz.classList.remove("ia-humano");
+      contas.forEach((c) => { c.textContent = c.dataset.a; });
+      estouro.classList.remove("ia-humano");
+      for (const e of [tag, refeito, cobre, rascunho, enviado, ultimoN, ...rodadas]) { e.classList.add("ia-oculto"); }
+      const passo = itens.length > 1 ? itens[1].getBoundingClientRect().top - itens[0].getBoundingClientRect().top : 0;
+      itens.forEach((e) => { e.style.transition = "none"; e.style.transform = "translateY(" + (-passo).toFixed(1) + "px)"; });
+      nova.classList.add("ia-oculto");
+      f.fase(1); await f.espera(350);
+      await f.revela(recado, 70);
       await f.espera(500);
-      for (const b of barras) { b.classList.remove("nova"); }
-      notas[0].classList.remove("nova"); notas[1].classList.remove("ia-oculto");
-      f.sai();
-      await f.espera(600);
-    },
 
-    /* 8. financeiro: gastos anotados de qualquer jeito viram linhas com saldo e
-          total; a IA marca o item que passou do orçado e uma pessoa aprova */
-    async financeiro(f) {
-      const cab = f.um(".ia-fl-cab"), total = f.um(".ia-fl-total"), notas = f.todos(".ia-nota");
-      const linhas = f.todos(".ia-fl[data-de]"), guardado = linhas.map((l) => l.innerHTML);
-      for (const e of [cab, total, ...notas]) { e.classList.add("ia-oculto"); }
-      for (const l of linhas) {
-        const r = document.createElement("span");
-        r.className = "ia-recado"; r.textContent = l.dataset.de;
-        l.textContent = ""; l.appendChild(r);
-      }
-      f.fase(1); await f.espera(1500);
-
-      f.fase(2); f.varre(1700);
+      /* a IA lê e refaz */
+      f.fase(2); f.varre(1500);
+      await f.espera(350);
+      tag.classList.remove("ia-oculto");
+      await f.espera(400);
+      const anda = async (lista, quando, ms) => {
+        for (const e of lista) { poe(e, quando(e)); e.classList.add("nova"); await f.espera(ms); }
+      };
+      await anda(mexe.slice(0, 1), (e) => e.dataset.b, 260);
+      for (const r of rodadas) { r.classList.remove("ia-oculto"); await f.espera(130); }
+      await anda(mexe.slice(1, -1), (e) => e.dataset.b, 130);
+      diz.classList.add("ia-oculto");
+      await anda([marco], (e) => e.dataset.b, 420);
+      visto.classList.add("ia-some"); dizTxt.textContent = diz.dataset.fora; poe(diz, diz.dataset.b);
+      diz.classList.add("ia-sinal"); diz.classList.remove("ia-oculto");
       await f.espera(250);
-      cab.classList.remove("ia-oculto");
-      const entra = (l) => { [...l.children].forEach((c, k) => c.style.setProperty("--k", k)); l.classList.add("nova"); };
-      for (let i = 0; i < linhas.length; i++) {
-        linhas[i].innerHTML = guardado[i];
-        const h = linhas[i].querySelector(".ia-humano");
-        if (h) { h.classList.add("ia-sinal"); h.classList.remove("ia-humano"); }
-        entra(linhas[i]);
-        await f.espera(440);
-      }
-      total.classList.remove("ia-oculto"); entra(total);
-      await f.espera(450);
-      notas[0].classList.remove("ia-oculto"); notas[0].classList.add("nova");
+      for (let i = 0; i < contas.length; i++) { contas[i].textContent = certo[i]; contas[i].classList.add("nova"); await f.espera(130); }
+      estouro.classList.add("ia-sinal");
+      refeito.classList.remove("ia-oculto"); refeito.classList.add("nova");
       await f.espera(900);
 
+      /* a pessoa acha a saída: o som começa pelos rolos já aprovados */
       f.fase(3);
-      const extra = linhas[2].querySelector(".ia-saldo");
-      for (const l of [...linhas, total]) { l.classList.remove("nova"); }
-      await f.aponta(extra, .5, .6); await f.clica();
-      extra.classList.remove("ia-sinal"); extra.classList.add("ia-humano");
-      notas[0].classList.remove("nova"); notas[1].classList.remove("ia-oculto");
+      for (const e of mexe) { e.classList.remove("nova"); }
+      await f.aponta(som, .3, .6); f.segura();
+      som.classList.add("ia-mao");
+      await f.espera(200);
+      poe(som, fim.get(som));
+      await f.arrasta(-som.parentNode.getBoundingClientRect().width / 24, 600);
+      f.solta();
+      diz.classList.add("ia-oculto");
+      for (const e of mexe.slice(mexe.indexOf(som) + 1)) { poe(e, fim.get(e)); await f.espera(130); }
+      await f.espera(300);
+      dizTxt.textContent = noPrazo; visto.classList.remove("ia-some"); poe(diz, diz.dataset.a);
+      diz.classList.remove("ia-sinal", "ia-oculto"); diz.classList.add("ia-humano");
       await f.espera(350);
+      await f.aponta(estouro, .5, .6); await f.clica();
+      estouro.classList.remove("ia-sinal", "nova"); estouro.classList.add("ia-humano");
+      for (const c of contas) { c.classList.remove("nova"); }
+      refeito.classList.remove("nova"); cobre.classList.remove("ia-oculto");
+      await f.espera(350);
+      itens.forEach((e) => { e.style.transition = ""; });
+      void nova.offsetWidth;
+      itens.forEach((e) => { e.style.transform = ""; });
+      ultimoN.classList.remove("ia-oculto");
+      await f.espera(580);               // só depois que as outras desceram: nunca texto sobre texto
+      nova.classList.remove("ia-oculto");
+      await f.espera(250);
+
+      /* o relatório: a IA rascunha, quem coordena lê e envia */
+      f.fase(2);
+      rascunho.classList.remove("ia-oculto"); rascunho.classList.add("nova");
+      await f.revela(relato, 32);
+      const bt = document.createElement("span");
+      bt.className = "ia-botao"; bt.textContent = enviado.dataset.botao;
+      enviado.classList.add("ia-some"); enviado.classList.remove("ia-oculto");
+      enviado.parentNode.appendChild(bt);
+      await f.espera(350);
+      f.fase(3);
+      await f.aponta(bt, .5, .55); await f.clica();
+      bt.classList.add("apertado");
+      await f.espera(200);
+      bt.remove(); enviado.classList.remove("ia-some"); rascunho.classList.remove("nova");
       f.sai();
       await f.espera(500);
     }
@@ -496,16 +518,19 @@ function armar() {
     pedida = tela; corta(); acorda(); roda();
   }
 
+  /* à vista = pouco mais da metade da tela. O painel de coordenação pode ser mais
+     alto que a janela (celular): aí conta quanto da janela ele ocupa */
   const olho = new IntersectionObserver((entradas) => {
     for (const e of entradas) {
-      if (e.isIntersecting && e.intersectionRatio >= .54) { aVista.add(e.target); }
+      const cabe = Math.min(e.boundingClientRect.height, window.innerHeight);
+      if (e.isIntersecting && e.intersectionRect.height >= cabe * .54) { aVista.add(e.target); }
       else {
         aVista.delete(e.target);
         if (atual && atual.tela === e.target) { corta(); }
       }
     }
     if (aVista.size) { roda(); }
-  }, { threshold: [0, .55] });
+  }, { threshold: [0, .3, .4, .5, .55] });
 
   for (const t of telas) {
     olho.observe(t);

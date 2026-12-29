@@ -21,6 +21,8 @@
  *      mostra o conteúdo dela na hora, e os nomes da barra cabem inteiros.
  *  10. a faixa "Exibido em" nasce do tamanho final: com imagens e fontes
  *      atrasadas, a largura dela não muda depois que começou a andar.
+ *  11. o endereço direto de uma seção (regisregi.com/#gestao) pousa no título
+ *      dela, mesmo com as fontes atrasadas (390, 1024 e 1440).
  *
  * Como rodar (na raiz do repositório):
  *   python3 -m http.server 8080 &      # ou qualquer servidor estático
@@ -285,6 +287,36 @@ async function conferirFaixa(navegador, w, rota) {
   return f;
 }
 
+/* 11. endereço direto de uma seção. Em 29/12/2026 regisregi.com/#gestao parava
+   ora no lugar, ora 250px (até 1.700px) depois do título: o navegador descia
+   devagar até um alvo medido com a letra provisória, e a página encolhia no
+   caminho quando as fontes chegavam. Aqui elas chegam atrasadas de propósito e
+   o título tem de parar à vista, na parte de cima da tela. */
+async function conferirPouso(navegador, w, rota) {
+  const f = [];
+  for (const alvo of rota === "/" ? ["gestao", "escrita"] : ["management", "writing"]) {
+    const ctx = await navegador.newContext({ viewport: { width: w, height: w <= 640 ? 700 : 800 } });
+    const pg = await ctx.newPage();
+    await pg.route((u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), (r) => r.abort());
+    await pg.route((u) => /\.(woff2?|ttf|otf)$/.test(u.pathname), async (r) => { await new Promise((z) => setTimeout(z, 500)); await r.continue().catch(() => {}); });
+    await pg.goto(BASE + rota + "#" + alvo, { waitUntil: "load" });
+    await pg.evaluate(() => document.fonts.ready);
+    await pg.waitForTimeout(900);
+    const r = await pg.evaluate((id) => {
+      const sec = document.getElementById(id), t = sec && sec.querySelector("h2, h3, h4");
+      if (!t) return { falta: true };
+      const g = document.createRange(); g.selectNodeContents(t); const q = g.getBoundingClientRect();
+      const x = document.elementFromPoint(q.left + Math.min(12, q.width / 2), q.top + q.height / 2);
+      return { topo: Math.round(q.top), visto: !!x && (x === t || t.contains(x)), alto: innerHeight, sobra: document.documentElement.style.scrollBehavior };
+    }, alvo);
+    if (r.falta) f.push({ regra: "ancora-sem-destino", det: "#" + alvo + " não existe ou não tem título" });
+    else if (!r.visto || r.topo > r.alto * .4) f.push({ regra: "pouso-errado", det: "#" + alvo + ": o título parou a " + r.topo + "px do topo" + (r.visto ? "" : ", fora de vista") });
+    if (r.sobra) f.push({ regra: "pouso-errado", det: "#" + alvo + ": a rolagem suave não voltou depois da chegada" });
+    await ctx.close();
+  }
+  return f;
+}
+
 function estrutura() {
   const q = (s) => document.querySelectorAll(s).length;
   return {
@@ -345,6 +377,7 @@ function estrutura() {
       await b_fecha(pg);
       anota("faixa Exibido em, rede lenta", await conferirFaixa(navegador, w, rota));
       if (celular) anota("chegada pela barra do pé", await conferirChegada(navegador, w, rota));
+      if (w === 390 || w === 1024 || w === 1440) anota("endereço direto da seção", await conferirPouso(navegador, w, rota));
       erros.forEach((e) => todas.push({ lingua, w, estado: "console", regra: "erro-js", det: e }));
       await ctx.close();
     }

@@ -221,18 +221,19 @@ marcas de caneta de quem relê (sublinhado, círculo, risco, nota à margem).
 
 ## Competências: IA na pós-produção
 
-O bloco de IA ocupa a largura toda de Competências e responde três perguntas,
-nesta ordem: por quê (a intenção, sob o título), como (o método, cinco
-regras) e onde (os usos: primeiro a gestão, depois as etapas da pós). As outras três frentes
-ficam embaixo, nas mesmas três colunas.
+O bloco de IA ocupa a largura toda de Competências, nesta ordem: a intenção
+(ao lado do título), a **gestão** (`.ia-gestao`), o método (cinco regras) e as
+seis etapas da pós (`.ia-producao`). As outras três frentes ficam embaixo, nas
+mesmas três colunas, com Operação & gestão primeiro.
 
 - **Só entra uso real.** Cada linha foi confirmada pelo dono (dez/2026). Para
-  incluir outra, confirmar com ele antes. Nenhum cliente é citado no bloco.
+  incluir outra, confirmar com ele antes. Nenhum cliente é citado como uso de
+  IA; os nomes em "Onde já fiz isso" são experiência em coordenação.
 - **O método tem cinco regras**: foco, critério, processo, organização e
   inovação. É assim que o dono quer ser lido por um empregador; o texto de
   cada regra pode mudar, a lista não.
-- PT e EN têm a mesma estrutura (`.ia-topo`, `.ia-metodo`, `.ia-etapas`) e o
-  QA compara a contagem de itens entre os dois.
+- PT e EN têm a mesma estrutura (`.ia-topo`, `.ia-gestao`, `.ia-metodo`,
+  `.ia-etapas`) e o QA compara a contagem de itens entre os dois.
 - "Relatórios de fluxo com LLM" mora neste bloco, não em Operação & gestão.
 
 ### As telas de cada etapa (dez/2026)
@@ -272,16 +273,30 @@ movimento, tela a tela. Embaixo de cada tela há uma frase para leigo
 
 Pedido do dono: o bloco abre mostrando IA na **gestão**, e não só na edição e
 na finalização, porque ele se posiciona para vagas de coordenação e
-gerenciamento. `.ia-gestao` traz cronograma, financeiro e status da equipe;
-`.ia-producao` traz as cinco etapas da pós. Não inverter a ordem.
+gerenciamento. A primeira versão, com três telas pequenas, foi recusada
+("achei pobre"). A de agora responde o que uma vaga dessas pergunta:
 
-- **Cronograma**: etapas atropeladas entram em ordem; uma pessoa dá mais um
-  dia à montagem e as datas seguintes se refazem até o fio do prazo. As
-  posições moram no HTML: `--x`/`--w` (final), `data-solto` e `data-ia`, em dias.
-- **Financeiro**: gastos soltos viram linhas com orçado, gasto e saldo; a IA
-  marca o item que passou do orçado e uma pessoa aprova.
-- Os valores são inventados, sem moeda, e têm de fechar: mudou um número,
-  refaça o saldo da linha e o total, em PT e EN.
+1. **Já fez?** `.ia-experiencia`: prazo, orçamento, equipe e entrega, cada um
+   com um número e o trabalho que o comprova. O link abre a linha em Trabalho
+   (`data-alvo`; `data-origem="gestao"` separa esse clique no Analytics).
+   Número e cargo saem dos painéis de Trabalho: mudou lá, mude aqui.
+2. **Como faz?** `.ia-mesa`: o painel de coordenação (cena `mesa` do
+   `js/ia.js`). O canal pede mais uma rodada de notas, a IA empurra o que
+   depende do corte e mostra o estrago no prazo e no gasto, a pessoa puxa o som
+   para antes e libera a reserva, a fila do dia se refaz e o relatório sobe.
+3. **E a IA?** `.ia-frentes`: seis frentes, o que ela prepara e o que ele
+   decide. É tabela de verdade; no celular cada linha vira um bloco.
+
+- **Os dados do painel são inventados** e a própria tela diz ("dados de
+  exemplo"). As contas têm de fechar: saldo = orçado − previsto, linha a linha
+  e no total, no começo (`data-a`) e no fim, em PT e EN.
+- **As posições moram no HTML**, em semanas: `--x`/`--w` é o final, `data-a` é
+  antes do pedido e `data-b` é depois que a IA refaz.
+- **Violeta é o que a IA aponta, branco é o que a pessoa mexeu**, como nas
+  outras telas. O caminho crítico é o violeta cheio, com legenda.
+- O painel tem três arranjos, pela largura dele e não da janela (`@container`):
+  inteiro numa tela (≥800px), com financeiro e fila lado a lado (≥680px) e
+  empilhado, sem a fila (celular). A altura não muda durante a cena.
 
 ## Sala de projeção (vídeo dentro do site)
 
@@ -444,6 +459,7 @@ aberta**, e reprova:
 | `clique-bloqueado` | algo por cima do nome da linha, que não recebe o clique |
 | `img-quebrada` / `img-sem-alt` / `ancora-sem-destino` / `erro-js` | o básico |
 | `pt-en-diferentes` | PT e EN com estrutura diferente (seções, linhas, imagens por painel) |
+| `pouso-errado` | endereço direto (`#gestao`, `#escrita`) que para longe do título quando as fontes demoram |
 
 Sangria de propósito (algo que passa da coluna por desenho) entra na lista
 `SANGRIAS` do script, **sempre com o motivo ao lado**.
@@ -466,6 +482,7 @@ defeito só aparece no meio da cena, numa largura ou numa língua:
 ```bash
 node tools/qa/telas-ia.js            # 16 larguras, PT e EN, ~6 min
 node tools/qa/telas-ia.js --rapido   # 320, 390, 700, 1024 e 1440 (o que roda no GitHub)
+CENAS=0 node tools/qa/telas-ia.js    # só o painel de coordenação
 ```
 
 Ele toca todas as cenas e, a cada ~90 ms, procura texto sobre texto, texto
