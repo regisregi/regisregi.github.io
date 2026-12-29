@@ -138,7 +138,7 @@ function armar() {
     return ps;
   }
 
-  /* ---------- as seis cenas ---------- */
+  /* ---------- as cenas ---------- */
   const CENAS = {
     /* 1. nomes soltos viram nome padrão, cada um na sua pasta; nada se move
           sem simulação e sem alguém mandar executar */
@@ -353,6 +353,81 @@ function armar() {
       await f.espera(250);
       quando.classList.remove("ia-sinal");
       await f.troca(quando, quando.dataset.para, 70);
+      f.sai();
+      await f.espera(500);
+    },
+
+    /* 7. cronograma: etapas atropeladas entram em ordem; uma pessoa dá mais um
+          dia à montagem e a planilha refaz as datas de tudo o que vem depois */
+    async cronograma(f) {
+      const plano = f.um(".ia-gantt"), barras = f.todos(".ia-tarefa"), notas = f.todos(".ia-nota");
+      const final = barras.map((b) => [b.style.getPropertyValue("--x"), b.style.getPropertyValue("--w")]);
+      const poe = (b, par) => { b.style.setProperty("--x", par[0]); b.style.setProperty("--w", par[1]); };
+      plano.classList.add("solta");
+      for (const b of barras) { poe(b, b.dataset.solto.split(",")); }
+      barras[1].classList.remove("ia-mao");
+      for (const n of notas) { n.classList.add("ia-oculto"); }
+      f.fase(1); await f.espera(1500);
+
+      f.fase(2); f.varre(1700);
+      await f.espera(350);
+      plano.classList.remove("solta");
+      for (const b of barras) { poe(b, b.dataset.ia.split(",")); await f.espera(330); }
+      await f.espera(1000);
+
+      f.fase(3);
+      await f.aponta(barras[1], 1, .5); f.segura();
+      barras[1].classList.add("ia-mao");
+      await f.espera(220);
+      poe(barras[1], final[1]);
+      await f.arrasta(barras[1].parentNode.getBoundingClientRect().width / 10, 650);
+      f.solta();
+      for (const b of barras.slice(2)) { b.classList.add("nova"); }
+      for (let i = 2; i < barras.length; i++) { poe(barras[i], final[i]); await f.espera(300); }
+      notas[0].classList.remove("ia-oculto"); notas[0].classList.add("nova");
+      await f.espera(500);
+      for (const b of barras) { b.classList.remove("nova"); }
+      notas[0].classList.remove("nova"); notas[1].classList.remove("ia-oculto");
+      f.sai();
+      await f.espera(600);
+    },
+
+    /* 8. financeiro: gastos anotados de qualquer jeito viram linhas com saldo e
+          total; a IA marca o item que passou do orçado e uma pessoa aprova */
+    async financeiro(f) {
+      const cab = f.um(".ia-fl-cab"), total = f.um(".ia-fl-total"), notas = f.todos(".ia-nota");
+      const linhas = f.todos(".ia-fl[data-de]"), guardado = linhas.map((l) => l.innerHTML);
+      for (const e of [cab, total, ...notas]) { e.classList.add("ia-oculto"); }
+      for (const l of linhas) {
+        const r = document.createElement("span");
+        r.className = "ia-recado"; r.textContent = l.dataset.de;
+        l.textContent = ""; l.appendChild(r);
+      }
+      f.fase(1); await f.espera(1500);
+
+      f.fase(2); f.varre(1700);
+      await f.espera(250);
+      cab.classList.remove("ia-oculto");
+      const entra = (l) => { [...l.children].forEach((c, k) => c.style.setProperty("--k", k)); l.classList.add("nova"); };
+      for (let i = 0; i < linhas.length; i++) {
+        linhas[i].innerHTML = guardado[i];
+        const h = linhas[i].querySelector(".ia-humano");
+        if (h) { h.classList.add("ia-sinal"); h.classList.remove("ia-humano"); }
+        entra(linhas[i]);
+        await f.espera(440);
+      }
+      total.classList.remove("ia-oculto"); entra(total);
+      await f.espera(450);
+      notas[0].classList.remove("ia-oculto"); notas[0].classList.add("nova");
+      await f.espera(900);
+
+      f.fase(3);
+      const extra = linhas[2].querySelector(".ia-saldo");
+      for (const l of [...linhas, total]) { l.classList.remove("nova"); }
+      await f.aponta(extra, .5, .6); await f.clica();
+      extra.classList.remove("ia-sinal"); extra.classList.add("ia-humano");
+      notas[0].classList.remove("nova"); notas[1].classList.remove("ia-oculto");
+      await f.espera(350);
       f.sai();
       await f.espera(500);
     }

@@ -223,7 +223,7 @@ marcas de caneta de quem relê (sublinhado, círculo, risco, nota à margem).
 
 O bloco de IA ocupa a largura toda de Competências e responde três perguntas,
 nesta ordem: por quê (a intenção, sob o título), como (o método, cinco
-regras) e onde (os usos, pelas etapas do fluxo). As outras três frentes
+regras) e onde (os usos: primeiro a gestão, depois as etapas da pós). As outras três frentes
 ficam embaixo, nas mesmas três colunas.
 
 - **Só entra uso real.** Cada linha foi confirmada pelo dono (dez/2026). Para
@@ -241,7 +241,7 @@ Pedido do dono: a lista serve a quem é da área; para quem não é, a seção e
 chata. Cada etapa ganhou uma tela que **mostra** o que a lista diz, sempre em
 três tempos: a entrada como ela chega, a IA preparando (violeta) e uma pessoa
 decidindo (branco, com o cursor). É a regra "Critério" do método posta em
-movimento, seis vezes. Embaixo de cada tela há uma frase para leigo
+movimento, tela a tela. Embaixo de cada tela há uma frase para leigo
 (`.ia-simples`); a lista aprovada continua inteira, depois do fio.
 
 - **O HTML traz cada tela no estado final** (a pessoa já decidiu). É o que
@@ -267,6 +267,21 @@ movimento, seis vezes. Embaixo de cada tela há uma frase para leigo
   site (ver o bloco MOVIMENTO no `site.css`): aqui nada pisca nem treme.
 - **`tools/qa/telas-ia.js` confere as animações em movimento** (o `qa.js` só
   vê o estado final). Ver "Controle de qualidade".
+
+### Gestão primeiro (dez/2026)
+
+Pedido do dono: o bloco abre mostrando IA na **gestão**, e não só na edição e
+na finalização, porque ele se posiciona para vagas de coordenação e
+gerenciamento. `.ia-gestao` traz cronograma, financeiro e status da equipe;
+`.ia-producao` traz as cinco etapas da pós. Não inverter a ordem.
+
+- **Cronograma**: etapas atropeladas entram em ordem; uma pessoa dá mais um
+  dia à montagem e as datas seguintes se refazem até o fio do prazo. As
+  posições moram no HTML: `--x`/`--w` (final), `data-solto` e `data-ia`, em dias.
+- **Financeiro**: gastos soltos viram linhas com orçado, gasto e saldo; a IA
+  marca o item que passou do orçado e uma pessoa aprova.
+- Os valores são inventados, sem moeda, e têm de fechar: mudou um número,
+  refaça o saldo da linha e o total, em PT e EN.
 
 ## Sala de projeção (vídeo dentro do site)
 
@@ -453,7 +468,7 @@ node tools/qa/telas-ia.js            # 16 larguras, PT e EN, ~6 min
 node tools/qa/telas-ia.js --rapido   # 320, 390, 700, 1024 e 1440 (o que roda no GitHub)
 ```
 
-Ele toca as seis cenas e, a cada ~90 ms, procura texto sobre texto, texto
+Ele toca todas as cenas e, a cada ~90 ms, procura texto sobre texto, texto
 cortado ou fora da tela, letra abaixo do piso, etapa mudando de altura e
 cena que não termina igual ao HTML. Mudou texto de cena? Rode antes do PR.
 

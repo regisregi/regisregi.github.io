@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="css/site.css?v=dd867899">
+  <link rel="stylesheet" href="css/site.css?v=dca50af6">
   <!-- Google Analytics 4 (mesmo bloco em analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -856,7 +856,7 @@
       <div class="comp-abre cut"><p class="comp-lede"><em>IA</em> acelera o fluxo. O critério continua humano.</p></div>
       <div class="cols cut">
         <div class="col col-ia">
-          <!-- por quê (a intenção), como (o método) e onde (os usos, por etapa do fluxo).
+          <!-- por quê (a intenção), como (o método) e onde (os usos: primeiro a gestão, depois as etapas da pós).
                Cada etapa abre com uma tela que mostra o que a lista diz: entrada, IA
                prepara, pessoa decide. O HTML traz a tela no estado final; quem toca a
                cena é o js/ia.js. As telas são ilustração (aria-hidden): o que elas
@@ -864,7 +864,7 @@
           <div class="ia-topo">
             <div class="ia-porque">
               <h3>IA na pós-produção</h3>
-              <p class="ia-intencao">Uso IA para facilitar e agilizar a pós-produção. Ela assume o trabalho repetitivo e devolve tempo para o que pede olhar e decisão. Cada ferramenta entra com propósito claro e teste prévio, sempre pensando no melhor para as equipes, os fluxos e os processos.</p>
+              <p class="ia-intencao">Uso IA para facilitar e agilizar a pós-produção, da gestão à entrega. Ela assume o trabalho repetitivo e devolve tempo para o que pede olhar e decisão. Cada ferramenta entra com propósito claro e teste prévio, sempre pensando no melhor para as equipes, os fluxos e os processos.</p>
             </div>
             <div class="ia-metodo">
               <h4 class="ia-rotulo">Método</h4>
@@ -881,9 +881,77 @@
             <p class="ia-chave">Em cada etapa, a <em>IA prepara</em> e uma <strong>pessoa decide</strong>.</p>
             <button type="button" class="ia-pausa" data-retomar="Retomar animações" hidden>Pausar animações</button>
           </div>
-          <div class="ia-etapas">
+          <div class="ia-etapas ia-gestao">
+            <div class="ia-abre">
+              <h4>Gestão &amp; coordenação</h4>
+              <p>Uso ferramentas de IA também para coordenar. Planilhas de cronograma e de financeiro se organizam e refazem as contas a cada mudança, e o status da equipe vira relatório. Prazo, gasto e prioridade continuam sendo decisão de quem coordena.</p>
+            </div>
             <div class="ia-etapa">
-              <h4>Ingest &amp; organização</h4>
+              <h5>Cronograma</h5>
+              <div class="ia-tela" data-cena="cronograma" aria-hidden="true">
+                <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
+                <div class="ia-cena">
+                  <div class="ia-gantt">
+                    <p class="ia-gl ia-gl-cab"><span>etapa</span><span class="ia-dias"><i>S</i><i>T</i><i>Q</i><i>Q</i><i>S</i><i>S</i><i>T</i><i>Q</i><i>Q</i><i>S</i></span></p>
+                    <p class="ia-gl"><span>Ingest</span><span class="ia-faixa"><i class="ia-tarefa" style="--x:0;--w:2" data-solto="1,2" data-ia="0,2"></i></span></p>
+                    <p class="ia-gl"><span>Montagem</span><span class="ia-faixa"><i class="ia-tarefa ia-mao" style="--x:2;--w:4" data-solto="0,5" data-ia="2,3"></i></span></p>
+                    <p class="ia-gl"><span>Cor</span><span class="ia-faixa"><i class="ia-tarefa" style="--x:6;--w:2" data-solto="3,3" data-ia="5,2"></i></span></p>
+                    <p class="ia-gl"><span>Entrega</span><span class="ia-faixa"><i class="ia-tarefa" style="--x:8;--w:1" data-solto="5,1" data-ia="7,1"></i></span></p>
+                    <i class="ia-prazo"></i>
+                  </div>
+                  <p class="ia-rodape"><span class="ia-nota">datas refeitas</span><span class="ia-nota ia-humano"><i class="ia-v"></i>entrega no prazo</span></p>
+                </div>
+              </div>
+              <p class="ia-simples">Um prazo muda e a planilha refaz as datas seguintes, até a entrega.</p>
+              <ul>
+                <li><b>Cronograma automatizado</b> <span>Etapas e datas organizadas em uma só planilha, atualizada a cada mudança de prazo</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h5>Financeiro</h5>
+              <div class="ia-tela" data-cena="financeiro" aria-hidden="true">
+                <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
+                <div class="ia-cena">
+                  <div class="ia-conta">
+                    <p class="ia-fl ia-fl-cab"><span>item</span><span>orçado</span><span>gasto</span><span>saldo</span></p>
+                    <p class="ia-fl" data-de="equipe, pago 11400"><span>Equipe</span><span>12.000</span><span>11.400</span><span class="ia-saldo">600</span></p>
+                    <p class="ia-fl" data-de="ilha de edição R$ 6.000,00"><span>Ilhas</span><span>6.000</span><span>6.000</span><span class="ia-saldo">0</span></p>
+                    <p class="ia-fl" data-de="mix 3.400 (extra?)"><span>Som</span><span>3.000</span><span>3.400</span><span class="ia-saldo ia-humano">−400</span></p>
+                    <p class="ia-fl ia-fl-total"><span>Total</span><span>21.000</span><span>20.800</span><span class="ia-saldo">200</span></p>
+                  </div>
+                  <p class="ia-rodape"><span class="ia-nota">contas somadas</span><span class="ia-nota ia-humano"><i class="ia-v"></i>extra aprovado</span></p>
+                </div>
+              </div>
+              <p class="ia-simples">Gastos soltos viram uma planilha só, com o saldo de cada item à vista.</p>
+              <ul>
+                <li><b>Planilha financeira automatizada</b> <span>Gastos organizados por item, com orçado, gasto e saldo calculados na própria planilha</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h5>Equipe &amp; status</h5>
+              <div class="ia-tela" data-cena="coordenacao" aria-hidden="true">
+                <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
+                <div class="ia-cena">
+                  <p class="ia-lin ia-lin-cab"><span>peça</span><span>etapa</span><span>dono</span><span>status</span></p>
+                  <p class="ia-lin" data-de="— cor do filme fechou"><span>Filme</span><span>COR</span><span>Ana</span><span><i class="ia-v"></i>feito</span></p>
+                  <p class="ia-lin" data-de="— mix do teaser fica pra amanhã"><span>Teaser</span><span>MIX</span><span>Leo</span><span>amanhã</span></p>
+                  <p class="ia-lin" data-de="— e a legenda da entrevista?"><span>Entrevista</span><span>LEG</span><span class="ia-humano" data-de="sem dono">Bia</span><span class="ia-humano" data-de="?">hoje</span></p>
+                </div>
+              </div>
+              <p class="ia-simples">Os recados do dia viram relatório: quem faz o quê, e em que etapa.</p>
+              <ul>
+                <li><b>Relatórios de fluxo com LLM</b> <span>Status do dia com responsável, etapa e prioridade de cada pendência</span></li>
+                <li><b>Automação sob medida</b> <span>Rotinas criadas com IA para tirar da equipe as tarefas repetitivas</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="ia-etapas ia-producao">
+            <div class="ia-abre">
+              <h4>Do ingest à entrega</h4>
+              <p>Nas etapas da pós, a IA adianta o trabalho repetitivo, e a equipe chega antes ao que pede olhar.</p>
+            </div>
+            <div class="ia-etapa">
+              <h5>Ingest &amp; organização</h5>
               <div class="ia-tela" data-cena="ingest" aria-hidden="true">
                 <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
                 <div class="ia-cena">
@@ -900,7 +968,7 @@
               </ul>
             </div>
             <div class="ia-etapa">
-              <h4>Decupagem</h4>
+              <h5>Decupagem</h5>
               <div class="ia-tela" data-cena="decupagem" aria-hidden="true">
                 <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
                 <div class="ia-cena">
@@ -917,7 +985,7 @@
               </ul>
             </div>
             <div class="ia-etapa">
-              <h4>Montagem</h4>
+              <h5>Montagem</h5>
               <div class="ia-tela" data-cena="montagem" aria-hidden="true">
                 <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
                 <div class="ia-cena">
@@ -935,7 +1003,7 @@
               </ul>
             </div>
             <div class="ia-etapa">
-              <h4>Imagem &amp; som</h4>
+              <h5>Imagem &amp; som</h5>
               <div class="ia-tela" data-cena="imagem" aria-hidden="true">
                 <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
                 <div class="ia-cena">
@@ -955,7 +1023,7 @@
               </ul>
             </div>
             <div class="ia-etapa">
-              <h4>Legendas &amp; QC</h4>
+              <h5>Legendas &amp; QC</h5>
               <div class="ia-tela" data-cena="legendas" aria-hidden="true">
                 <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
                 <div class="ia-cena">
@@ -970,23 +1038,6 @@
               <ul>
                 <li><b>Legendas e tradução</b> <span>Geração e tradução assistidas, para chegar mais cedo à revisão</span></li>
                 <li><b>QC assistido</b> <span>Conferência de legendas e loudness (LUFS) antes da entrega</span></li>
-              </ul>
-            </div>
-            <div class="ia-etapa">
-              <h4>Coordenação</h4>
-              <div class="ia-tela" data-cena="coordenacao" aria-hidden="true">
-                <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span></p>
-                <div class="ia-cena">
-                  <p class="ia-lin ia-lin-cab"><span>peça</span><span>etapa</span><span>dono</span><span>status</span></p>
-                  <p class="ia-lin" data-de="— cor do filme fechou"><span>Filme</span><span>COR</span><span>Ana</span><span><i class="ia-v"></i>feito</span></p>
-                  <p class="ia-lin" data-de="— mix do teaser fica pra amanhã"><span>Teaser</span><span>MIX</span><span>Leo</span><span>amanhã</span></p>
-                  <p class="ia-lin" data-de="— e a legenda da entrevista?"><span>Entrevista</span><span>LEG</span><span class="ia-humano" data-de="sem dono">Bia</span><span class="ia-humano" data-de="?">hoje</span></p>
-                </div>
-              </div>
-              <p class="ia-simples">Os recados do dia viram relatório: quem faz o quê, e em que etapa.</p>
-              <ul>
-                <li><b>Relatórios de fluxo com LLM</b> <span>Status do dia com responsável, etapa e prioridade de cada pendência</span></li>
-                <li><b>Automação sob medida</b> <span>Rotinas criadas com IA para tirar da equipe as tarefas repetitivas</span></li>
               </ul>
             </div>
           </div>
@@ -1256,6 +1307,6 @@
   </script>
   <script src="js/site.js?v=093435f7"></script>
   <script type="module" src="js/cv.js?v=ec59e970"></script>
-  <script type="module" src="js/ia.js?v=f0307db3"></script>
+  <script type="module" src="js/ia.js?v=9998b81a"></script>
 </body>
 </html>

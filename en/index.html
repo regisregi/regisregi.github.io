@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=16772c9d">
-  <link rel="stylesheet" href="../css/site.css?v=dd867899">
+  <link rel="stylesheet" href="../css/site.css?v=dca50af6">
   <!-- Google Analytics 4 (same block as index.html and analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -856,7 +856,7 @@
       <div class="comp-abre cut"><p class="comp-lede"><em>AI</em> accelerates the pipeline. Judgment stays human.</p></div>
       <div class="cols cut">
         <div class="col col-ia">
-          <!-- por quê (a intenção), como (o método) e onde (os usos, por etapa do fluxo).
+          <!-- por quê (a intenção), como (o método) e onde (os usos: primeiro a gestão, depois as etapas da pós).
                Cada etapa abre com uma tela que mostra o que a lista diz: entrada, IA
                prepara, pessoa decide. O HTML traz a tela no estado final; quem toca a
                cena é o js/ia.js. As telas são ilustração (aria-hidden): o que elas
@@ -864,7 +864,7 @@
           <div class="ia-topo">
             <div class="ia-porque">
               <h3>AI in post-production</h3>
-              <p class="ia-intencao">I use AI to make post-production easier and faster. It takes on the repetitive work and gives time back for what needs a human eye and a decision. Every tool is adopted with a clear purpose and tested first, always aiming at what is best for teams, workflows and processes.</p>
+              <p class="ia-intencao">I use AI to make post-production easier and faster, from management to delivery. It takes on the repetitive work and gives time back for what needs a human eye and a decision. Every tool is adopted with a clear purpose and tested first, always aiming at what is best for teams, workflows and processes.</p>
             </div>
             <div class="ia-metodo">
               <h4 class="ia-rotulo">Method</h4>
@@ -881,9 +881,77 @@
             <p class="ia-chave">At every stage, <em>AI prepares</em> and a <strong>person decides</strong>.</p>
             <button type="button" class="ia-pausa" data-retomar="Resume animations" hidden>Pause animations</button>
           </div>
-          <div class="ia-etapas">
+          <div class="ia-etapas ia-gestao">
+            <div class="ia-abre">
+              <h4>Management &amp; coordination</h4>
+              <p>I also use AI tools to coordinate. Schedule and budget spreadsheets organize themselves and redo the math whenever something changes, and team status becomes a report. Deadlines, spending and priorities are still decided by the person coordinating.</p>
+            </div>
             <div class="ia-etapa">
-              <h4>Ingest &amp; organization</h4>
+              <h5>Schedule</h5>
+              <div class="ia-tela" data-cena="cronograma" aria-hidden="true">
+                <p class="ia-fases"><span>Input</span><span>AI prepares</span><span>Person decides</span></p>
+                <div class="ia-cena">
+                  <div class="ia-gantt">
+                    <p class="ia-gl ia-gl-cab"><span>stage</span><span class="ia-dias"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i></span></p>
+                    <p class="ia-gl"><span>Ingest</span><span class="ia-faixa"><i class="ia-tarefa" style="--x:0;--w:2" data-solto="1,2" data-ia="0,2"></i></span></p>
+                    <p class="ia-gl"><span>Edit</span><span class="ia-faixa"><i class="ia-tarefa ia-mao" style="--x:2;--w:4" data-solto="0,5" data-ia="2,3"></i></span></p>
+                    <p class="ia-gl"><span>Color</span><span class="ia-faixa"><i class="ia-tarefa" style="--x:6;--w:2" data-solto="3,3" data-ia="5,2"></i></span></p>
+                    <p class="ia-gl"><span>Delivery</span><span class="ia-faixa"><i class="ia-tarefa" style="--x:8;--w:1" data-solto="5,1" data-ia="7,1"></i></span></p>
+                    <i class="ia-prazo"></i>
+                  </div>
+                  <p class="ia-rodape"><span class="ia-nota">dates updated</span><span class="ia-nota ia-humano"><i class="ia-v"></i>delivery on time</span></p>
+                </div>
+              </div>
+              <p class="ia-simples">One deadline moves and the spreadsheet updates every date after it, through to delivery.</p>
+              <ul>
+                <li><b>Automated schedule</b> <span>Stages and dates organized in a single spreadsheet, updated whenever a deadline moves</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h5>Budget</h5>
+              <div class="ia-tela" data-cena="financeiro" aria-hidden="true">
+                <p class="ia-fases"><span>Input</span><span>AI prepares</span><span>Person decides</span></p>
+                <div class="ia-cena">
+                  <div class="ia-conta">
+                    <p class="ia-fl ia-fl-cab"><span>item</span><span>budget</span><span>spent</span><span>left</span></p>
+                    <p class="ia-fl" data-de="crew, paid 11400"><span>Crew</span><span>12,000</span><span>11,400</span><span class="ia-saldo">600</span></p>
+                    <p class="ia-fl" data-de="edit suite $6,000.00"><span>Suites</span><span>6,000</span><span>6,000</span><span class="ia-saldo">0</span></p>
+                    <p class="ia-fl" data-de="mix 3,400 (extra?)"><span>Sound</span><span>3,000</span><span>3,400</span><span class="ia-saldo ia-humano">−400</span></p>
+                    <p class="ia-fl ia-fl-total"><span>Total</span><span>21,000</span><span>20,800</span><span class="ia-saldo">200</span></p>
+                  </div>
+                  <p class="ia-rodape"><span class="ia-nota">totals added up</span><span class="ia-nota ia-humano"><i class="ia-v"></i>extra approved</span></p>
+                </div>
+              </div>
+              <p class="ia-simples">Loose expenses become a single spreadsheet, with the balance of every item in plain sight.</p>
+              <ul>
+                <li><b>Automated budget spreadsheet</b> <span>Expenses organized by item, with budget, spend and balance calculated in the spreadsheet itself</span></li>
+              </ul>
+            </div>
+            <div class="ia-etapa">
+              <h5>Team &amp; status</h5>
+              <div class="ia-tela" data-cena="coordenacao" aria-hidden="true">
+                <p class="ia-fases"><span>Input</span><span>AI prepares</span><span>Person decides</span></p>
+                <div class="ia-cena">
+                  <p class="ia-lin ia-lin-cab"><span>piece</span><span>stage</span><span>owner</span><span>status</span></p>
+                  <p class="ia-lin" data-de="— color on the film is locked"><span>Film</span><span>COLOR</span><span>Ana</span><span><i class="ia-v"></i>done</span></p>
+                  <p class="ia-lin" data-de="— teaser mix slips to tomorrow"><span>Teaser</span><span>MIX</span><span>Leo</span><span>tomorrow</span></p>
+                  <p class="ia-lin" data-de="— who has the interview subs?"><span>Interview</span><span>SUBS</span><span class="ia-humano" data-de="no owner">Bia</span><span class="ia-humano" data-de="?">today</span></p>
+                </div>
+              </div>
+              <p class="ia-simples">The day's loose notes become a report: who does what, and at which stage.</p>
+              <ul>
+                <li><b>LLM-assisted workflow reports</b> <span>Daily status with the owner, stage and priority of every open item</span></li>
+                <li><b>Custom automation</b> <span>Routines built with AI to take repetitive tasks off the team</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="ia-etapas ia-producao">
+            <div class="ia-abre">
+              <h4>From ingest to delivery</h4>
+              <p>Across the stages of post, AI gets the repetitive work out of the way, so the team reaches what needs a human eye sooner.</p>
+            </div>
+            <div class="ia-etapa">
+              <h5>Ingest &amp; organization</h5>
               <div class="ia-tela" data-cena="ingest" aria-hidden="true">
                 <p class="ia-fases"><span>Input</span><span>AI prepares</span><span>Person decides</span></p>
                 <div class="ia-cena">
@@ -900,7 +968,7 @@
               </ul>
             </div>
             <div class="ia-etapa">
-              <h4>Logging</h4>
+              <h5>Logging</h5>
               <div class="ia-tela" data-cena="decupagem" aria-hidden="true">
                 <p class="ia-fases"><span>Input</span><span>AI prepares</span><span>Person decides</span></p>
                 <div class="ia-cena">
@@ -917,7 +985,7 @@
               </ul>
             </div>
             <div class="ia-etapa">
-              <h4>Editing</h4>
+              <h5>Editing</h5>
               <div class="ia-tela" data-cena="montagem" aria-hidden="true">
                 <p class="ia-fases"><span>Input</span><span>AI prepares</span><span>Person decides</span></p>
                 <div class="ia-cena">
@@ -935,7 +1003,7 @@
               </ul>
             </div>
             <div class="ia-etapa">
-              <h4>Picture &amp; sound</h4>
+              <h5>Picture &amp; sound</h5>
               <div class="ia-tela" data-cena="imagem" aria-hidden="true">
                 <p class="ia-fases"><span>Input</span><span>AI prepares</span><span>Person decides</span></p>
                 <div class="ia-cena">
@@ -955,7 +1023,7 @@
               </ul>
             </div>
             <div class="ia-etapa">
-              <h4>Subtitles &amp; QC</h4>
+              <h5>Subtitles &amp; QC</h5>
               <div class="ia-tela" data-cena="legendas" aria-hidden="true">
                 <p class="ia-fases"><span>Input</span><span>AI prepares</span><span>Person decides</span></p>
                 <div class="ia-cena">
@@ -970,23 +1038,6 @@
               <ul>
                 <li><b>Subtitles and translation</b> <span>Assisted creation and translation, to reach review sooner</span></li>
                 <li><b>Assisted QC</b> <span>Subtitle and loudness (LUFS) checks before delivery</span></li>
-              </ul>
-            </div>
-            <div class="ia-etapa">
-              <h4>Coordination</h4>
-              <div class="ia-tela" data-cena="coordenacao" aria-hidden="true">
-                <p class="ia-fases"><span>Input</span><span>AI prepares</span><span>Person decides</span></p>
-                <div class="ia-cena">
-                  <p class="ia-lin ia-lin-cab"><span>piece</span><span>stage</span><span>owner</span><span>status</span></p>
-                  <p class="ia-lin" data-de="— color on the film is locked"><span>Film</span><span>COLOR</span><span>Ana</span><span><i class="ia-v"></i>done</span></p>
-                  <p class="ia-lin" data-de="— teaser mix slips to tomorrow"><span>Teaser</span><span>MIX</span><span>Leo</span><span>tomorrow</span></p>
-                  <p class="ia-lin" data-de="— who has the interview subs?"><span>Interview</span><span>SUBS</span><span class="ia-humano" data-de="no owner">Bia</span><span class="ia-humano" data-de="?">today</span></p>
-                </div>
-              </div>
-              <p class="ia-simples">The day's loose notes become a report: who does what, and at which stage.</p>
-              <ul>
-                <li><b>LLM-assisted workflow reports</b> <span>Daily status with the owner, stage and priority of every open item</span></li>
-                <li><b>Custom automation</b> <span>Routines built with AI to take repetitive tasks off the team</span></li>
               </ul>
             </div>
           </div>
@@ -1256,6 +1307,6 @@
   </script>
   <script src="../js/site.js?v=093435f7"></script>
   <script type="module" src="../js/cv.js?v=ec59e970"></script>
-  <script type="module" src="../js/ia.js?v=f0307db3"></script>
+  <script type="module" src="../js/ia.js?v=9998b81a"></script>
 </body>
 </html>

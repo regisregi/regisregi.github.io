@@ -2520,12 +2520,12 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   color: var(--ink); text-wrap: pretty;
 }
 /* rótulos em mono: o do método e os das etapas falam a mesma língua */
-.ia-rotulo, .ia-etapa h4 {
+.ia-rotulo, .ia-etapa h4, .ia-etapa h5 {
   font-family: var(--mono); font-weight: 400; font-size: .74rem; line-height: 1;
   letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0;
 }
 .ia-rotulo { margin-bottom: 1.05rem; }
-.ia-etapa h4 { margin-bottom: .95rem; }
+.ia-etapa h4, .ia-etapa h5 { margin-bottom: .95rem; }
 /* o método: uma palavra em display e a regra ao lado, linha a linha */
 .ia-regra {
   display: grid; grid-template-columns: minmax(0, 9.6rem) minmax(0, 1fr);
@@ -2625,7 +2625,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
    era chata. Cada etapa ganha uma tela que MOSTRA o que a lista diz, sempre
    em três tempos: a entrada como ela chega, a IA preparando (violeta) e uma
    pessoa decidindo (branco, com o cursor). É a regra "Critério" do método
-   posta em movimento, seis vezes. Embaixo da tela, uma frase para leigo; a
+   posta em movimento, tela a tela. Embaixo da tela, uma frase para leigo; a
    lista continua inteira, depois do fio.
    O HTML traz cada tela no estado FINAL (a pessoa já decidiu): é o que fica
    sem JS, fora da vez da tela e para o QA. Quem volta ao começo e toca a
@@ -2640,7 +2640,7 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   border-top: 1px solid var(--line);
   padding: clamp(1rem, 1.7vw, 1.35rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1rem, 1.7vw, 1.35rem) 0;
 }
-/* a chave de leitura das seis telas: violeta prepara, branco decide */
+/* a chave de leitura das telas: violeta prepara, branco decide */
 .ia-chave { font-size: clamp(1rem, 1.22vw, 1.16rem); line-height: 1.4; color: #b3adbd; }
 .ia-chave em { font-style: normal; color: var(--accent); }
 .ia-chave strong { font-weight: 600; color: var(--ink); }
@@ -3589,3 +3589,69 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   .panel-inner .peca--humor .peca-indice + .peca-topo { padding-right: 0; }
 }
 @media (max-width: 999.98px) { .peca--humor .peca-visual { order: -1; } }
+
+/* ---------- IA: gestão primeiro (dez/2026) ----------
+   Pedido do dono: o bloco de IA abre pela gestão (planilhas de cronograma e
+   de financeiro, status da equipe), porque ele se posiciona para vagas de
+   coordenação e gerenciamento; as etapas da pós vêm depois. Dois grupos na
+   mesma grade, cada um com a sua abertura, sem célula órfã: no computador a
+   abertura da gestão ocupa a linha (1 + 3 telas) e a da pós é uma célula
+   (1 + 5); em duas colunas as duas são células (4 e 6). */
+.ia-abre {
+  border-top: 1px solid var(--line);
+  padding: clamp(1.3rem, 2.1vw, 1.8rem) clamp(1rem, 1.8vw, 1.8rem) clamp(1.6rem, 2.7vw, 2.3rem) 0;
+}
+.ia-abre h4 {
+  margin: 0 0 clamp(.8rem, 1.3vw, 1.1rem); font-family: var(--display); font-weight: 400;
+  font-size: clamp(1.5rem, 2.3vw, 2.15rem); line-height: 1.08; text-transform: uppercase; color: var(--ink); text-wrap: balance;
+}
+.ia-abre p { max-width: 46ch; font-size: clamp(1rem, 1.16vw, 1.1rem); line-height: 1.55; color: #b3adbd; text-wrap: pretty; }
+@media (min-width: 1100px) {
+  .ia-gestao .ia-abre { grid-column: 1 / -1; padding-right: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: baseline; }
+  .ia-gestao .ia-abre h4 { margin: 0; padding-right: 1rem; }
+  .ia-gestao .ia-abre p { grid-column: 2 / -1; max-width: 68ch; padding-left: clamp(1rem, 1.8vw, 1.8rem); }
+  .ia-gestao .ia-etapa:nth-child(2) { border-left: 0; padding-left: 0; }
+  .ia-gestao .ia-etapa:nth-child(4) { border-left: 1px solid var(--line); padding-left: clamp(1rem, 1.8vw, 1.8rem); }
+}
+@media (max-width: 640px) { .ia-abre { padding: 1.4rem 0 1.5rem; } }
+
+/* cronograma: dez dias úteis; a barra muda de lugar e de tamanho, o fio é o prazo */
+.ia-gantt { position: relative; --rot: 9ch; }
+.ia-gl { display: grid; grid-template-columns: var(--rot) minmax(0, 1fr); align-items: center; height: 1.4rem; white-space: nowrap; color: #d6d0e0; }
+.ia-gl-cab { font-size: .7rem; text-transform: uppercase; color: var(--dim); }
+.ia-dias { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); text-align: center; }
+.ia-faixa {
+  position: relative; align-self: stretch; border-top: 1px solid rgba(164, 139, 255, .12);
+  background: repeating-linear-gradient(90deg, rgba(164, 139, 255, .12) 0 1px, transparent 1px 10%);
+}
+.ia-tarefa {
+  position: absolute; top: .28rem; bottom: .28rem; left: calc(var(--x) * 10% + 2px); width: calc(var(--w) * 10% - 3px);
+  background: rgba(164, 139, 255, .3); border: 1px solid rgba(164, 139, 255, .75);
+  transition: left .6s var(--ease), width .6s var(--ease), background-color .4s var(--ease), border-color .4s var(--ease);
+}
+.ia-gantt.solta .ia-tarefa { background: none; border-color: #4b4462; }
+.ia-tarefa.nova { background: rgba(164, 139, 255, .7); }
+/* a ponta que a pessoa puxou */
+.ia-tarefa::after { content: ""; position: absolute; right: -1px; top: -.2rem; bottom: -.2rem; width: 2px; background: var(--ink); opacity: 0; }
+.ia-tarefa.ia-mao::after { opacity: 1; }
+/* prazo: no fim do nono dia, medido a partir da coluna dos nomes; o rótulo do
+   cabeçalho usa letra menor, por isso a conta mora aqui e não na linha */
+.ia-prazo {
+  position: absolute; top: 1.4rem; bottom: 0; left: calc(var(--rot) + (100% - var(--rot)) * .9); width: 0;
+  border-left: 1px dashed var(--ink); opacity: .7;
+}
+
+/* financeiro: orçado, gasto e saldo; número sempre alinhado à direita */
+.ia-fl {
+  display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 7ch); align-items: center; column-gap: 1ch;
+  height: 1.4rem; white-space: nowrap; color: #b3adbd;
+}
+.ia-fl > span + span { text-align: right; }
+.ia-fl > span:first-child { color: #d6d0e0; }
+.ia-fl-cab, .ia-fl-cab > span:first-child { color: var(--dim); }
+.ia-fl-cab > span { font-size: .7rem; text-transform: uppercase; }
+.ia-fl:not(.ia-fl-cab) { border-top: 1px solid rgba(164, 139, 255, .12); }
+.ia-fl.ia-fl-total { border-top-color: rgba(164, 139, 255, .6); color: #d6d0e0; }
+.ia-fl .ia-saldo { color: var(--accent); }
+.ia-fl .ia-saldo.ia-humano { color: var(--ink); }
+.ia-fl.nova > span { animation: ia-celula .5s var(--ease) both; animation-delay: calc(var(--k, 0) * 80ms); }

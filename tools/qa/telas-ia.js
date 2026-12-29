@@ -3,7 +3,7 @@
  * POR QUE EXISTE: o qa.js mede onde as coisas PARAM. As telas do bloco "IA na
  * pós-produção" (js/ia.js) trocam texto, movem caixas e passam um cursor por
  * cima da cena; um defeito ali só aparece no meio do movimento, e só numa
- * largura ou numa língua. Este script toca as seis cenas, em PT e EN, em cada
+ * largura ou numa língua. Este script toca todas as cenas, em PT e EN, em cada
  * largura, e a cada ~90 ms confere as regras da casa:
  *
  *   texto-sobre-texto  dois textos de elementos diferentes se cruzando (>2px)
@@ -35,7 +35,7 @@ function naPagina(k) {
   const cena = tela.querySelector('.ia-cena');
   const etapa = tela.closest('.ia-etapa');
   /* retrato do que se vê: textos (onde, cor) e as caixas que as cenas mexem */
-  const CAIXAS = '.ia-take, .ia-corte, .ia-trilho i, .ia-pontos i, .ia-v, .ia-busca, .ia-tags span, .ia-quadro, .ia-nota, .ia-botao, .ia-figura, .ia-fundo, .ia-contorno, .ia-lupa, .ia-ajuste, .ia-achada, .ia-qc > span, .ia-fases span';
+  const CAIXAS = '.ia-tarefa, .ia-prazo, .ia-take, .ia-corte, .ia-trilho i, .ia-pontos i, .ia-v, .ia-busca, .ia-tags span, .ia-quadro, .ia-nota, .ia-botao, .ia-figura, .ia-fundo, .ia-contorno, .ia-lupa, .ia-ajuste, .ia-achada, .ia-qc > span, .ia-fases span';
   function retrato() {
     const out = [];
     const w = document.createTreeWalker(tela, NodeFilter.SHOW_TEXT);
@@ -170,7 +170,8 @@ function naPagina(k) {
     await p.goto(BASE + (l === 'pt' ? '/' : '/en/'));
     await p.waitForTimeout(400);
     if (process.env.CSS) { await p.addStyleTag({ content: process.env.CSS }); }   // para provar que a conferência pega defeito
-    for (let k = 0; k < 6; k++) {
+    const quantas = await p.locator('.ia-tela').count();
+    for (let k = 0; k < quantas; k++) {
       await p.evaluate(() => { const bt = document.querySelector('.ia-pausa'); if (!bt.classList.contains('parado')) { bt.click(); } });
       await p.locator('.ia-tela').nth(k).evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await p.mouse.move(2, 2);
