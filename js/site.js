@@ -272,19 +272,6 @@
       if (el) { spy.observe(el); }
     });
   }
-  /* o nome da cena aparece sobre a margem do conteúdo: Esc o cala sem
-     tirar o foco nem o ponteiro do lugar (WCAG 1.4.13). Só conta com o
-     rail sob o ponteiro ou com o foco, para o Esc que fecha painel ou sala
-     não calar o próximo hover. */
-  var railNav = document.querySelector(".rail");
-  if (railNav) {
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && railNav.matches(":hover, :focus-within")) { railNav.classList.add("calado"); }
-    });
-    railNav.addEventListener("focusin", function () { railNav.classList.remove("calado"); });
-    railNav.addEventListener("pointerleave", function () { railNav.classList.remove("calado"); });
-  }
-
   /* ---------- índice de Trabalho ----------
      A linha inteira expande, o nome é o botão. Quatro regras:
 

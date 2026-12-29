@@ -23,6 +23,11 @@
  *      atrasadas, a largura dela não muda depois que começou a andar.
  *  11. o endereço direto de uma seção (regisregi.com/#gestao) pousa no título
  *      dela, mesmo com as fontes atrasadas (390, 1024 e 1440).
+ *  12. um eixo só: número, título, frase de abertura e conteúdo de cada seção
+ *      começam na mesma margem; colunas de um bloco têm a mesma largura e a
+ *      última fecha na margem direita; o painel aberto começa no x do nome
+ *      (computador) ou da margem (celular e tablet); o rail não pisa no
+ *      conteúdo. Em dez/2026 havia três margens diferentes na mesma seção.
  *
  * Como rodar (na raiz do repositório):
  *   python3 -m http.server 8080 &      # ou qualquer servidor estático
@@ -176,6 +181,37 @@ function medir(opts) {
   if (opts.so) { const alvo = document.querySelector(opts.so); return falhas.filter((f) => f.el && alvo.contains(f.el)).map(({ el, ...f }) => f); }
   // dedup por regra+detalhe
   const u = new Map(); falhas.forEach(({ el, ...f }) => u.set(f.regra + f.det, f)); return [...u.values()];
+}
+
+/* 12. alinhamento. Mede a caixa, não a tinta da letra. */
+function medirEixos(aberta) {
+  const f = [], vw = document.documentElement.clientWidth;
+  const esq = parseFloat(getComputedStyle(document.querySelector("section[id]")).paddingLeft), dir = vw - esq;
+  const x = (e) => e.getBoundingClientRect();
+  const visivel = (e) => { const r = x(e); return r.width > 1 && r.height > 1; };
+  const cobra = (e, quer, tem, lado) => { if (Math.abs(quer - tem) > 1.5) f.push({ regra: "fora-do-eixo", det: (e.className || e.tagName).toString().split(" ").slice(0, 2).join(".") + ": " + lado + " em " + Math.round(tem) + "px, devia ser " + Math.round(quer) }); };
+  if (aberta) {
+    const row = document.querySelector(".row.open"); if (!row) return [{ regra: "fora-do-eixo", det: "nenhuma linha aberta para medir" }];
+    const quer = vw > 860 ? x(row.querySelector(".row-name")).left : esq;
+    for (const q of [".peca-topo", ".peca h3", ".peca-lede", ".peca .sheet figure", ".peca-rodape"]) { const e = row.querySelector(q); if (e && visivel(e)) cobra(e, quer, x(e).left, "esquerda"); }
+    return f;
+  }
+  const inicio = ".stats, .stat:first-child dd, .head .n, .head h2, .sobre-lede, .sobre-tres, .work-dica, .work, .row-idx, .comp-lede, .cols, .ia-topo h3, .ia-abre h4, .ia-provas, .ia-chave, .ia-mesa, .ia-frentes, .ia-metodo, .esc-lede, .esc, .esc-item:first-child .esc-folha, .end-big, .foot > :first-child";
+  for (const e of document.querySelectorAll(inicio)) if (visivel(e)) cobra(e, esq, x(e).left, "esquerda");
+  for (const e of document.querySelectorAll(".stats, .sobre-tres, .work, .cols, .ia-provas, .ia-mesa, .ia-frentes, .esc")) cobra(e, dir, x(e).right, "direita");
+  // colunas: larguras iguais por fileira, última na margem direita
+  for (const g of document.querySelectorAll(".stats, .sobre-tres, .ia-provas, .ia-etapas, .ia-metodo dl, .esc")) {
+    const filhos = [...g.children].filter(visivel), larg = x(filhos[0]).width;
+    for (const e of filhos) cobra(e, larg, x(e).width, "largura");
+    cobra(g, dir, Math.max(...filhos.map((e) => x(e).right)), "última coluna");
+  }
+  // blocos de três e de quatro caem sobre as mesmas colunas
+  const col = (s) => [...document.querySelectorAll(s)].map((e) => Math.round(x(e).left)).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b);
+  const pares = vw >= 1200 ? [[".stat", ".sobre-bloco"], [".stat", ".ia-prova"], [".ia-etapa", ".esc-item"], [".ia-etapa", ".col-ia ~ .col"]] : vw > 860 ? [[".stat", ".ia-prova"]].filter(() => vw >= 1100) : [];
+  for (const [a, b] of pares) { const p = col(a), q = col(b); if (p.length !== q.length || p.some((v, i) => Math.abs(v - q[i]) > 1)) f.push({ regra: "fora-do-eixo", det: "colunas de " + a + " (" + p + ") × " + b + " (" + q + ")" }); }
+  // o rail mora na margem
+  for (const e of document.querySelectorAll(".rail a, .rail-tc")) if (vw > 1100 && visivel(e) && x(e).right > esq - 2) f.push({ regra: "fora-do-eixo", det: "rail vai até " + Math.round(x(e).right) + "px e o conteúdo começa em " + Math.round(esq) });
+  return f;
 }
 
 /* 8. visualizador do CV (js/cv.js). O PDF chega sozinho do Drive: se um dia
@@ -353,6 +389,7 @@ function estrutura() {
       if (!estruturas[lingua] && w === 1440) estruturas[lingua] = await pg.evaluate(estrutura);
       const anota = (estado, fs_) => fs_.forEach((f) => todas.push({ lingua, w, estado, ...f }));
       anota("página", await pg.evaluate(medir, { celular, piso: PISO_LETRA, sangrias: SANGRIAS }));
+      anota("alinhamento", await pg.evaluate(medirEixos, false));
       if (w === 390 || w === 820 || w === 1280 || w === 1440) await pg.screenshot({ path: path.join(SAIDA, `${lingua}-${w}.png`), fullPage: true });
       anota("CV aberto", await conferirCV(pg, celular, w === 390 || w === 820 || w === 1440 ? path.join(SAIDA, `${lingua}-${w}`) : ""));
       // cada linha de Trabalho aberta, uma de cada vez (o site fecha as outras)
@@ -372,6 +409,7 @@ function estrutura() {
         await pg.waitForTimeout(250);
         const idx = await b.evaluate((e) => e.closest(".row").querySelector(".row-idx").textContent.trim());
         anota("linha " + idx + " aberta", await pg.evaluate(medir, { celular, piso: PISO_LETRA, sangrias: SANGRIAS, so: ".row.open" }));
+        anota("linha " + idx + " aberta", await pg.evaluate(medirEixos, true));
         if (w === 390 || w === 1280) { const row = b.locator("xpath=ancestor::li[1]"); await row.screenshot({ path: path.join(SAIDA, `${lingua}-${w}-linha-${idx}.png`) }); }
       }
       await b_fecha(pg);
