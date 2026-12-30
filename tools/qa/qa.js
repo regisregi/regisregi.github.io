@@ -32,9 +32,9 @@
  *  13. a entrada (a TV liga) toca uma vez, termina sozinha e devolve a página
  *      inteira; qualquer tecla pula; não toca com endereço direto nem na
  *      segunda página da visita.
- *  14. os capítulos de Competências abrem pelo botão e pela fresta, tudo o
- *      que está dentro passa pelas regras acima, e recolher devolve a pessoa
- *      ao título.
+ *  14. os capítulos da seção de IA chegam fechados, abrem um por vez sem a
+ *      linha tocada sair do lugar, tudo o que está dentro passa pelas regras
+ *      acima, "A seguir" pousa no próximo e recolher devolve ao título.
  *
  * Como rodar (na raiz do repositório):
  *   python3 -m http.server 8080 &      # ou qualquer servidor estático
@@ -195,7 +195,7 @@ function medirEixos(aberta) {
   const f = [], vw = document.documentElement.clientWidth;
   const esq = parseFloat(getComputedStyle(document.querySelector("section[id]")).paddingLeft), dir = vw - esq;
   const x = (e) => e.getBoundingClientRect();
-  const visivel = (e) => { const r = x(e); return r.width > 1 && r.height > 1; };
+  const visivel = (e) => { const r = x(e); return r.width > 1 && r.height > 1 && e.checkVisibility(); };   // capítulo fechado não conta
   const cobra = (e, quer, tem, lado) => { if (Math.abs(quer - tem) > 1.5) f.push({ regra: "fora-do-eixo", det: (e.className || e.tagName).toString().split(" ").slice(0, 2).join(".") + ": " + lado + " em " + Math.round(tem) + "px, devia ser " + Math.round(quer) }); };
   if (aberta) {
     const row = document.querySelector(".row.open"); if (!row) return [{ regra: "fora-do-eixo", det: "nenhuma linha aberta para medir" }];
@@ -203,19 +203,20 @@ function medirEixos(aberta) {
     for (const q of [".peca-topo", ".peca h3", ".peca-lede", ".peca .sheet figure", ".peca-rodape"]) { const e = row.querySelector(q); if (e && visivel(e)) cobra(e, quer, x(e).left, "esquerda"); }
     return f;
   }
-  const inicio = ".stats, .stat:first-child dd, .head .n, .head h2, .sobre-lede, .sobre-tres, .work-dica, .work, .row-idx, .comp-lede, .cols, .ia-topo h3, .ia-abre h4, .ia-provas, .ia-chave, .ia-mesa, .ia-frentes, .ia-metodo, .esc-lede, .esc, .esc-item:first-child .esc-folha, .end-big, .foot > :first-child";
+  const inicio = ".stats, .stat:first-child dd, .head .n, .head h2, .sobre-lede, .sobre-tres, .work-dica, .work, .row-idx, .comp-lede, .cols, .ia-topo h3, .ia-abre h4, .ia-capn, .ia-provas, .ia-chave, .ia-mesa, .ia-frentes, .ia-metodo, .esc-lede, .esc, .esc-item:first-child .esc-folha, .end-big, .foot > :first-child";
   for (const e of document.querySelectorAll(inicio)) if (visivel(e)) cobra(e, esq, x(e).left, "esquerda");
-  for (const e of document.querySelectorAll(".stats, .sobre-tres, .work, .cols, .ia-provas, .ia-mesa, .ia-frentes, .esc")) cobra(e, dir, x(e).right, "direita");
+  for (const e of document.querySelectorAll(".stats, .sobre-tres, .work, .cols, .ia-provas, .ia-indice, .ia-capt, .ia-mesa, .ia-frentes, .esc")) if (visivel(e)) cobra(e, dir, x(e).right, "direita");
   // colunas: larguras iguais por fileira, última na margem direita
   for (const g of document.querySelectorAll(".stats, .sobre-tres, .ia-provas, .ia-etapas, .ia-metodo dl, .esc")) {
-    const filhos = [...g.children].filter(visivel), larg = x(filhos[0]).width;
+    const filhos = [...g.children].filter(visivel), larg = filhos.length ? x(filhos[0]).width : 0;
+    if (!filhos.length) continue;
     for (const e of filhos) cobra(e, larg, x(e).width, "largura");
     cobra(g, dir, Math.max(...filhos.map((e) => x(e).right)), "última coluna");
   }
   // blocos de três e de quatro caem sobre as mesmas colunas
-  const col = (s) => [...document.querySelectorAll(s)].map((e) => Math.round(x(e).left)).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b);
-  const pares = vw >= 1200 ? [[".stat", ".sobre-bloco"], [".stat", ".ia-prova"], [".ia-etapa", ".esc-item"], [".ia-etapa", ".col-ia ~ .col"]] : vw > 860 ? [[".stat", ".ia-prova"]].filter(() => vw >= 1100) : [];
-  for (const [a, b] of pares) { const p = col(a), q = col(b); if (p.length !== q.length || p.some((v, i) => Math.abs(v - q[i]) > 1)) f.push({ regra: "fora-do-eixo", det: "colunas de " + a + " (" + p + ") × " + b + " (" + q + ")" }); }
+  const col = (s) => [...document.querySelectorAll(s)].filter(visivel).map((e) => Math.round(x(e).left)).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b);
+  const pares = vw >= 1200 ? [[".stat", ".sobre-bloco"], [".stat", ".ia-prova"], [".ia-etapas .ia-etapa", ".esc-item"], [".esc-item", ".col-ia ~ .col"]] : vw > 860 ? [[".stat", ".ia-prova"]].filter(() => vw >= 1100) : [];
+  for (const [a, b] of pares) { const p = col(a), q = col(b); if (p.length && q.length && (p.length !== q.length || p.some((v, i) => Math.abs(v - q[i]) > 1))) f.push({ regra: "fora-do-eixo", det: "colunas de " + a + " (" + p + ") × " + b + " (" + q + ")" }); }
   // o rail mora na margem
   for (const e of document.querySelectorAll(".rail a, .rail-tc")) if (vw > 1100 && visivel(e) && x(e).right > esq - 2) f.push({ regra: "fora-do-eixo", det: "rail vai até " + Math.round(x(e).right) + "px e o conteúdo começa em " + Math.round(esq) });
   return f;
@@ -394,27 +395,37 @@ async function conferirEntrada(navegador, w, rota) {
   return f;
 }
 
-/* 14. capítulos de Competências: um abre pelo botão, o outro pela fresta */
-async function abrirCapitulos(pg) {
+/* 14. capítulos da seção de IA: um aberto por vez. A linha tocada não pode
+   sair do lugar, "A seguir" pousa no próximo e recolher devolve ao título. */
+async function conferirCapitulos(pg, celular, foto) {
   const f = [], n = await pg.locator(".ia-cap").count();
+  const falha = (det) => f.push({ regra: "capitulo", det });
+  const topo = (i) => pg.locator(".ia-capt").nth(i).evaluate((e) => Math.round(e.getBoundingClientRect().top));
+  const abertos = () => pg.evaluate(() => [...document.querySelectorAll(".ia-cap")].map((c, i) => c.classList.contains("aberto") && c.querySelector(".ia-capt").getAttribute("aria-expanded") === "true" && !c.querySelector(".ia-corpo").hasAttribute("hidden") ? i + 1 : 0).filter(Boolean).join());
+  if (n !== 4) falha("esperava 4, achei " + n);
+  if (await abertos()) falha("chegou com capítulo aberto: " + await abertos());
+  const mede = async (nome) => {
+    await pg.waitForTimeout(650);
+    for (const x of [...await pg.evaluate(medir, { celular, piso: PISO_LETRA, sangrias: SANGRIAS, so: ".col-ia" }), ...await pg.evaluate(medirEixos, false)]) f.push({ ...x, det: nome + ": " + x.det });
+  };
   for (let i = 0; i < n; i++) {
-    const cap = pg.locator(".ia-cap").nth(i), alvo = cap.locator(i % 2 ? ".ia-fresta" : ".ia-abrir");
-    await alvo.evaluate((e) => e.scrollIntoView({ block: "center" }));
-    try { await alvo.click({ timeout: 3000 }); } catch (e) { f.push({ regra: "clique-bloqueado", det: "capítulo " + (i + 1) }); }
-    if (!await cap.evaluate((e) => e.classList.contains("aberto") && e.querySelector(".ia-abrir").getAttribute("aria-expanded") === "true")) f.push({ regra: "capitulo", det: (i + 1) + " não abriu" });
+    const b = pg.locator(".ia-capt").nth(i);
+    await b.evaluate((e) => e.scrollIntoView({ block: "center" }));
+    const antes = await topo(i);
+    try { await b.click({ timeout: 3000 }); } catch (e) { f.push({ regra: "clique-bloqueado", det: "capítulo " + (i + 1) }); continue; }
+    if (await abertos() !== String(i + 1)) falha("toquei no " + (i + 1) + ", abertos: " + await abertos());
+    if (Math.abs(await topo(i) - antes) > 2) falha("a linha " + (i + 1) + " andou " + (await topo(i) - antes) + "px ao abrir");
+    await mede("capítulo " + (i + 1));
+    if (foto) await pg.locator(".ia-cap").nth(i).screenshot({ path: foto + "-capitulo-" + (i + 1) + ".png" });
   }
-  await pg.waitForTimeout(700);
-  return f;
-}
-async function recolherCapitulos(pg) {
-  const f = [], n = await pg.locator(".ia-cap").count();
-  for (let i = 0; i < n; i++) {
-    const cap = pg.locator(".ia-cap").nth(i), bt = cap.locator(".ia-abrir");
-    await bt.evaluate((e) => e.scrollIntoView({ block: "center" }));
-    await bt.click(); await pg.waitForTimeout(60);
-    const r = await cap.evaluate((e) => ({ aberto: e.classList.contains("aberto"), topo: Math.round(e.querySelector("h4").getBoundingClientRect().top) }));
-    if (r.aberto || r.topo < 40 || r.topo > 860) f.push({ regra: "capitulo", det: (i + 1) + ": recolher deixou o título a " + r.topo + "px" });
+  await pg.locator(".ia-capt").first().click();
+  for (let i = 0; i < n - 1; i++) {
+    await pg.locator(".ia-cap").nth(i).locator(".ia-segue").click();
+    const y = await topo(i + 1);
+    if (await abertos() !== String(i + 2) || y < 30 || y > 160) falha("A seguir, do " + (i + 1) + ": abertos " + await abertos() + ", título a " + y + "px");
   }
+  await pg.locator(".ia-cap").last().locator(".ia-volta").click();
+  if (await abertos() || await topo(n - 1) < 30) falha("recolher: abertos " + await abertos() + ", título a " + await topo(n - 1) + "px");
   return f;
 }
 
@@ -426,7 +437,7 @@ function estrutura() {
     paineis: [...document.querySelectorAll(".row .panel")].map((p) => p.querySelectorAll("img").length + "img/" + p.querySelectorAll("a[href]").length + "link"),
     telas: q("[data-tela]"),
     escrita: q(".esc-item"),
-    capitulos: q(".ia-cap .ia-fresta") + "/" + q(".ia-abrir"),
+    capitulos: q(".ia-cap .ia-corpo") + "/" + q(".ia-capt") + "/" + q(".ia-segue"),
     competencias: q("#competencias li, #skills li"),
   };
 }
@@ -460,11 +471,7 @@ function estrutura() {
       anota("página", await pg.evaluate(medir, { celular, piso: PISO_LETRA, sangrias: SANGRIAS }));
       anota("alinhamento", await pg.evaluate(medirEixos, false));
       if (w === 390 || w === 820 || w === 1280 || w === 1440) await pg.screenshot({ path: path.join(SAIDA, `${lingua}-${w}.png`), fullPage: true });
-      anota("capítulos abertos", await abrirCapitulos(pg));
-      anota("capítulos abertos", await pg.evaluate(medir, { celular, piso: PISO_LETRA, sangrias: SANGRIAS, so: ".col-ia" }));
-      anota("capítulos abertos", await pg.evaluate(medirEixos, false));
-      if (w === 390 || w === 1440) await pg.locator(".col-ia").screenshot({ path: path.join(SAIDA, `${lingua}-${w}-competencias.png`) });
-      anota("capítulos recolhidos", await recolherCapitulos(pg));
+      anota("capítulos da seção de IA", await conferirCapitulos(pg, celular, w === 390 || w === 1440 ? path.join(SAIDA, `${lingua}-${w}`) : ""));
       anota("CV aberto", await conferirCV(pg, celular, w === 390 || w === 820 || w === 1440 ? path.join(SAIDA, `${lingua}-${w}`) : ""));
       // cada linha de Trabalho aberta, uma de cada vez (o site fecha as outras)
       const n = await pg.locator(".row .row-name").count();

@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=bbcd8609">
-  <link rel="stylesheet" href="css/site.css?v=69f72716">
+  <link rel="stylesheet" href="css/site.css?v=e8d87b6a">
   <!-- Google Analytics 4 (mesmo bloco em analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -894,10 +894,16 @@
                 <div class="ia-prova"><dt>Entrega</dt><dd><b>06</b><span>originais no padrão técnico de quatro streamings globais</span><span class="ia-onde"><a href="#trabalho" data-alvo="p-dot" data-origem="gestao">DOT Cine</a> <span>assistente de coordenação</span></span></dd></div>
               </dl>
             </div>
-            <div class="ia-pratica">
-              <p class="ia-chave">Em cada etapa, a <em>IA prepara</em> e uma <strong>pessoa decide</strong>.</p>
-              <button type="button" class="ia-pausa" data-retomar="Retomar animações" hidden>Pausar animações</button>
-            </div>
+          </div>
+          <!-- o índice da seção: quatro capítulos, fechados na chegada e um aberto por
+               vez, como em Trabalho (js/site.js). Cada um tem nome, quantidade, uma
+               frase que pede resposta e o desenho do que há dentro. Sem JS, abertos. -->
+          <div class="ia-indice">
+            <div class="ia-pratica"><p class="ia-chave">Em cada etapa, a <em>IA prepara</em> e uma <strong>pessoa decide</strong>.</p></div>
+            <div class="ia-cap">
+              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-painel"><span class="ia-capn">Painel de coordenação<small>tela animada</small></span><span class="ia-gancho">O canal pede mais uma rodada de notas. A entrega ainda cabe no prazo?</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-f" d="M0 5h34M22 16h40"/><path class="m-v m-anda" d="M40 27h34"/><path class="m-v m-anda m-2" d="M62 38h24"/><path class="m-p" d="M106 0v44"/><path class="m-b m-marco" d="M88 38l4-4 4 4-4 4z"/></svg></button></h4>
+              <div class="ia-corpo" id="cap-painel">
+            <div class="ia-ctl"><button type="button" class="ia-pausa" data-retomar="Retomar animações" hidden>Pausar animações</button></div>
             <div class="ia-etapa ia-painel">
               <div class="ia-tela ia-mesa" data-cena="mesa" aria-hidden="true">
                 <p class="ia-fases"><span>Entrada</span><span>IA prepara</span><span>Pessoa decide</span><b class="mesa-ex">dados de exemplo</b></p>
@@ -952,15 +958,12 @@
               </div>
               <p class="ia-simples">O canal pede mais uma rodada de notas. O painel mostra o que isso muda no prazo e no gasto, eu acho a saída, e a liderança recebe o resumo no mesmo dia.</p>
             </div>
-          </div>
-          <!-- os dois capítulos abaixo chegam recolhidos: título, frase e uma fresta
-               do conteúdo de verdade (js/site.js abre; sem JS ficam abertos) -->
-          <div class="ia-cap ia-cap-frentes">
-            <div class="ia-abre">
-              <h4>A IA prepara, eu decido</h4>
-              <p>Cronograma, financeiro, equipe, status, riscos e entregas: o que fica com a IA e o que fica comigo em cada frente. E as cinco regras que valem para todas.</p>
+            <p class="ia-fim"><button type="button" class="ia-segue"><small>A seguir</small> <span>A IA prepara, eu decido</span></button><button type="button" class="ia-volta">Recolher</button></p>
+              </div>
             </div>
-            <div class="ia-fresta" id="frentes-ia">
+            <div class="ia-cap">
+              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-frentes"><span class="ia-capn">A IA prepara, eu decido<small>6 frentes</small></span><span class="ia-gancho">Cronograma, financeiro, equipe, status, riscos e entregas: onde termina a IA e onde eu entro.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-ia" style="--i:0" d="M0 4.0h64"/><path class="m-b m-eu" style="--i:0" d="M78 4.0h42"/><path class="m-v m-ia" style="--i:1" d="M0 11.2h64"/><path class="m-b m-eu" style="--i:1" d="M78 11.2h42"/><path class="m-v m-ia" style="--i:2" d="M0 18.4h64"/><path class="m-b m-eu" style="--i:2" d="M78 18.4h42"/><path class="m-v m-ia" style="--i:3" d="M0 25.6h64"/><path class="m-b m-eu" style="--i:3" d="M78 25.6h42"/><path class="m-v m-ia" style="--i:4" d="M0 32.8h64"/><path class="m-b m-eu" style="--i:4" d="M78 32.8h42"/><path class="m-v m-ia" style="--i:5" d="M0 40.0h64"/><path class="m-b m-eu" style="--i:5" d="M78 40.0h42"/></svg></button></h4>
+              <div class="ia-corpo" id="cap-frentes">
             <table class="ia-frentes">
               <caption class="visually-hidden">Frentes de gestão: o que a IA prepara e o que eu decido</caption>
               <thead><tr><th scope="col">Frente</th><th scope="col">A IA prepara</th><th scope="col">Eu decido</th></tr></thead>
@@ -973,8 +976,13 @@
                 <tr><th scope="row">Entregas <span>especificação, QC e versões</span></th><td>Confere nome, duração, áudio e legenda com a especificação de cada canal.</td><td>O que está pronto para ir ao ar.</td></tr>
               </tbody>
             </table>
+            <p class="ia-fim"><button type="button" class="ia-segue"><small>A seguir</small> <span>Método</span></button><button type="button" class="ia-volta">Recolher</button></p>
+              </div>
+            </div>
+            <div class="ia-cap">
+              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-metodo"><span class="ia-capn">Método<small>5 regras</small></span><span class="ia-gancho">O que toda ferramenta precisa cumprir antes de entrar no fluxo.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-regra" style="--i:0" d="M2 2v40"/><path class="m-v m-regra" style="--i:1" d="M31 2v40"/><path class="m-v m-regra" style="--i:2" d="M60 2v40"/><path class="m-v m-regra" style="--i:3" d="M89 2v40"/><path class="m-v m-regra" style="--i:4" d="M118 2v40"/></svg></button></h4>
+              <div class="ia-corpo" id="cap-metodo">
           <div class="ia-metodo">
-            <h4 class="ia-rotulo">Método</h4>
             <dl>
               <div class="ia-regra"><dt>Foco</dt><dd>Cada ferramenta resolve um gargalo real do fluxo. Nada entra por novidade.</dd></div>
               <div class="ia-regra"><dt>Critério</dt><dd>A IA sugere e prepara. Escolha, corte e aprovação continuam com pessoas.</dd></div>
@@ -983,15 +991,13 @@
               <div class="ia-regra"><dt>Inovação</dt><dd>Ferramentas próprias, desenvolvidas com IA e aprimoradas a cada projeto.</dd></div>
             </dl>
           </div>
+            <p class="ia-fim"><button type="button" class="ia-segue"><small>A seguir</small> <span>Do ingest à entrega</span></button><button type="button" class="ia-volta">Recolher</button></p>
+              </div>
             </div>
-            <button type="button" class="ia-abrir" aria-expanded="false" aria-controls="frentes-ia" data-fecha="Recolher"><span>Abrir as 6 frentes e o método</span></button>
-          </div>
-          <div class="ia-producao ia-cap">
-            <div class="ia-abre">
-              <h4>Do ingest à entrega</h4>
-              <p>Nas etapas da pós, a IA adianta o trabalho repetitivo, e a equipe chega antes ao que pede olhar.</p>
-            </div>
-            <div class="ia-fresta" id="etapas-ia">
+            <div class="ia-cap">
+              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-etapas"><span class="ia-capn">Do ingest à entrega<small>16 usos · 6 etapas</small></span><span class="ia-gancho">Nas etapas da pós, a IA adianta o trabalho repetitivo, e a equipe chega antes ao que pede olhar.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><rect class="m-tela" style="--i:0" x="1" y="1" width="36" height="19"/><rect class="m-tela" style="--i:1" x="42" y="1" width="36" height="19"/><rect class="m-tela" style="--i:2" x="83" y="1" width="36" height="19"/><rect class="m-tela" style="--i:3" x="1" y="24" width="36" height="19"/><rect class="m-tela" style="--i:4" x="42" y="24" width="36" height="19"/><rect class="m-tela" style="--i:5" x="83" y="24" width="36" height="19"/></svg></button></h4>
+              <div class="ia-corpo" id="cap-etapas">
+            <div class="ia-ctl"><button type="button" class="ia-pausa" data-retomar="Retomar animações" hidden>Pausar animações</button></div>
             <div class="ia-etapas">
               <div class="ia-etapa">
                 <h5>Ingest &amp; organização</h5>
@@ -1101,8 +1107,9 @@
                 </ul>
               </div>
             </div>
+            <p class="ia-fim"><button type="button" class="ia-volta">Recolher</button></p>
+              </div>
             </div>
-            <button type="button" class="ia-abrir" aria-expanded="false" aria-controls="etapas-ia" data-fecha="Recolher"><span>Ver os 16 usos nas 6 etapas</span></button>
           </div>
         </div>
         <div class="col">
@@ -1369,8 +1376,8 @@
 }
   </script>
   <script src="js/entrada.js?v=f9b97dd1"></script>
-  <script src="js/site.js?v=6408cff5"></script>
+  <script src="js/site.js?v=c1f08af0"></script>
   <script type="module" src="js/cv.js?v=ec59e970"></script>
-  <script type="module" src="js/ia.js?v=daf2bb01"></script>
+  <script type="module" src="js/ia.js?v=a716486c"></script>
 </body>
 </html>

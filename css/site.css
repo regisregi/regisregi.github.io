@@ -3914,53 +3914,89 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 }
 
 /* ============================================================
-   COMPETÊNCIAS EM CAPÍTULOS (30/12/2026)
-   Pedido do dono: a seção ficou maior do que ele esperava; contrair sem tirar
-   a atenção nem o conteúdo, e dar vontade de abrir. Ficam sempre inteiros a
-   abertura, a experiência em gestão e o painel de coordenação. "A IA prepara,
-   eu decido" e "Do ingest à entrega" chegam com título, frase e uma FRESTA do
-   conteúdo de verdade (as telas da fresta já tocam), que some no preto em cima
-   do botão. Nada sai da página: o texto segue no HTML, no leitor de tela e no
-   Ctrl+F (js/site.js abre o capítulo quando a busca acha algo lá dentro).
-   Sem JS, tudo aberto.
+   COMPETÊNCIAS: ÍNDICE DA SEÇÃO DE IA (30/12/2026)
+   Pedido do dono: forma limpa de contrair a seção e que dê vontade de abrir.
+   A primeira versão (dois blocos cortados com degradê) parecia texto
+   interrompido e ainda ocupava três telas. Agora a seção fecha num índice de
+   quatro linhas na gramática de Trabalho: nome, quantidade, uma frase que
+   pede resposta e, à direita, a miniatura do que há dentro. Abre uma por
+   vez; no fim de cada capítulo, "A seguir" leva ao próximo.
+   Fechado = hidden="until-found": o Ctrl+F acha e abre. Sem JS, tudo aberto.
    ============================================================ */
-.ia-cap { --fresta: 16.6rem; border-top: 1px solid var(--line); }
-.ia-cap-frentes { --fresta: 10.4rem; }
-.ia-fresta { position: relative; }
-.ia-abrir { display: none; }
-.js .ia-cap:not(.aberto) .ia-fresta {
-  height: var(--fresta); overflow: hidden; cursor: pointer;
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 6.5rem), transparent calc(100% - .4rem));
-  mask-image: linear-gradient(#000 calc(100% - 6.5rem), transparent calc(100% - .4rem));
+.ia-indice { border-bottom: 1px solid var(--line); }
+.ia-cap { border-top: 1px solid var(--line); position: relative; scroll-margin-top: 3.4rem; }
+.ia-cap h4 { margin: 0; font: inherit; }
+.ia-capt {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--vao); align-items: center; position: relative;
+  width: 100%; min-height: 6.4rem; padding: 1.15rem 0; text-align: left; color: var(--ink); background: none; border: 0; border-radius: 0; cursor: pointer;
 }
-.js .ia-cap.andando .ia-fresta { overflow: hidden; }
-/* o botão: uma faixa na largura toda, na língua do índice de Trabalho */
-.js .ia-abrir {
-  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;
-  min-height: 3.6rem; padding: .9rem 0;
-  font-family: var(--mono); font-size: .8rem; line-height: 1.35; letter-spacing: .06em; text-transform: uppercase; text-align: left;
-  color: var(--ink); background: none; border: 0; border-top: 1px solid #4b4462; border-radius: 0; cursor: pointer;
-  transition: color .3s var(--ease), border-color .3s var(--ease);
+.ia-capn {
+  font-family: var(--display); font-weight: 400; font-size: clamp(1.45rem, 2.1vw, 2rem); line-height: 1.1; text-transform: uppercase; text-wrap: balance;
+  transition: color .3s var(--ease);
 }
-.ia-abrir::after {
-  content: "+"; flex: none; width: 1.4rem; text-align: center; font-family: var(--body); font-size: 1.7rem; line-height: 1; color: var(--accent);
-  transition: transform .35s var(--ease);
+.ia-capn small {
+  display: block; margin-top: .55rem; font-family: var(--mono); font-size: .74rem; line-height: 1.2; letter-spacing: .06em; text-transform: none; color: var(--accent);
 }
-.aberto > .ia-abrir::after { transform: rotate(45deg); }
-/* o violeta corre o fio do botão uma vez, quando ele chega à tela */
-.ia-abrir::before {
-  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, var(--accent), transparent);
-  transform: scaleX(0); transform-origin: left; pointer-events: none;
+.ia-gancho { font-family: var(--body); font-size: clamp(1rem, 1.16vw, 1.1rem); line-height: 1.45; color: #b3adbd; text-wrap: pretty; transition: color .3s var(--ease); }
+.ia-capt::after {
+  content: "+"; position: absolute; right: 0; top: 50%; width: 1.4rem; margin-top: -.85rem; text-align: center;
+  font-family: var(--body); font-size: 1.7rem; line-height: 1; color: var(--accent); transition: transform .35s var(--ease);
 }
-.ia-abrir.chegou::before { animation: ia-fio 1.3s var(--ease) .25s both; }
-.ia-abrir:active { color: var(--accent); transition-duration: 0s; }
+.aberto > h4 .ia-capt::after { transform: rotate(45deg); }
+.aberto > h4 .ia-capn, .aberto > h4 .ia-gancho { color: var(--ink); }
+.ia-capt:active .ia-capn { color: var(--accent); transition-duration: 0s; }
+
+/* a miniatura: violeta é a IA, branco é a pessoa, como nas telas de dentro.
+   Desenha-se uma vez quando a linha chega e de novo sob o mouse */
+.ia-mini { justify-self: end; width: 7.5rem; height: 2.75rem; margin-right: 3.6rem; overflow: visible; fill: none; stroke-width: 3; opacity: .85; transition: opacity .3s var(--ease); }
+.ia-mini .m-f { stroke: #4b4462; }
+.ia-mini .m-v { stroke: var(--accent); }
+.ia-mini .m-b { stroke: var(--ink); }
+.ia-mini .m-p { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.ia-mini .m-marco { fill: var(--ink); stroke: none; }
+.ia-mini .m-tela { stroke: var(--accent); stroke-width: 1; fill: rgba(164, 139, 255, .22); }
+.aberto > h4 .ia-mini { opacity: .4; }
+.ia-cap.chegou .m-anda, .ia-cap.chegou .m-marco { animation: mini-anda 1.9s var(--ease) both; }
+.ia-cap.chegou .m-2, .ia-cap.chegou .m-marco { animation-delay: .14s; }
+.ia-cap.chegou :is(.m-ia, .m-eu, .m-regra) { stroke-dasharray: 64; animation: mini-risca .55s var(--ease) both; animation-delay: calc(var(--i) * .1s); }
+.ia-cap.chegou .m-eu { animation-delay: calc(.35s + var(--i) * .1s); }
+.ia-cap.chegou .m-tela { animation: mini-acende .5s linear both; animation-delay: calc(var(--i) * .16s); }
+@keyframes mini-anda { 0% { transform: none; } 45%, 60% { transform: translateX(22px); } 100% { transform: none; } }
+@keyframes mini-risca { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
+@keyframes mini-acende { from { fill: rgba(164, 139, 255, 0); stroke: #4b4462; } 40% { fill: rgba(164, 139, 255, .75); } }
+
 @media (hover: hover) and (pointer: fine) {
-  .ia-abrir:hover, .ia-cap:not(.aberto):has(.ia-fresta:hover) > .ia-abrir { color: var(--accent); border-top-color: var(--accent); }
-  .ia-cap:not(.aberto) > .ia-abrir:hover::after, .ia-cap:not(.aberto):has(.ia-fresta:hover) > .ia-abrir::after { transform: rotate(90deg); }
+  .ia-capt:hover .ia-capn { color: var(--accent); }
+  .ia-capt:hover .ia-gancho { color: var(--ink); }
+  .ia-capt:hover .ia-mini { opacity: 1; }
+  .ia-cap:not(.aberto) > h4 .ia-capt:hover::after { transform: rotate(90deg); }
 }
-@media (max-width: 640px) {
-  .ia-cap { --fresta: 18.5rem; }
-  .ia-cap-frentes { --fresta: 14rem; }
+
+/* o capítulo aberto */
+.ia-corpo > .ia-etapas, .ia-corpo > .ia-frentes { border-top: 1px solid var(--line); }
+.ia-corpo > .ia-metodo { border-top: 1px solid var(--line); }
+.ia-ctl { display: flex; justify-content: flex-end; padding: 0 0 .9rem; }
+.ia-fim { display: flex; justify-content: space-between; align-items: center; gap: .6rem 1.5rem; padding: .6rem 0 1.5rem; }
+.ia-fim button { min-height: 2.75rem; padding: .4rem 0; color: var(--ink); background: none; border: 0; border-radius: 0; cursor: pointer; text-align: left; transition: color .3s var(--ease); }
+.ia-fim small, .ia-volta { font-family: var(--mono); font-size: .74rem; line-height: 1.3; letter-spacing: .06em; color: #b3adbd; }
+.ia-fim small { display: block; margin-bottom: .3rem; color: var(--accent); }
+.ia-fim .ia-volta { color: #b3adbd; margin-left: auto; }
+.ia-segue span { font-family: var(--display); font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.15; text-transform: uppercase; }
+.ia-segue span::after { content: " ↓"; font-family: var(--body); color: var(--accent); }
+.ia-fim button:active { color: var(--accent); transition-duration: 0s; }
+@media (hover: hover) and (pointer: fine) { .ia-fim button:hover { color: var(--accent); } }
+html:not(.js) .ia-fim, html:not(.js) .ia-capt::after { display: none; }
+
+@media (max-width: 1099px) {
+  .ia-capt { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 8.6rem; }
+  .ia-mini { width: 5.6rem; height: 2.1rem; margin-right: 3rem; }
+}
+/* celular: nome e miniatura na mesma linha, a frase embaixo */
+@media (max-width: 700px) {
+  .ia-capt { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; row-gap: .6rem; padding: 1.1rem 0 1.15rem; }
+  .ia-gancho { grid-column: 1 / -1; grid-row: 2; padding-right: 2.2rem; }
+  .ia-mini { grid-column: 2; grid-row: 1; width: 4.3rem; height: 1.6rem; margin: 0; }
+  .ia-capt::after { top: auto; bottom: 1.1rem; margin: 0; }
 }
 
 /* ============================================================

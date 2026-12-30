@@ -2038,47 +2038,79 @@
     }).observe(linha, { attributes: true, attributeFilter: ["class"] });
   })();
 
-  /* ---------- Competências em capítulos ----------
-     Dois trechos do bloco de IA chegam recolhidos, com uma fresta do conteúdo
-     de verdade à mostra (CSS: .ia-cap). Abre pelo botão, por um clique na
-     fresta ou quando algo lá dentro é procurado (Ctrl+F). Recolher devolve a
-     pessoa ao título do capítulo, para ela não cair no meio da seção seguinte. */
-  Array.prototype.forEach.call(document.querySelectorAll(".ia-cap"), function (cap) {
-    var fresta = cap.querySelector(".ia-fresta"), bt = cap.querySelector(".ia-abrir");
-    if (!fresta || !bt) { return; }
-    var rotulo = bt.querySelector("span"), abre = rotulo.textContent, anda = null;
-
-    function poe(aberto, seco) {
-      if (cap.classList.contains("aberto") === aberto) { return; }
-      if (anda) { anda.cancel(); anda = null; }
-      var de = fresta.offsetHeight;
-      if (aberto) { fresta.scrollTop = 0; }
-      cap.classList.toggle("aberto", aberto);
-      bt.setAttribute("aria-expanded", aberto ? "true" : "false");
-      rotulo.textContent = aberto ? bt.getAttribute("data-fecha") : abre;
-      if (!seco && fresta.animate) {
-        cap.classList.add("andando");
-        var a = anda = fresta.animate([{ height: de + "px" }, { height: fresta.offsetHeight + "px" }], { duration: 620, easing: "cubic-bezier(.16, 1, .3, 1)" });
-        a.onfinish = a.oncancel = function () { if (anda === a || !anda) { anda = null; cap.classList.remove("andando"); } };
-      }
-      if (aberto && typeof window.gtag === "function") {
-        window.gtag("event", "abrir_competencia", { capitulo: fresta.id });
-      }
-    }
-    bt.addEventListener("click", function () {
-      if (!cap.classList.contains("aberto")) { poe(true); return; }
-      poe(false, true);
-      if (cap.getBoundingClientRect().top < 0) { saltoSeco(alvoDaSecao(cap)); }
+  /* ---------- Competências: índice da seção de IA ----------
+     Quatro capítulos fechados na chegada, um aberto por vez, como em Trabalho.
+     Trocar de capítulo é corte seco no que fecha: a linha tocada não sai do
+     lugar. "A seguir" fecha o lido e abre o próximo no alto da tela.
+     Fechado, o texto continua no Ctrl+F (hidden="until-found"). */
+  (function () {
+    var caps = Array.prototype.slice.call(document.querySelectorAll(".ia-cap")).filter(function (c) {
+      return c.querySelector(".ia-capt") && c.querySelector(".ia-corpo");
     });
-    fresta.addEventListener("click", function () { poe(true); });
-    /* fechada, a fresta só rola se o navegador foi buscar algo lá dentro */
-    fresta.addEventListener("scroll", function () { if (fresta.scrollTop > 0) { poe(true, true); } });
+    var corpo = function (c) { return c.querySelector(".ia-corpo"); };
+    var botao = function (c) { return c.querySelector(".ia-capt"); };
+    var topo = function (c) { return Math.max(0, alvoDe(c)); };
 
-    if ("IntersectionObserver" in window) {
-      var olho = new IntersectionObserver(function (es) {
-        if (es[es.length - 1].isIntersecting) { bt.classList.add("chegou"); olho.disconnect(); }
-      }, { rootMargin: "0px 0px -12% 0px" });
-      olho.observe(bt);
+    function fecha(c) {
+      if (c._anda) { c._anda.cancel(); }
+      c.classList.remove("aberto");
+      botao(c).setAttribute("aria-expanded", "false");
+      corpo(c).setAttribute("hidden", ATE_ACHAR ? "until-found" : "");
     }
-  });
+    function abre(c, origem, seco) {
+      caps.forEach(function (o) { if (o !== c && o.classList.contains("aberto")) { fecha(o); } });
+      if (c.classList.contains("aberto")) { return; }
+      var m = corpo(c);
+      m.removeAttribute("hidden");
+      c.classList.add("aberto");
+      botao(c).setAttribute("aria-expanded", "true");
+      if (!seco && m.animate) {
+        m.style.overflow = "hidden";
+        var a = c._anda = m.animate([{ height: "0px", opacity: 0 }, { height: m.offsetHeight + "px", opacity: 1 }], { duration: 520, easing: "cubic-bezier(.16, 1, .3, 1)" });
+        a.onfinish = a.oncancel = function () { m.style.overflow = ""; c._anda = null; };
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "abrir_competencia", { capitulo: m.id, origem: origem });
+      }
+    }
+
+    caps.forEach(function (c, i) {
+      fecha(c);
+      botao(c).addEventListener("click", function () {
+        if (c.classList.contains("aberto")) { fecha(c); return; }
+        /* o que fecha acima encolhe a página: desconta para a linha não fugir */
+        var antes = c.getBoundingClientRect().top;
+        abre(c, "linha");
+        var desvio = c.getBoundingClientRect().top - antes;
+        if (Math.abs(desvio) > 1) { saltoSeco(window.pageYOffset + desvio); }
+      });
+      var segue = c.querySelector(".ia-segue"), volta = c.querySelector(".ia-volta");
+      if (segue && caps[i + 1]) {
+        segue.addEventListener("click", function () {
+          abre(caps[i + 1], "a_seguir", true);
+          saltoSeco(topo(caps[i + 1]));
+          botao(caps[i + 1]).focus({ preventScroll: true });
+        });
+      }
+      if (volta) {
+        volta.addEventListener("click", function () {
+          fecha(c);
+          if (c.getBoundingClientRect().top < 60) { saltoSeco(topo(c)); }
+          botao(c).focus({ preventScroll: true });
+        });
+      }
+      corpo(c).addEventListener("beforematch", function () { abre(c, "busca", true); });
+      /* a miniatura se desenha quando a linha chega e quando o mouse entra */
+      botao(c).addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") { return; }
+        c.classList.remove("chegou"); void c.offsetWidth; c.classList.add("chegou");
+      });
+      if ("IntersectionObserver" in window) {
+        var olho = new IntersectionObserver(function (es) {
+          if (es[es.length - 1].isIntersecting) { olho.disconnect(); window.setTimeout(function () { c.classList.add("chegou"); }, 250 + i * 260); }
+        }, { rootMargin: "0px 0px -14% 0px" });
+        olho.observe(botao(c));
+      }
+    });
+  })();
 })();

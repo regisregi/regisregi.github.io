@@ -25,7 +25,7 @@ function armar() {
   const PAROU = {};                 // sinal: a execução foi cortada antes do fim
   const fim = new Map();            // tela -> HTML da cena no estado final
   const aVista = new Set();
-  const botao = document.querySelector(".ia-pausa");
+  const botoes = [...document.querySelectorAll(".ia-pausa")];   // um em cada capítulo animado, um estado só
   const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
   let atual = null;                 // { tela, ex } da cena que está tocando
   let pedida = null;                // tela que alguém pediu com o mouse ou o toque
@@ -551,13 +551,15 @@ function armar() {
     if (document.hidden) { corta(); acorda(); } else { roda(); }
   });
 
-  if (botao) {
-    const rotulos = [botao.textContent, botao.dataset.retomar];
-    botao.hidden = false;
-    botao.addEventListener("click", () => {
+  for (const b of botoes) {
+    b.dataset.pausar = b.textContent;
+    b.hidden = false;
+    b.addEventListener("click", () => {
       pausado = !pausado;
-      botao.classList.toggle("parado", pausado);
-      botao.textContent = rotulos[pausado ? 1 : 0];
+      for (const x of botoes) {
+        x.classList.toggle("parado", pausado);
+        x.textContent = pausado ? x.dataset.retomar : x.dataset.pausar;
+      }
       if (pausado) { pedida = null; corta(); acorda(); } else { roda(); }
     });
   }
