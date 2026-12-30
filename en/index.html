@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=bbcd8609">
-  <link rel="stylesheet" href="../css/site.css?v=69f72716">
+  <link rel="stylesheet" href="../css/site.css?v=e8d87b6a">
   <!-- Google Analytics 4 (same block as index.html and analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -894,10 +894,16 @@
                 <div class="ia-prova"><dt>Delivery</dt><dd><b>06</b><span>originals to the technical spec of four global streamers</span><span class="ia-onde"><a href="#work" data-alvo="p-dot" data-origem="gestao">DOT Cine</a> <span>assistant coordinator</span></span></dd></div>
               </dl>
             </div>
-            <div class="ia-pratica">
-              <p class="ia-chave">At every stage, <em>AI prepares</em> and a <strong>person decides</strong>.</p>
-              <button type="button" class="ia-pausa" data-retomar="Resume animations" hidden>Pause animations</button>
-            </div>
+          </div>
+          <!-- o índice da seção: quatro capítulos, fechados na chegada e um aberto por
+               vez, como em Trabalho (js/site.js). Cada um tem nome, quantidade, uma
+               frase que pede resposta e o desenho do que há dentro. Sem JS, abertos. -->
+          <div class="ia-indice">
+            <div class="ia-pratica"><p class="ia-chave">At every stage, <em>AI prepares</em> and a <strong>person decides</strong>.</p></div>
+            <div class="ia-cap">
+              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-painel"><span class="ia-capn">Coordination board<small>animated screen</small></span><span class="ia-gancho">The network asks for one more round of notes. Does delivery still fit the deadline?</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-f" d="M0 5h34M22 16h40"/><path class="m-v m-anda" d="M40 27h34"/><path class="m-v m-anda m-2" d="M62 38h24"/><path class="m-p" d="M106 0v44"/><path class="m-b m-marco" d="M88 38l4-4 4 4-4 4z"/></svg></button></h4>
+              <div class="ia-corpo" id="cap-painel">
+            <div class="ia-ctl"><button type="button" class="ia-pausa" data-retomar="Resume animations" hidden>Pause animations</button></div>
             <div class="ia-etapa ia-painel">
               <div class="ia-tela ia-mesa" data-cena="mesa" aria-hidden="true">
                 <p class="ia-fases"><span>Input</span><span>AI prepares</span><span>Person decides</span><b class="mesa-ex">sample data</b></p>
@@ -952,15 +958,12 @@
               </div>
               <p class="ia-simples">The network asks for one more round of notes. The board shows what that changes in schedule and spending, I find the way through, and leadership gets the summary the same day.</p>
             </div>
-          </div>
-          <!-- os dois capítulos abaixo chegam recolhidos: título, frase e uma fresta
-               do conteúdo de verdade (js/site.js abre; sem JS ficam abertos) -->
-          <div class="ia-cap ia-cap-frentes">
-            <div class="ia-abre">
-              <h4>AI prepares, I decide</h4>
-              <p>Schedule, budget, team, status, risks and deliveries: what goes to AI and what stays with me on each front. Plus the five rules that apply to all of them.</p>
+            <p class="ia-fim"><button type="button" class="ia-segue"><small>Up next</small> <span>AI prepares, I decide</span></button><button type="button" class="ia-volta">Collapse</button></p>
+              </div>
             </div>
-            <div class="ia-fresta" id="frentes-ia">
+            <div class="ia-cap">
+              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-frentes"><span class="ia-capn">AI prepares, I decide<small>6 fronts</small></span><span class="ia-gancho">Schedule, budget, team, status, risks and deliveries: where AI stops and where I step in.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-ia" style="--i:0" d="M0 4.0h64"/><path class="m-b m-eu" style="--i:0" d="M78 4.0h42"/><path class="m-v m-ia" style="--i:1" d="M0 11.2h64"/><path class="m-b m-eu" style="--i:1" d="M78 11.2h42"/><path class="m-v m-ia" style="--i:2" d="M0 18.4h64"/><path class="m-b m-eu" style="--i:2" d="M78 18.4h42"/><path class="m-v m-ia" style="--i:3" d="M0 25.6h64"/><path class="m-b m-eu" style="--i:3" d="M78 25.6h42"/><path class="m-v m-ia" style="--i:4" d="M0 32.8h64"/><path class="m-b m-eu" style="--i:4" d="M78 32.8h42"/><path class="m-v m-ia" style="--i:5" d="M0 40.0h64"/><path class="m-b m-eu" style="--i:5" d="M78 40.0h42"/></svg></button></h4>
+              <div class="ia-corpo" id="cap-frentes">
             <table class="ia-frentes">
               <caption class="visually-hidden">Management fronts: what AI prepares and what I decide</caption>
               <thead><tr><th scope="col">Front</th><th scope="col">AI prepares</th><th scope="col">I decide</th></tr></thead>
@@ -973,8 +976,13 @@
                 <tr><th scope="row">Deliveries <span>specs, QC, versions</span></th><td>Checks name, duration, audio and subtitles against each network's spec.</td><td>What is ready to go on air.</td></tr>
               </tbody>
             </table>
+            <p class="ia-fim"><button type="button" class="ia-segue"><small>Up next</small> <span>Method</span></button><button type="button" class="ia-volta">Collapse</button></p>
+              </div>
+            </div>
+            <div class="ia-cap">
+              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-metodo"><span class="ia-capn">Method<small>5 rules</small></span><span class="ia-gancho">What every tool has to meet before it joins the workflow.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-regra" style="--i:0" d="M2 2v40"/><path class="m-v m-regra" style="--i:1" d="M31 2v40"/><path class="m-v m-regra" style="--i:2" d="M60 2v40"/><path class="m-v m-regra" style="--i:3" d="M89 2v40"/><path class="m-v m-regra" style="--i:4" d="M118 2v40"/></svg></button></h4>
+              <div class="ia-corpo" id="cap-metodo">
           <div class="ia-metodo">
-            <h4 class="ia-rotulo">Method</h4>
             <dl>
               <div class="ia-regra"><dt>Focus</dt><dd>Every tool solves a real workflow bottleneck. Nothing is added for novelty.</dd></div>
               <div class="ia-regra"><dt>Judgment</dt><dd>AI suggests and prepares. Choices, cuts and approvals stay with people.</dd></div>
@@ -983,15 +991,13 @@
               <div class="ia-regra"><dt>Innovation</dt><dd>Custom tools, built with AI and refined with every project.</dd></div>
             </dl>
           </div>
+            <p class="ia-fim"><button type="button" class="ia-segue"><small>Up next</small> <span>From ingest to delivery</span></button><button type="button" class="ia-volta">Collapse</button></p>
+              </div>
             </div>
-            <button type="button" class="ia-abrir" aria-expanded="false" aria-controls="frentes-ia" data-fecha="Collapse"><span>Open the 6 fronts and the method</span></button>
-          </div>
-          <div class="ia-producao ia-cap">
-            <div class="ia-abre">
-              <h4>From ingest to delivery</h4>
-              <p>Across the stages of post, AI gets the repetitive work out of the way, so the team reaches what needs a human eye sooner.</p>
-            </div>
-            <div class="ia-fresta" id="etapas-ia">
+            <div class="ia-cap">
+              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-etapas"><span class="ia-capn">From ingest to delivery<small>16 uses · 6 stages</small></span><span class="ia-gancho">Across the stages of post, AI gets the repetitive work out of the way, so the team reaches what needs a human eye sooner.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><rect class="m-tela" style="--i:0" x="1" y="1" width="36" height="19"/><rect class="m-tela" style="--i:1" x="42" y="1" width="36" height="19"/><rect class="m-tela" style="--i:2" x="83" y="1" width="36" height="19"/><rect class="m-tela" style="--i:3" x="1" y="24" width="36" height="19"/><rect class="m-tela" style="--i:4" x="42" y="24" width="36" height="19"/><rect class="m-tela" style="--i:5" x="83" y="24" width="36" height="19"/></svg></button></h4>
+              <div class="ia-corpo" id="cap-etapas">
+            <div class="ia-ctl"><button type="button" class="ia-pausa" data-retomar="Resume animations" hidden>Pause animations</button></div>
             <div class="ia-etapas">
               <div class="ia-etapa">
                 <h5>Ingest &amp; organization</h5>
@@ -1101,8 +1107,9 @@
                 </ul>
               </div>
             </div>
+            <p class="ia-fim"><button type="button" class="ia-volta">Collapse</button></p>
+              </div>
             </div>
-            <button type="button" class="ia-abrir" aria-expanded="false" aria-controls="etapas-ia" data-fecha="Collapse"><span>See the 16 uses across 6 stages</span></button>
           </div>
         </div>
         <div class="col">
@@ -1369,8 +1376,8 @@
 }
   </script>
   <script src="../js/entrada.js?v=f9b97dd1"></script>
-  <script src="../js/site.js?v=6408cff5"></script>
+  <script src="../js/site.js?v=c1f08af0"></script>
   <script type="module" src="../js/cv.js?v=ec59e970"></script>
-  <script type="module" src="../js/ia.js?v=daf2bb01"></script>
+  <script type="module" src="../js/ia.js?v=a716486c"></script>
 </body>
 </html>

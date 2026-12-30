@@ -138,6 +138,7 @@ async function passada(navegador, lingua, tela) {
     (await linha.evaluate((e) => [...e.querySelectorAll("img")].filter((x) => x.complete && !x.naturalWidth && x.offsetWidth).map((x) => x.src))).forEach((s) => falha("imagem", nome + ": " + s));
   }
   /* 4. telas de IA */
+  await pg.locator(".ia-capt").first().evaluate((e) => e.click()); await espera(700);
   const ia = pg.locator(".ia-tela").first();
   await ia.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
   const estados = new Set();

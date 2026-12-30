@@ -250,20 +250,22 @@ mesmas três colunas, com Operação & gestão primeiro.
   `.ia-etapas`) e o QA compara a contagem de itens entre os dois.
 - "Relatórios de fluxo com LLM" mora neste bloco, não em Operação & gestão.
 
-### Capítulos que abrem e recolhem (30/12/2026)
+### O índice que recolhe a seção (30/12/2026)
 
-Pedido do dono: a seção ficou maior do que ele esperava. Ficam sempre inteiros
-a abertura, a experiência em gestão e o painel de coordenação. Dois capítulos
-(`.ia-cap`) chegam recolhidos: "A IA prepara, eu decido" (seis frentes e o
-método) e "Do ingest à entrega" (seis etapas).
+Pedido do dono: contrair a seção de um jeito limpo, que motive a abrir e
+continuar lendo. A primeira versão (dois blocos cortados com degradê) saiu no
+mesmo dia: parecia texto interrompido e a seção ainda tinha três telas.
 
-- **Recolhido não é escondido**: cada capítulo mostra título, frase e uma
-  fresta do conteúdo de verdade (`--fresta`), que some no preto em cima do
-  botão. Na fresta das etapas as telas já tocam.
-- Abre pelo botão, por um clique na fresta ou pelo Ctrl+F. Recolher devolve a
-  pessoa ao título do capítulo. Sem JS, tudo aberto.
-- Os números do botão (6 frentes, 16 usos, 6 etapas) contam o que está dentro:
-  mudou a lista, mude o botão, em PT e EN.
+- **Sempre à mostra**: a intenção e a experiência em gestão. É o que uma vaga
+  de coordenação pergunta primeiro.
+- **Quatro capítulos** (`.ia-cap`) na gramática de Trabalho: nome, quantidade,
+  uma frase que pede resposta e a miniatura do que há dentro. Chegam fechados,
+  abre um por vez, e "A seguir" leva ao próximo.
+- **Fechado não é apagado**: `hidden="until-found"`, o Ctrl+F acha e abre. Sem
+  JS, tudo aberto.
+- **As quantidades contam o que está dentro** (6 frentes, 5 regras, 16 usos em
+  6 etapas): mudou a lista, mude o título, em PT e EN.
+- "Pausar animações" existe nos dois capítulos animados, com um estado só.
 
 ### As telas de cada etapa (dez/2026)
 
