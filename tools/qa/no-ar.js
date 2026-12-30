@@ -51,6 +51,14 @@ async function passada(navegador, lingua, tela) {
   const ctx = await navegador.newContext({ viewport: { width: w, height: h }, hasTouch: celular, isMobile: celular, reducedMotion: "reduce" });
   await ctx.route(FORA, (r) => r.abort());
   await ctx.route((u) => PLAYER.test(u.hostname), (r) => r.fulfill({ body: "ok", contentType: "text/html" }));
+  /* a entrada (a TV liga) toca para quem chega: tem de terminar sozinha. O
+     resto da passada segue sem ela */
+  const tv = await ctx.newPage();
+  await tv.goto(url, { waitUntil: "load" });
+  try { await tv.waitForFunction(() => !document.documentElement.classList.contains("tv") && !document.querySelector(".tv-entrada") && !document.querySelector("main").style.transform, null, { timeout: 8000 }); }
+  catch (e) { falha("entrada", "a TV não saiu da frente em 8s"); }
+  await tv.close();
+  await ctx.addInitScript(() => { try { sessionStorage.setItem("tv", "1"); } catch (e) {} });
   const pg = await ctx.newPage();
   pg.on("pageerror", (e) => falha("erro-js", e.message));
   pg.on("response", (r) => { if (r.status() >= 400) { falha("rede", r.status() + " " + r.url()); } });

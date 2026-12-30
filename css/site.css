@@ -3912,3 +3912,71 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 @media (min-width: 1000px) and (max-width: 1199px) {
   .peca:is(.peca--humor, .peca--campanhas, .peca--app) .peca-visual { margin-top: -7.7rem; }
 }
+
+/* ============================================================
+   COMPETÊNCIAS EM CAPÍTULOS (30/12/2026)
+   Pedido do dono: a seção ficou maior do que ele esperava; contrair sem tirar
+   a atenção nem o conteúdo, e dar vontade de abrir. Ficam sempre inteiros a
+   abertura, a experiência em gestão e o painel de coordenação. "A IA prepara,
+   eu decido" e "Do ingest à entrega" chegam com título, frase e uma FRESTA do
+   conteúdo de verdade (as telas da fresta já tocam), que some no preto em cima
+   do botão. Nada sai da página: o texto segue no HTML, no leitor de tela e no
+   Ctrl+F (js/site.js abre o capítulo quando a busca acha algo lá dentro).
+   Sem JS, tudo aberto.
+   ============================================================ */
+.ia-cap { --fresta: 16.6rem; border-top: 1px solid var(--line); }
+.ia-cap-frentes { --fresta: 10.4rem; }
+.ia-fresta { position: relative; }
+.ia-abrir { display: none; }
+.js .ia-cap:not(.aberto) .ia-fresta {
+  height: var(--fresta); overflow: hidden; cursor: pointer;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 6.5rem), transparent calc(100% - .4rem));
+  mask-image: linear-gradient(#000 calc(100% - 6.5rem), transparent calc(100% - .4rem));
+}
+.js .ia-cap.andando .ia-fresta { overflow: hidden; }
+/* o botão: uma faixa na largura toda, na língua do índice de Trabalho */
+.js .ia-abrir {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;
+  min-height: 3.6rem; padding: .9rem 0;
+  font-family: var(--mono); font-size: .8rem; line-height: 1.35; letter-spacing: .06em; text-transform: uppercase; text-align: left;
+  color: var(--ink); background: none; border: 0; border-top: 1px solid #4b4462; border-radius: 0; cursor: pointer;
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.ia-abrir::after {
+  content: "+"; flex: none; width: 1.4rem; text-align: center; font-family: var(--body); font-size: 1.7rem; line-height: 1; color: var(--accent);
+  transition: transform .35s var(--ease);
+}
+.aberto > .ia-abrir::after { transform: rotate(45deg); }
+/* o violeta corre o fio do botão uma vez, quando ele chega à tela */
+.ia-abrir::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+.ia-abrir.chegou::before { animation: ia-fio 1.3s var(--ease) .25s both; }
+.ia-abrir:active { color: var(--accent); transition-duration: 0s; }
+@media (hover: hover) and (pointer: fine) {
+  .ia-abrir:hover, .ia-cap:not(.aberto):has(.ia-fresta:hover) > .ia-abrir { color: var(--accent); border-top-color: var(--accent); }
+  .ia-cap:not(.aberto) > .ia-abrir:hover::after, .ia-cap:not(.aberto):has(.ia-fresta:hover) > .ia-abrir::after { transform: rotate(90deg); }
+}
+@media (max-width: 640px) {
+  .ia-cap { --fresta: 18.5rem; }
+  .ia-cap-frentes { --fresta: 14rem; }
+}
+
+/* ============================================================
+   ENTRADA: A TV LIGA (30/12/2026) · js/entrada.js
+   html.tv = cortina no ar. O <main> encolhe para caber na tela da TV e cresce
+   com a câmera; o recorte evita pintar a página inteira a cada quadro.
+   ============================================================ */
+html.tv::before { content: ""; position: fixed; inset: 0; z-index: 99; background: #000; }
+html.tv.tv-arma::before { content: none; }
+html.tv main { transform-origin: 0 0; will-change: transform; clip-path: inset(0 0 calc(100% - 150vh) 0); }
+/* o que está abaixo da primeira tela não é pintado enquanto a TV está no ar
+   (o lugar fica reservado: a página não muda de altura) */
+html.tv main > section[id] { visibility: hidden; }
+/* o nome já chega montado na tela da TV: sem a entrada letra a letra */
+html.tv .hero-name .ch { transform: none; transition: none; }
+html.tv :is(.top, .rail) { opacity: 0; }
+html.tv.tv-toca :is(.top, .rail) { opacity: 1; transition: opacity .35s linear; }
+.tv-entrada { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 99; }
+@media print { .tv-entrada, html.tv::before { display: none; } }
