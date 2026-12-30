@@ -219,17 +219,26 @@ marcas de caneta de quem relê (sublinhado, círculo, risco, nota à margem).
   o `<svg class="pena-traco">` dentro. Pontuação colada na palavra vai junto,
   dentro de `.junto`, para não cair sozinha na linha de baixo.
 
-## Entrada: a TV liga
+## Entrada: a TV acorda
 
-Pedido do dono (30/12/2026): uma animação de uns 2 segundos na chegada, uma TV
-de tubo ligando e o site aparecendo nela. É a TV do favicon (`js/entrada.js`,
-bloco ENTRADA no `site.css`). O site que aparece na tela é o de verdade: o
-canvas tem um furo no lugar da tela e o `<main>` cresce junto com a câmera.
+Pedido do dono (30/12/2026), segunda versão: "algo mais sério e mais inspirado,
+mais psicodélico também, mas que seja suave", em até 3 segundos. A primeira era
+um ícone de TV com chuvisco.
+
+Um monitor de estúdio no escuro. A linha do tubo acende, abre como um olho, a
+câmera entra nele e as linhas se acalmam no nome, no lugar exato em que ele
+está na página (`js/entrada.js`, bloco ENTRADA no `site.css`). A referência é a
+[Magnet TV](https://whitney.org/collection/works/6139) do Nam June Paik (1965):
+um ímã encostado no tubo entorta a imagem. Tudo é desenhado só com as linhas de
+varredura da tela, em WebGL, sem vídeo e sem biblioteca.
 
 - **Uma vez por visita** (`sessionStorage`) e **nunca com endereço direto**
   (`#gestao`, `#dot`): quem recebeu um link de candidatura cai no conteúdo.
-- **Não prende ninguém**: clique, toque, tecla ou rolagem pulam.
+- **Não prende ninguém**: clique, toque, tecla ou rolagem pulam. Aparelho sem
+  placa de vídeo, ou lento demais, abre o site direto.
 - **Para rever**: `regisregi.com/?tv`.
+- **Ritmo**: os tempos estão todos na tabela do começo do arquivo, em
+  milésimos de segundo, um par [começa, termina] para cada movimento.
 - Quem decide é o script do `<head>`, antes da primeira pintura. Se o
   `entrada.js` não carregar, a cortina sai sozinha.
 

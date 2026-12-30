@@ -4000,18 +4000,19 @@ html:not(.js) .ia-fim, html:not(.js) .ia-capt::after { display: none; }
 }
 
 /* ============================================================
-   ENTRADA: A TV LIGA (30/12/2026) · js/entrada.js
-   html.tv = cortina no ar. O <main> encolhe para caber na tela da TV e cresce
-   com a câmera; o recorte evita pintar a página inteira a cada quadro.
+   ENTRADA: A TV ACORDA (30/12/2026) · js/entrada.js
+   html.tv = cortina no ar. A página fica parada por baixo dela, já no lugar
+   final: quem anda é só o canvas.
    ============================================================ */
 html.tv::before { content: ""; position: fixed; inset: 0; z-index: 99; background: #000; }
 html.tv.tv-arma::before { content: none; }
-html.tv main { transform-origin: 0 0; will-change: transform; clip-path: inset(0 0 calc(100% - 150vh) 0); }
-/* o que está abaixo da primeira tela não é pintado enquanto a TV está no ar
+/* o que está abaixo da primeira tela não é pintado enquanto a cena está no ar
    (o lugar fica reservado: a página não muda de altura) */
 html.tv main > section[id] { visibility: hidden; }
-/* o nome já chega montado na tela da TV: sem a entrada letra a letra */
+/* o nome da cena se desmancha em cima do nome da página: este espera montado e
+   quieto, sem a entrada letra a letra e sem o corte de fita */
 html.tv .hero-name .ch { transform: none; transition: none; }
+html.tv .hero-name .ln::before, html.tv .hero-name .ln::after { animation: none; opacity: 0; }
 html.tv :is(.top, .rail) { opacity: 0; }
 html.tv.tv-toca :is(.top, .rail) { opacity: 1; transition: opacity .35s linear; }
 .tv-entrada { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 99; }
