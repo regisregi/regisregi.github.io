@@ -29,6 +29,13 @@
  *      (computador) ou da margem (celular e tablet); o rail não pisa no
  *      conteúdo. Em dez/2026 havia três margens diferentes na mesma seção.
  *
+ *  13. a entrada (a TV liga) toca uma vez, termina sozinha e devolve a página
+ *      inteira; qualquer tecla pula; não toca com endereço direto nem na
+ *      segunda página da visita.
+ *  14. os capítulos de Competências abrem pelo botão e pela fresta, tudo o
+ *      que está dentro passa pelas regras acima, e recolher devolve a pessoa
+ *      ao título.
+ *
  * Como rodar (na raiz do repositório):
  *   python3 -m http.server 8080 &      # ou qualquer servidor estático
  *   node tools/qa/qa.js                # BASE=http://localhost:8080 por padrão
@@ -353,6 +360,64 @@ async function conferirPouso(navegador, w, rota) {
   return f;
 }
 
+/* 13. entrada. O resto do QA mede a página sem ela (ver SEM_ENTRADA). */
+const SEM_ENTRADA = () => { try { sessionStorage.setItem("tv", "1"); } catch (e) {} };
+async function conferirEntrada(navegador, w, rota) {
+  const f = [];
+  const falha = (det) => f.push({ regra: "entrada", det });
+  const ctx = await navegador.newContext({ viewport: { width: w, height: w <= 640 ? 700 : 800 }, reducedMotion: "reduce" });
+  const pg = await ctx.newPage();
+  pg.on("pageerror", (e) => falha("erro de JS: " + e));
+  await pg.route((u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), (r) => r.abort());
+  const abre = (fim) => pg.goto(BASE + rota + fim, { waitUntil: "domcontentloaded" });
+  const cobre = () => pg.evaluate(() => document.documentElement.classList.contains("tv") || !!document.querySelector(".tv-entrada"));
+  const livre = async (quando) => {
+    const r = await pg.evaluate(() => ({ t: document.querySelector("main").style.transform, topo: +getComputedStyle(document.querySelector(".top")).opacity, x: document.elementFromPoint(innerWidth / 2, innerHeight / 2).className }));
+    if (r.t || r.topo < 1 || r.x === "tv-entrada") falha(quando + ": a página não voltou inteira " + JSON.stringify(r));
+  };
+  await abre("");
+  if (!await cobre()) falha("não tocou na primeira visita");
+  try { await pg.waitForFunction(() => !document.documentElement.classList.contains("tv") && !document.querySelector(".tv-entrada"), null, { timeout: 6000 }); await pg.waitForTimeout(400); await livre("no fim"); }
+  catch (e) { falha("não terminou em 6s"); }
+  await abre(rota === "/" ? "en/" : "");
+  if (await cobre()) falha("tocou de novo na mesma visita");
+  await abre("?tv");
+  if (!await cobre()) falha("?tv não toca de novo");
+  await pg.keyboard.press("Tab"); await pg.waitForTimeout(500);
+  if (await cobre()) falha("uma tecla não pulou");
+  await livre("depois de pular");
+  await ctx.close();
+  const c2 = await navegador.newContext({ viewport: { width: w, height: 800 } }), p2 = await c2.newPage();
+  await p2.goto(BASE + rota + "#dot", { waitUntil: "domcontentloaded" });
+  if (await p2.evaluate(() => document.documentElement.classList.contains("tv"))) falha("tocou para quem chegou com endereço direto");
+  await c2.close();
+  return f;
+}
+
+/* 14. capítulos de Competências: um abre pelo botão, o outro pela fresta */
+async function abrirCapitulos(pg) {
+  const f = [], n = await pg.locator(".ia-cap").count();
+  for (let i = 0; i < n; i++) {
+    const cap = pg.locator(".ia-cap").nth(i), alvo = cap.locator(i % 2 ? ".ia-fresta" : ".ia-abrir");
+    await alvo.evaluate((e) => e.scrollIntoView({ block: "center" }));
+    try { await alvo.click({ timeout: 3000 }); } catch (e) { f.push({ regra: "clique-bloqueado", det: "capítulo " + (i + 1) }); }
+    if (!await cap.evaluate((e) => e.classList.contains("aberto") && e.querySelector(".ia-abrir").getAttribute("aria-expanded") === "true")) f.push({ regra: "capitulo", det: (i + 1) + " não abriu" });
+  }
+  await pg.waitForTimeout(700);
+  return f;
+}
+async function recolherCapitulos(pg) {
+  const f = [], n = await pg.locator(".ia-cap").count();
+  for (let i = 0; i < n; i++) {
+    const cap = pg.locator(".ia-cap").nth(i), bt = cap.locator(".ia-abrir");
+    await bt.evaluate((e) => e.scrollIntoView({ block: "center" }));
+    await bt.click(); await pg.waitForTimeout(60);
+    const r = await cap.evaluate((e) => ({ aberto: e.classList.contains("aberto"), topo: Math.round(e.querySelector("h4").getBoundingClientRect().top) }));
+    if (r.aberto || r.topo < 40 || r.topo > 860) f.push({ regra: "capitulo", det: (i + 1) + ": recolher deixou o título a " + r.topo + "px" });
+  }
+  return f;
+}
+
 function estrutura() {
   const q = (s) => document.querySelectorAll(s).length;
   return {
@@ -361,12 +426,16 @@ function estrutura() {
     paineis: [...document.querySelectorAll(".row .panel")].map((p) => p.querySelectorAll("img").length + "img/" + p.querySelectorAll("a[href]").length + "link"),
     telas: q("[data-tela]"),
     escrita: q(".esc-item"),
+    capitulos: q(".ia-cap .ia-fresta") + "/" + q(".ia-abrir"),
     competencias: q("#competencias li, #skills li"),
   };
 }
 
 (async () => {
   const navegador = await chromium.launch();
+  /* a entrada tem conferência própria; as outras medem a página já sem ela */
+  const cru = { newContext: navegador.newContext.bind(navegador) };
+  navegador.newContext = async (o) => { const c = await cru.newContext(o); await c.addInitScript(SEM_ENTRADA); return c; };
   const todas = [];
   const estruturas = {};
   for (const [lingua, rota] of LINGUAS) {
@@ -391,6 +460,11 @@ function estrutura() {
       anota("página", await pg.evaluate(medir, { celular, piso: PISO_LETRA, sangrias: SANGRIAS }));
       anota("alinhamento", await pg.evaluate(medirEixos, false));
       if (w === 390 || w === 820 || w === 1280 || w === 1440) await pg.screenshot({ path: path.join(SAIDA, `${lingua}-${w}.png`), fullPage: true });
+      anota("capítulos abertos", await abrirCapitulos(pg));
+      anota("capítulos abertos", await pg.evaluate(medir, { celular, piso: PISO_LETRA, sangrias: SANGRIAS, so: ".col-ia" }));
+      anota("capítulos abertos", await pg.evaluate(medirEixos, false));
+      if (w === 390 || w === 1440) await pg.locator(".col-ia").screenshot({ path: path.join(SAIDA, `${lingua}-${w}-competencias.png`) });
+      anota("capítulos recolhidos", await recolherCapitulos(pg));
       anota("CV aberto", await conferirCV(pg, celular, w === 390 || w === 820 || w === 1440 ? path.join(SAIDA, `${lingua}-${w}`) : ""));
       // cada linha de Trabalho aberta, uma de cada vez (o site fecha as outras)
       const n = await pg.locator(".row .row-name").count();
@@ -416,6 +490,7 @@ function estrutura() {
       anota("faixa Exibido em, rede lenta", await conferirFaixa(navegador, w, rota));
       if (celular) anota("chegada pela barra do pé", await conferirChegada(navegador, w, rota));
       if (w === 390 || w === 1024 || w === 1440) anota("endereço direto da seção", await conferirPouso(navegador, w, rota));
+      if (w === 390 || w === 820 || w === 1440) anota("entrada", await conferirEntrada(cru, w, rota));
       erros.forEach((e) => todas.push({ lingua, w, estado: "console", regra: "erro-js", det: e }));
       await ctx.close();
     }

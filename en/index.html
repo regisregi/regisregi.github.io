@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=bbcd8609">
-  <link rel="stylesheet" href="../css/site.css?v=b90b3807">
+  <link rel="stylesheet" href="../css/site.css?v=69f72716">
   <!-- Google Analytics 4 (same block as index.html and analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -109,7 +109,18 @@
     ]
   }
   </script>
-  <script>document.documentElement.classList.add("js")</script>
+  <!-- js: libera as revelações. tv: cortina da entrada (js/entrada.js), uma vez
+       por visita e nunca para quem chega com endereço direto (#gestao, #dot).
+       ?tv na barra toca de novo. O prazo tira a cortina se o script falhar. -->
+  <script>(function (d) {
+    d.classList.add("js");
+    try {
+      if (/[?&]tv\b/.test(location.search) || (!location.hash && !sessionStorage.getItem("tv"))) {
+        d.classList.add("tv");
+        window.tvPrazo = setTimeout(function () { d.classList.remove("tv"); }, 4000);
+      }
+    } catch (err) {}
+  })(document.documentElement)</script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to the work</a>
@@ -941,6 +952,15 @@
               </div>
               <p class="ia-simples">The network asks for one more round of notes. The board shows what that changes in schedule and spending, I find the way through, and leadership gets the summary the same day.</p>
             </div>
+          </div>
+          <!-- os dois capítulos abaixo chegam recolhidos: título, frase e uma fresta
+               do conteúdo de verdade (js/site.js abre; sem JS ficam abertos) -->
+          <div class="ia-cap ia-cap-frentes">
+            <div class="ia-abre">
+              <h4>AI prepares, I decide</h4>
+              <p>Schedule, budget, team, status, risks and deliveries: what goes to AI and what stays with me on each front. Plus the five rules that apply to all of them.</p>
+            </div>
+            <div class="ia-fresta" id="frentes-ia">
             <table class="ia-frentes">
               <caption class="visually-hidden">Management fronts: what AI prepares and what I decide</caption>
               <thead><tr><th scope="col">Front</th><th scope="col">AI prepares</th><th scope="col">I decide</th></tr></thead>
@@ -953,7 +973,6 @@
                 <tr><th scope="row">Deliveries <span>specs, QC, versions</span></th><td>Checks name, duration, audio and subtitles against each network's spec.</td><td>What is ready to go on air.</td></tr>
               </tbody>
             </table>
-          </div>
           <div class="ia-metodo">
             <h4 class="ia-rotulo">Method</h4>
             <dl>
@@ -964,11 +983,15 @@
               <div class="ia-regra"><dt>Innovation</dt><dd>Custom tools, built with AI and refined with every project.</dd></div>
             </dl>
           </div>
-          <div class="ia-producao">
+            </div>
+            <button type="button" class="ia-abrir" aria-expanded="false" aria-controls="frentes-ia" data-fecha="Collapse"><span>Open the 6 fronts and the method</span></button>
+          </div>
+          <div class="ia-producao ia-cap">
             <div class="ia-abre">
               <h4>From ingest to delivery</h4>
               <p>Across the stages of post, AI gets the repetitive work out of the way, so the team reaches what needs a human eye sooner.</p>
             </div>
+            <div class="ia-fresta" id="etapas-ia">
             <div class="ia-etapas">
               <div class="ia-etapa">
                 <h5>Ingest &amp; organization</h5>
@@ -1078,6 +1101,8 @@
                 </ul>
               </div>
             </div>
+            </div>
+            <button type="button" class="ia-abrir" aria-expanded="false" aria-controls="etapas-ia" data-fecha="Collapse"><span>See the 16 uses across 6 stages</span></button>
           </div>
         </div>
         <div class="col">
@@ -1343,7 +1368,8 @@
   ]
 }
   </script>
-  <script src="../js/site.js?v=a043dd44"></script>
+  <script src="../js/entrada.js?v=f9b97dd1"></script>
+  <script src="../js/site.js?v=6408cff5"></script>
   <script type="module" src="../js/cv.js?v=ec59e970"></script>
   <script type="module" src="../js/ia.js?v=daf2bb01"></script>
 </body>

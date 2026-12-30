@@ -219,6 +219,20 @@ marcas de caneta de quem relê (sublinhado, círculo, risco, nota à margem).
   o `<svg class="pena-traco">` dentro. Pontuação colada na palavra vai junto,
   dentro de `.junto`, para não cair sozinha na linha de baixo.
 
+## Entrada: a TV liga
+
+Pedido do dono (30/12/2026): uma animação de uns 2 segundos na chegada, uma TV
+de tubo ligando e o site aparecendo nela. É a TV do favicon (`js/entrada.js`,
+bloco ENTRADA no `site.css`). O site que aparece na tela é o de verdade: o
+canvas tem um furo no lugar da tela e o `<main>` cresce junto com a câmera.
+
+- **Uma vez por visita** (`sessionStorage`) e **nunca com endereço direto**
+  (`#gestao`, `#dot`): quem recebeu um link de candidatura cai no conteúdo.
+- **Não prende ninguém**: clique, toque, tecla ou rolagem pulam.
+- **Para rever**: `regisregi.com/?tv`.
+- Quem decide é o script do `<head>`, antes da primeira pintura. Se o
+  `entrada.js` não carregar, a cortina sai sozinha.
+
 ## Competências: IA na pós-produção
 
 O bloco de IA ocupa a largura toda de Competências, nesta ordem: a intenção
@@ -235,6 +249,21 @@ mesmas três colunas, com Operação & gestão primeiro.
 - PT e EN têm a mesma estrutura (`.ia-topo`, `.ia-gestao`, `.ia-metodo`,
   `.ia-etapas`) e o QA compara a contagem de itens entre os dois.
 - "Relatórios de fluxo com LLM" mora neste bloco, não em Operação & gestão.
+
+### Capítulos que abrem e recolhem (30/12/2026)
+
+Pedido do dono: a seção ficou maior do que ele esperava. Ficam sempre inteiros
+a abertura, a experiência em gestão e o painel de coordenação. Dois capítulos
+(`.ia-cap`) chegam recolhidos: "A IA prepara, eu decido" (seis frentes e o
+método) e "Do ingest à entrega" (seis etapas).
+
+- **Recolhido não é escondido**: cada capítulo mostra título, frase e uma
+  fresta do conteúdo de verdade (`--fresta`), que some no preto em cima do
+  botão. Na fresta das etapas as telas já tocam.
+- Abre pelo botão, por um clique na fresta ou pelo Ctrl+F. Recolher devolve a
+  pessoa ao título do capítulo. Sem JS, tudo aberto.
+- Os números do botão (6 frentes, 16 usos, 6 etapas) contam o que está dentro:
+  mudou a lista, mude o botão, em PT e EN.
 
 ### As telas de cada etapa (dez/2026)
 
@@ -458,6 +487,8 @@ aberta**, e reprova:
 | `toque-pequeno` | alvo de toque < 24px (44px nos controles fixos do celular) |
 | `clique-bloqueado` | algo por cima do nome da linha, que não recebe o clique |
 | `img-quebrada` / `img-sem-alt` / `ancora-sem-destino` / `erro-js` | o básico |
+| `entrada` | a TV da chegada que não termina, não pula, repete na visita ou toca com endereço direto |
+| `capitulo` | capítulo de Competências que não abre, ou que ao recolher perde o título de vista |
 | `pt-en-diferentes` | PT e EN com estrutura diferente (seções, linhas, imagens por painel) |
 | `pouso-errado` | endereço direto (`#gestao`, `#escrita`) que para longe do título quando as fontes demoram |
 

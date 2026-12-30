@@ -2037,4 +2037,48 @@
       if (!linha.classList.contains("open")) { tempo = COMECO; } else { toca(); }
     }).observe(linha, { attributes: true, attributeFilter: ["class"] });
   })();
+
+  /* ---------- Competências em capítulos ----------
+     Dois trechos do bloco de IA chegam recolhidos, com uma fresta do conteúdo
+     de verdade à mostra (CSS: .ia-cap). Abre pelo botão, por um clique na
+     fresta ou quando algo lá dentro é procurado (Ctrl+F). Recolher devolve a
+     pessoa ao título do capítulo, para ela não cair no meio da seção seguinte. */
+  Array.prototype.forEach.call(document.querySelectorAll(".ia-cap"), function (cap) {
+    var fresta = cap.querySelector(".ia-fresta"), bt = cap.querySelector(".ia-abrir");
+    if (!fresta || !bt) { return; }
+    var rotulo = bt.querySelector("span"), abre = rotulo.textContent, anda = null;
+
+    function poe(aberto, seco) {
+      if (cap.classList.contains("aberto") === aberto) { return; }
+      if (anda) { anda.cancel(); anda = null; }
+      var de = fresta.offsetHeight;
+      if (aberto) { fresta.scrollTop = 0; }
+      cap.classList.toggle("aberto", aberto);
+      bt.setAttribute("aria-expanded", aberto ? "true" : "false");
+      rotulo.textContent = aberto ? bt.getAttribute("data-fecha") : abre;
+      if (!seco && fresta.animate) {
+        cap.classList.add("andando");
+        var a = anda = fresta.animate([{ height: de + "px" }, { height: fresta.offsetHeight + "px" }], { duration: 620, easing: "cubic-bezier(.16, 1, .3, 1)" });
+        a.onfinish = a.oncancel = function () { if (anda === a || !anda) { anda = null; cap.classList.remove("andando"); } };
+      }
+      if (aberto && typeof window.gtag === "function") {
+        window.gtag("event", "abrir_competencia", { capitulo: fresta.id });
+      }
+    }
+    bt.addEventListener("click", function () {
+      if (!cap.classList.contains("aberto")) { poe(true); return; }
+      poe(false, true);
+      if (cap.getBoundingClientRect().top < 0) { saltoSeco(alvoDaSecao(cap)); }
+    });
+    fresta.addEventListener("click", function () { poe(true); });
+    /* fechada, a fresta só rola se o navegador foi buscar algo lá dentro */
+    fresta.addEventListener("scroll", function () { if (fresta.scrollTop > 0) { poe(true, true); } });
+
+    if ("IntersectionObserver" in window) {
+      var olho = new IntersectionObserver(function (es) {
+        if (es[es.length - 1].isIntersecting) { bt.classList.add("chegou"); olho.disconnect(); }
+      }, { rootMargin: "0px 0px -12% 0px" });
+      olho.observe(bt);
+    }
+  });
 })();

@@ -169,8 +169,10 @@ function naPagina(k) {
     p.on('pageerror', (e) => erros.push(String(e)));
     p.on('console', (m) => { if (m.type() === 'error' && !/ERR_|net::|Failed to load/.test(m.text())) { erros.push(m.text()); } });
     await p.route(/googletagmanager|facebook|google-analytics/, (r) => r.abort());
+    await p.addInitScript(() => { try { sessionStorage.setItem('tv', '1'); } catch (e) {} });   // sem a entrada
     await p.goto(BASE + (l === 'pt' ? '/' : '/en/'));
-    await p.waitForTimeout(400);
+    await p.evaluate(() => document.querySelectorAll('.ia-abrir').forEach((e) => e.click()));    // capítulos abertos
+    await p.waitForTimeout(900);
     if (process.env.CSS) { await p.addStyleTag({ content: process.env.CSS }); }   // para provar que a conferência pega defeito
     const quantas = await p.locator('.ia-tela').count();
     for (let k = 0; k < quantas; k++) {
