@@ -498,7 +498,7 @@ aberta**, e reprova:
 | `toque-pequeno` | alvo de toque < 24px (44px nos controles fixos do celular) |
 | `clique-bloqueado` | algo por cima do nome da linha, que não recebe o clique |
 | `img-quebrada` / `img-sem-alt` / `ancora-sem-destino` / `erro-js` | o básico |
-| `entrada` | a TV da chegada que não termina, não pula, repete na visita ou toca com endereço direto |
+| `entrada` | a TV da chegada que não desenha, não termina, não pula, repete na visita, toca com endereço direto ou segura quem não tem placa de vídeo |
 | `capitulo` | capítulo de Competências que não abre, ou que ao recolher perde o título de vista |
 | `pt-en-diferentes` | PT e EN com estrutura diferente (seções, linhas, imagens por painel) |
 | `pouso-errado` | endereço direto (`#gestao`, `#escrita`) que para longe do título quando as fontes demoram |
