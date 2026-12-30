@@ -475,8 +475,12 @@ async function conferirCapitulos(pg, celular, foto) {
     if (foto) await pg.locator(".ia-cap").nth(i).screenshot({ path: foto + "-capitulo-" + (i + 1) + ".png" });
   }
   await pg.locator(".ia-capt").first().click();
+  // espera o capítulo acabar de abrir, como uma pessoa: até lá "A seguir" está
+  // escondido, e o clique do teste às vezes caía no texto ao lado
+  await pg.waitForFunction(() => !document.getAnimations().some((a) => a.effect.target && a.effect.target.matches(".ia-corpo")));
   for (let i = 0; i < n - 1; i++) {
-    await pg.locator(".ia-cap").nth(i).locator(".ia-segue").click();
+    try { await pg.locator(".ia-cap").nth(i).locator(".ia-segue").click({ timeout: 3000 }); }
+    catch (e) { falha("A seguir, do " + (i + 1) + ": não recebeu o clique; abertos " + await abertos()); return f; }
     const y = await topo(i + 1);
     if (await abertos() !== String(i + 2) || y < 30 || y > 160) falha("A seguir, do " + (i + 1) + ": abertos " + await abertos() + ", título a " + y + "px");
   }
