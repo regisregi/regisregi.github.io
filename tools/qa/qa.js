@@ -29,9 +29,10 @@
  *      (computador) ou da margem (celular e tablet); o rail não pisa no
  *      conteúdo. Em dez/2026 havia três margens diferentes na mesma seção.
  *
- *  13. a entrada (a TV liga) toca uma vez, termina sozinha e devolve a página
+ *  13. a entrada (a TV acorda) toca uma vez, termina sozinha e devolve a página
  *      inteira; qualquer tecla pula; não toca com endereço direto nem na
- *      segunda página da visita.
+ *      segunda página da visita. A cena desenha de verdade (WebGL), e sem
+ *      placa de vídeo o site abre direto.
  *  14. os capítulos da seção de IA chegam fechados, abrem um por vez sem a
  *      linha tocada sair do lugar, tudo o que está dentro passa pelas regras
  *      acima, "A seguir" pousa no próximo e recolher devolve ao título.
@@ -361,37 +362,92 @@ async function conferirPouso(navegador, w, rota) {
   return f;
 }
 
-/* 13. entrada. O resto do QA mede a página sem ela (ver SEM_ENTRADA). */
+/* 13. entrada. O resto do QA mede a página sem ela (ver SEM_ENTRADA).
+   Computador sem placa de vídeo abre o site direto, e a máquina do QA é um
+   deles: olhar se a cortina ainda está lá depois de a página carregar dependia
+   da sorte. Por isso ela é anotada na hora em que cai, e a cena tem conferência
+   à parte, com o processador no lugar da placa. */
 const SEM_ENTRADA = () => { try { sessionStorage.setItem("tv", "1"); } catch (e) {} };
+const ANOTA_CORTINA = () => {
+  new MutationObserver((_, o) => {
+    if (document.documentElement && document.documentElement.classList.contains("tv")) { window.cobriu = true; o.disconnect(); }
+  }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+};
+const SEM_PLACA = () => {
+  const pega = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (tipo, o) { return tipo === "webgl2" ? null : pega.call(this, tipo, o); };
+};
+/* o relógio anda 40 ms por quadro, para a lentidão da máquina não contar, e
+   cada quadro pronto é medido no meio do tubo, onde a luz tem de aparecer */
+const CENA_MEDIDA = () => {
+  const pega = HTMLCanvasElement.prototype.getContext, quadro = window.requestAnimationFrame.bind(window);
+  const gl = WebGL2RenderingContext.prototype, desenha = gl.drawArrays, px = new Uint8Array(4);
+  let real = 0, falso = 0;
+  HTMLCanvasElement.prototype.getContext = function (tipo, o) { return pega.call(this, tipo, tipo === "webgl2" ? { ...o, failIfMajorPerformanceCaveat: false } : o); };
+  window.requestAnimationFrame = (f) => quadro((t) => { if (t !== real) { real = t; falso += 40; } f(falso); });
+  window.cena = { quadros: 0, luz: 0, erro: 0 };
+  gl.drawArrays = function (...a) {
+    desenha.apply(this, a);
+    if (this.getParameter(this.FRAMEBUFFER_BINDING)) return;
+    this.readPixels(this.drawingBufferWidth >> 1, Math.floor(this.drawingBufferHeight * .53), 1, 1, this.RGBA, this.UNSIGNED_BYTE, px);
+    window.cena.quadros++; window.cena.luz = Math.max(window.cena.luz, px[0], px[1], px[2]); window.cena.erro = window.cena.erro || this.getError();
+  };
+};
 async function conferirEntrada(navegador, w, rota) {
   const f = [];
   const falha = (det) => f.push({ regra: "entrada", det });
-  const ctx = await navegador.newContext({ viewport: { width: w, height: w <= 640 ? 700 : 800 }, reducedMotion: "reduce" });
-  const pg = await ctx.newPage();
-  pg.on("pageerror", (e) => falha("erro de JS: " + e));
-  await pg.route((u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), (r) => r.abort());
-  const abre = (fim) => pg.goto(BASE + rota + fim, { waitUntil: "domcontentloaded" });
-  const cobre = () => pg.evaluate(() => document.documentElement.classList.contains("tv") || !!document.querySelector(".tv-entrada"));
-  const livre = async (quando) => {
-    const r = await pg.evaluate(() => ({ t: document.querySelector("main").style.transform, topo: +getComputedStyle(document.querySelector(".top")).opacity, x: document.elementFromPoint(innerWidth / 2, innerHeight / 2).className }));
-    if (r.t || r.topo < 1 || r.x === "tv-entrada") falha(quando + ": a página não voltou inteira " + JSON.stringify(r));
+  const janela = { width: w, height: w <= 640 ? 700 : 800 };
+  const abre = async (viewport, preparo) => {
+    const ctx = await navegador.newContext({ viewport, reducedMotion: "reduce" });
+    for (const s of [ANOTA_CORTINA, preparo]) if (s) await ctx.addInitScript(s);
+    const pg = await ctx.newPage();
+    pg.on("pageerror", (e) => falha("erro de JS: " + e));
+    await pg.route((u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), (r) => r.abort());
+    return {
+      pg, fecha: () => ctx.close(),
+      vai: (fim) => pg.goto(BASE + rota + fim, { waitUntil: "domcontentloaded" }),
+      cobriu: () => pg.evaluate(() => !!window.cobriu),
+      saiu: (prazo) => pg.waitForFunction(() => !document.documentElement.classList.contains("tv") && !document.querySelector(".tv-entrada"), null, { timeout: prazo }).then(() => true, () => false),
+      livre: async (quando) => {
+        await pg.waitForTimeout(400);
+        const r = await pg.evaluate(() => ({ t: document.querySelector("main").style.transform, topo: +getComputedStyle(document.querySelector(".top")).opacity, x: document.elementFromPoint(innerWidth / 2, innerHeight / 2).className }));
+        if (r.t || r.topo < 1 || r.x === "tv-entrada") falha(quando + ": a página não voltou inteira " + JSON.stringify(r));
+      },
+    };
   };
-  await abre("");
-  if (!await cobre()) falha("não tocou na primeira visita");
-  try { await pg.waitForFunction(() => !document.documentElement.classList.contains("tv") && !document.querySelector(".tv-entrada"), null, { timeout: 6000 }); await pg.waitForTimeout(400); await livre("no fim"); }
-  catch (e) { falha("não terminou em 6s"); }
-  await abre(rota === "/" ? "en/" : "");
-  if (await cobre()) falha("tocou de novo na mesma visita");
-  await abre("?tv");
-  if (!await cobre()) falha("?tv não toca de novo");
-  await pg.keyboard.press("Tab"); await pg.waitForTimeout(500);
-  if (await cobre()) falha("uma tecla não pulou");
-  await livre("depois de pular");
-  await ctx.close();
-  const c2 = await navegador.newContext({ viewport: { width: w, height: 800 } }), p2 = await c2.newPage();
-  await p2.goto(BASE + rota + "#dot", { waitUntil: "domcontentloaded" });
-  if (await p2.evaluate(() => document.documentElement.classList.contains("tv"))) falha("tocou para quem chegou com endereço direto");
-  await c2.close();
+  // quando toca: na primeira página da visita e com ?tv; nunca na segunda nem com endereço direto
+  let a = await abre(janela);
+  await a.vai("");
+  if (!await a.cobriu()) falha("não tocou na primeira visita");
+  if (await a.saiu(6000)) await a.livre("no fim"); else falha("não terminou em 6s");
+  await a.vai(rota === "/" ? "en/" : "");
+  if (await a.cobriu()) falha("tocou de novo na mesma visita");
+  await a.vai("?tv");
+  if (!await a.cobriu()) falha("?tv não toca de novo");
+  await a.fecha();
+  a = await abre(janela);
+  await a.vai("#dot");
+  if (await a.cobriu()) falha("tocou para quem chegou com endereço direto");
+  await a.fecha();
+  // sem placa de vídeo, o site abre direto
+  a = await abre(janela, SEM_PLACA);
+  await a.vai("");
+  if (await a.saiu(2500)) await a.livre("sem placa de vídeo"); else falha("sem placa de vídeo, o site não abriu direto");
+  await a.fecha();
+  // a cena, com o nome em duas linhas e em uma. Shader quebrado não dá erro na
+  // página (o site abre direto): só aqui ele aparece
+  if (w <= 1024) {
+    a = await abre(w <= 640 ? { width: 390, height: 400 } : { width: 700, height: 320 }, CENA_MEDIDA);
+    await a.vai("");
+    if (await a.saiu(9000)) await a.livre("no fim da cena"); else falha("a cena não terminou");
+    const c = await a.pg.evaluate(() => window.cena);
+    if (c.quadros < 30 || c.luz < 100 || c.erro) falha("a cena não desenhou: " + JSON.stringify(c));
+    await a.vai("?tv");
+    if (!await a.pg.waitForFunction(() => window.cena.quadros > 8, null, { timeout: 6000 }).then(() => true, () => false)) falha("a cena não começou com ?tv");
+    await a.pg.keyboard.press("Tab");
+    if (await a.saiu(1200)) await a.livre("depois de pular"); else falha("uma tecla não pulou");
+    await a.fecha();
+  }
   return f;
 }
 
@@ -419,8 +475,12 @@ async function conferirCapitulos(pg, celular, foto) {
     if (foto) await pg.locator(".ia-cap").nth(i).screenshot({ path: foto + "-capitulo-" + (i + 1) + ".png" });
   }
   await pg.locator(".ia-capt").first().click();
+  // espera o capítulo acabar de abrir, como uma pessoa: até lá "A seguir" está
+  // escondido, e o clique do teste às vezes caía no texto ao lado
+  await pg.waitForFunction(() => !document.getAnimations().some((a) => a.effect.target && a.effect.target.matches(".ia-corpo")));
   for (let i = 0; i < n - 1; i++) {
-    await pg.locator(".ia-cap").nth(i).locator(".ia-segue").click();
+    try { await pg.locator(".ia-cap").nth(i).locator(".ia-segue").click({ timeout: 3000 }); }
+    catch (e) { falha("A seguir, do " + (i + 1) + ": não recebeu o clique; abertos " + await abertos()); return f; }
     const y = await topo(i + 1);
     if (await abertos() !== String(i + 2) || y < 30 || y > 160) falha("A seguir, do " + (i + 1) + ": abertos " + await abertos() + ", título a " + y + "px");
   }
@@ -443,7 +503,8 @@ function estrutura() {
 }
 
 (async () => {
-  const navegador = await chromium.launch();
+  /* WebGL feito pelo processador: é com ele que a cena da entrada é conferida */
+  const navegador = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
   /* a entrada tem conferência própria; as outras medem a página já sem ela */
   const cru = { newContext: navegador.newContext.bind(navegador) };
   navegador.newContext = async (o) => { const c = await cru.newContext(o); await c.addInitScript(SEM_ENTRADA); return c; };
