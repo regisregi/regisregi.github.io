@@ -221,8 +221,7 @@
 
   /* ---------- o vidro das linhas ----------
      A luz segue o mouse na cor da obra. Ao abrir, a cena sai da janela pequena
-     e vai para o lugar dela; a linha fica marcada como lida (a janela dela não
-     volta a embaçar) enquanto a visita durar. */
+     e vai para o lugar dela; ao fechar, a janela volta para a marca. */
   /* quem está perto de abrir (mouse em cima, foco, ou é a próxima) já vai
      buscando a cena e os pôsteres: na hora de abrir, está tudo lá */
   function chega(l) {
@@ -230,11 +229,8 @@
     l._perto = true; l.classList.add("perto");
     todos(".panel img[loading=lazy]", l).forEach(function (i) { i.loading = "eager"; });
   }
-  var LIDAS = "lidas", lidas = [];
-  try { lidas = JSON.parse(sessionStorage.getItem(LIDAS) || "[]"); } catch (err) {}
   todos(".linha").forEach(function (l) {
-    var id = (um(".panel", l) || {}).id, cabeca = um(".cabeca", l);
-    if (lidas.indexOf(id) >= 0) { l.classList.add("lida"); }
+    var cabeca = um(".cabeca", l);
     if (!MOUSE) { return; }
     l.addEventListener("pointerenter", function () { chega(l); l._caixa = null; }, { passive: true });
     l.addEventListener("pointermove", function (e) {
@@ -244,13 +240,10 @@
     cabeca.addEventListener("focusin", function () { chega(l); });
   });
   document.addEventListener("linha", function (e) {
-    var l = e.detail, aberta = l.classList.contains("open"), id = um(".panel", l).id, cena = um(".cena", l), janela = um(".janela", l);
+    var l = e.detail, aberta = l.classList.contains("open"), cena = um(".cena", l), janela = um(".janela", l);
     var prox = um(".linha.a-seguir", l.closest("section")); if (prox) { chega(prox); }
     if (!aberta || l._aberta) { l._aberta = aberta; return; }
     l._aberta = true;
-    var primeira = !l.classList.contains("lida");
-    l.classList.add("lida");
-    if (primeira && lidas.indexOf(id) < 0) { lidas.push(id); try { sessionStorage.setItem(LIDAS, JSON.stringify(lidas)); } catch (err) {} }
     /* aberta antes de aparecer na tela (quem chega pelo endereço da obra):
        já está no lugar, sem entrada nem voo */
     var chegando = l.classList.contains("surge") && !l.classList.contains("veio");

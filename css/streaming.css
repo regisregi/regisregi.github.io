@@ -387,7 +387,7 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .dica-miudo { font-size: .88rem; line-height: 1.35; color: var(--cinza-2); }
 .dica-miudo .led { margin-right: .5em; }
 
-/* a janela: vidro fosco com a marca; limpa quando chamam e fica limpa depois de lida */
+/* a janela: vidro fosco com a marca; limpa sob o ponteiro e volta para a marca quando ele sai */
 .janela { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #100d18; }
 .janela-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(6px) saturate(1.25) brightness(.62); transform: scale(1.14); transition: filter .45s linear, transform .7s var(--suave), opacity .3s linear; }
 .janela .marca { position: absolute; inset: 0; min-height: 0; display: flex; align-items: center; justify-content: center; gap: .5rem; transition: opacity .35s linear; filter: drop-shadow(0 1px 5px rgba(0, 0, 0, .55)); }
@@ -398,8 +398,6 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .janela::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(166deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .1) 43%, transparent 44%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), inset 0 1px 0 rgba(255, 255, 255, .5); }
-.linha.lida .janela-img { filter: none; transform: none; }
-.linha.lida .janela .marca { opacity: 0; }
 .linha.open .janela { background: linear-gradient(rgb(var(--luz) / .3), rgb(var(--luz) / .12)), #0b0a10; }
 .linha.row.open .janela-img { opacity: 0; transition: none; } .linha.open .janela .marca { opacity: 1; }
 

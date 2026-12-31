@@ -418,7 +418,7 @@ Cada recurso visual tem duas faces, uma para o mouse e outra para o dedo, e as d
 |---|---|---|
 | Abertura | cena à direita, texto à esquerda; o ponteiro curva o nome | cena ao fundo, texto embaixo; arrastar troca o destaque |
 | Exibido em | prateleira com setas nas pontas | a mesma, com o dedo |
-| Linha de trabalho | o vidro acende e a janela fica limpa sob o ponteiro | a janela fica limpa depois que a linha foi aberta |
+| Linha de trabalho | o vidro acende e a janela mostra a foto sob o ponteiro e volta para a logo quando ele sai | a janela mostra sempre a logo |
 | Menu | abas no topo | guia de vidro no pé |
 | Material do painel | fileira de pôsteres sobre a cena | fita deslizável com encaixe |
 
