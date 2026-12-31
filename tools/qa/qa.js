@@ -16,8 +16,10 @@
  *   6. imagem quebrada, imagem sem alt, link interno (#) sem destino, erro de JS;
  *   7. PT e EN com a mesma estrutura (seções, linhas, imagens por painel);
  *   8. o CV abre no visualizador: páginas desenhadas, controles inteiros na
- *      tela e no tamanho de toque, contato acessível, e a página volta ao
- *      lugar ao fechar;
+ *      tela e no tamanho de toque, a linha do tempo e o menu de seções levam
+ *      aonde dizem, contato acessível em pouco mais de um segundo e inteiro
+ *      também em janela baixa, e a página volta ao lugar ao fechar, mesmo com
+ *      o navegador demorando a voltar no histórico (a sala de vídeo também);
  *   9. no celular baixo (560px de altura), tocar em cada seção da guia do pé
  *      mostra o conteúdo dela na hora, e os nomes da guia cabem inteiros;
  *  10. a prateleira "Exibido em" nasce do tamanho final (imagens atrasadas não
@@ -239,6 +241,41 @@ function medirEixos() {
 
 /* 8. visualizador do CV (js/cv.js). O PDF chega sozinho do Drive: se um dia
    vier um que o visualizador não desenha, é aqui que aparece. */
+/* Espera o tempo pedido E que a página tenha desenhado quadros nesse meio. A máquina
+   do GitHub às vezes passa meio segundo sem desenhar nenhum, e a conferência olhava
+   uma página que ainda não tinha tido a chance de reagir (31/12/2026). Nunca espera
+   menos que o pedido: em aparelho normal, dá no mesmo. */
+const pausa = (pg, ms) => Promise.all([pg.waitForTimeout(ms), pg.evaluate((n) => Promise.race([
+  new Promise((pronto) => { (function quadro() { if (n-- > 0) requestAnimationFrame(quadro); else pronto(); })(); }),
+  new Promise((pronto) => setTimeout(pronto, 8000)),
+]), Math.max(4, Math.round(ms / 40)))]);
+const VOLTA_LENTA = () => { const b = history.back.bind(history); history.back = () => setTimeout(b, 400); };
+/* a sala de vídeo devolve a página ao lugar, também com o histórico lento */
+async function conferirSala(navegador, w, rota) {
+  const f = [], celular = w <= 860;
+  const ctx = await navegador.newContext({ viewport: { width: w, height: celular ? 697 : 900 }, reducedMotion: "reduce", hasTouch: celular, isMobile: celular });
+  const pg = await ctx.newPage();
+  await pg.route(SO_CASA, (r) => r.abort());
+  await pg.goto(BASE + rota, { waitUntil: "load" });
+  // A Fábrica já chega aberta (é a linha 1)
+  const capa = pg.locator("#p-fabrica .sheet a[aria-haspopup]").first();
+  await capa.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  await pausa(pg, 200);
+  await pg.evaluate(VOLTA_LENTA);
+  const antes = await pg.evaluate(() => window.scrollY);
+  await capa.click({ timeout: 5000 }).catch(() => {});
+  const abriu = await pg.waitForFunction(() => { const d = document.querySelector("dialog[open]"); return d && d.querySelector("iframe"); }, null, { timeout: 6000 }).then(() => true, () => false);
+  if (!abriu) f.push({ regra: "video-nao-abre", det: "tocar no pôster não abriu o trailer" });
+  else {
+    await pg.keyboard.press("Escape");
+    await pg.waitForFunction(() => !document.querySelector("dialog[open]") && !document.body.style.position && !(history.state && history.state.proj), null, { timeout: 8000 }).catch(() => {});
+    await pausa(pg, 250);
+    const y = await pg.evaluate(() => window.scrollY);
+    if (Math.abs(y - antes) > 2) f.push({ regra: "video-nao-volta", det: "abriu em " + Math.round(antes) + "px e, ao fechar, a página foi para " + Math.round(y) });
+  }
+  await ctx.close();
+  return f;
+}
 async function conferirCV(pg, celular, foto) {
   const f = [];
   const falha = (regra, det) => f.push({ regra, det });
@@ -247,7 +284,7 @@ async function conferirCV(pg, celular, foto) {
   await pg.locator(".barra [data-cv]").click();
   try { await pg.waitForSelector(".cvw-folha.is-pronta canvas", { timeout: 15000 }); }
   catch (err) { falha("cv-nao-abre", "nenhuma página do PDF foi desenhada em 15s"); return f; }
-  await pg.waitForTimeout(1700);        // a entrada das páginas
+  await pausa(pg, 1700);        // a entrada das páginas
   const olhar = (onde) => pg.evaluate(({ onde, min, piso }) => {
     const r = [];
     const cx = document.getElementById("cvw");
@@ -269,19 +306,45 @@ async function conferirCV(pg, celular, foto) {
   const larg = () => pg.locator(".cvw-folha").first().evaluate((e) => e.offsetWidth);
   const antesL = await larg();
   await pg.locator(".cvw-folha").first().click({ position: { x: 20, y: 20 } });
-  await pg.waitForTimeout(500);
+  await pausa(pg, 500);
   if ((await larg()) <= antesL) falha("cv-nao-amplia", "a página clicada não cresceu");
   (await olhar("leitura do CV")).forEach((x) => falha(...x));
   await pg.locator(".cvw-voltar").click();
-  await pg.waitForTimeout(500);
+  await pausa(pg, 500);
+  // a linha do tempo leva à página pedida, e ela chega desenhada
+  const deu = (f, arg, ms) => pg.waitForFunction(f, arg, { timeout: ms }).then(() => true, () => false);
+  await pg.evaluate(() => { const t = document.querySelector(".cvw-trilho input"); t.value = 4; t.dispatchEvent(new Event("input", { bubbles: true })); });
+  if (!(await deu(() => { const p = document.querySelectorAll(".cvw-folha")[3], x = p.getBoundingClientRect().left; return p.matches(".is-pronta") && x > -2 && x < innerWidth / 2; }, null, 15000))) falha("cv-linha-do-tempo", "a página 4 não chegou desenhada");
+  // o menu de seções nasce do sumário do PDF. Sem sumário, sai da tela; nunca fica vazio
+  if (!(await deu(() => { const m = document.querySelector(".cvw-abas"); return m.querySelector("button") || !m.checkVisibility(); }, null, 8000))) falha("cv-menu", "o menu de seções ficou vazio na tela");
+  else if (await pg.locator(".cvw-abas button").count()) {
+    await pg.locator(".cvw-abas button").last().click();
+    if (!(await deu(() => document.querySelector(".cvw-abas button:last-child").hasAttribute("aria-current"), null, 5000))) falha("cv-menu", "tocar na última seção não leva a ela");
+  }
   await pg.locator(".cvw-conversar").click();
-  await pg.waitForTimeout(1600);
+  await pausa(pg, 1600);
   (await olhar("contato do CV")).forEach((x) => falha(...x));
   if (foto) await pg.screenshot({ path: foto + "-cv-contato.png" });
+  /* em janela baixa o painel de contato ainda cabe inteiro. Notebook de 1366×768
+     deixa uns 600px para a página; celular com as barras do navegador, uns 560.
+     Em dez/2026 os últimos botões ficavam escondidos numa rolagem de dentro. */
+  const tela = pg.viewportSize(), baixa = tela.width <= 640 ? 560 : tela.width > 860 ? 600 : 0;
+  for (const h of [tela.height, baixa].filter(Boolean)) {
+    if (h !== tela.height) { await pg.setViewportSize({ width: tela.width, height: h }); await pausa(pg, 700); }
+    const sobra = () => { const c = document.querySelector(".cvw-fim"), q = c.closest(".cvw-palco"); return Math.round(Math.max(c.scrollHeight - c.clientHeight, c.getBoundingClientRect().bottom - q.getBoundingClientRect().bottom)); };
+    await pg.waitForFunction("(" + sobra + ")() <= 1", null, { timeout: 5000 }).catch(() => {});   // máquina carregada demora a refazer as contas
+    const falta = await pg.evaluate(sobra);
+    if (falta > 1) falha("cv-contato-cortado", "janela de " + h + "px de altura: faltam " + falta + "px para o painel de contato caber");
+  }
+  if (baixa) { await pg.setViewportSize(tela); await pausa(pg, 500); }
+  /* Em aparelho lento o navegador volta no histórico DEPOIS de o CV fechar, e aí
+     devolvia a página ao topo. O GitHub pegou uma vez, por sorte (31/12/2026);
+     aqui a demora é de propósito, para pegar sempre. */
+  await pg.evaluate(VOLTA_LENTA);
   await pg.locator(".cvw-x").click();
   // espera fechar (máquina carregada demora mais), e só então confere
-  await pg.waitForFunction(() => !document.getElementById("cvw").open && !document.body.style.position, null, { timeout: 5000 }).catch(() => {});
-  await pg.waitForTimeout(150);
+  await pg.waitForFunction(() => !document.getElementById("cvw").open && !document.body.style.position && !(history.state && history.state.cv), null, { timeout: 8000 }).catch(() => {});
+  await pausa(pg, 250);
   const depois = await pg.evaluate(() => ({ y: window.scrollY, aberto: document.getElementById("cvw").open, preso: document.body.style.position }));
   if (depois.aberto || depois.preso || Math.abs(depois.y - antes) > 2) falha("cv-nao-fecha", JSON.stringify({ antes, ...depois }));
   return f;
@@ -300,7 +363,7 @@ async function conferirChegada(navegador, w, rota) {
   await pg.evaluate(() => document.fonts.ready);
   for (const id of await pg.evaluate(() => [...document.querySelectorAll(".guia a")].map((a) => a.dataset.sec))) {
     await pg.evaluate((i) => document.getElementById(i).scrollIntoView({ behavior: "instant" }), id);
-    await pg.waitForTimeout(500);
+    await pausa(pg, 500);
     const vazios = await pg.evaluate(() => [...document.querySelectorAll(".surge:not(.veio)")].filter((e) => {
       const q = e.getBoundingClientRect();
       return Math.min(q.bottom, innerHeight * .9) - Math.max(q.top, 0) > 60;
@@ -338,7 +401,7 @@ async function conferirFila(navegador, w, rota) {
     const seta = pg.locator(".fila--exibido .seta--prox");
     if (!await seta.count()) f.push({ regra: "seta", det: "a prateleira não tem seta" });
     else {
-      for (let i = 0; i < depois.cartoes && !await seta.evaluate((e) => e.classList.contains("some")); i++) { await seta.evaluate((e) => e.click()); await pg.waitForTimeout(420); }
+      for (let i = 0; i < depois.cartoes && !await seta.evaluate((e) => e.classList.contains("some")); i++) { await seta.evaluate((e) => e.click()); await pausa(pg, 420); }
       const fim = await pg.evaluate(() => { const t = document.querySelector(".fila--exibido .trilho"); return { falta: Math.round(t.scrollWidth - t.clientWidth - t.scrollLeft), prox: document.querySelector(".seta--prox").classList.contains("some"), ant: document.querySelector(".seta--ant").classList.contains("some") }; });
       if (fim.falta > 4 || !fim.prox || fim.ant) f.push({ regra: "seta", det: "no fim da prateleira: " + JSON.stringify(fim) });
     }
@@ -361,7 +424,7 @@ async function conferirPouso(navegador, w, rota) {
     await pg.route((u) => /\.(woff2?|ttf|otf)$/.test(u.pathname), async (r) => { await new Promise((z) => setTimeout(z, 500)); await r.continue().catch(() => {}); });
     await pg.goto(BASE + rota + "#" + alvo, { waitUntil: "load" });
     await pg.evaluate(() => document.fonts.ready);
-    await pg.waitForTimeout(900);
+    await pausa(pg, 900);
     const r = await pg.evaluate((id) => {
       const sec = document.getElementById(id), t = sec && sec.querySelector("h2, h3, h4");
       if (!t) return { falta: true };
@@ -424,7 +487,7 @@ async function conferirEntrada(navegador, w, rota) {
       cobriu: () => pg.evaluate(() => !!window.cobriu),
       saiu: (prazo) => pg.waitForFunction(() => !document.documentElement.classList.contains("tv") && !document.querySelector(".tv-entrada"), null, { timeout: prazo }).then(() => true, () => false),
       livre: async (quando) => {
-        await pg.waitForTimeout(400);
+        await pausa(pg, 400);
         const r = await pg.evaluate(() => ({ t: document.querySelector("main").style.transform, topo: +getComputedStyle(document.querySelector(".barra")).opacity, x: document.elementFromPoint(innerWidth / 2, innerHeight / 2).className }));
         if (r.t || r.topo < 1 || r.x === "tv-entrada") falha(quando + ": a página não voltou inteira " + JSON.stringify(r));
       },
@@ -483,7 +546,7 @@ async function conferirLinhas(pg, w, celular, anota, foto) {
   for (let i = 0; i < n; i++) {
     const b = botoes.nth(i), id = await b.getAttribute("aria-controls"), onde = "linha " + id, ja = await b.evaluate((e) => e.closest(".linha").classList.contains("open"));
     await b.evaluate((e, y) => window.scrollTo({ top: e.closest(".linha").getBoundingClientRect().top + scrollY - y, behavior: "instant" }), ja ? 70 : alto * .45);
-    await pg.waitForTimeout(60);
+    await pausa(pg, 60);
     // o nome da linha tem de receber o clique: se outra coisa está por cima
     // (guia, barra, outra linha), é falha — e o teste segue
     try { if (!ja) await b.click({ timeout: 3000 }); }
@@ -503,7 +566,7 @@ async function conferirLinhas(pg, w, celular, anota, foto) {
   }
   // Esc fecha a última; "Abrir todos" abre as 13 e recolhe
   await pg.keyboard.press("Escape");
-  await pg.waitForTimeout(150);
+  await pausa(pg, 150);
   const resta = await pg.evaluate(() => [...document.querySelectorAll(".sec:has(.lista--ia) .linha.open .panel")].map((p) => p.id));
   if (resta.length) anota("página", [{ regra: "linhas", det: "Esc não fechou " + resta }]);
   const conta = () => pg.evaluate(() => { document.querySelector(".todos").click(); return document.querySelectorAll(".sec--trabalho .linha.open").length + "/" + document.querySelectorAll(".sec--trabalho .linha").length; });
@@ -527,21 +590,25 @@ async function conferirAbertura(navegador, w, rota) {
     pg.on("pageerror", (e) => falha("erro de JS: " + e));
     await pg.route(SO_CASA, (r) => r.abort());
     await pg.goto(BASE + rota, { waitUntil: "load" });
-    await pg.waitForTimeout(500);
+    await pausa(pg, 500);
     return { pg, vez: () => pg.evaluate(() => [...document.querySelectorAll(".dq")].findIndex((s) => s.classList.contains("na-vez"))), fecha: () => ctx.close() };
   };
   let a = await abre();
   const total = await a.pg.locator(".dq").count(), pontos = await a.pg.locator(".dq-ponto").count();
   if (total !== 6 || pontos !== 6) falha(total + " destaques e " + pontos + " pontos, esperava 6");
   // adianta o relógio da barrinha em vez de esperar os segundos de cada destaque
-  const adianta = async () => { await a.pg.evaluate(() => document.querySelector(".dq-ponto.on i").getAnimations().forEach((x) => x.finish())); await a.pg.waitForTimeout(120); };
-  await adianta(); if (await a.vez() !== 1) falha("o segundo destaque não entrou sozinho");
-  await adianta(); if (await a.vez() !== 2) falha("o terceiro destaque não entrou sozinho");
+  // (e espera por ele: em máquina carregada a barrinha demora a nascer)
+  const adianta = (k) => a.pg.waitForFunction((k) => {
+    if ([...document.querySelectorAll(".dq")].findIndex((s) => s.classList.contains("na-vez")) === k) return true;
+    document.querySelector(".dq-ponto.on i").getAnimations().forEach((x) => x.finish()); return false;
+  }, k, { timeout: 4000, polling: 120 }).then(() => true, () => false);
+  if (!await adianta(1)) falha("o segundo destaque não entrou sozinho");
+  if (!await adianta(2)) falha("o terceiro destaque não entrou sozinho");
   await a.pg.locator(".dq-pausa").click(); const parou = await a.vez();
   if (!await a.pg.evaluate(() => document.querySelector(".destaque").classList.contains("parado"))) falha("a pausa não pausou");
-  await a.pg.locator(".dq-ponto").nth(4).click(); await a.pg.waitForTimeout(150);
+  await a.pg.locator(".dq-ponto").nth(4).click(); await pausa(a.pg, 150);
   if (await a.vez() !== 4) falha("o ponto não leva ao destaque (parou no " + parou + ")");
-  await a.pg.locator(".dq-ponto").first().click(); await a.pg.waitForTimeout(300);
+  await a.pg.locator(".dq-ponto").first().click(); await pausa(a.pg, 300);
   const nome = await a.pg.evaluate(NOME);
   if (!nome.desenhado || nome.escrito) falha("o nome não foi desenhado: " + JSON.stringify(nome));
   await a.fecha();
@@ -558,7 +625,7 @@ async function conferirAbertura(navegador, w, rota) {
   for (const [largura, altura] of w === 390 ? [[320, 568], [360, 560], [390, 664]] : w === 1440 ? [[1366, 620]] : [[768, 600]]) {
     a = await abre(null, { width: largura, height: altura });
     for (let i = 0; i < total; i++) {
-      await a.pg.evaluate((i) => document.querySelectorAll(".dq-ponto")[i].click(), i); await a.pg.waitForTimeout(1250);
+      await a.pg.evaluate((i) => document.querySelectorAll(".dq-ponto")[i].click(), i); await pausa(a.pg, 1250);
       const folga = await a.pg.evaluate(() => {
         const d = document.querySelector(".dq.na-vez"), nome = d.querySelector(".nome"), topos = [...d.querySelector(".dq-corpo").children].map((e) => e.getBoundingClientRect()).filter((r) => r.height).map((r) => r.top);
         if (nome) topos.push(nome.getBoundingClientRect().top - .3 * parseFloat(getComputedStyle(nome).fontSize));   // o acento do É passa da caixa
@@ -588,7 +655,7 @@ async function conferirCenas(navegador, w, rota) {
       const c = pg.locator("#" + id + " canvas").nth(k);
       await c.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
       const foto = () => c.evaluate((e) => { const p = document.createElement("canvas"); p.width = 48; p.height = 30; const g = p.getContext("2d", { willReadFrequently: true }); g.drawImage(e, 0, 0, 48, 30); return [...g.getImageData(0, 0, 48, 30).data]; });
-      await pg.waitForTimeout(700); const a = await foto(); await pg.waitForTimeout(700); const b = await foto();
+      await pausa(pg, 700); const a = await foto(); await pausa(pg, 700); const b = await foto();
       const tinta = b.reduce((s, v, i) => s + (i % 4 === 3 && v > 8 ? 1 : 0), 0), mudou = b.reduce((s, v, i) => s + (Math.abs(v - a[i]) > 6 ? 1 : 0), 0);
       if (tinta < 12) f.push({ regra: "cena", det: id + ": a cena está vazia" });
       else if (mudou < 3) f.push({ regra: "cena", det: id + ": a cena está parada" });
@@ -638,7 +705,7 @@ function estrutura() {
       for (const e of document.querySelectorAll(".surge:not(.veio)")) { e.scrollIntoView({ block: "center", behavior: "instant" }); for (let i = 0; i < 25 && !e.classList.contains("veio"); i++) await pausa(40); }
       vai(0);
     });
-    await pg.waitForTimeout(250);
+    await pausa(pg, 250);
     (await pg.evaluate(() => [...document.querySelectorAll(".surge:not(.veio)")].map((e) => e.className))).forEach((c) => anota("página", [{ regra: "bloco-em-branco", det: "." + c + " não apareceu" }]));
     if (!estruturas[lingua]) estruturas[lingua] = await pg.evaluate(estrutura);
     anota("página", await pg.evaluate(medir, opcoes(celular)));
@@ -650,6 +717,7 @@ function estrutura() {
     anota("Exibido em, rede lenta", await conferirFila(navegador, w, rota));
     if (w <= 640) anota("chegada pela guia do pé", await conferirChegada(navegador, w, rota));
     if (w === 390 || w === 1024 || w === 1440) anota("endereço direto da seção", await conferirPouso(navegador, w, rota));
+    if (w === 390 || w === 1440) anota("sala de vídeo", await conferirSala(navegador, w, rota));
     if (w === 390 || w === 820 || w === 1440) { anota("abertura", await conferirAbertura(navegador, w, rota)); anota("cenas", await conferirCenas(navegador, w, rota)); }
   }
   const fila = LINGUAS.flatMap(([l, r]) => LARGURAS.map((w) => [l, r, w]));
