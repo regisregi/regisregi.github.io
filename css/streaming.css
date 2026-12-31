@@ -440,11 +440,14 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .linha--para .cena { width: min(66%, 51rem); }                /* a moldura do rosto termina antes dos pôsteres, em qualquer largura */
 /* foto com gente e pôsteres embaixo: na tela larga a linha cresce um pouco e a foto para de crescer, para o rosto caber inteiro entre o cabeçalho e os pôsteres */
 @media (min-width: 861px) {
-  .linha:is(.linha--dot, .linha--gruposal, .linha--dafinae) .cena { width: min(66%, 62rem); }
-  .linha--dafinae .cena img { transform: translateY(-11%); }   /* o sorriso ficava atrás dos pôsteres */
+  .linha:is(.linha--dot, .linha--gruposal) .cena { width: min(66%, 62rem); }
+  /* Dafina: as duas cópias (302 e 502) começam onde a coluna do texto acaba, e os rostos ficam acima dos pôsteres em qualquer largura */
+  .linha--dafinae .cena { width: min(100% - var(--col, 35rem) - clamp(1.4rem, 3.4vw, 4rem) - var(--sai), 62rem); -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%), linear-gradient(#000 58%, transparent 86%); mask-image: linear-gradient(90deg, transparent, #000 13%), linear-gradient(#000 58%, transparent 86%); }
   .linha--gruposal .cena { --lado: linear-gradient(90deg, transparent 15.4%, rgba(0, 0, 0, .16) 19%, rgba(0, 0, 0, .5) 23%, rgba(0, 0, 0, .84) 27%, #000 31%); -webkit-mask-image: var(--lado), linear-gradient(#000 52%, transparent 92%); mask-image: var(--lado), linear-gradient(#000 52%, transparent 92%); }   /* nasce do preto depois da borda do primeiro quadro, para o corte não aparecer */
 }
 @media (max-width: 1430px) { .linha--para .cena { width: min(60%, 44rem); } }
+/* notebook estreito e tablet deitado: sobra altura entre o nome e os pôsteres, então a foto desce de trás do nome */
+@media (min-width: 861px) and (max-width: 1239px) and (min-height: 680px) { .linha--dafinae .cena { top: 3.2rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%), linear-gradient(transparent, #000 17%, #000 58%, transparent 86%); mask-image: linear-gradient(90deg, transparent, #000 13%), linear-gradient(transparent, #000 17%, #000 58%, transparent 86%); } }
 .linha--campanhas.open .vidro { background: linear-gradient(rgba(255, 255, 255, .13), rgba(255, 255, 255, .04) 49.6%, rgba(255, 255, 255, 0) 50.4%) 0 0 / 100% var(--alto) no-repeat, radial-gradient(58rem 34rem at 72% 30%, rgb(var(--luz) / .5), transparent 76%), #0a090e; }
 /* A Fábrica: a foto sobe, para quem está sentado à esquerda aparecer acima dos pôsteres, e clareia mais cedo desse lado */
 @media (min-width: 861px) {
@@ -1084,7 +1087,7 @@ html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .
   .obra--pista .peca-visual { margin-top: calc(var(--faixa) - var(--alto) + 1rem); }
 }
 @media (min-width: 861px) and (max-width: 1239px) { .linha--pista { --faixa: 15.5rem; } }
-@media (min-width: 861px) and (max-width: 1099px) { .linha--pista { --col: 27rem; } }
+@media (min-width: 861px) and (max-width: 1099px) { :is(.linha--pista, .linha--dafinae) { --col: 27rem; } }
 @media (max-width: 860px) {
   .linha--pista { --prop: 3 / 1.38; --faixa: calc((100vw - 2 * (var(--borda) - var(--sai))) * .46); }
   .linha--pista .cena { aspect-ratio: var(--prop); -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }

@@ -94,7 +94,7 @@ function monta() {
   const tela = document.createElement("canvas"); tela.className = "paredao"; tela.setAttribute("aria-hidden", "true");
   const gl = tela.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" }); if (!gl) { return false; }
   const toque = !matchMedia("(hover: hover) and (pointer: fine)").matches, depressa = gl.getExtension("KHR_parallel_shader_compile"), progs = {}, texs = {};
-  let qual = "", parede = null, u = null, cones = [], eEst, eCor, t = 0, antes = 0, quadro = 0, vista = false, fator = 1, lentos = 0, conta = 0, rola = 0, morta = false, caixa = null, sob = -1, pulou = false;
+  let qual = "", parede = null, u = null, cones = [], eEst, eCor, t = 0, antes = 0, quadro = 0, vista = false, fator = 1, lentos = 0, conta = 0, soma = 0, desde = 0, rola = 0, morta = false, caixa = null, sob = -1;
 
   const baixa = async nome => { const r = await fetch(pasta + nome + ".webp" + versao); if (!r.ok) { throw Error(nome); } return createImageBitmap(await r.blob()); };
   const liga = (tipo, w) => { for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, w], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) { gl.texParameteri(tipo, k, v); } };
@@ -159,7 +159,7 @@ function monta() {
   }
   function mede() {
     const r = cena.clientWidth, a = cena.clientHeight; if (!r || !a) { return false; }
-    let k = Math.min(window.devicePixelRatio || 1, toque ? 1.75 : 2) * fator; k = Math.min(k, Math.sqrt(1.7e6 / (r * a)));
+    let k = Math.min(window.devicePixelRatio || 1, toque ? 3 : 2) * fator; k = Math.min(k, Math.sqrt(1.7e6 / (r * a)));
     const w = Math.round(r * k), h = Math.round(a * k); if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; } return true;
   }
   /* quanto da parede cabe na tela, encostada no pé e na direita: as três colunas, ou duas inteiras quando falta largura */
@@ -180,19 +180,26 @@ function monta() {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
+  /* a parede nasce na definição da tela; se quase todo quadro atrasa, ela perde definição até a placa acompanhar */
+  function ritmo(real) {
+    conta++; soma += real; if (real > (toque ? 44 : 27)) { lentos++; }
+    if (conta < (toque ? 20 : 40) && (soma < 1200 || conta < 6)) { return; }
+    if (lentos > conta * .65 && fator > (toque ? .3 : .5)) { fator *= Math.max(.5, Math.min(.78, Math.sqrt((toque ? 33 : 17) * conta / soma))); }
+    conta = lentos = soma = 0;
+  }
   const deve = () => vista && !morta && qual && linha.classList.contains("open") && !document.hidden;
   function passo(agora) {
     quadro = 0; if (!deve()) { return; }
-    /* no celular, metade dos quadros, e nenhum enquanto a página rola */
-    if (toque && ((pulou = !pulou) || agora < rola)) { if (agora < rola) { antes = agora; } quadro = requestAnimationFrame(passo); return; }
+    /* no celular, uns 30 quadros por segundo em qualquer tela, e nenhum enquanto a página rola */
+    if (toque && (agora < rola || agora - antes < 28)) { if (agora < rola) { antes = agora; } quadro = requestAnimationFrame(passo); return; }
     const real = agora - antes; antes = agora;
-    if (real > (toque ? 44 : 27)) { lentos++; } if (FIXO() === undefined && ++conta === 40) { if (lentos > 26 && fator > .5) { fator *= .78; } conta = lentos = 0; }
+    if (FIXO() === undefined && agora > desde) { ritmo(real); }
     if (mede()) { corre(FIXO() === undefined ? t + Math.min(.05, Math.max(0, real / 1000)) : FIXO()); pinta(); cena.classList.add("toca"); }
     quadro = requestAnimationFrame(passo);
   }
   const anda = () => { if (!quadro && deve()) { antes = performance.now(); quadro = requestAnimationFrame(passo); } };
   /* a parede acende do escuro; se demorou e a imagem pronta já apareceu, continua dela */
-  const abre = de_novo => { if (!linha.classList.contains("open")) { return; } veste().then(() => { if (de_novo) { zera(); saiu = {}; if (!cena.classList.contains("espera")) { corre(parede.pronta); } } anda(); }).catch(desiste); };
+  const abre = de_novo => { if (!linha.classList.contains("open")) { return; } conta = lentos = soma = 0; desde = performance.now() + 700; veste().then(() => { if (de_novo) { zera(); saiu = {}; if (!cena.classList.contains("espera")) { corre(parede.pronta); } } anda(); }).catch(desiste); };
   function desiste() { morta = true; cena.classList.add("parou"); cena.classList.remove("toca", "espera"); }
 
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
