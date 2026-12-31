@@ -505,6 +505,17 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .no-ar li, .humor-ilhas span, .tv-tubo figcaption, .peca-modulos span, .peca-modulos b, .peca-entregas-cab, .entrega-fila b, .peca-crono span, .app-credito { font-family: var(--body); font-size: .86rem; font-weight: 500; letter-spacing: -.004em; text-transform: none; }
 .peca-modulos b { font-weight: inherit; color: var(--cinza); }
 .peca-modulos span:not(.mod) { letter-spacing: -.004em; color: var(--ink); }
+/* legenda estreita (janela de 861 a 1400px): palavra comprida cabe inteira na
+   coluna, e sai a seta, que caía em cima da legenda vizinha */
+@media (min-width: 861px) and (max-width: 1400px) {
+  .obra .sheet--reels figcaption { font-size: .76rem; letter-spacing: -.014em; }
+  .obra .sheet--reels a[target] + figcaption::after { content: none; }
+  .peca-modulos span:not(.mod), .peca-modulos b { font-size: .78rem; letter-spacing: -.01em; }
+}
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .obra--mara .peca-modulos { gap: .5rem; }
+  .peca-modulos span:not(.mod), .peca-modulos b { font-size: .71rem; letter-spacing: -.02em; }
+}
 .app-credito, .app-credito a { color: var(--cinza-2); }
 
 /* ---------- Competências ---------- */

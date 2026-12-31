@@ -172,6 +172,19 @@ function medir(opts) {
     if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
     if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth) falhas.push({ el: e, regra: "texto-cortado", det: nome(e) + " \"" + e.textContent.trim().slice(0, 40) + "\" " + e.scrollWidth + ">" + e.clientWidth });
   }
+  /* legenda da peça: não encosta na vizinha (a conta inclui a seta, que é ::after
+     e escapa de quem mede só o texto) e não parte palavra no meio */
+  for (const e of document.querySelectorAll(".sheet figcaption, .peca-modulos span:not(.mod)")) {
+    if (escondido(e) || !e.clientWidth) continue;
+    const viz = e.parentElement.nextElementSibling, r = e.getBoundingClientRect(), v = viz && viz.getBoundingClientRect();
+    const ate = r.left + Math.max(e.scrollWidth, r.width);
+    if (v && v.left > r.left && v.top < r.bottom && ate > v.left - 2) falhas.push({ el: e, regra: "legenda-invade", det: "\"" + e.textContent.trim() + "\" passa " + Math.round(ate - v.left) + "px da legenda vizinha" });
+    const anda = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    for (let n; (n = anda.nextNode());) for (const m of n.data.matchAll(/\S+/g)) {
+      const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+      if (new Set([...rg.getClientRects()].map((q) => Math.round(q.top))).size > 1) falhas.push({ el: e, regra: "palavra-partida", det: "\"" + m[0] + "\"" });
+    }
+  }
   // texto recortado por um ancestral que esconde
   for (const e of todos) {
     if (fixo(e) || escondido(e) || rolante(e) || e.closest(opts.vaza)) continue;
