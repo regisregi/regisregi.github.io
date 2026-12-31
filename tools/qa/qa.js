@@ -279,7 +279,9 @@ async function conferirCV(pg, celular, foto) {
   (await olhar("contato do CV")).forEach((x) => falha(...x));
   if (foto) await pg.screenshot({ path: foto + "-cv-contato.png" });
   await pg.locator(".cvw-x").click();
-  await pg.waitForTimeout(350);
+  // espera fechar (máquina carregada demora mais), e só então confere
+  await pg.waitForFunction(() => !document.getElementById("cvw").open && !document.body.style.position, null, { timeout: 5000 }).catch(() => {});
+  await pg.waitForTimeout(150);
   const depois = await pg.evaluate(() => ({ y: window.scrollY, aberto: document.getElementById("cvw").open, preso: document.body.style.position }));
   if (depois.aberto || depois.preso || Math.abs(depois.y - antes) > 2) falha("cv-nao-fecha", JSON.stringify({ antes, ...depois }));
   return f;

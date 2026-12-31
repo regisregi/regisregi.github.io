@@ -344,7 +344,12 @@
     var topo = row.getBoundingClientRect().top, margem = parseFloat(getComputedStyle(row).scrollMarginTop) || 0;
     var cabe = topo >= margem - 4 && topo + row.firstElementChild.nextElementSibling.offsetHeight + mioloDe(row).scrollHeight <= window.innerHeight - 24;
     if (cabe && !acima) { return; }
-    rolarAte(alvoDe(row), vez, function () { fecharOutras(row, row); });
+    rolarAte(alvoDe(row), vez, function (largou) {
+      fecharOutras(row, row);
+      /* aparelho lento: o tempo acabou no meio do caminho, ou a rolagem nem
+         tinha começado. Se a página ainda é nossa, a linha termina no lugar */
+      if (!largou && Math.abs(window.pageYOffset - alvoDe(row)) > 8) { saltoSeco(alvoDe(row)); }
+    });
   }
 
   /* chegar e abrir, em DOIS TEMPOS: chega, abre. Rolagem e expansão juntas
