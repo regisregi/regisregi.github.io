@@ -620,11 +620,11 @@ html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .
   .provas { grid-template-rows: auto auto 1fr auto auto auto 1fr auto; }
   .prova:nth-child(n+3) { margin-top: 2.4rem; }
 }
-/* seis peças na coluna da direita ficariam miúdas: passam para baixo, na largura toda */
+/* cinco ou seis peças na coluna da direita ficariam miúdas: passam para baixo, na largura toda */
 @media (min-width: 861px) and (max-width: 1099px) {
-  .obra:is(.obra--dot, .obra--mara) { row-gap: 1.8rem; }
-  .obra:is(.obra--dot, .obra--mara) .peca-visual { grid-column: 1 / -1; }
-  .obra--dot .sheet figure { flex: 1 1 0; }
+  .obra:is(.obra--dot, .obra--mara, .obra--fabrica) { row-gap: 1.8rem; }
+  .obra:is(.obra--dot, .obra--mara, .obra--fabrica) .peca-visual { grid-column: 1 / -1; }
+  .obra:is(.obra--dot, .obra--fabrica) .sheet figure { flex: 1 1 0; }
 }
 @media (max-width: 860px) {
   .cabeca, .lista--ia .cabeca { grid-template-columns: var(--jan) minmax(0, 1fr) auto; grid-template-rows: 1fr auto; align-content: center; align-items: start; row-gap: 0; min-height: 0; padding-block: 1rem; }
@@ -643,6 +643,7 @@ html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .
   .obra--cena .peca-visual { order: -1; }
   .obra .sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem .7rem; }
   .obra .sheet:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (min-width: 601px) { .obra .sheet:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   .duas { grid-template-columns: minmax(0, 1fr); }
   .colunas { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
 }
@@ -816,6 +817,9 @@ html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .
    luz: o texto segue escuro sobre claro. */
 /* a cor da folha pede tinta mais escura também no miúdo (cabeço e página) */
 .sec--escrita .esc { --tinta-2: #3b3547; }
+/* os riscos e a letra de mão se desenham sozinhos: em camada própria, a folha (degradês e
+   sombra larga) não é repintada a cada quadro */
+.sec--escrita .pena-traco, .sec--escrita .esc-nota { will-change: transform; }
 .esc-blog { --luz: 74 164 255; --p1: #fbfdff; --p2: #e2eefc; --p3: #c4defb; }
 .esc-mono { --luz: 140 116 255; --p1: #fdfcff; --p2: #e9e4fc; --p3: #d2c8fb; }
 .esc-artigo { --luz: 218 84 224; --p1: #fffbff; --p2: #f7e2f8; --p3: #eebff0; }
