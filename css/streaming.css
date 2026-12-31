@@ -622,9 +622,19 @@ html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .
 }
 /* cinco ou seis peças na coluna da direita ficariam miúdas: passam para baixo, na largura toda */
 @media (min-width: 861px) and (max-width: 1099px) {
-  .obra:is(.obra--dot, .obra--mara, .obra--fabrica) { row-gap: 1.8rem; }
-  .obra:is(.obra--dot, .obra--mara, .obra--fabrica) .peca-visual { grid-column: 1 / -1; }
-  .obra:is(.obra--dot, .obra--fabrica) .sheet figure { flex: 1 1 0; }
+  .obra:is(.obra--dot, .obra--mara) { row-gap: 1.8rem; }
+  .obra:is(.obra--dot, .obra--mara) .peca-visual { grid-column: 1 / -1; }
+  .obra--dot .sheet figure { flex: 1 1 0; }
+}
+/* os cinco pôsteres d'A Fábrica são altos: embaixo do texto a linha só cabe em
+   tela estreita ou alta (tablet em pé). Nas outras o texto cede largura a eles. */
+@media (min-width: 1000px) {
+  .obra--fabrica { grid-template-columns: minmax(0, clamp(23rem, 34vw, 35rem)) minmax(0, 1fr); }
+}
+@media (min-width: 861px) and (max-width: 999px), (min-width: 1000px) and (max-width: 1099px) and (min-height: 1020px) {
+  .obra--fabrica { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); row-gap: 1.8rem; }
+  .obra--fabrica .peca-visual { grid-column: 1 / -1; }
+  .obra--fabrica .sheet figure { flex: 1 1 0; }
 }
 @media (max-width: 860px) {
   .cabeca, .lista--ia .cabeca { grid-template-columns: var(--jan) minmax(0, 1fr) auto; grid-template-rows: 1fr auto; align-content: center; align-items: start; row-gap: 0; min-height: 0; padding-block: 1rem; }

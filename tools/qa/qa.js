@@ -336,7 +336,7 @@ async function conferirFila(navegador, w, rota) {
     const seta = pg.locator(".fila--exibido .seta--prox");
     if (!await seta.count()) f.push({ regra: "seta", det: "a prateleira não tem seta" });
     else {
-      for (let i = 0; i < 12 && !await seta.evaluate((e) => e.classList.contains("some")); i++) { await seta.evaluate((e) => e.click()); await pg.waitForTimeout(420); }
+      for (let i = 0; i < depois.cartoes && !await seta.evaluate((e) => e.classList.contains("some")); i++) { await seta.evaluate((e) => e.click()); await pg.waitForTimeout(420); }
       const fim = await pg.evaluate(() => { const t = document.querySelector(".fila--exibido .trilho"); return { falta: Math.round(t.scrollWidth - t.clientWidth - t.scrollLeft), prox: document.querySelector(".seta--prox").classList.contains("some"), ant: document.querySelector(".seta--ant").classList.contains("some") }; });
       if (fim.falta > 4 || !fim.prox || fim.ant) f.push({ regra: "seta", det: "no fim da prateleira: " + JSON.stringify(fim) });
     }
