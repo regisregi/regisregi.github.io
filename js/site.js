@@ -129,7 +129,8 @@
         todos" suspende a regra.
 
      2. A PRÓXIMA FICA ACESA (.a-seguir). Quem termina de ler um trabalho
-        encontra o seguinte logo embaixo, com o convite no lugar do +.
+        encontra o cabeçalho do seguinte logo embaixo. Sem rótulo: o "A
+        seguir" saiu a pedido do dono (31/12/2026).
 
      3. ENDEREÇO PRÓPRIO. Abrir grava #dot, #porta... na barra
         (replaceState, nunca pushState: o voltar continua saindo do site), e

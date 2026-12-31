@@ -250,7 +250,7 @@
     if (chegando) { l.classList.remove("surge"); l.classList.add("veio"); }
     if (!pronto || chegando) { return; }
     l.classList.add("anda");
-    if (!cena || !cena.animate) { return; }
+    if (!cena || !cena.animate || l.classList.contains("linha--pista")) { return; }   /* as tiras da Paredon têm entrada própria */
     var a = janela.getBoundingClientRect(), b = cena.getBoundingClientRect();
     if (!b.width) { return; }
     cena.animate([
@@ -258,6 +258,17 @@
       { transform: "none", opacity: 1 }
     ], { duration: 820, easing: "cubic-bezier(.32,.72,0,1)" });
   });
+  /* Graus · Paredon: o texto manda na altura da linha, e as tiras descem até
+     faltarem 3rem para os reels, em qualquer largura e nos dois idiomas */
+  (function () {
+    var obra = um(".obra--pista"), reels = obra && um(".sheet--reels", obra), l = obra && obra.closest(".linha");
+    if (!reels || !window.ResizeObserver) { return; }
+    new ResizeObserver(function () {
+      var y = 0, e = reels, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      while (e && e !== l) { y += e.offsetTop; e = e.offsetParent; }
+      if (e && y) { l.style.setProperty("--tiras", Math.round(y - 3 * rem) + "px"); }
+    }).observe(obra);
+  })();
   var pronto = false;
   requestAnimationFrame(function () { pronto = true; });
 

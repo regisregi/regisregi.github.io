@@ -140,7 +140,7 @@ Não há aviso de cookies no site. Se o tráfego da UE/LGPD virar preocupação,
 
 Pedido do dono: a associação de entrar dentro de uma televisão, com o Apple TV
 como norte de linguagem e não de estrutura, porque "ainda é um portfólio
-profissional". O que veio da TV está na porta (destaques, cena, "A seguir"); o
+profissional". O que veio da TV está na porta (destaques, cena, a próxima linha acesa); o
 que é do portfólio não mudou de ideia: uma lista que se lê inteira.
 
 - **A barra** é transparente sobre a abertura e vira vidro quando a página anda.
@@ -251,7 +251,7 @@ mesmo dia: parecia texto interrompido e a seção ainda tinha três telas.
   de coordenação pergunta primeiro.
 - **Quatro capítulos** (`.linha`, a mesma peça de Trabalho): nome, quantidade,
   uma frase que pede resposta e a miniatura do que há dentro. Chegam fechados,
-  abre um por vez, e "A seguir" leva ao próximo.
+  abre um por vez, e termina no cabeçalho do próximo.
 - **Fechado não é apagado**: `hidden="until-found"`, o Ctrl+F acha e abre. Sem
   JS, tudo aberto.
 - **As quantidades contam o que está dentro** (6 frentes, 5 regras, 16 usos em
