@@ -437,6 +437,10 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .cena--luz img { filter: blur(34px) saturate(1.35); transform: scale(1.12); opacity: .46; }
 .linha--campanhas .cena--luz img { opacity: 0; } .linha--mellin .cena--luz img { opacity: .34; }
 .linha--para .cena { width: min(66%, 51rem); }                /* a moldura do rosto termina antes dos pôsteres, em qualquer largura */
+/* foto com gente e pôsteres embaixo: na tela larga a linha cresce um pouco e a foto para de crescer, para o rosto caber inteiro entre o cabeçalho e os pôsteres */
+.linha:is(.linha--dot, .linha--gruposal, .linha--dafinae) .cena { width: min(66%, 62rem); }
+@media (min-width: 861px) { .linha--dafinae .cena img { transform: translateY(-11%); } }   /* o sorriso ficava atrás dos pôsteres */
+.linha--gruposal .cena { -webkit-mask-image: linear-gradient(90deg, transparent 13%, #000 31%), linear-gradient(#000 52%, transparent 92%); mask-image: linear-gradient(90deg, transparent 13%, #000 31%), linear-gradient(#000 52%, transparent 92%); }
 @media (max-width: 1430px) { .linha--para .cena { width: min(60%, 44rem); } }
 .linha--campanhas.open .vidro { background: linear-gradient(rgba(255, 255, 255, .13), rgba(255, 255, 255, .04) 49.6%, rgba(255, 255, 255, 0) 50.4%) 0 0 / 100% var(--alto) no-repeat, radial-gradient(58rem 34rem at 72% 30%, rgb(var(--luz) / .5), transparent 76%), #0a090e; }
 /* A Fábrica: a foto sobe, para quem está sentado à esquerda aparecer acima dos pôsteres, e clareia mais cedo desse lado */
@@ -457,6 +461,7 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .linha.seca :is(.panel, .dica) { transition: none; }
 .linha .panel > div { overflow: hidden; min-height: 0; margin-inline: calc(var(--sai) * -1); padding-inline: var(--sai); }
 .obra { display: grid; grid-template-columns: minmax(0, 35rem) minmax(0, 1fr); column-gap: clamp(2rem, 4.6vw, 5rem); align-items: end; min-height: min(33rem, 62svh); padding: clamp(1.4rem, 2.6vw, 2.6rem) 0 clamp(1.6rem, 2.4vw, 2.4rem); }
+.obra:is(.obra--dot, .obra--gruposal, .obra--dafinae) { min-height: min(clamp(33rem, 20vw + 15rem, 38.5rem), 66svh); }
 .obra-texto { align-self: start; display: grid; gap: 1rem; justify-items: start; min-width: 0; }
 .obra-topo { font-size: .95rem; font-weight: 500; line-height: 1.35; color: var(--cinza); }
 .obra-frase { margin: 0; font-size: clamp(2.3rem, 3.9vw, 4.3rem); line-height: 1.13; letter-spacing: -.006em; }
