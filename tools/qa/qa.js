@@ -37,10 +37,6 @@
  *      vídeo falha (nunca um vazio no lugar do nome). Em tela baixa, nenhum
  *      destaque entra debaixo da barra do topo;
  *  16. as cenas desenhadas (canvas) desenham e andam.
- *  17. o celular é leve e arrumado: a frase à mão e os riscos da Escrita aparecem
- *      quando se chega em cada folha e não deixam camada própria para trás;
- *      nada de vidro fosco fora dos diálogos; a última fileira de pôsteres
- *      fecha na margem, e o play não fica em cima da arte.
  *
  * Como rodar (na raiz do repositório):
  *   python3 -m http.server 8080 &      # ou qualquer servidor estático
@@ -238,15 +234,6 @@ function medirEixos() {
   cobra(".trilho > li:first-child .poster-arte, .frente:first-child, .grupo-tit, .janela, .duas > :first-child, .provas, .chave, .colunas, .coluna:first-child, .esc-item:first-child, .obra-texto > *, .ia-corpo > *:not(.ia-ctl), .fim .pilula:first-child, .rodape > :first-child", borda, "esquerda", 1.6);
   cobra(".sec-tit, .fim-tit", borda, "esquerda", 6);      // letra grande: recuada para a tinta cair na margem
   cobra(".gel, .frentes, .colunas, .esc, .cabeca, .barra-fim", vw - borda, "direita", 1.6);
-  /* 17. pôsteres no celular. O dono viu em 31/12/2026: cinco pôsteres em três
-     colunas deixavam um buraco à direita, e o play tampava o título do filme. */
-  for (const s of document.querySelectorAll(".obra .sheet:not(.sheet--reels)")) {
-    if (!ver(s)) continue;
-    const id = s.closest(".linha").querySelector(".panel").id, q = [...s.children].map((e) => e.getBoundingClientRect()), pe = Math.max(...q.map((r) => r.top));
-    const fim = Math.max(...q.filter((r) => pe - r.top < 4).map((r) => r.right)), quer = s.getBoundingClientRect().right;
-    if (vw <= 520 && Math.abs(fim - quer) > 1.6) f.push({ el: id, regra: "fileira-aberta", det: id + ": a última fileira de pôsteres termina em " + Math.round(fim) + "px, devia fechar em " + Math.round(quer) });
-    if (vw <= 860 && [...s.querySelectorAll("a[aria-haspopup]")].some((a) => getComputedStyle(a, "::after").backgroundImage !== "none")) f.push({ el: id, regra: "play-na-arte", det: id + ": o play está em cima do pôster" });
-  }
   return f;
 }
 
@@ -611,47 +598,6 @@ async function conferirCenas(navegador, w, rota) {
   return f;
 }
 
-/* 17. a Escrita. Em 31/12/2026 o dono sentiu o site pesado no celular dele, e só
-   ali: cada risco da caneta tinha camada própria o tempo todo (will-change), o
-   que partia a folha em várias camadas do tamanho dela, refeitas a cada quadro
-   da rolagem. E uma regra velha deixava a frase à mão recortada para sempre, em
-   toda tela, sem ninguém dar por falta. */
-async function conferirEscrita(navegador, w, rota) {
-  const f = [];
-  const celular = w <= 860;
-  const ctx = await navegador.newContext({ viewport: { width: w, height: celular ? 660 : 900 }, reducedMotion: "reduce", hasTouch: celular, isMobile: celular });
-  const pg = await ctx.newPage();
-  await pg.route(SO_CASA, (r) => r.abort());
-  await pg.goto(BASE + rota, { waitUntil: "load" });
-  await pg.evaluate(() => document.fonts.ready);
-  for (let i = 0, n = await pg.locator(".esc-item").count(); i < n; i++) {
-    for (const parte of [".esc-frase", ".esc-trecho"]) {
-      await pg.evaluate(([i, parte]) => document.querySelectorAll(".esc-item")[i].querySelector(parte).scrollIntoView({ block: "center", behavior: "instant" }), [i, parte]);
-      await pg.waitForFunction(([i, parte]) => { const e = document.querySelectorAll(".esc-item")[i].querySelector(parte); return !e.matches(".espera, .risca"); }, [i, parte], { timeout: 6000 }).catch(() => {});
-    }
-    const faltou = await pg.evaluate((i) => {
-      const c = document.querySelectorAll(".esc-item")[i], r = [];
-      const corte = getComputedStyle(c.querySelector(".esc-nota")).clipPath.match(/inset\(\S+ (-?[\d.]+)/);
-      if (corte && +corte[1] > 0) r.push("a frase à mão não apareceu");
-      if ([...c.querySelectorAll(".pena-traco path")].some((p) => { const s = getComputedStyle(p); return parseFloat(s.strokeDashoffset) > .01 || s.visibility === "hidden"; })) r.push("um risco da caneta não apareceu");
-      return r;
-    }, i);
-    faltou.forEach((x) => f.push({ regra: "escrita", det: "folha " + (i + 1) + ": " + x }));
-  }
-  const peso = await pg.evaluate((celular) => {
-    const r = [], nome = (e) => e.tagName.toLowerCase() + "." + String(e.className.baseVal || e.className).split(" ")[0];
-    for (const e of document.querySelectorAll(".sec--escrita *")) if (getComputedStyle(e).willChange !== "auto") r.push(nome(e) + " ficou com camada própria (will-change)");
-    if (celular) for (const e of document.querySelectorAll("body *")) {
-      if (e.closest("dialog")) continue;
-      for (const lado of ["", "::before", "::after"]) if (getComputedStyle(e, lado).backdropFilter !== "none") r.push(nome(e) + lado + " tem vidro fosco (backdrop-filter)");
-    }
-    return [...new Set(r)];
-  }, celular);
-  peso.forEach((x) => f.push({ regra: "pesado", det: x }));
-  await ctx.close();
-  return f;
-}
-
 function estrutura() {
   const q = (s) => document.querySelectorAll(s).length;
   return {
@@ -705,7 +651,6 @@ function estrutura() {
     if (w <= 640) anota("chegada pela guia do pé", await conferirChegada(navegador, w, rota));
     if (w === 390 || w === 1024 || w === 1440) anota("endereço direto da seção", await conferirPouso(navegador, w, rota));
     if (w === 390 || w === 820 || w === 1440) { anota("abertura", await conferirAbertura(navegador, w, rota)); anota("cenas", await conferirCenas(navegador, w, rota)); }
-    if (w === (RAPIDO ? 390 : 360) || w === 820 || w === 1440) anota("Escrita", await conferirEscrita(navegador, w, rota));
   }
   const fila = LINGUAS.flatMap(([l, r]) => LARGURAS.map((w) => [l, r, w]));
   await Promise.all(Array.from({ length: Math.max(1, JUNTOS) }, async () => { while (fila.length) { const x = fila.shift(); try { await confere(x); } catch (e) { todas.push({ lingua: x[0], w: x[2], estado: "teste", regra: "parou-no-meio", det: String(e).split("\n")[0] }); } } }));

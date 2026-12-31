@@ -3039,8 +3039,8 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
      uma palavra no acento (Sobre, Competências) e colunas abertas por fio,
      número em mono e título em display.
    - A caneta é o violeta da casa, escurecido para ler sobre papel.
-   - Os traços se desenham uma vez, com a folha na tela (streaming.css e .js),
-     nunca no hover (hover não risca nem cobre texto: regra da casa).
+   - Os traços se desenham na entrada, nunca no hover (hover não risca nem
+     cobre texto: regra da casa).
    ============================================================ */
 #escrita, #writing {
   --serifa: "Newsreader", Georgia, "Times New Roman", serif;
@@ -3055,7 +3055,9 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
 .pena-traco path {
   fill: none; stroke: var(--caneta); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 1; stroke-dashoffset: 0;
+  transition: stroke-dashoffset .9s var(--ease) calc(var(--d, 0s) + var(--t, .5s));
 }
+.js .cut:not(.in) .pena-traco path { stroke-dashoffset: 1; }
 .pena-sub .pena-traco { left: -2%; bottom: -.12em; width: 104%; height: .24em; }
 .pena-volta { margin-inline: .2em .24em; } /* o círculo não encosta na vizinha */
 .pena-volta .pena-traco { left: -.32em; top: -.06em; width: calc(100% + .64em); height: calc(100% + .14em); }
@@ -3112,12 +3114,13 @@ section { padding: clamp(2.6rem, 5vh, 3.9rem) var(--edge); }
   font-family: var(--mao); font-size: 1.3rem; line-height: 1.4; color: var(--caneta);
   -webkit-text-stroke: .45px currentColor; /* a fonte é fina demais para ler sobre papel */
   transform: rotate(-2.5deg); transform-origin: 100% 50%;
-  clip-path: inset(-20% -5% -20% -5%);
+  clip-path: inset(-20% -5% -20% -5%); transition: clip-path 1s var(--ease) calc(var(--d, 0s) + .9s);
 }
+.js .esc:not(.in) .esc-nota { clip-path: inset(-20% 105% -20% -5%); }
 .esc-nota-fonte { display: block; font-size: 1rem; }
 .esc-trecho {
   margin-top: auto; font-size: 1.08rem; line-height: 1.5; color: var(--tinta);
-  hyphens: auto;
+  hyphens: auto; --t: 1.3s;
 }
 .esc-folio { margin-top: 1.2rem; font-size: .9rem; line-height: 1.3; color: var(--tinta-2); text-align: right; }
 

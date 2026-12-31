@@ -30,7 +30,7 @@
 
   /* a aba acesa: a seção que cruza o meio da tela (no fim da página, a última).
      A cápsula dela enche conforme a seção é lida. */
-  var abas = {}, noMeio = "", ordem = [], acesa = null, contado = "";
+  var abas = {}, noMeio = "", ordem = [], acesa = null;
   todos(".abas a, .guia a").forEach(function (a) {
     var k = a.getAttribute("data-sec");
     if (!abas[k]) { abas[k] = []; ordem.push(k); }
@@ -51,11 +51,7 @@
     var s = cena && document.getElementById(cena);
     if (!s) { return; }
     var r = s.getBoundingClientRect(), meio = window.innerHeight * 0.55, lido = fim ? 1 : Math.max(0, Math.min(1, (meio - r.top) / Math.max(1, r.height)));
-    /* de 1% em 1%: menos que isso não se vê e repintaria a barra a cada quadro */
-    var conta = cena + lido.toFixed(2);
-    if (conta === contado) { return; }
-    contado = conta;
-    abas[cena].forEach(function (a) { a.style.setProperty("--lido", lido.toFixed(2)); });
+    abas[cena].forEach(function (a) { a.style.setProperty("--lido", lido.toFixed(3)); });
   }
   if (ve && ordem.length) {
     var espia = new IntersectionObserver(function (es) {
@@ -278,47 +274,6 @@
     todos(".sec-cab, .frentes, .grupo-tit, .linha, .duas, .gestao, .chave, .colunas, .esc-item, .fim > :not(.fim-luz)").forEach(function (b) {
       if (b.getBoundingClientRect().top < window.innerHeight) { b.classList.add("veio"); return; }
       b.classList.add("surge"); entra.observe(b);
-    });
-  }
-  /* ---------- Escrita: a caneta ----------
-     O risco do título se desenha com o título na tela; a frase à mão e o risco
-     do trecho, com o trecho na tela. Só com a página parada: rolar durante o
-     desenho termina o desenho na hora, e quem passa sem parar encontra tudo já
-     riscado. Assim nenhum quadro da rolagem paga pela caneta. */
-  if (ve) {
-    var naMesa = [], riscando = [], relogio = 0, vez = 0, desde = 0, onde = 0;
-    var limpa = function () {
-      window.clearTimeout(vez); window.removeEventListener("scroll", correu);
-      riscando.forEach(function (e) { e.classList.remove("risca"); }); riscando = [];
-    };
-    var correu = function () { if (Math.abs(window.pageYOffset - onde) > 12) { limpa(); } };
-    var riscar = function (parada) {
-      var prontos = []; limpa(); relogio = 0; window.removeEventListener("scroll", aguarda);
-      naMesa.forEach(function (alvo) { olhaFolha.unobserve(alvo); prontos = prontos.concat(alvo.caneta); }); naMesa = [];
-      if (parada) {
-        riscando = prontos; onde = window.pageYOffset;
-        prontos.forEach(function (e) { e.classList.add("risca"); void e.offsetWidth; });
-        vez = window.setTimeout(limpa, 1900); window.addEventListener("scroll", correu, { passive: true });
-      }
-      prontos.forEach(function (e) { e.classList.remove("espera"); });
-    };
-    var aguarda = function () {
-      window.clearTimeout(relogio);
-      if (Date.now() - desde > 900) { riscar(false); } else { relogio = window.setTimeout(function () { riscar(true); }, 160); }
-    };
-    var olhaFolha = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var i = naMesa.indexOf(e.target);
-        if (e.isIntersecting && i < 0) { naMesa.push(e.target); } else if (!e.isIntersecting && i >= 0) { naMesa.splice(i, 1); }
-      });
-      if (naMesa.length && !relogio) { desde = Date.now(); window.addEventListener("scroll", aguarda, { passive: true }); aguarda(); }
-    }, { rootMargin: "0px 0px -12% 0px" });
-    todos(".esc-item").forEach(function (c) {
-      /* a frase à mão espera recortada, e peça recortada o observador não vê: quem avisa por ela é o trecho */
-      [[um(".esc-frase", c)], [um(".esc-trecho", c), um(".esc-nota", c)]].forEach(function (g) {
-        g.forEach(function (e) { e.classList.add("espera"); });
-        g[0].caneta = g; olhaFolha.observe(g[0]);
-      });
     });
   }
   /* as miniaturas dos capítulos se desenham na chegada e quando o mouse entra */
