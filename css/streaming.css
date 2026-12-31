@@ -438,9 +438,11 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .linha--campanhas .cena--luz img { opacity: 0; } .linha--mellin .cena--luz img { opacity: .34; }
 .linha--para .cena { width: min(66%, 51rem); }                /* a moldura do rosto termina antes dos pôsteres, em qualquer largura */
 /* foto com gente e pôsteres embaixo: na tela larga a linha cresce um pouco e a foto para de crescer, para o rosto caber inteiro entre o cabeçalho e os pôsteres */
-.linha:is(.linha--dot, .linha--gruposal, .linha--dafinae) .cena { width: min(66%, 62rem); }
-@media (min-width: 861px) { .linha--dafinae .cena img { transform: translateY(-11%); } }   /* o sorriso ficava atrás dos pôsteres */
-.linha--gruposal .cena { -webkit-mask-image: linear-gradient(90deg, transparent 13%, #000 31%), linear-gradient(#000 52%, transparent 92%); mask-image: linear-gradient(90deg, transparent 13%, #000 31%), linear-gradient(#000 52%, transparent 92%); }
+@media (min-width: 861px) {
+  .linha:is(.linha--dot, .linha--gruposal, .linha--dafinae) .cena { width: min(66%, 62rem); }
+  .linha--dafinae .cena img { transform: translateY(-11%); }   /* o sorriso ficava atrás dos pôsteres */
+  .linha--gruposal .cena { -webkit-mask-image: linear-gradient(90deg, transparent 13%, #000 31%), linear-gradient(#000 52%, transparent 92%); mask-image: linear-gradient(90deg, transparent 13%, #000 31%), linear-gradient(#000 52%, transparent 92%); }
+}
 @media (max-width: 1430px) { .linha--para .cena { width: min(60%, 44rem); } }
 .linha--campanhas.open .vidro { background: linear-gradient(rgba(255, 255, 255, .13), rgba(255, 255, 255, .04) 49.6%, rgba(255, 255, 255, 0) 50.4%) 0 0 / 100% var(--alto) no-repeat, radial-gradient(58rem 34rem at 72% 30%, rgb(var(--luz) / .5), transparent 76%), #0a090e; }
 /* A Fábrica: a foto sobe, para quem está sentado à esquerda aparecer acima dos pôsteres, e clareia mais cedo desse lado */
@@ -461,7 +463,7 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .linha.seca :is(.panel, .dica) { transition: none; }
 .linha .panel > div { overflow: hidden; min-height: 0; margin-inline: calc(var(--sai) * -1); padding-inline: var(--sai); }
 .obra { display: grid; grid-template-columns: minmax(0, 35rem) minmax(0, 1fr); column-gap: clamp(2rem, 4.6vw, 5rem); align-items: end; min-height: min(33rem, 62svh); padding: clamp(1.4rem, 2.6vw, 2.6rem) 0 clamp(1.6rem, 2.4vw, 2.4rem); }
-.obra:is(.obra--dot, .obra--gruposal, .obra--dafinae) { min-height: min(clamp(33rem, 20vw + 15rem, 38.5rem), 66svh); }
+@media (min-width: 861px) { .obra:is(.obra--dot, .obra--gruposal, .obra--dafinae) { min-height: min(clamp(33rem, 20vw + 15rem, 38.5rem), 66svh); } }
 .obra-texto { align-self: start; display: grid; gap: 1rem; justify-items: start; min-width: 0; }
 .obra-topo { font-size: .95rem; font-weight: 500; line-height: 1.35; color: var(--cinza); }
 .obra-frase { margin: 0; font-size: clamp(2.3rem, 3.9vw, 4.3rem); line-height: 1.13; letter-spacing: -.006em; }
@@ -684,6 +686,9 @@ html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .
   .obra { grid-template-columns: minmax(0, 1fr); row-gap: 1.8rem; min-height: 0; padding-top: calc(59vw - 7.8rem); }
   .cena { width: 100%; aspect-ratio: 16 / 10; -webkit-mask-image: linear-gradient(#000 50%, transparent 98%); -webkit-mask-composite: source-over; mask-image: linear-gradient(#000 50%, transparent 98%); }
   .linha--para .cena { width: 100%; top: 1.7rem; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 58%, transparent 98%); mask-image: linear-gradient(transparent, #000 22%, #000 58%, transparent 98%); }   /* e, no celular, começa abaixo do × */
+  .linha--gruposal .cena, .linha--dafinae .cena { top: 2.4rem; -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 48%, transparent 82%); mask-image: linear-gradient(transparent, #000 20%, #000 48%, transparent 82%); }   /* os rostos descem de trás do nome */
+  .linha--gruposal .cena img { transform: scale(1.16); transform-origin: 100% 12%; }
+  .linha--dafinae .cena { top: 1.5rem; }
   .ia-corpo .ia-ctl { position: static; display: flex; padding: 0 0 .9rem; }
   .ia-corpo { padding-top: 0; }
   .obra--cena { padding-top: .4rem; }
@@ -1010,18 +1015,17 @@ html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .
 .pv-barra i { height: .42rem; border-radius: 2px; background: rgba(255, 255, 255, .14); }
 .pv-barra .cheia { background: linear-gradient(#c3b2ff, #8f79e6); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .amostra.toca .pv-arq img { animation: pv-assenta .7s var(--suave) calc(.55s + var(--i) * .22s) backwards; }
-  .amostra.toca .pv-nome { animation: pv-troca .3s linear calc(.75s + var(--i) * .22s) backwards; }
-  .amostra.toca .pv-nome::before { animation: pv-velho .3s linear calc(.75s + var(--i) * .22s) backwards; }
-  .amostra.toca .pv-arq .pv-v { animation: aparece .2s linear calc(1.1s + var(--i) * .22s) backwards; }
-  .amostra.toca mark { animation: pv-marca .6s var(--suave) .7s backwards; }
-  .amostra.toca .pv-fita i { animation: pv-encaixa .6s var(--suave) calc(1.05s + var(--i) * .09s) backwards; }
-  .amostra.toca .pv-pronta { animation: pv-revela 1.1s var(--suave) .5s backwards; }
-  .amostra.toca .pv-cor::after { animation: pv-linha 1.1s var(--suave) .5s backwards; }
-  .amostra.toca .pv-qc .pv-v { animation: aparece .2s linear calc(1s + var(--i) * .2s) backwards; }
-  .amostra.toca .cheia { animation: pv-enche .3s var(--suave) calc(.5s + var(--i) * .16s + var(--j) * .16s) backwards; transform-origin: 0 50%; }
-}
+/* anima para todo mundo, como o resto do site (ver MOVIMENTO em site.css): o computador do dono pede menos movimento */
+.amostra.toca .pv-arq img { animation: pv-assenta .7s var(--suave) calc(.55s + var(--i) * .22s) backwards; }
+.amostra.toca .pv-nome { animation: pv-troca .3s linear calc(.75s + var(--i) * .22s) backwards; }
+.amostra.toca .pv-nome::before { animation: pv-velho .3s linear calc(.75s + var(--i) * .22s) backwards; }
+.amostra.toca .pv-arq .pv-v { animation: aparece .2s linear calc(1.1s + var(--i) * .22s) backwards; }
+.amostra.toca mark { animation: pv-marca .6s var(--suave) .7s backwards; }
+.amostra.toca .pv-fita i { animation: pv-encaixa .6s var(--suave) calc(1.05s + var(--i) * .09s) backwards; }
+.amostra.toca .pv-pronta { animation: pv-revela 1.1s var(--suave) .5s backwards; }
+.amostra.toca .pv-cor::after { animation: pv-linha 1.1s var(--suave) .5s backwards; }
+.amostra.toca .pv-qc .pv-v { animation: aparece .2s linear calc(1s + var(--i) * .2s) backwards; }
+.amostra.toca .cheia { animation: pv-enche .3s var(--suave) calc(.5s + var(--i) * .16s + var(--j) * .16s) backwards; transform-origin: 0 50%; }
 @keyframes pv-assenta { from { transform: rotate(var(--torto)) translate(5px, 2px); } }
 @keyframes pv-troca { from { color: transparent; } }
 @keyframes pv-velho { from { opacity: 1; } }
@@ -1056,35 +1060,33 @@ html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .
   .mandato li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
 }
 
-/* ---------- Graus · Paredon: stills em tiras penduradas ----------
-   assets/capas/pista*.webp, montadas por pista-banner/src/banner.py. As tiras têm
-   comprimentos diferentes, como barras de equalizador, e ecos estreitos do mesmo
-   quadro, como um stutter. Ocupam a coluna dos reels e param sempre à mesma
-   distância deles: --tiras vem do js/streaming.js; --faixa é o mínimo. */
+/* ---------- Graus · Paredon: o paredão ----------
+   Uma parede de caixas de som, com um still dele em cada alto-falante. A imagem
+   pronta (assets/capas/pista*.webp) é um quadro do próprio motor (js/paredao.js),
+   que entra por cima dela quando a linha abre. A parede ocupa a coluna dos reels e
+   para sempre à mesma distância deles: --parede vem do js/streaming.js; --faixa é
+   o mínimo. O pé da imagem é o chão da parede: o que sobra é cortado em cima e à
+   esquerda. */
 .oficio { display: grid; gap: .5rem; margin: .1rem 0 0; font-size: .95rem; line-height: 1.45; }
 .oficio > div { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); gap: .8rem; }
 .oficio dt { font-weight: 600; color: var(--ink); }
 .oficio dd { margin: 0; color: #b9b3c6; text-wrap: pretty; }
 .linha--pista .cena picture { display: block; width: 100%; height: 100%; }
-.linha--pista.anda.open .cena img { animation: equaliza 1.15s var(--suave) both; }
-/* oito colunas descem fora de compasso até o comprimento de cada tira */
-@keyframes equaliza {
-  0% { clip-path: polygon(0 0, 100% 0, 100% 0, 87.5% 0, 87.5% 0, 75% 0, 75% 0, 62.5% 0, 62.5% 0, 50% 0, 50% 0, 37.5% 0, 37.5% 0, 25% 0, 25% 0, 12.5% 0, 12.5% 0, 0 0); }
-  30% { clip-path: polygon(0 0, 100% 0, 100% 30%, 87.5% 30%, 87.5% 64%, 75% 64%, 75% 22%, 62.5% 22%, 62.5% 74%, 50% 74%, 50% 36%, 37.5% 36%, 37.5% 82%, 25% 82%, 25% 44%, 12.5% 44%, 12.5% 20%, 0 20%); }
-  58% { clip-path: polygon(0 0, 100% 0, 100% 72%, 87.5% 72%, 87.5% 50%, 75% 50%, 75% 84%, 62.5% 84%, 62.5% 62%, 50% 62%, 50% 90%, 37.5% 90%, 37.5% 70%, 25% 70%, 25% 88%, 12.5% 88%, 12.5% 58%, 0 58%); }
-  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 87.5% 100%, 87.5% 100%, 75% 100%, 75% 100%, 62.5% 100%, 62.5% 100%, 50% 100%, 50% 100%, 37.5% 100%, 37.5% 100%, 25% 100%, 25% 100%, 12.5% 100%, 12.5% 100%, 0 100%); }
-}
+.linha--pista .cena img { object-position: 100% 100%; transition: opacity .4s linear; }
+.paredao { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s linear; }
+.cena.toca .paredao { opacity: 1; }
+.cena.espera:not(.toca) img { opacity: 0; }
+.linha--pista.open .vidro::after { background: linear-gradient(rgba(6, 5, 10, .5), transparent), linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .03) 40%, transparent 40.6%); }
 @media (min-width: 861px) {
   .linha--pista { --faixa: min(29vw, 26rem, 48svh); --col: 35rem; }
-  .linha--pista .cena { width: calc(100% - var(--col) - clamp(2rem, 4.6vw, 5rem) - var(--sai)); height: var(--tiras, var(--faixa)); aspect-ratio: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%); mask-image: linear-gradient(90deg, transparent, #000 16%); }
-  .linha--pista .cena img { object-position: 56% 100%; }
+  .linha--pista .cena { width: calc(100% - var(--col) - clamp(2rem, 4.6vw, 5rem) - var(--sai)); height: var(--parede, var(--faixa)); aspect-ratio: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%); mask-image: linear-gradient(90deg, transparent, #000 13%); }
   .obra--pista .peca-visual { margin-top: calc(var(--faixa) - var(--alto) + 1rem); }
 }
-@media (min-width: 861px) and (max-width: 1239px) { .linha--pista { --faixa: 15.5rem; } .linha--pista .cena img { object-position: 34% 100%; } }
+@media (min-width: 861px) and (max-width: 1239px) { .linha--pista { --faixa: 15.5rem; } }
 @media (min-width: 861px) and (max-width: 1099px) { .linha--pista { --col: 27rem; } }
 @media (max-width: 860px) {
-  .linha--pista { --prop: 2400 / 923; --faixa: calc((100vw - 2 * (var(--borda) - var(--sai))) * .3846); }
-  .linha--pista .cena { aspect-ratio: var(--prop); -webkit-mask-image: none; mask-image: none; }
+  .linha--pista { --prop: 3 / 1.38; --faixa: calc((100vw - 2 * (var(--borda) - var(--sai))) * .46); }
+  .linha--pista .cena { aspect-ratio: var(--prop); -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
   .linha--pista .obra.obra--pista { padding-top: max(1.4rem, calc(var(--faixa) - var(--alto) + 1.5rem)); }
 }
-@media (max-width: 600px) { .linha--pista { --prop: 1080 / 860; --faixa: calc((100vw - 2 * (var(--borda) - var(--sai))) * .7963); } }
+@media (max-width: 600px) { .linha--pista { --prop: 1.5 / 1.42; --faixa: calc((100vw - 2 * (var(--borda) - var(--sai))) * .9467); } }

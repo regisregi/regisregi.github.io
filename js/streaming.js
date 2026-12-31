@@ -250,7 +250,7 @@
     if (chegando) { l.classList.remove("surge"); l.classList.add("veio"); }
     if (!pronto || chegando) { return; }
     l.classList.add("anda");
-    if (!cena || !cena.animate || l.classList.contains("linha--pista")) { return; }   /* as tiras da Paredon têm entrada própria */
+    if (!cena || !cena.animate || l.classList.contains("linha--pista")) { return; }   /* o paredão da Paredon tem entrada própria */
     var a = janela.getBoundingClientRect(), b = cena.getBoundingClientRect();
     if (!b.width) { return; }
     cena.animate([
@@ -258,16 +258,36 @@
       { transform: "none", opacity: 1 }
     ], { duration: 820, easing: "cubic-bezier(.32,.72,0,1)" });
   });
-  /* Graus · Paredon: o texto manda na altura da linha, e as tiras descem até
-     faltarem 3rem para os reels, em qualquer largura e nos dois idiomas */
+  /* Graus · Paredon: o texto manda na altura da linha, e a parede de caixas desce
+     até faltarem 3rem para os reels, em qualquer largura e nos dois idiomas */
   (function () {
     var obra = um(".obra--pista"), reels = obra && um(".sheet--reels", obra), l = obra && obra.closest(".linha");
     if (!reels || !window.ResizeObserver) { return; }
     new ResizeObserver(function () {
       var y = 0, e = reels, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
       while (e && e !== l) { y += e.offsetTop; e = e.offsetParent; }
-      if (e && y) { l.style.setProperty("--tiras", Math.round(y - 3 * rem) + "px"); }
+      if (e && y) { l.style.setProperty("--parede", Math.round(y - 3 * rem) + "px"); }
     }).observe(obra);
+  })();
+  /* o motor do paredão (js/paredao.js) só baixa quando o mouse chega na linha ou
+     quando ela abre. Enquanto ele não vem, a parede espera no escuro, por pouco
+     tempo: se demorar, aparece a imagem pronta */
+  (function () {
+    var cena = um(".linha--pista .cena[data-motor]"), l = cena && cena.closest(".linha"), pedido = false;
+    if (!cena || !ve || !window.WebGL2RenderingContext || !window.ResizeObserver) { return; }
+    function pede() {
+      if (pedido) { return; } pedido = true;
+      var s = document.createElement("script"); s.type = "module"; s.src = cena.getAttribute("data-motor");
+      s.onerror = function () { cena.classList.remove("espera"); }; document.head.appendChild(s);
+    }
+    function abriu() {
+      if (!l.classList.contains("open") || cena.classList.contains("parou")) { return; }
+      cena.classList.add("espera"); window.setTimeout(function () { cena.classList.remove("espera"); }, 1600);
+      pede();
+    }
+    l.addEventListener("pointerenter", pede, { passive: true });
+    document.addEventListener("linha", function (e) { if (e.detail === l) { abriu(); } });
+    abriu();
   })();
   var pronto = false;
   requestAnimationFrame(function () { pronto = true; });

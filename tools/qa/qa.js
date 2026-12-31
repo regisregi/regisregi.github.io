@@ -46,6 +46,9 @@
  *      cima da arte; as bolhas de Competências fecham nas duas margens.
  *  18. das Campanhas de TV para Competências: cada uma das quatro etapas abre o
  *      capítulo certo e para na etapa certa, à vista.
+ *  19. o paredão da Graus · Paredon acende e anda (também para quem pede menos
+ *      movimento); sem placa de vídeo, fica a imagem pronta; e a parede para
+ *      sempre longe dos reels.
  *
  * Como rodar (na raiz do repositório):
  *   python3 -m http.server 8080 &      # ou qualquer servidor estático
@@ -774,6 +777,41 @@ async function conferirEscrita(navegador, w, rota) {
   return f;
 }
 
+/* 19. o paredão (js/paredao.js) é a única cena com arquivos próprios, baixados só
+   quando a linha abre: se um deles faltar, a página inteira continua certa e
+   ninguém percebe que o banner virou uma imagem parada. */
+async function conferirParedao(navegador, w, rota) {
+  const f = [], celular = w <= 860, falha = (det) => f.push({ regra: "paredao", det });
+  await Promise.all([true, false].map(async (placa) => {
+    const ctx = await navegador.newContext({ viewport: { width: w, height: celular ? 844 : 900 }, reducedMotion: "reduce", hasTouch: celular, isMobile: celular });
+    if (!placa) await ctx.addInitScript(SEM_PLACA);
+    const pg = await ctx.newPage();
+    await pg.route(SO_CASA, (r) => r.abort());
+    await pg.goto(BASE + rota, { waitUntil: "load" });
+    await pg.evaluate(() => document.querySelector(".linha--pista .row-name").click());
+    await pg.waitForFunction(ASSENTOU, "p-pista", { timeout: 6000 }).catch(() => {});
+    const cena = pg.locator(".linha--pista .cena");
+    await cena.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+    if (placa) {
+      if (!await pg.waitForSelector(".linha--pista .cena.toca", { timeout: 25000 }).then(() => true, () => false)) falha("com placa de vídeo, a parede não acendeu");
+      else {
+        await pausa(pg, 2500);
+        const luz = (png) => pg.evaluate(async (d) => { const i = new Image(); i.src = "data:image/png;base64," + d; await i.decode(); const c = document.createElement("canvas"); c.width = 60; c.height = 30; const g = c.getContext("2d"); g.drawImage(i, 0, 0, 60, 30); return [...g.getImageData(0, 0, 60, 30).data]; }, png.toString("base64"));
+        const a = await luz(await cena.screenshot()); await pausa(pg, 2500); const b = await luz(await cena.screenshot());
+        if (b.filter((v, i) => i % 4 !== 3 && v > 60).length < 300) falha("a parede está apagada");
+        if (b.filter((v, i) => Math.abs(v - a[i]) > 8).length < 12) falha("a parede está parada");
+      }
+      const vao = await pg.evaluate(() => { const r = (s) => document.querySelector(".linha--pista " + s).getBoundingClientRect(); return r(".sheet--reels").top - r(".cena").bottom; });
+      if (vao < 40) falha("a parede encosta nos reels (vão de " + Math.round(vao) + "px)");
+    } else {
+      await pausa(pg, 2300);
+      if (!await cena.evaluate((e) => { const i = e.querySelector("img"); return !e.classList.contains("toca") && i.complete && i.naturalWidth > 0 && +getComputedStyle(i).opacity > .9; })) falha("sem placa de vídeo, a imagem pronta não apareceu");
+    }
+    await ctx.close();
+  }));
+  return f;
+}
+
 function estrutura() {
   const q = (s) => document.querySelectorAll(s).length;
   return {
@@ -828,6 +866,7 @@ function estrutura() {
     if (w === 390 || w === 1024 || w === 1440) anota("endereço direto da seção", await conferirPouso(navegador, w, rota));
     if (w === 390 || w === 1440) anota("sala de vídeo", await conferirSala(navegador, w, rota));
     if (w === 390 || w === 820 || w === 1440) { anota("abertura", await conferirAbertura(navegador, w, rota)); anota("cenas", await conferirCenas(navegador, w, rota)); anota("etapas de Campanhas", await conferirEtapas(navegador, w, rota)); }
+    if (w === 390 || w === 1024 || w === 1440) anota("paredão", await conferirParedao(navegador, w, rota));
     if (w === (RAPIDO ? 390 : 360) || w === 820 || w === 1440) anota("Escrita", await conferirEscrita(navegador, w, rota));
   }
   const fila = LINGUAS.flatMap(([l, r]) => LARGURAS.map((w) => [l, r, w]));
