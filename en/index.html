@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=bbcd8609">
-  <link rel="stylesheet" href="../css/site.css?v=a8410845">
+  <link rel="stylesheet" href="../css/site.css?v=4d26d9d6">
   <link rel="stylesheet" href="../css/streaming.css?v=cf0593c1">
   <!-- Google Analytics 4 (same block as index.html and analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
@@ -1100,47 +1100,53 @@
 
 
   <!-- CV VIEWER. Clicking "Download CV" opens the PDF here; js/cv.js draws
-       the pages. The PDF is only fetched on click. Every interface string
-       lives here, never in the JS. -->
+       the pages and builds the section menu from the PDF's own outline. The
+       footer is a player's: current page, one mark per page, what is up next.
+       The PDF is only fetched on click. Every interface string lives here,
+       never in the JS. -->
   <dialog class="cvw" id="cvw" aria-modal="true" aria-labelledby="cvw-tit">
     <h2 class="visually-hidden" id="cvw-tit">CV of Régis Regi</h2>
-    <header class="cvw-topo">
-      <button type="button" class="cvw-voltar" hidden>← See all pages</button>
+    <div class="cvw-luz" aria-hidden="true"><i></i><i></i></div>
+    <div class="cvw-ini">
+      <button type="button" class="pilula pilula--vidro cvw-voltar" hidden><span aria-hidden="true">←</span> See all pages</button>
       <p class="cvw-dica"><span class="cvw-dica-mouse">Click a page to read it</span><span class="cvw-dica-toque">Tap the page to read it</span></p>
-      <div class="cvw-acoes">
-        <a class="cvw-baixar" href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf" download aria-label="Download the PDF">Download ↓</a>
-        <button type="button" class="cvw-conversar">Let’s talk</button>
-        <button type="button" class="cvw-x" aria-label="Close the CV">&times;</button>
-      </div>
-    </header>
+    </div>
+    <!-- as seções chegam do sumário do próprio PDF (js/cv.js) -->
+    <nav class="cvw-abas" aria-label="CV sections" hidden></nav>
+    <div class="cvw-acoes">
+      <a class="pilula pilula--branca cvw-baixar" href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf" download aria-label="Download the PDF">Download <span aria-hidden="true">↓</span></a>
+      <button type="button" class="pilula pilula--vidro cvw-conversar">Let’s talk</button>
+      <button type="button" class="cvw-roda cvw-x" aria-label="Close the CV"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.8 4.8l10.4 10.4M15.2 4.8L4.8 15.2"/></svg></button>
+    </div>
     <div class="cvw-palco" tabindex="0" role="region" aria-label="CV pages">
-      <p class="cvw-aviso" role="status" data-texto="Opening the CV"></p>
       <div class="cvw-folhas" data-pagina="Page">
         <div class="cvw-falha" role="alert" hidden>
           <p>The PDF could not be shown here.</p>
-          <p><button type="button" class="cvw-tentar">Try again</button> <a href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf" target="_blank" rel="noopener">Open in a new tab ↗</a></p>
+          <p class="acoes"><button type="button" class="pilula pilula--branca cvw-tentar">Try again</button> <a class="pilula pilula--vidro" href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf" target="_blank" rel="noopener">Open in a new tab <span aria-hidden="true">↗</span></a></p>
         </div>
-        <form class="cvw-fim" data-assunto="Contact from the portfolio" data-email="regispereiraregi@gmail.com">
-          <h3 class="cvw-fala">Like it?<br>Write to me.</h3>
+        <form class="cvw-fim" data-assunto="Contact from the portfolio" data-email="regispereiraregi@gmail.com" hidden>
+          <h3 class="cvw-fala">Like it? <br>Write to me.</h3>
           <label class="visually-hidden" for="cvw-msg">Your message</label>
           <textarea id="cvw-msg" name="message" placeholder="Tell me about the job, the project or the idea."></textarea>
           <p class="cvw-envio">
-            <a class="cvw-mail" href="mailto:regispereiraregi@gmail.com">Send by email →</a>
-            <a class="cvw-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=regispereiraregi@gmail.com" target="_blank" rel="noopener" data-contato>Send with Gmail ↗</a>
+            <a class="pilula pilula--branca cvw-mail" href="mailto:regispereiraregi@gmail.com">Send by email <span aria-hidden="true">→</span></a>
+            <a class="pilula pilula--vidro cvw-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=regispereiraregi@gmail.com" target="_blank" rel="noopener" data-contato>Send with Gmail <span aria-hidden="true">↗</span></a>
           </p>
           <p class="cvw-outros">
             <button type="button" class="cvw-copia" data-feito="Email copied" aria-live="polite">Copy email</button>
-            <a href="https://www.linkedin.com/in/regisregi" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://www.linkedin.com/in/regisregi" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
           </p>
         </form>
       </div>
     </div>
-    <footer class="cvw-pe">
-      <p class="cvw-nome" aria-hidden="true"></p>
-      <p class="cvw-conta" aria-hidden="true"></p>
-      <button type="button" class="cvw-ant" aria-label="Previous page">←</button>
-      <button type="button" class="cvw-prox" aria-label="Next page">→</button>
-    </footer>
+    <!-- o pé é o de um player: onde estou, a linha do tempo com um traço por página, o que vem a seguir -->
+    <p class="visually-hidden cvw-aviso" role="status" data-texto="Opening the CV"></p>
+    <div class="cvw-onde" aria-hidden="true"><p class="cvw-nome"></p><p class="cvw-conta" data-de="of"></p></div>
+    <div class="cvw-trilho"><input type="range" min="1" max="1" value="1" step="1" aria-label="CV page"><span class="cvw-marcas" aria-hidden="true"></span></div>
+    <div class="cvw-passos">
+      <button type="button" class="cvw-ant" aria-label="Previous page"><span class="cvw-roda"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16.5 10h-12M9.5 4.8L4.3 10l5.2 5.2"/></svg></span></button>
+      <button type="button" class="cvw-prox"><span class="cvw-seguir">Up next <b></b></span><span class="cvw-roda"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 10h12M10.5 4.8l5.2 5.2-5.2 5.2"/></svg></span></button>
+    </div>
   </dialog>
 
   <!-- Faixas de cada playlist, extraídas uma vez da própria lista do
@@ -1239,7 +1245,7 @@
   <script src="../js/cenas.js?v=7eb7670a"></script>
   <script src="../js/entrada.js?v=c4125fb5"></script>
   <script src="../js/site.js?v=0b69bbd6"></script>
-  <script type="module" src="../js/cv.js?v=ec59e970"></script>
+  <script type="module" src="../js/cv.js?v=edef35e5"></script>
   <script type="module" src="../js/ia.js?v=a716486c"></script>
 </body>
 </html>

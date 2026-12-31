@@ -16,8 +16,9 @@
  *   6. imagem quebrada, imagem sem alt, link interno (#) sem destino, erro de JS;
  *   7. PT e EN com a mesma estrutura (seções, linhas, imagens por painel);
  *   8. o CV abre no visualizador: páginas desenhadas, controles inteiros na
- *      tela e no tamanho de toque, contato acessível, e a página volta ao
- *      lugar ao fechar;
+ *      tela e no tamanho de toque, a linha do tempo e o menu de seções levam
+ *      aonde dizem, contato acessível em pouco mais de um segundo e inteiro
+ *      também em janela baixa, e a página volta ao lugar ao fechar;
  *   9. no celular baixo (560px de altura), tocar em cada seção da guia do pé
  *      mostra o conteúdo dela na hora, e os nomes da guia cabem inteiros;
  *  10. a prateleira "Exibido em" nasce do tamanho final (imagens atrasadas não
@@ -274,10 +275,30 @@ async function conferirCV(pg, celular, foto) {
   (await olhar("leitura do CV")).forEach((x) => falha(...x));
   await pg.locator(".cvw-voltar").click();
   await pg.waitForTimeout(500);
+  // a linha do tempo leva à página pedida, e ela chega desenhada
+  const deu = (f, arg, ms) => pg.waitForFunction(f, arg, { timeout: ms }).then(() => true, () => false);
+  await pg.evaluate(() => { const t = document.querySelector(".cvw-trilho input"); t.value = 4; t.dispatchEvent(new Event("input", { bubbles: true })); });
+  if (!(await deu(() => { const p = document.querySelectorAll(".cvw-folha")[3], x = p.getBoundingClientRect().left; return p.matches(".is-pronta") && x > -2 && x < innerWidth / 2; }, null, 15000))) falha("cv-linha-do-tempo", "a página 4 não chegou desenhada");
+  // o menu de seções nasce do sumário do PDF. Sem sumário, sai da tela; nunca fica vazio
+  if (!(await deu(() => { const m = document.querySelector(".cvw-abas"); return m.querySelector("button") || !m.checkVisibility(); }, null, 8000))) falha("cv-menu", "o menu de seções ficou vazio na tela");
+  else if (await pg.locator(".cvw-abas button").count()) {
+    await pg.locator(".cvw-abas button").last().click();
+    if (!(await deu(() => document.querySelector(".cvw-abas button:last-child").hasAttribute("aria-current"), null, 5000))) falha("cv-menu", "tocar na última seção não leva a ela");
+  }
   await pg.locator(".cvw-conversar").click();
   await pg.waitForTimeout(1600);
   (await olhar("contato do CV")).forEach((x) => falha(...x));
   if (foto) await pg.screenshot({ path: foto + "-cv-contato.png" });
+  /* em janela baixa o painel de contato ainda cabe inteiro. Notebook de 1366×768
+     deixa uns 600px para a página; celular com as barras do navegador, uns 560.
+     Em dez/2026 os últimos botões ficavam escondidos numa rolagem de dentro. */
+  const tela = pg.viewportSize(), baixa = tela.width <= 640 ? 560 : tela.width > 860 ? 600 : 0;
+  for (const h of [tela.height, baixa].filter(Boolean)) {
+    if (h !== tela.height) { await pg.setViewportSize({ width: tela.width, height: h }); await pg.waitForTimeout(700); }
+    const falta = await pg.evaluate(() => { const c = document.querySelector(".cvw-fim"), q = c.closest(".cvw-palco"); return Math.round(Math.max(c.scrollHeight - c.clientHeight, c.getBoundingClientRect().bottom - q.getBoundingClientRect().bottom)); });
+    if (falta > 1) falha("cv-contato-cortado", "janela de " + h + "px de altura: faltam " + falta + "px para o painel de contato caber");
+  }
+  if (baixa) { await pg.setViewportSize(tela); await pg.waitForTimeout(500); }
   await pg.locator(".cvw-x").click();
   // espera fechar (máquina carregada demora mais), e só então confere
   await pg.waitForFunction(() => !document.getElementById("cvw").open && !document.body.style.position, null, { timeout: 5000 }).catch(() => {});
