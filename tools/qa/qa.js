@@ -242,7 +242,7 @@ function medirEixos() {
 async function conferirCV(pg, celular, foto) {
   const f = [];
   const falha = (regra, det) => f.push({ regra, det });
-  await pg.evaluate(() => window.scrollTo(0, 700));
+  await pg.evaluate(() => window.scrollTo({ top: 700, behavior: "instant" }));   // com a rolagem suave da casa a página ainda estaria a caminho
   const antes = await pg.evaluate(() => window.scrollY);
   await pg.locator(".barra [data-cv]").click();
   try { await pg.waitForSelector(".cvw-folha.is-pronta canvas", { timeout: 15000 }); }
@@ -490,6 +490,7 @@ async function conferirLinhas(pg, w, celular, anota, foto) {
       anota(onde, [{ regra: "clique-bloqueado", det: "nome da linha coberto por " + quem }]);
       await b.evaluate((e) => e.click());
     }
+    await pg.mouse.move(1, 1);       // o ponteiro parado em cima de uma peça a deixaria maior que a coluna
     await pg.waitForFunction(ASSENTOU, id, { timeout: 6000 }).catch(() => anota(onde, [{ regra: "linhas", det: "não assentou: mais de uma aberta, ou a página não parou" }]));
     const r = await pg.evaluate((id) => { const q = document.getElementById(id).closest(".linha").getBoundingClientRect(); return { topo: Math.round(q.top), pe: Math.round(q.bottom), alt: Math.round(q.height) }; }, id);
     if (r.topo < 40 || (r.topo > 120 && r.pe > alto)) anota(onde, [{ regra: "pouso-errado", det: "a linha aberta parou a " + r.topo + "px do topo e termina a " + r.pe + "px, numa tela de " + alto }]);
