@@ -7,9 +7,10 @@
  *
  *   em-branco       chegar numa seção pelo menu, ou rolando, e não ver nada
  *   menu            item do menu que não leva à seção, ou fim da página com a seção errada marcada
- *   linha / sala    trabalho que não abre; vídeo que não abre ou não fecha
+ *   abertura        destaque que não troca; nome que não aparece nem desenhado nem escrito
+ *   linha / sala    trabalho ou capítulo que não abre; vídeo que não abre ou não fecha
  *   movimento       cena de canvas, tela de IA ou teaser que não anda
- *   faixa           "Exibido em" que muda de largura enquanto carrega (pisca no iPhone)
+ *   exibido         prateleira "Exibido em" que muda de largura enquanto carrega (empurra a página)
  *   cv              PDF que não abre no visualizador ou folhas que faltam
  *   endereco        link direto (#porta...) que não abre a linha
  *   idioma          PT|EN que não troca de página
@@ -38,7 +39,7 @@ const FORA = /google-analytics|googletagmanager|facebook/;
 const PLAYER = /youtube|spotify|instagram/;
 
 /* blocos que esperam a rolagem e estão na tela sem ter aparecido */
-const embranco = () => [...document.querySelectorAll(".cut:not(.in)")].filter((e) => {
+const embranco = () => [...document.querySelectorAll(".surge:not(.veio)")].filter((e) => {
   const q = e.getBoundingClientRect();
   return Math.min(q.bottom, innerHeight * .92) - Math.max(q.top, 0) > 180;
 }).map((e) => ((e.closest("section") || {}).id || "?") + " ." + e.className);
@@ -62,26 +63,37 @@ async function passada(navegador, lingua, tela) {
   const pg = await ctx.newPage();
   pg.on("pageerror", (e) => falha("erro-js", e.message));
   pg.on("response", (r) => { if (r.status() >= 400) { falha("rede", r.status() + " " + r.url()); } });
-  /* a faixa anda em % da própria largura: se ela muda carregando, o Safari pisca */
+  /* a prateleira nasce do tamanho final: pôster que chega depois não pode empurrar os outros */
   await pg.addInitScript(() => {
-    window.__faixa = [];
-    const olha = () => { const t = document.querySelector(".telas-trilho"); if (t && t.offsetWidth && window.__faixa.indexOf(t.offsetWidth) < 0) { window.__faixa.push(t.offsetWidth); } requestAnimationFrame(olha); };
+    window.__fila = [];
+    const olha = () => { const t = document.querySelector(".fila--exibido .trilho"), l = t && document.readyState !== "loading" && t.scrollWidth; if (l && window.__fila.indexOf(l) < 0) { window.__fila.push(l); } requestAnimationFrame(olha); };
     olha();
   });
   await pg.goto(url, { waitUntil: "load" });
   await pg.evaluate(() => document.fonts.ready);
   await espera(300);
-  const larguras = await pg.evaluate(() => window.__faixa);
-  if (larguras.length !== 1) { falha("faixa", larguras.length ? "mudou de largura carregando: " + larguras.join(" > ") + "px" : "não foi montada"); }
+  const larguras = await pg.evaluate(() => window.__fila);
+  if (larguras.length !== 1) { falha("exibido", larguras.length ? "mudou de largura carregando: " + larguras.join(" > ") + "px" : "não foi montada"); }
   const ir = async (y) => { await pg.evaluate((v) => window.scrollTo({ top: v, behavior: "instant" }), y); };
 
+  /* 0. a abertura: o nome está lá (desenhado ou escrito) e os seis destaques trocam */
+  const nome = () => pg.evaluate(() => { const n = document.querySelector(".nome"), t = n.querySelector(".nome-txt"); return n.classList.contains("vivo") ? !!n.querySelector("canvas") : +getComputedStyle(t).opacity > .9; });
+  for (let k = 0; k < 10 && !await nome(); k++) { await espera(300); }
+  if (!await nome()) { falha("abertura", "o nome não apareceu"); }
+  const pontos = await pg.locator(".dq-ponto").count();
+  if (pontos !== 6) { falha("abertura", pontos + " destaques"); }
+  for (let i = pontos - 1; i >= 0; i--) {
+    await pg.locator(".dq-ponto").nth(i).click(); await espera(1100);
+    const ok = await pg.evaluate((i) => { const d = [...document.querySelectorAll(".dq")][i], c = d.querySelector(".dq-corpo").getBoundingClientRect(), b = document.querySelector(".barra").getBoundingClientRect().bottom, m = d.querySelector(".dq-arte img"); return d.classList.contains("na-vez") && +getComputedStyle(d).opacity > .9 && c.top > b - 2 && (!m || m.naturalWidth > 0); }, i);
+    if (!ok) { falha("abertura", "destaque " + (i + 1) + " não entrou inteiro"); }
+  }
+
   /* 1. menu, com a página ainda virgem: é assim que o visitante chega */
-  const menu = celular ? ".rail" : ".top-nav";
+  const menu = celular ? ".guia" : ".abas";
   const secoes = await pg.evaluate((m) => [...document.querySelectorAll(m + " a")].map((a) => a.dataset.sec), menu);
   if (secoes.length < 5) { falha("menu", "só " + secoes.length + " itens"); }
   for (const id of secoes) {
-    if (celular) { await ir(h * 2); await espera(700); }      // a barra do pé entra depois da abertura
-    try { await pg.locator(menu + ' a[data-sec="' + id + '"]').click({ timeout: 5000 }); }
+        try { await pg.locator(menu + ' a[data-sec="' + id + '"]').click({ timeout: 5000 }); }
     catch (e) { falha("menu", id + " não recebe o clique"); continue; }
     for (let a = -1, k = 0; k < 40; k++) { await espera(150); const y = await pg.evaluate(() => scrollY); if (y === a) { break; } a = y; }
     await espera(600);
@@ -109,8 +121,8 @@ async function passada(navegador, lingua, tela) {
   for (let i = 0; i < n; i++) {
     const linha = pg.locator(".row").nth(i), nome = "linha " + (i + 1);
     await linha.locator("button.row-name").evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
-    await linha.locator("button.row-name").click();
-    await espera(600);
+    if (!await linha.evaluate((e) => e.classList.contains("open"))) { await linha.locator("button.row-name").click(); }
+    await espera(900);
     if (!await linha.evaluate((e) => e.classList.contains("open") && e.querySelector(".panel").offsetHeight > 100)) { falha("linha", nome + " não abriu"); continue; }
     for (const tela2d of await linha.locator("canvas").all()) {
       await tela2d.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
@@ -138,7 +150,7 @@ async function passada(navegador, lingua, tela) {
     (await linha.evaluate((e) => [...e.querySelectorAll("img")].filter((x) => x.complete && !x.naturalWidth && x.offsetWidth).map((x) => x.src))).forEach((s) => falha("imagem", nome + ": " + s));
   }
   /* 4. telas de IA */
-  await pg.locator(".ia-capt").first().evaluate((e) => e.click()); await espera(700);
+  await pg.evaluate(() => { const l = document.querySelector(".ia-tela").closest(".linha"); if (!l.classList.contains("open")) { l.querySelector(".row-name").click(); } }); await espera(900);
   const ia = pg.locator(".ia-tela").first();
   await ia.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
   const estados = new Set();
@@ -158,7 +170,7 @@ async function passada(navegador, lingua, tela) {
   await pg.keyboard.press("Escape"); await espera(700);
 
   /* 6. endereços diretos e troca de idioma */
-  const ids = await pg.evaluate(() => [...document.querySelectorAll(".row .panel")].map((p) => p.id.replace(/^p-/, "")));
+  const ids = await pg.evaluate(() => [...document.querySelectorAll('.row .panel[id^="p-"]')].map((p) => p.id.slice(2)));
   await Promise.all([0, 1, 2].map(async (t) => {
     const q = await ctx.newPage();
     for (let i = t; i < ids.length; i += 3) {

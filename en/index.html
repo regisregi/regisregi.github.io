@@ -32,6 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=bbcd8609">
   <link rel="stylesheet" href="../css/site.css?v=a8410845">
+  <link rel="stylesheet" href="../css/streaming.css?v=80d71fa7">
   <!-- Google Analytics 4 (same block as index.html and analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -124,240 +125,239 @@
 </head>
 <body>
   <a class="skip" href="#work">Skip to the work</a>
-  <div class="grain" aria-hidden="true"></div>
 
-  <nav class="rail" aria-label="Scene index">
-    <a href="#about" data-sec="about">01<span class="rail-nome"> About</span></a>
-    <a href="#work" data-sec="work">02<span class="rail-nome"> Work</span></a>
-    <a href="#skills" data-sec="skills">03<span class="rail-nome"> Skills</span></a>
-    <a href="#writing" data-sec="writing">04<span class="rail-nome"> Writing</span></a>
-    <a href="#contact" data-sec="contact">05<span class="rail-nome"> Contact</span></a>
-    <!-- playhead: js/site.js makes the timecode run with scroll -->
-    <span class="rail-tc mono" aria-hidden="true">00:00:00:00</span>
-  </nav>
-
-  <header class="top">
-    <!-- three groups on one baseline: where to go (sections), who (the
-         name, on the page axis, which only shows once the big opening name
-         has scrolled away) and what to take (language, LinkedIn and CV). Below 861px
-         the sections live in the scene bar at the foot of the screen. -->
-    <nav class="top-nav" aria-label="Sections">
-      <a href="#about" data-sec="about">About</a>
-      <a href="#work" data-sec="work">Work</a>
-      <a href="#skills" data-sec="skills">Skills</a>
-      <a href="#writing" data-sec="writing">Writing</a>
-      <a href="#contact" data-sec="contact">Contact</a>
-    </nav>
-    <a class="wm" href="#top">Régis Regi</a>
-    <div class="top-end">
+  <header class="barra">
+    <!-- três grupos, como numa TV: quem é, para onde ir e o que levar.
+         No celular as seções moram na guia do pé. -->
+    <div class="barra-ini"><a class="barra-nome" href="#top">Régis Regi</a></div>
+    <nav class="abas" aria-label="Sections"><a href="#about" data-sec="about"><span>About</span></a><a href="#work" data-sec="work"><span>Work</span></a><a href="#skills" data-sec="skills"><span>Skills</span></a><a href="#writing" data-sec="writing"><span>Writing</span></a><a href="#contact" data-sec="contact"><span>Contact</span></a></nav>
+    <div class="barra-fim">
       <div class="lang" role="group" aria-label="Language"><a class="lang-bt" href="../" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">PT</span><span class="visually-hidden">Português</span></a><span class="lang-bt is-on" aria-current="true"><span aria-hidden="true">EN</span><span class="visually-hidden">English · current page</span></span></div>
       <a class="social" href="https://www.linkedin.com/in/regisregi/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM5 8H0v16h5V8Zm7.98 0H8.02v16h4.97v-8.4c0-4.67 6.03-5.05 6.03 0V24h4.99V13.87c0-7.88-8.93-7.6-11.02-3.72V8Z"/></svg><span class="social-txt">LinkedIn <span aria-hidden="true">↗</span></span></a>
       <a class="cv" href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf" download data-cv>Download CV</a>
     </div>
   </header>
+  <nav class="guia" aria-label="Sections"><a href="#about" data-sec="about"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>About</span></a><a href="#work" data-sec="work"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.8" y="4.5" width="18.4" height="13" rx="2.4"/><path d="M8.5 20.5h7M10.2 8.2v5.6l4.7-2.8z"/></svg><span>Work</span></a><a href="#skills" data-sec="skills"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h9M18 7.5h2M4 16.5h2M11 16.5h9"/><circle cx="15.5" cy="7.5" r="2.5"/><circle cx="8.5" cy="16.5" r="2.5"/></svg><span>Skills</span></a><a href="#writing" data-sec="writing"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8.5L19 8v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V4.5a1 1 0 0 1 1-1z"/><path d="M8.5 11.5h7M8.5 15.5h4.5"/></svg><span>Writing</span></a><a href="#contact" data-sec="contact"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v9a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.5V17h-3A1.5 1.5 0 0 1 3 15.5v-9A1.5 1.5 0 0 1 4.5 5z"/></svg><span>Contact</span></a></nav>
 
   <main id="top">
-
-    <!-- HERO -->
-    <section class="hero" aria-label="Opening">
-      <!-- the space between the two .ln nodes is required and does NOT show on
-           screen: both spans are display:block, so the text node between them
-           is not rendered. Without it the h1 extracts as "RégisRegi", glued,
-           and search engines never find the proper name in the page's main
-           heading — the strongest signal there is for someone searching for
-           "Régis Regi". Same reason for the contact h2. -->
-      <h1 class="hero-name"><span class="ln" data-txt="Régis">Régis</span> <span class="ln" data-txt="Regi">Regi</span></h1>
-
-      <div class="hero-pe">
-        <p class="hero-roles">
-          <span><span class="dot dot-coord" aria-hidden="true"></span>Post-Production Coordinator</span>
+    <!-- ABERTURA: seis destaques. O primeiro é o nome, com a parede de pôsteres;
+         os outros são trabalhos. Troca sozinha, para com o mouse, o foco ou o
+         botão, e termina no nome (js/streaming.js). -->
+    <section class="destaque" aria-roledescription="carousel" aria-label="Featured">
+      <div class="dq-palco">
+        <article class="dq dq-nome na-vez" role="group" aria-roledescription="slide" aria-label="Featured 1 of 6">
+          <div class="parede" aria-hidden="true"><div class="parede-plano">
+            <div class="parede-col"><div class="parede-anda"><img src="../assets/mini/era-de-ouro.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/galera-fc.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/serie-302.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/temporada-de-bonus.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/era-de-ouro.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/galera-fc.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/serie-302.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/temporada-de-bonus.webp" alt="" width="380" height="570" decoding="async"></div></div>
+            <div class="parede-col"><div class="parede-anda"><img src="../assets/mini/bom-dia-veronica.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/e-tudo-delas.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/desejos-sa.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/ninguem-me-domina.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/bom-dia-veronica.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/e-tudo-delas.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/desejos-sa.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/ninguem-me-domina.webp" alt="" width="380" height="570" decoding="async"></div></div>
+            <div class="parede-col"><div class="parede-anda"><img src="../assets/mini/a-magia-de-aruna.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/luva-de-pedreiro.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/coracao-suburbano.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/historias-do-coletivo.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/a-magia-de-aruna.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/luva-de-pedreiro.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/coracao-suburbano.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/historias-do-coletivo.webp" alt="" width="380" height="570" decoding="async"></div></div>
+            <div class="parede-col"><div class="parede-anda"><img src="../assets/mini/agentes-muito-especiais.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/as-seguidoras.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/por-tras-do-desafio.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/isabella-o-caso-nardoni.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/agentes-muito-especiais.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/as-seguidoras.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/por-tras-do-desafio.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/isabella-o-caso-nardoni.webp" alt="" width="380" height="570" decoding="async"></div></div>
+            <div class="parede-col"><div class="parede-anda"><img src="../assets/mini/a-estranha-na-cama.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/o-lado-bom-de-ser-traida.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/serie-502.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/galera-fc.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/a-estranha-na-cama.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/o-lado-bom-de-ser-traida.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/serie-502.webp" alt="" width="380" height="570" decoding="async"><img src="../assets/mini/galera-fc.webp" alt="" width="380" height="570" decoding="async"></div></div>
+          </div></div>
+          <div class="dq-corpo">
+            <!-- o espaço entre os dois .ln não aparece na tela, mas sem ele o
+                 buscador lê "RégisRegi" no título principal da página -->
+            <div class="nome-lugar"><h1 class="nome"><span class="nome-txt"><span class="ln">Régis</span> <span class="ln">Regi</span></span></h1></div>
+            <p class="funcoes"><span><i class="led led--coord" aria-hidden="true"></i>Post-Production Coordinator</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span><span class="dot dot-roteiro" aria-hidden="true"></span>Screenwriter</span>
+          <span><i class="led led--roteiro" aria-hidden="true"></i>Screenwriter</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span><span class="dot dot-edicao" aria-hidden="true"></span>Editor</span>
+          <span><i class="led led--edicao" aria-hidden="true"></i>Editor</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span><span class="dot dot-curadoria" aria-hidden="true"></span>Curator</span>
-        </p>
-        <p class="hero-onde mono">Streaming · TV · Features</p>
-      </div>
-
-      <div class="marcas">
-        <span class="marcas-rot" aria-hidden="true">Featured in</span>
-        <div class="marcas-faixa">
-          <!-- extra screens: material that has no panel image of its own (promos
-               and episodes on YouTube). <template> loads nothing until JS uses it. -->
-          <template class="telas-extra">
-            <img data-deitado src="../assets/posters/frames/302-maternidade.jpg" alt="Promo 302 · Motherhood" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="../assets/posters/frames/302-superacao-de-trauma.jpg" alt="Promo 302 · Overcoming trauma" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="../assets/posters/frames/302-a-forca-da-arte.jpg" alt="Promo 302 · The power of art" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="../assets/posters/frames/502-masculinidade-toxica.jpg" alt="Promo 502 · Toxic masculinity" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="../assets/posters/frames/502-preconceito.jpg" alt="Promo 502 · Prejudice" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="../assets/posters/frames/502-corpo-masculino.jpg" alt="Promo 502 · The male body" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="../assets/posters/frames/era-de-ouro-ep1.jpg" alt="Era de Ouro · Ep. 1" data-tela="A&amp;E" data-alvo="p-dafinae">
-            <img data-deitado src="../assets/posters/frames/era-de-ouro-ep2.jpg" alt="Era de Ouro · Ep. 2" data-tela="A&amp;E" data-alvo="p-dafinae">
-            <img data-deitado src="../assets/posters/frames/era-de-ouro-ep3.jpg" alt="Era de Ouro · Ep. 3" data-tela="A&amp;E" data-alvo="p-dafinae">
-            <img data-deitado src="../assets/posters/frames/era-de-ouro-ep4.jpg" alt="Era de Ouro · Ep. 4" data-tela="A&amp;E" data-alvo="p-dafinae">
-          </template>
-          <!-- each channel links to the most relevant Work subsection:
-               data-alvo is the panel id, and js/site.js opens the row and
-               scrolls to it. Without JS the href goes to the whole Work
-               section — honest degradation. The four global streamers land
-               on the DOT panel, which is the originals work for those
-               platforms. The loop copy is decorative (aria-hidden) and
-               leaves the tab order via tabindex="-1", otherwise Tab would
-               visit every channel twice. -->
-          <div class="marcas-trilho" role="list" aria-label="Platforms and channels this work has aired on">
-            <ul>
-              <li><a href="#work" data-alvo="p-dot">Netflix</a></li><li><a href="#work" data-alvo="p-dot">Disney+</a></li><li><a href="#work" data-alvo="p-dot">Star+</a></li><li><a href="#work" data-alvo="p-dot">HBO Max</a></li><li><a href="#work" data-alvo="p-para">Paramount+</a></li>
-              <li><a href="#work" data-alvo="p-dafinaf">Discovery+</a></li><li><a href="#work" data-alvo="p-dafinae">A&amp;E</a></li><li><a href="#work" data-alvo="p-dafinae">Canal Brasil</a></li><li><a href="#work" data-alvo="p-mellin">Canal OFF</a></li><li><a href="#work" data-alvo="p-fabrica">TNT</a></li><li><a href="#work" data-alvo="p-porta">Porta dos Fundos</a></li>
-            </ul>
-            <ul aria-hidden="true">
-              <li><a href="#work" data-alvo="p-dot" tabindex="-1">Netflix</a></li><li><a href="#work" data-alvo="p-dot" tabindex="-1">Disney+</a></li><li><a href="#work" data-alvo="p-dot" tabindex="-1">Star+</a></li><li><a href="#work" data-alvo="p-dot" tabindex="-1">HBO Max</a></li><li><a href="#work" data-alvo="p-para" tabindex="-1">Paramount+</a></li>
-              <li><a href="#work" data-alvo="p-dafinaf" tabindex="-1">Discovery+</a></li><li><a href="#work" data-alvo="p-dafinae" tabindex="-1">A&amp;E</a></li><li><a href="#work" data-alvo="p-dafinae" tabindex="-1">Canal Brasil</a></li><li><a href="#work" data-alvo="p-mellin" tabindex="-1">Canal OFF</a></li><li><a href="#work" data-alvo="p-fabrica" tabindex="-1">TNT</a></li><li><a href="#work" data-alvo="p-porta" tabindex="-1">Porta dos Fundos</a></li>
-            </ul>
+          <span><i class="led led--curadoria" aria-hidden="true"></i>Curator</span></p>
+            <p class="fatos"><span><b>10</b> years in film &amp; TV</span> <i aria-hidden="true">·</i> <span><b>11</b> streamers and networks</span> <i aria-hidden="true">·</i> <span><b>20+</b> productions delivered</span> <i aria-hidden="true">·</i> <span><b>04</b> areas of work</span></p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#work">See the work</a><a class="pilula pilula--vidro" href="#contact">Let's talk</a></p>
           </div>
+        </article>
+        <article class="dq dq-obra" role="group" aria-roledescription="slide" aria-label="Featured 2 of 6" data-k="fabrica" style="--luz:96 190 184">
+          <div class="dq-arte" aria-hidden="true" style="--foco:62% 30%"><picture><source media="(max-width: 700px)" srcset="../assets/capas/fabrica-c.webp"><img src="../assets/capas/fabrica.webp" alt="" decoding="async" loading="lazy"></picture></div>
+          <div class="dq-corpo">
+            <p class="marca" style="--otica:.69" aria-hidden="true"><img src="../assets/posters/marcas/a-fabrica.png" alt="" decoding="async"></p>
+            <h2 class="dq-frase" style="--c:14">Between teams<br>and deliveries</h2>
+            <p class="dq-meta"><b>A Fábrica</b> <span aria-hidden="true">·</span> Post coordination · series and features</p>
+            <p class="dq-texto">Four productions across series and features. Budgets, contracts, the master schedule, variance analysis and resource reallocation.</p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#p-fabrica" data-alvo="p-fabrica" data-origem="destaque">See project</a></p>
+          </div>
+        </article>
+        <article class="dq dq-obra" role="group" aria-roledescription="slide" aria-label="Featured 3 of 6" data-k="campanhas" style="--luz:124 98 240">
+          <div class="dq-arte" aria-hidden="true" style="--foco:60% 60%"><picture><source media="(max-width: 700px)" srcset="../assets/capas/campanhas-c.webp"><img src="../assets/capas/campanhas.webp" alt="" decoding="async" loading="lazy"></picture></div>
+          <div class="dq-corpo">
+            <p class="marca" aria-hidden="true"><span class="marca-txt">TV</span></p>
+            <h2 class="dq-frase" style="--c:14">From ingest<br>to broadcaster</h2>
+            <p class="dq-meta"><b>TV Campaigns</b> <span aria-hidden="true">·</span> Post coordination · political campaigns</p>
+            <p class="dq-texto">Five political campaigns on television, with spots on air every day.</p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#p-campanhas" data-alvo="p-campanhas" data-origem="destaque">See project</a></p>
+          </div>
+        </article>
+        <article class="dq dq-obra" role="group" aria-roledescription="slide" aria-label="Featured 4 of 6" data-k="porta" style="--luz:240 66 84">
+          <div class="dq-arte" aria-hidden="true" style="--foco:50% 30%"><picture><source media="(max-width: 700px)" srcset="../assets/capas/porta-c.webp"><img src="../assets/capas/porta.webp" alt="" decoding="async" loading="lazy"></picture></div>
+          <div class="dq-corpo">
+            <p class="marca" style="--otica:.65" aria-hidden="true"><img src="../assets/posters/marcas/porta-dos-fundos.png" alt="" decoding="async"></p>
+            <h2 class="dq-frase" style="--c:15">The comedy<br>production line</h2>
+            <p class="dq-meta"><b>Porta dos Fundos</b> <span aria-hidden="true">·</span> Post coordination · weekly comedy</p>
+            <p class="dq-texto">Three new sketches on air every week, with editing, motion and finishing running in parallel.</p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#p-porta" data-alvo="p-porta" data-origem="destaque">See project</a></p>
+          </div>
+        </article>
+        <article class="dq dq-obra" role="group" aria-roledescription="slide" aria-label="Featured 5 of 6" data-k="dot" style="--luz:206 172 120">
+          <div class="dq-arte" aria-hidden="true" style="--foco:72% 30%"><picture><source media="(max-width: 700px)" srcset="../assets/capas/dot-c.webp"><img src="../assets/capas/dot.webp" alt="" decoding="async" loading="lazy"></picture></div>
+          <div class="dq-corpo">
+            <p class="marca" style="--otica:.73" aria-hidden="true"><img src="../assets/posters/marcas/dot.png" alt="" decoding="async"></p>
+            <h2 class="dq-frase" style="--c:16">Originals for<br>global streaming</h2>
+            <p class="dq-meta"><b>DOT Cine</b> <span aria-hidden="true">·</span> Assistant post-production coordinator · global streamers</p>
+            <p class="dq-texto">Six productions for Netflix, Disney+, Star+ and HBO Max, under international technical standards and hard deadlines.</p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#p-dot" data-alvo="p-dot" data-origem="destaque">See project</a></p>
+          </div>
+        </article>
+        <article class="dq dq-obra" role="group" aria-roledescription="slide" aria-label="Featured 6 of 6" data-k="para" style="--luz:255 122 58">
+          <div class="dq-arte" aria-hidden="true" style="--foco:50% 22%"><picture><source media="(max-width: 700px)" srcset="../assets/capas/para-c.webp"><img src="../assets/capas/para.webp" alt="" decoding="async" loading="lazy"></picture></div>
+          <div class="dq-corpo">
+            <p class="marca" style="--otica:.89" aria-hidden="true"><img src="../assets/posters/marcas/paramount.png" alt="" decoding="async"></p>
+            <h2 class="dq-frase" style="--c:21">The first original<br>fiction on Paramount+</h2>
+            <p class="dq-meta"><b>Paramount+</b> <span aria-hidden="true">·</span> Assistant post-production coordinator · Brazilian originals</p>
+            <p class="dq-texto">As Seguidoras, the first original fiction production of Paramount+ in Brazil: conform across every post stage.</p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#p-para" data-alvo="p-para" data-origem="destaque">See project</a></p>
+          </div>
+        </article>
+      </div>
+      <div class="dq-guia"><button type="button" class="dq-pausa" data-pausar="Pause featured" data-tocar="Resume featured" aria-label="Pause featured"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="p-pausa" d="M8 6v12M16 6v12"/><path class="p-toca" d="M8.5 5.5v13l10-6.5z"/></svg></button><div class="dq-pontos"></div></div>
+    </section>
+
+    <section class="fila--exibido" aria-label="Platforms and channels this work has aired on">
+      <h2 class="fila-tit">Featured in</h2>
+      <div class="fila-caixa">
+          <ul class="trilho trilho--poster" aria-label="Platforms and channels this work has aired on">
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/bom-dia-veronica.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Bom Dia, Verônica</span><span class="poster-tela">Netflix</span></a></li>
+            <li><a class="poster" href="#p-para" data-alvo="p-para" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/as-seguidoras.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">As Seguidoras</span><span class="poster-tela">Paramount+</span></a></li>
+            <li><a class="poster" href="#p-fabrica" data-alvo="p-fabrica" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/galera-fc.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Galera FC</span><span class="poster-tela">TNT</span></a></li>
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/a-magia-de-aruna.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">A Magia de Aruna</span><span class="poster-tela">Disney+</span></a></li>
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/luva-de-pedreiro.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Luva de Pedreiro</span><span class="poster-tela">HBO Max</span></a></li>
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/desejos-sa.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Desejos S.A.</span><span class="poster-tela">Star+</span></a></li>
+            <li><a class="poster" href="#p-porta" data-alvo="p-porta" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/porta-dos-fundos.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Dia da Mulher</span><span class="poster-tela">Porta dos Fundos</span></a></li>
+            <li><a class="poster" href="#p-fabrica" data-alvo="p-fabrica" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/a-estranha-na-cama.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">A Estranha na Cama</span><span class="poster-tela">Netflix</span></a></li>
+            <li><a class="poster" href="#p-dafinae" data-alvo="p-dafinae" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/era-de-ouro.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Era de Ouro</span><span class="poster-tela">A&amp;E</span></a></li>
+            <li><a class="poster" href="#p-dafinaf" data-alvo="p-dafinaf" data-origem="exibido_em"><span class="poster-arte poster-arte--marca brilha"><img src="../assets/posters/marcas/discovery.png" alt="" loading="lazy" decoding="async"></span><span class="poster-nome">Dafina · Formats</span><span class="poster-tela">Discovery+</span></a></li>
+            <li><a class="poster" href="#p-fabrica" data-alvo="p-fabrica" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/agentes-muito-especiais.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Agentes Muito Especiais</span><span class="poster-tela">Theaters</span></a></li>
+            <li><a class="poster" href="#p-dafinae" data-alvo="p-dafinae" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/serie-302.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Série 302</span><span class="poster-tela">Canal Brasil</span></a></li>
+            <li><a class="poster" href="#p-gruposal" data-alvo="p-gruposal" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/e-tudo-delas.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">É Tudo Delas</span><span class="poster-tela">Canal OFF</span></a></li>
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/o-lado-bom-de-ser-traida.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">O Lado Bom de Ser Traída</span><span class="poster-tela">Netflix</span></a></li>
+            <li><a class="poster" href="#p-para" data-alvo="p-para" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/coracao-suburbano.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Coração Suburbano</span><span class="poster-tela">Paramount+</span></a></li>
+            <li><a class="poster" href="#p-gruposal" data-alvo="p-gruposal" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/ninguem-me-domina.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Ninguém Me Domina</span><span class="poster-tela">Canal OFF</span></a></li>
+            <li><a class="poster" href="#p-dafinae" data-alvo="p-dafinae" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/serie-502.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Série 502</span><span class="poster-tela">Canal Brasil</span></a></li>
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/isabella-o-caso-nardoni.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Isabella: o Caso Nardoni</span><span class="poster-tela">Netflix</span></a></li>
+            <li><a class="poster" href="#p-gruposal" data-alvo="p-gruposal" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/historias-do-coletivo.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Histórias do Coletivo</span><span class="poster-tela">Canal OFF</span></a></li>
+            <li><a class="poster" href="#p-gruposal" data-alvo="p-gruposal" data-origem="exibido_em"><span class="poster-arte brilha"><img src="../assets/mini/por-tras-do-desafio.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Por Trás do Desafio</span><span class="poster-tela">Canal OFF</span></a></li>
+          </ul>
+        </div>
+    </section>
+
+    <!-- 01 SOBRE -->
+    <section class="sec" id="about" aria-label="About">
+      <header class="sec-cab">
+        <h2 class="sec-tit">About</h2>
+        <p class="sec-lede">Four crafts that <em>rarely</em> travel together.</p>
+      </header>
+      <div class="frentes">
+        <div class="frente frente--coord">
+          <h3><i class="led led--coord" aria-hidden="true"></i>Coordination &amp; management</h3>
+          <p>Across production companies, edit suites and platforms: master scheduling, budgets, contracts and team allocation, with asset management, conform and quality control to the standard of global streamers. From <i>Bom Dia, Verônica</i> to Paramount+'s first Brazilian original.</p>
+        </div>
+        <div class="frente frente--roteiro">
+          <h3><i class="led led--roteiro" aria-hidden="true"></i>Writing &amp; formats</h3>
+          <p>Original formats for Discovery+, NotCo and Descomplica, from educational content to branded content, plus daily writing on a live game show. A Film degree from UFF and a screenwriting specialization from AIC.</p>
+        </div>
+        <div class="frente frente--edicao">
+          <h3><i class="led led--edicao" aria-hidden="true"></i>Editing &amp; finishing</h3>
+          <p>In the edit suite, from cut to delivery: campaigns for Banco C6 and Cerveja Praya, four years editing the Mulheres que Escrevem podcast, and reels with editing and color for Graus de Distúrbio and Paredon.</p>
+        </div>
+        <div class="frente frente--curadoria">
+          <h3><i class="led led--curadoria" aria-hidden="true"></i>Criticism &amp; curation</h3>
+          <p>Writing on prestige television at Medium ex-TV Nerd; music curation and finishing for 50+ recorded sets at Maracutaia.fm, Rio's underground electronic scene.</p>
         </div>
       </div>
     </section>
 
-    <!-- STATS -->
-    <div class="stats-band" aria-label="Overview">
-      <dl class="stats">
-        <div class="stat"><dt>Years in film &amp; TV</dt><dd>10</dd></div>
-        <div class="stat"><dt>Streamers &amp; networks</dt><dd>11</dd></div>
-        <div class="stat"><dt>Productions delivered</dt><dd>20+</dd></div>
-        <div class="stat"><dt>Areas of work</dt><dd>04</dd></div>
-      </dl>
-    </div>
-
-    <!-- 01 ABOUT -->
-    <section id="about" aria-label="About">
-      <div class="head cut"><span class="n">01</span><h2>About</h2></div>
-      <div class="about cut">
-        <p class="sobre-lede">Four crafts that <em>rarely</em> travel together.</p>
-        <div class="sobre-tres">
-          <div class="sobre-bloco">
-            <p class="sobre-rotulo"><span class="dot dot-coord" aria-hidden="true"></span>Coordination &amp; management</p>
-            <p>Across production companies, edit suites and platforms: master scheduling, budgets, contracts and team allocation, with asset management, conform and quality control to the standard of global streamers. From <i>Bom Dia, Verônica</i> to Paramount+'s first Brazilian original.</p>
+    <!-- 02 TRABALHO: uma lista que abre no lugar, um trabalho por vez, e o
+         próximo já aceso embaixo. Coordenação e gestão vêm primeiro, que é a
+         vaga que o dono procura: não inverter a ordem. -->
+    <section class="sec sec--trabalho" id="work" aria-label="Work" data-de="of">
+      <header class="sec-cab">
+        <h2 class="sec-tit">Work</h2>
+        <p class="sec-lede"><b>13</b> projects, from streaming to the dance floor.</p>
+        <button type="button" class="pilula pilula--vidro todos" aria-pressed="false" data-recolher="Close all" data-abrir="Open all" hidden>Open all</button>
+      </header>
+      <h3 class="grupo-tit">Coordination &amp; management</h3>
+      <ul class="lista">
+        <li class="linha linha--fabrica row" style="--luz:96 190 184">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:62% 30%"><img src="../assets/capas/fabrica.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/fabrica.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.69"><img src="../assets/posters/marcas/a-fabrica.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-fabrica">A Fábrica</button></h4>
+            <p class="dica"><span class="dica-frase">Between teams and deliveries</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Post Coordinator<span class="dica-mais"> · Netflix · TNT</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">01</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
           </div>
-          <div class="sobre-bloco">
-            <p class="sobre-rotulo"><span class="dot dot-roteiro" aria-hidden="true"></span>Writing &amp; formats</p>
-            <p>Original formats for Discovery+, NotCo and Descomplica, from educational content to branded content, plus daily writing on a live game show. A Film degree from UFF and a screenwriting specialization from AIC.</p>
-          </div>
-          <div class="sobre-bloco">
-            <p class="sobre-rotulo"><span class="dot dot-edicao" aria-hidden="true"></span>Editing &amp; finishing</p>
-            <p>In the edit suite, from cut to delivery: campaigns for Banco C6 and Cerveja Praya, four years editing the Mulheres que Escrevem podcast, and reels with editing and color for Graus de Distúrbio and Paredon.</p>
-          </div>
-          <div class="sobre-bloco">
-            <p class="sobre-rotulo"><span class="dot dot-curadoria" aria-hidden="true"></span>Criticism &amp; curation</p>
-            <p>Writing on prestige television at Medium ex-TV Nerd; music curation and finishing for 50+ recorded sets at Maracutaia.fm, Rio's underground electronic scene.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 WORK -->
-    <section id="work" aria-label="Work">
-      <div class="head cut"><span class="n">02</span><h2>Work</h2></div>
-      <div class="work-abre cut"><p class="work-dica"><b>13</b> projects, from streaming to the dance floor <span aria-hidden="true">·</span> open a row to see the work</p></div>
-      <ul class="work cut">
-
-        <li class="row">
-          <span class="row-idx">01</span>
-          <span class="row-marca" style="--otica:.69" aria-hidden="true"><img src="../assets/posters/marcas/a-fabrica.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-fabrica">A Fábrica</button>
-          <span class="row-meta">Post Coordinator · Netflix · TNT</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-fabrica"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">01</span>
-              <p class="peca-topo">Post coordination · series and features</p>
-              <div class="peca-cabeca">
-                <h3>Between teams<br>and deliveries</h3>
+          <div class="panel" id="p-fabrica"><div>
+            <div class="obra obra--fabrica obra--foto" style="--n:4">
+              <div class="obra-texto">
+                <p class="obra-topo">Post coordination · series and features</p>
+                <h5 class="obra-frase" style="--c:14">Between teams<br>and deliveries</h5>
+                <p class="obra-lede">I was directly involved in post on <strong>four productions</strong> across series and features, including <strong>A Estranha na Cama</strong> (Netflix) and <strong>Galera FC</strong> (TNT). As post coordinator, I worked as the liaison between teams and on deliveries, with multidisciplinary involvement at specific stages of several of them. I dealt with budgets, contracts, the master schedule, variance analysis and resource reallocation, with a standardized pipeline and asset management between executive production and the technical departments. On some of the productions I also owned the technical and financial viability of the project.</p>
+                <ul class="ficha"><li><b>04</b> productions</li><li><b>Series</b> and features</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">I was directly involved in post on <strong>four productions</strong> across series and features, including <strong>A Estranha na Cama</strong> (Netflix) and <strong>Galera FC</strong> (TNT). As post coordinator, I worked as the liaison between teams and on deliveries, with multidisciplinary involvement at specific stages of several of them. I dealt with budgets, contracts, the master schedule, variance analysis and resource reallocation, with a standardized pipeline and asset management between executive production and the technical departments. On some of the productions I also owned the technical and financial viability of the project.</p>
-                  <ul class="peca-ficha">
-                    <li><b>04</b> productions</li>
-                    <li><b>Series</b> and features</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="sheet">
             <figure><a href="https://www.youtube.com/watch?v=bZp_isvYVZc" target="_blank" rel="noopener" data-embed="yt" data-id="bZp_isvYVZc"><img src="../assets/posters/galera-fc.jpg" data-tela="TNT" alt="Galera FC poster" loading="lazy" decoding="async"></a><figcaption>Galera FC</figcaption></figure>
             <figure><a href="https://www.youtube.com/watch?v=LvlqcTjahDE" target="_blank" rel="noopener" data-embed="yt" data-id="LvlqcTjahDE"><img src="../assets/posters/agentes-muito-especiais.jpg" data-tela="Theaters" alt="Agentes Muito Especiais poster" loading="lazy" decoding="async"></a><figcaption>Agentes Muito Especiais</figcaption></figure>
             <figure class="mute"><img src="../assets/posters/temporada-de-bonus.jpg" data-tela="A Fábrica" alt="Temporada de Bônus poster" loading="lazy" decoding="async"><figcaption>Temporada de Bônus</figcaption></figure>
             <figure class="mute"><img src="../assets/posters/a-estranha-na-cama.jpg" data-tela="Netflix" alt="A Estranha na Cama poster" loading="lazy" decoding="async"><figcaption>A Estranha na Cama</figcaption></figure>
             </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">02</span>
-          <span class="row-marca row-marca--txt" aria-hidden="true">TV</span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-campanhas">TV Campaigns</button>
-          <span class="row-meta">Post Coordinator · 5 political campaigns</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-campanhas"><div><div class="panel-inner">
-            <div class="peca peca--campanhas">
-              <span class="peca-indice" aria-hidden="true">02</span>
-              <p class="peca-topo">Post coordination · political campaigns</p>
-              <div class="peca-cabeca">
-                <h3>From ingest<br>to broadcaster</h3>
+        <li class="linha linha--campanhas linha--peca row" style="--luz:124 98 240">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:60% 60%"><img src="../assets/capas/campanhas.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/campanhas.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca"><span class="marca-txt">TV</span></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-campanhas">TV Campaigns</button></h4>
+            <p class="dica"><span class="dica-frase">From ingest to broadcaster</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Post Coordinator<span class="dica-mais"> · 5 political campaigns</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">02</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-campanhas"><div>
+            <div class="obra obra--campanhas obra--cena">
+              <div class="obra-texto">
+                <p class="obra-topo">Post coordination · political campaigns</p>
+                <h5 class="obra-frase" style="--c:14">From ingest<br>to broadcaster</h5>
+                <p class="obra-lede">Five political campaigns on television, with spots on air <strong>every day</strong>. On the most recent one, I developed almost all of the AI processes I show in <a class="plink" href="#skills" data-embed="off">Skills</a>.</p>
+                <ul class="ficha"><li><b>2016</b> assist. post coordinator</li><li><b>2020</b> assist. post coordinator</li><li><b>2022</b> post coordinator</li><li><b>2024</b> post coordinator</li><li><b>2026</b> post coordinator</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Five political campaigns on television, with spots on air <strong>every day</strong>. On the most recent one, I developed almost all of the AI processes I show in <a class="plink" href="#skills" data-embed="off">Skills</a>.</p>
-                  <ul class="peca-ficha">
-                    <li><b>2016</b> assist. post coordinator</li>
-                    <li><b>2020</b> assist. post coordinator</li>
-                    <li><b>2022</b> post coordinator</li>
-                    <li><b>2024</b> post coordinator</li>
-                    <li><b>2026</b> post coordinator</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
-                  <!-- a cena é desenhada no js/site.js (bloco CAMPANHAS) -->
+              <div class="peca-visual">
                   <div class="no-ar">
                     <canvas role="img" aria-label="Animation: raw images arrive scattered, fall into place, get finished and go on air, one day after another, faster and faster."></canvas>
                     <ol aria-hidden="true"><li>Ingest</li><li>Editing</li><li>Finishing</li><li>On air</li></ol>
                   </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">03</span>
-          <span class="row-marca" style="--otica:.65" aria-hidden="true"><img src="../assets/posters/marcas/porta-dos-fundos.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-porta">Porta dos Fundos</button>
-          <span class="row-meta">Post Coordinator · 3 sketches a week</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-porta" data-tela="Porta dos Fundos"><div><div class="panel-inner">
-            <div class="peca peca--humor">
-              <span class="peca-indice" aria-hidden="true">03</span>
-              <p class="peca-topo">Post coordination · weekly comedy</p>
-              <div class="peca-cabeca">
-                <h3>The comedy<br>production line</h3>
+        <li class="linha linha--porta linha--peca row" style="--luz:240 66 84">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:50% 30%"><img src="../assets/capas/porta.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/porta.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.65"><img src="../assets/posters/marcas/porta-dos-fundos.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-porta">Porta dos Fundos</button></h4>
+            <p class="dica"><span class="dica-frase">The comedy production line</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Post Coordinator<span class="dica-mais"> · 3 sketches a week</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">03</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-porta" data-tela="Porta dos Fundos"><div>
+            <div class="obra obra--porta obra--cena" style="--n:1">
+              <div class="obra-texto">
+                <p class="obra-topo">Post coordination · weekly comedy</p>
+                <h5 class="obra-frase" style="--c:15">The comedy<br>production line</h5>
+                <p class="obra-lede">I ran the operation that put <strong>three new sketches on air every week</strong>, across multiple platforms, under high demand and critical deadlines: <strong>editing, motion and finishing running in parallel</strong>, hour allocation per team and a standardized process between creative, production and post. The workflow and quality control reports I built informed the calls on production capacity.</p>
+                <ul class="ficha"><li><b>03</b> deliveries a week</li><li><b>Multiplatform</b></li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">I ran the operation that put <strong>three new sketches on air every week</strong>, across multiple platforms, under high demand and critical deadlines: <strong>editing, motion and finishing running in parallel</strong>, hour allocation per team and a standardized process between creative, production and post. The workflow and quality control reports I built informed the calls on production capacity.</p>
-                  <ul class="peca-ficha">
-                    <li><b>03</b> deliveries a week</li>
-                    <li><b>Multiplatform</b></li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
-                  <!-- televisão: o mesmo desenho do favicon (tubo com antenas)
-                       virado moldura. A antena e o gabinete são pseudo-elementos;
-                       o clique continua sendo o <a> de sempre, com data-embed. -->
-                  <!-- a cena é desenhada no js/site.js (bloco PORTA DOS FUNDOS) -->
+              <div class="peca-visual">
                   <div class="humor" data-base="../assets/posters/porta-esquete-base.jpg" data-letreiro="../assets/posters/porta-esquete-letreiro.webp">
                   <ol class="humor-ilhas" aria-hidden="true"><li><span>Edit</span><i></i></li><li><span>Motion</span><i></i></li><li><span>Finishing</span><i></i></li></ol>
                   <div class="tv">
@@ -373,34 +373,28 @@
                   </div>
                   <canvas role="img" aria-label="Animation: three sketches move through edit, motion and finishing at the same time; on every beat one is ready, drops into the TV and goes on air."></canvas>
                   </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">04</span>
-          <span class="row-marca" style="--otica:.73" aria-hidden="true"><img src="../assets/posters/marcas/dot.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-dot">DOT Cine</button>
-          <span class="row-meta">Assistant Coordinator · 6 originals · 4 streamers</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-dot"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">04</span>
-              <p class="peca-topo">Assistant post-production coordinator · global streamers</p>
-              <div class="peca-cabeca">
-                <h3>Originals for<br>global streaming</h3>
+        <li class="linha linha--dot row" style="--luz:206 172 120">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:72% 30%"><img src="../assets/capas/dot.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/dot.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.73"><img src="../assets/posters/marcas/dot.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-dot">DOT Cine</button></h4>
+            <p class="dica"><span class="dica-frase">Originals for global streaming</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Assistant Coordinator<span class="dica-mais"> · 6 originals · 4 streamers</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">04</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-dot"><div>
+            <div class="obra obra--dot obra--foto" style="--n:6">
+              <div class="obra-texto">
+                <p class="obra-topo">Assistant post-production coordinator · global streamers</p>
+                <h5 class="obra-frase" style="--c:16">Originals for<br>global streaming</h5>
+                <p class="obra-lede">I managed material and deliverable flow on <strong>six productions</strong> for <strong>Netflix, Disney+, Star+ and HBO Max</strong>, under international technical standards and hard deadlines. I was the liaison between production companies, edit suites and platforms, anticipating bottlenecks on multi-episode projects and owning technical conform for each spec.</p>
+                <ul class="ficha"><li><b>06</b> productions</li><li><b>04</b> global platforms</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">I managed material and deliverable flow on <strong>six productions</strong> for <strong>Netflix, Disney+, Star+ and HBO Max</strong>, under international technical standards and hard deadlines. I was the liaison between production companies, edit suites and platforms, anticipating bottlenecks on multi-episode projects and owning technical conform for each spec.</p>
-                  <ul class="peca-ficha">
-                    <li><b>06</b> productions</li>
-                    <li><b>04</b> global platforms</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="sheet">
             <figure><a href="https://www.youtube.com/watch?v=4oDn5TBJA84" target="_blank" rel="noopener" data-embed="yt" data-id="4oDn5TBJA84"><img src="../assets/posters/bom-dia-veronica.jpg" data-tela="Netflix" alt="Bom Dia, Verônica poster" loading="lazy" decoding="async"></a><figcaption>Bom Dia, Verônica</figcaption></figure>
             <figure><a href="https://www.youtube.com/watch?v=q9xURvz3fCM" target="_blank" rel="noopener" data-embed="yt" data-id="q9xURvz3fCM"><img src="../assets/posters/a-magia-de-aruna.jpg" data-tela="Disney+" alt="A Magia de Aruna poster" loading="lazy" decoding="async"></a><figcaption>A Magia de Aruna</figcaption></figure>
@@ -409,233 +403,177 @@
             <figure><a href="https://www.youtube.com/watch?v=TDi4yirmR00" target="_blank" rel="noopener" data-embed="yt" data-id="TDi4yirmR00"><img src="../assets/posters/luva-de-pedreiro.jpg" data-tela="HBO Max" alt="Luva de Pedreiro poster" loading="lazy" decoding="async"></a><figcaption>Luva de Pedreiro</figcaption></figure>
             <figure><a href="https://www.youtube.com/watch?v=zvDnxmhlc9Y" target="_blank" rel="noopener" data-embed="yt" data-id="zvDnxmhlc9Y"><img src="../assets/posters/isabella-o-caso-nardoni.jpg" data-tela="Netflix" alt="Isabella: o Caso Nardoni poster" loading="lazy" decoding="async"></a><figcaption>Isabella: o Caso Nardoni</figcaption></figure>
             </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">05</span>
-          <span class="row-marca" style="--otica:.89" aria-hidden="true"><img src="../assets/posters/marcas/paramount.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-para">Paramount+</button>
-          <span class="row-meta">Assistant Coordinator · Brazilian originals</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-para" data-tela="Paramount+"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">05</span>
-              <p class="peca-topo">Assistant post-production coordinator · Brazilian originals</p>
-              <div class="peca-cabeca">
-                <h3>The first original<br>fiction on Paramount+</h3>
+        <li class="linha linha--para row" style="--luz:255 122 58">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:50% 22%"><img src="../assets/capas/para.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/para.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.89"><img src="../assets/posters/marcas/paramount.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-para">Paramount+</button></h4>
+            <p class="dica"><span class="dica-frase">The first original fiction on Paramount+</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Assistant Coordinator<span class="dica-mais"> · Brazilian originals</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">05</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-para" data-tela="Paramount+"><div>
+            <div class="obra obra--para obra--foto" style="--n:2">
+              <div class="obra-texto">
+                <p class="obra-topo">Assistant post-production coordinator · Brazilian originals</p>
+                <h5 class="obra-frase" style="--c:21">The first original<br>fiction on Paramount+</h5>
+                <p class="obra-lede">On <strong>As Seguidoras</strong>, the first original fiction production of Paramount+ in Brazil, I conformed materials across every post stage and supervised the creation and integration of the device screens, a central dramatic element of the show. On <strong>Coração Suburbano</strong>, a documentary starring Rafael Portugal, I organized and conformed materials and standardized deliveries inside the platform deadline.</p>
+                <ul class="ficha"><li><b>02</b> productions</li><li><b>Paramount+</b> Brazil</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">On <strong>As Seguidoras</strong>, the first original fiction production of Paramount+ in Brazil, I conformed materials across every post stage and supervised the creation and integration of the device screens, a central dramatic element of the show. On <strong>Coração Suburbano</strong>, a documentary starring Rafael Portugal, I organized and conformed materials and standardized deliveries inside the platform deadline.</p>
-                  <ul class="peca-ficha">
-                    <li><b>02</b> productions</li>
-                    <li><b>Paramount+</b> Brazil</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="sheet">
             <figure><a href="https://www.youtube.com/watch?v=8ZNqLAqp_Y8" target="_blank" rel="noopener" data-embed="yt" data-id="8ZNqLAqp_Y8"><img src="../assets/posters/as-seguidoras.jpg" alt="As Seguidoras poster" loading="lazy" decoding="async"></a><figcaption>As Seguidoras</figcaption></figure>
             <figure><a href="https://www.youtube.com/watch?v=HC9PjbCKTT0" target="_blank" rel="noopener" data-embed="yt" data-id="HC9PjbCKTT0"><img src="../assets/posters/coracao-suburbano.jpg" alt="Coração Suburbano poster" loading="lazy" decoding="async"></a><figcaption>Coração Suburbano</figcaption></figure>
             </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">06</span>
-          <span class="row-marca" style="--otica:1.15" aria-hidden="true"><img src="../assets/posters/marcas/grupo-sal.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-gruposal">Grupo Sal</button>
-          <span class="row-meta">Assistant Coordinator · Canal OFF · 32 episodes</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-gruposal" data-tela="Canal OFF"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">06</span>
-              <p class="peca-topo">Assistant post-production coordinator · Canal OFF</p>
-              <div class="peca-cabeca">
-                <h3>Episode by episode,<br>at channel standard</h3>
+        <li class="linha linha--gruposal row" style="--luz:242 182 58">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:60% 40%"><img src="../assets/capas/gruposal.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/gruposal.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:1.15"><img src="../assets/posters/marcas/grupo-sal.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-gruposal">Grupo Sal</button></h4>
+            <p class="dica"><span class="dica-frase">Episode by episode, at channel standard</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Assistant Coordinator<span class="dica-mais"> · Canal OFF · 32 episodes</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">06</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-gruposal" data-tela="Canal OFF"><div>
+            <div class="obra obra--gruposal obra--foto" style="--n:4">
+              <div class="obra-texto">
+                <p class="obra-topo">Assistant post-production coordinator · Canal OFF</p>
+                <h5 class="obra-frase" style="--c:19">Episode by episode,<br>at channel standard</h5>
+                <p class="obra-lede">I organized and supervised post on <strong>four Canal OFF series</strong>, 32 episodes across documentary and lifestyle, aligning deadlines, crews and deliveries with the channel standard and holding technical and narrative cohesion episode by episode.</p>
+                <ul class="ficha"><li><b>04</b> Canal OFF series</li><li><b>32</b> episodes</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">I organized and supervised post on <strong>four Canal OFF series</strong>, 32 episodes across documentary and lifestyle, aligning deadlines, crews and deliveries with the channel standard and holding technical and narrative cohesion episode by episode.</p>
-                  <ul class="peca-ficha">
-                    <li><b>04</b> Canal OFF series</li>
-                    <li><b>32</b> episodes</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="sheet">
             <figure><a href="https://www.instagram.com/reel/DCkTfXAx_Wl/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/DCkTfXAx_Wl"><img src="../assets/posters/e-tudo-delas.jpg" alt="É Tudo Delas poster" loading="lazy" decoding="async"></a><figcaption>É Tudo Delas</figcaption></figure>
             <figure><a href="https://www.instagram.com/p/DPMf_8aDmNV/" target="_blank" rel="noopener" data-embed="ig" data-id="p/DPMf_8aDmNV"><img src="../assets/posters/ninguem-me-domina.jpg" alt="Ninguém Me Domina poster" loading="lazy" decoding="async"></a><figcaption>Ninguém Me Domina</figcaption></figure>
             <figure><a href="https://www.instagram.com/mellinstudio.br/reel/DPkCyBqEtCL/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/DPkCyBqEtCL"><img src="../assets/posters/historias-do-coletivo.jpg" alt="Histórias do Coletivo poster" loading="lazy" decoding="async"></a><figcaption>Histórias do Coletivo</figcaption></figure>
             <figure><a href="https://www.instagram.com/p/DQEdCi7jiX0/" target="_blank" rel="noopener" data-embed="ig" data-id="p/DQEdCi7jiX0"><img src="../assets/posters/por-tras-do-desafio.jpg" alt="Por Trás do Desafio poster" loading="lazy" decoding="async"></a><figcaption>Por Trás do Desafio</figcaption></figure>
             </div>
+                
+              </div>
+            </div>
+          </div></div>
+        </li>
+        <li class="linha linha--mellin linha--peca row" style="--luz:34 186 178">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:60% 50%"><img src="../assets/capas/mellin.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/mellin.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:1.08"><img src="../assets/posters/marcas/mellin.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-mellin">Mellin Studio</button></h4>
+            <p class="dica"><span class="dica-frase">Channel standard, agency pace</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Assistant Coordinator<span class="dica-mais"> · Canal OFF and brands</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">07</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-mellin"><div>
+            <div class="obra obra--mellin obra--cena">
+              <div class="obra-texto">
+                <p class="obra-topo">Assistant post-production coordinator · Canal OFF</p>
+                <h5 class="obra-frase" style="--c:17">Channel standard,<br>agency pace</h5>
+                <p class="obra-lede">I owned the post workflow for the documentary series and lifestyle programming of <strong>Canal OFF</strong>: deadlines, crew allocation and delivery inside the technical standard of the channel. In parallel I ran editing and finishing for the agency's campaigns for <strong>Banco C6</strong>, <strong>Cerveja Praya</strong> and <strong>Brasil Surfe Clube</strong>, with asset management and process control.</p>
+                <ul class="ficha"><li><b>Documentary series</b> and lifestyle</li><li><b>Brand</b> campaigns</li></ul>
+              </div>
+              <div class="peca-visual">
+                <div class="trio" data-marcas="../assets/posters/marcas/" data-etapas="Ingest|Conversion|Organization|Conform|V1|Approval|Online">
+                  <canvas role="img" aria-label="Animation: three campaigns run in parallel, from ingest to online. One at a time gets approved, takes over the screen and goes live."></canvas>
+                  <ol class="trio-fila" aria-hidden="true">
+                    <li><i></i><b>Banco C6</b><span>Ingest</span></li>
+                    <li><i></i><b>Cerveja Praya</b><span>Ingest</span></li>
+                    <li><i></i><b>Brasil Surfe Clube</b><span>Ingest</span></li>
+                  </ol>
                 </div>
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">07</span>
-          <span class="row-marca" style="--otica:1.08" aria-hidden="true"><img src="../assets/posters/marcas/mellin.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-mellin">Mellin Studio</button>
-          <span class="row-meta">Assistant Coordinator · Canal OFF and brands</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-mellin"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">07</span>
-              <p class="peca-topo">Assistant post-production coordinator · Canal OFF</p>
-              <div class="peca-cabeca">
-                <h3>Channel standard,<br>agency pace</h3>
+      </ul>
+      <h3 class="grupo-tit">Finishing, writing, editing &amp; curation</h3>
+      <ul class="lista">
+        <li class="linha linha--dafinae row" style="--luz:196 196 214">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:58% 26%"><img src="../assets/capas/dafinae.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/dafinae.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.76"><img src="../assets/posters/marcas/dafina.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-dafinae">Dafina · Finishing</button></h4>
+            <p class="dica"><span class="dica-frase">Technical finishing, script polish</span><span class="dica-miudo"><i class="led led--edicao" aria-hidden="true"></i>Finishing Assistant<span class="dica-mais"> · Canal Brasil · A&amp;E</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">08</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-dafinae"><div>
+            <div class="obra obra--dafinae obra--foto" style="--n:3">
+              <div class="obra-texto">
+                <p class="obra-topo">Finishing assistant and writer · Canal Brasil and A&amp;E</p>
+                <h5 class="obra-frase" style="--c:20">Technical finishing,<br>script polish</h5>
+                <p class="obra-lede">On the series <strong>302</strong> and <strong>502</strong>, for Canal Brasil, I prepared and technically finished the episodes while holding visual and narrative consistency across seasons, and wrote promos and digital content for social. On <strong>Era de Ouro</strong>, for A&amp;E, I supported finishing and worked on script and edit refinement with Omelete.</p>
+                <ul class="ficha"><li><b>03</b> productions</li><li><b>Canal Brasil</b> · A&amp;E</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">I owned the post workflow for the documentary series and lifestyle programming of <strong>Canal OFF</strong>: deadlines, crew allocation and delivery inside the technical standard of the channel. In parallel I ran editing and finishing for the agency's campaigns for <strong>Banco C6</strong>, <strong>Cerveja Praya</strong> and <strong>Brasil Surfe Clube</strong>, with asset management and process control.</p>
-                  <ul class="peca-ficha">
-                    <li><b>Documentary series</b> and lifestyle</li>
-                    <li><b>Brand</b> campaigns</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
-                  <!-- PROTÓTIPO: as três marcas como entregas em andamento, cada
-                       uma com a régua de status da pós rodando embaixo, defasadas
-                       de um terço de ciclo (css: .peca-entregas) -->
-                  <div class="peca-entregas">
-                    <p class="peca-entregas-cab"><span>Flow management</span><span><b>03</b> campaigns in parallel</span></p>
-                    <ul>
-                      <li class="entrega" style="--f:0s">
-                        <span class="entrega-palco"><span class="entrega-logo" role="img" aria-label="Banco C6" style="--logo:url('/assets/posters/marcas/c6.png');aspect-ratio:892/186"></span></span>
-                        <span class="entrega-fila" aria-hidden="true"><b style="--k:0">Ingest</b><b style="--k:1">Conversion</b><b style="--k:2">Organization</b><b style="--k:3">Conform</b><b style="--k:4">V1</b><b style="--k:5">Approval</b><b class="final">Online</b></span>
-                      </li>
-                      <li class="entrega alta" style="--f:-4s">
-                        <span class="entrega-palco"><span class="entrega-logo" role="img" aria-label="Cerveja Praya" style="--logo:url('/assets/posters/marcas/praya.png');aspect-ratio:262/320"></span></span>
-                        <span class="entrega-fila" aria-hidden="true"><b style="--k:0">Ingest</b><b style="--k:1">Conversion</b><b style="--k:2">Organization</b><b style="--k:3">Conform</b><b style="--k:4">V1</b><b style="--k:5">Approval</b><b class="final">Online</b></span>
-                      </li>
-                      <li class="entrega alta" style="--f:-8s">
-                        <span class="entrega-palco"><span class="entrega-logo" role="img" aria-label="Brasil Surfe Clube" style="--logo:url('/assets/posters/marcas/bsc.png');aspect-ratio:488/320"></span></span>
-                        <span class="entrega-fila" aria-hidden="true"><b style="--k:0">Ingest</b><b style="--k:1">Conversion</b><b style="--k:2">Organization</b><b style="--k:3">Conform</b><b style="--k:4">V1</b><b style="--k:5">Approval</b><b class="final">Online</b></span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div></div></div>
-        </li>
-
-        <li class="row">
-          <span class="row-idx">08</span>
-          <span class="row-marca" style="--otica:.76" aria-hidden="true"><img src="../assets/posters/marcas/dafina.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-dafinae">Dafina · Finishing</button>
-          <span class="row-meta">Finishing Assistant · Canal Brasil · A&amp;E</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-dafinae"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">08</span>
-              <p class="peca-topo">Finishing assistant and writer · Canal Brasil and A&amp;E</p>
-              <div class="peca-cabeca">
-                <h3>Technical finishing,<br>script polish</h3>
-              </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">On the series <strong>302</strong> and <strong>502</strong>, for Canal Brasil, I prepared and technically finished the episodes while holding visual and narrative consistency across seasons, and wrote promos and digital content for social. On <strong>Era de Ouro</strong>, for A&amp;E, I supported finishing and worked on script and edit refinement with Omelete.</p>
-                  <ul class="peca-ficha">
-                    <li><b>03</b> productions</li>
-                    <li><b>Canal Brasil</b> · A&amp;E</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="sheet">
             <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" data-start="0"><img src="../assets/posters/serie-302.jpg" data-tela="Canal Brasil" alt="Series 302 poster" loading="lazy" decoding="async"></a><figcaption>Series 302</figcaption></figure>
             <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" data-start="3"><img src="../assets/posters/serie-502.jpg" data-tela="Canal Brasil" alt="Series 502 poster" loading="lazy" decoding="async"></a><figcaption>Series 502</figcaption></figure>
             <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCU5ZhM3XQBPJQpcydHrGg6" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCU5ZhM3XQBPJQpcydHrGg6"><img src="../assets/posters/era-de-ouro.jpg" data-tela="A&amp;E" alt="Era de Ouro: O Nascimento dos Super-Heróis poster" loading="lazy" decoding="async"></a><figcaption>Era de Ouro</figcaption></figure>
             </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">09</span>
-          <span class="row-marca" style="--otica:.76" aria-hidden="true"><img src="../assets/posters/marcas/dafina.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-dafinaf">Dafina · Formats</button>
-          <span class="row-meta">Format creation · 03 fronts</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-dafinaf"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">09</span>
-              <p class="peca-topo">Format writing · Discovery+, NotCo and Descomplica</p>
-              <div class="peca-cabeca">
-                <h3><em>Three</em> fronts,<br>three audiences</h3>
+        <li class="linha linha--dafinaf linha--peca row" style="--luz:236 146 40">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:60% 50%"><img src="../assets/capas/dafinaf.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/dafinaf.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.76"><img src="../assets/posters/marcas/dafina.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-dafinaf">Dafina · Formats</button></h4>
+            <p class="dica"><span class="dica-frase">Three fronts, three audiences</span><span class="dica-miudo"><i class="led led--roteiro" aria-hidden="true"></i>Format creation<span class="dica-mais"> · 03 fronts</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">09</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-dafinaf"><div>
+            <div class="obra obra--dafinaf obra--cena">
+              <div class="obra-texto">
+                <p class="obra-topo">Format writing · Discovery+, NotCo and Descomplica</p>
+                <h5 class="obra-frase" style="--c:15"><em>Three</em> fronts,<br>three audiences</h5>
+                <p class="obra-lede">At the same production company where I started as a finishing assistant, I moved on to developing and writing original formats on three fronts, each with a different audience and editorial bar: educational content with a retention target at <strong>Descomplica</strong>, brand narrative at <strong>NotCo</strong> and digital portfolio expansion at <strong>Discovery+</strong>.</p>
+                <ul class="ficha"><li><b>Development</b> and writing</li><li><b>03</b> fronts</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">At the same production company where I started as a finishing assistant, I moved on to developing and writing original formats on three fronts, each with a different audience and editorial bar: educational content with a retention target at <strong>Descomplica</strong>, brand narrative at <strong>NotCo</strong> and digital portfolio expansion at <strong>Discovery+</strong>.</p>
-                  <ul class="peca-ficha">
-                    <li><b>Development</b> and writing</li>
-                    <li><b>03</b> fronts</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
-                  <ul class="peca-frentes">
-                    <li>
-                      <span class="num" aria-hidden="true">01</span>
-                      <img src="../assets/posters/marcas/descomplica.png" alt="Descomplica" loading="lazy" decoding="async">
-                      <span class="fio" aria-hidden="true"></span>
-                      <b>Descomplica</b>
-                      <p>Educational content translated into audiovisual language, focused on retaining a student audience.</p>
-                    </li>
-                    <li>
-                      <span class="num" aria-hidden="true">02</span>
-                      <img src="../assets/posters/marcas/notco.png" alt="NotCo" loading="lazy" decoding="async">
-                      <span class="fio" aria-hidden="true"></span>
-                      <b>NotCo</b>
-                      <p>Food, technology and branding pulled into a single brand narrative.</p>
-                    </li>
-                    <li>
-                      <span class="num" aria-hidden="true">03</span>
-                      <img src="../assets/posters/marcas/discovery.png" alt="Discovery+" loading="lazy" decoding="async">
-                      <span class="fio" aria-hidden="true"></span>
-                      <b>Discovery+</b>
-                      <p>Formats aligned to the editorial line of the channel inside the streaming environment.</p>
-                    </li>
-                  </ul>
-                </div>
+              <div class="peca-visual">
+                <ul class="vitrines">
+                  <li class="vitrine vitrine--desco">
+                    <span class="vitrine-marca"><img src="../assets/capas/marcas/descomplica.svg" alt="Descomplica" width="360" height="371" loading="lazy" decoding="async"></span>
+                    <p><b>Descomplica</b> Educational content translated into audiovisual language, focused on retaining a student audience.</p>
+                  </li>
+                  <li class="vitrine vitrine--notco">
+                    <span class="vitrine-marca"><img src="../assets/capas/marcas/notco.svg" alt="NotCo" width="249" height="226" loading="lazy" decoding="async"></span>
+                    <p><b>NotCo</b> Food, technology and branding pulled into a single brand narrative.</p>
+                  </li>
+                  <li class="vitrine vitrine--disc">
+                    <span class="vitrine-marca"><img src="../assets/capas/marcas/discovery.svg" alt="Discovery+" width="700" height="130" loading="lazy" decoding="async"></span>
+                    <p><b>Discovery+</b> Formats aligned to the editorial line of the channel inside the streaming environment.</p>
+                  </li>
+                </ul>
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">10</span>
-          <span class="row-marca" style="--otica:.94" aria-hidden="true"><img src="../assets/posters/marcas/descomplica.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-desco">Descomplica</button>
-          <span class="row-meta">Writing · live game show</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-desco"><div><div class="panel-inner">
-            <div class="peca peca--app">
-              <span class="peca-indice" aria-hidden="true">10</span>
-              <p class="peca-topo">Daily writing · live game show</p>
-              <div class="peca-cabeca">
-                <h3>Ten seconds<br>to answer</h3>
+        <li class="linha linha--desco linha--peca row" style="--luz:22 206 134">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:70% 40%"><img src="../assets/capas/desco.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/desco.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.94"><img src="../assets/posters/marcas/descomplica.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-desco">Descomplica</button></h4>
+            <p class="dica"><span class="dica-frase">Ten seconds to answer</span><span class="dica-miudo"><i class="led led--roteiro" aria-hidden="true"></i>Writing<span class="dica-mais"> · live game show</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">10</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-desco"><div>
+            <div class="obra obra--desco obra--cena">
+              <div class="obra-texto">
+                <p class="obra-topo">Daily writing · live game show</p>
+                <h5 class="obra-frase" style="--c:11">Ten seconds<br>to answer</h5>
+                <p class="obra-lede">I wrote <strong>Dez Segundos</strong> every day: ten questions, ten seconds per answer, three options. Episode structure, questions and interactions designed for the rhythm of live broadcast and to turn study material into entertainment through the final stretch before the ENEM exam.</p>
+                <ul class="ficha"><li><b>Live</b> at 9pm, every day</li><li><b>Levels</b> 01 › 05</li></ul>
+                <p class="acoes"><a class="pilula pilula--vidro" href="https://www.techtudo.com.br/dicas-e-tutoriais/2019/10/temas-que-podem-cair-no-enem-2019-estude-no-10-segundos-do-descomplica.ghtml" target="_blank" rel="noopener" data-embed="off">Read about the format <span aria-hidden="true">↗</span></a></p>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">I wrote <strong>Dez Segundos</strong> every day: ten questions, ten seconds per answer, three options. Episode structure, questions and interactions designed for the rhythm of live broadcast and to turn study material into entertainment through the final stretch before the ENEM exam.</p>
-                  <ul class="peca-ficha">
-                    <li><b>Live</b> at 9pm, every day</li>
-                    <li><b>Levels</b> 01 › 05</li>
-                  </ul>
-                  <a class="peca-cta" href="https://www.techtudo.com.br/dicas-e-tutoriais/2019/10/temas-que-podem-cair-no-enem-2019-estude-no-10-segundos-do-descomplica.ghtml" target="_blank" rel="noopener" data-embed="off">Read about the format <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="app" role="img" aria-label="Screens from the 10 Segundos app, in Portuguese: the 9pm game call, the teacher live with the student chat, a question with three options and the level screen.">
                     <div class="fone fone--inicio"><div class="tela-app"><img src="../assets/posters/dez-segundos/inicio.webp" alt="" width="427" height="980" loading="lazy"><span class="sino"></span></div></div>
                     <div class="fone fone--ao-vivo"><div class="tela-app"><img class="sala" src="../assets/posters/dez-segundos/ao-vivo.webp" alt="" width="427" height="980" loading="lazy"><div class="conversa"><img src="../assets/posters/dez-segundos/conversa.webp" alt="" width="330" height="222" loading="lazy"></div></div></div>
@@ -667,122 +605,52 @@
                     <li><i></i><span>01</span></li>
                   </ul>
                   <p class="app-credito">App screens: <a href="https://brunafreitas.com/" target="_blank" rel="noopener" data-embed="off">Bruna Freitas</a>’s portfolio and TechTudo.</p>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">11</span>
-          <span class="row-marca" style="--otica:1.08" aria-hidden="true"><img src="../assets/posters/marcas/mqe.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-mqe">Mulheres que Escrevem</button>
-          <span class="row-meta">Editing · podcast</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-mqe"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">11</span>
-              <p class="peca-topo">Editing and finishing · literary podcast</p>
-              <!-- header in the global pattern: title first, brand after -->
-              <div class="peca-cabeca">
-                <h3>Four years<br>of listening</h3>
+        <li class="linha linha--mqe linha--peca row" style="--luz:226 72 92">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:60% 45%"><img src="../assets/capas/mqe.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/mqe.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:1.08"><img src="../assets/posters/marcas/mqe.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-mqe">Mulheres que Escrevem</button></h4>
+            <p class="dica"><span class="dica-frase">Four years of listening</span><span class="dica-miudo"><i class="led led--edicao" aria-hidden="true"></i>Editing<span class="dica-mais"> · podcast</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">11</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-mqe"><div>
+            <div class="obra obra--mqe obra--cena">
+              <div class="obra-texto">
+                <p class="obra-topo">Editing and finishing · literary podcast</p>
+                <h5 class="obra-frase" style="--c:12">Four years<br>of listening</h5>
+                <p class="obra-lede">I edited and finished the episodes across <strong>more than four years</strong>, building the sonic identity of the show and holding the same listening standard between seasons, on a project dedicated to amplifying women's voices in literature.</p>
+                <ul class="ficha"><li><b>Independent</b> literary podcast</li><li>More than <b>04</b> years on air</li></ul>
+                <p class="acoes"><a class="pilula pilula--vidro" href="https://open.spotify.com/show/4OuDUFi718AIknjXnDNmoF" target="_blank" rel="noopener" data-embed="sp-show" data-id="4OuDUFi718AIknjXnDNmoF">Listen to the podcast <span aria-hidden="true">↗</span></a></p>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">I edited and finished the episodes across <strong>more than four years</strong>, building the sonic identity of the show and holding the same listening standard between seasons, on a project dedicated to amplifying women's voices in literature.</p>
-                  <ul class="peca-ficha">
-                    <li><b>Independent</b> literary podcast</li>
-                    <li>More than <b>04</b> years on air</li>
-                  </ul>
-                  <a class="peca-cta" href="https://open.spotify.com/show/4OuDUFi718AIknjXnDNmoF" target="_blank" rel="noopener" data-embed="sp-show" data-id="4OuDUFi718AIknjXnDNmoF">Listen to the podcast <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="peca-visual">
-                  <div class="peca-onda" aria-hidden="true">
-                  <i style="height:26%;--i:0"></i>
-                  <i style="height:34%;--i:1"></i>
-                  <i style="height:23%;--i:2"></i>
-                  <i style="height:28%;--i:3"></i>
-                  <i style="height:40%;--i:4"></i>
-                  <i style="height:13%;--i:5"></i>
-                  <i style="height:17%;--i:6"></i>
-                  <i style="height:45%;--i:7"></i>
-                  <i style="height:50%;--i:8"></i>
-                  <i style="height:11%;--i:9"></i>
-                  <i style="height:50%;--i:10"></i>
-                  <i style="height:49%;--i:11"></i>
-                  <i style="height:68%;--i:12"></i>
-                  <i style="height:44%;--i:13"></i>
-                  <i style="height:16%;--i:14"></i>
-                  <i style="height:60%;--i:15"></i>
-                  <i style="height:66%;--i:16"></i>
-                  <i style="height:83%;--i:17"></i>
-                  <i style="height:25%;--i:18"></i>
-                  <i style="height:84%;--i:19"></i>
-                  <i style="height:46%;--i:20"></i>
-                  <i class="acesa" style="height:58%;--i:21"></i>
-                  <i class="acesa" style="height:96%;--i:22"></i>
-                  <i class="acesa" style="height:27%;--i:23"></i>
-                  <i class="acesa" style="height:13%;--i:24"></i>
-                  <i class="acesa" style="height:38%;--i:25"></i>
-                  <i class="acesa" style="height:49%;--i:26"></i>
-                  <i class="acesa" style="height:70%;--i:27"></i>
-                  <i style="height:52%;--i:28"></i>
-                  <i style="height:26%;--i:29"></i>
-                  <i style="height:15%;--i:30"></i>
-                  <i style="height:72%;--i:31"></i>
-                  <i style="height:16%;--i:32"></i>
-                  <i style="height:36%;--i:33"></i>
-                  <i style="height:23%;--i:34"></i>
-                  <i style="height:57%;--i:35"></i>
-                  <i style="height:52%;--i:36"></i>
-                  <i style="height:55%;--i:37"></i>
-                  <i style="height:11%;--i:38"></i>
-                  <i style="height:29%;--i:39"></i>
-                  <i style="height:9%;--i:40"></i>
-                  <i style="height:41%;--i:41"></i>
-                  <i style="height:49%;--i:42"></i>
-                  <i style="height:9%;--i:43"></i>
-                  <i style="height:43%;--i:44"></i>
-                  <i style="height:9%;--i:45"></i>
-                </div>
-                </div>
+              <div class="peca-visual">
+                <div class="voz" data-marca="../assets/capas/marcas/mqe.svg"><canvas role="img" aria-label="Animation: the spectrogram of a noisy recording. The hiss, a siren, the clicks and the pauses go away one by one until only the voice is left, and its lines fold into the cover of an episode of the podcast Mulheres que Escrevem."></canvas><ol class="voz-lista" aria-hidden="true"><li>hiss</li><li>siren</li><li>clicks</li><li>pauses</li><li>episode</li></ol></div>
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-
-        <li class="row">
-          <span class="row-idx">12</span>
-          <span class="row-marca" style="--otica:.9" aria-hidden="true"><img src="../assets/posters/marcas/maracutaia.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-mara">Maracutaia.fm</button>
-          <span class="row-meta">Curation · ongoing</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-mara" data-tela="Maracutaia.fm"><div><div class="panel-inner">
-            <div class="peca peca--lado">
-              <span class="peca-indice" aria-hidden="true">12</span>
-              <p class="peca-topo">Curation and audiovisual · electronic scene of Rio</p>
-              <div class="peca-cabeca">
-                <h3>Audiovisual<br>sets</h3>
+        <li class="linha linha--mara row" style="--luz:168 206 40">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:50% 34%"><img src="../assets/capas/mara.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/mara.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.9"><img src="../assets/posters/marcas/maracutaia.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-mara">Maracutaia.fm</button></h4>
+            <p class="dica"><span class="dica-frase">Audiovisual sets</span><span class="dica-miudo"><i class="led led--curadoria" aria-hidden="true"></i>Curation<span class="dica-mais"> · ongoing</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">12</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-mara" data-tela="Maracutaia.fm"><div>
+            <div class="obra obra--mara obra--foto">
+              <div class="obra-texto">
+                <p class="obra-topo">Curation and audiovisual · electronic scene of Rio</p>
+                <h5 class="obra-frase" style="--c:11">Audiovisual<br>sets</h5>
+                <p class="obra-lede">I pick the artists, set the aesthetic line of each session and sign off on editing and finishing. Session after session, <strong>one identity</strong>, plus the promo pieces that carry the reach of the brand.</p>
+                <ul class="ficha"><li><b>50+</b> sets recorded</li><li><b>Curation</b>, editing and finishing</li><li><b>Ongoing</b> project</li></ul>
+                <p class="acoes"><a class="pilula pilula--vidro" href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfDhsppcAUj3U6U7azva0Vye" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfDhsppcAUj3U6U7azva0Vye">Playlist on YouTube <span aria-hidden="true">↗</span></a></p>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">I pick the artists, set the aesthetic line of each session and sign off on editing and finishing. Session after session, <strong>one identity</strong>, plus the promo pieces that carry the reach of the brand.</p>
-                  <ul class="peca-ficha">
-                    <li><b>50+</b> sets recorded</li>
-                    <li><b>Curation</b>, editing and finishing</li>
-                    <li><b>Ongoing</b> project</li>
-                  </ul>
-                  <a class="playlist" href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfDhsppcAUj3U6U7azva0Vye" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfDhsppcAUj3U6U7azva0Vye">
-                    <span class="playlist-marca" aria-hidden="true">◈</span>
-                    <span class="playlist-corpo">
-                      <span class="playlist-lema">In the ethereal realm of the waves, Maracutaia resounds</span>
-                      <span class="playlist-rotulo">Playlist on YouTube</span>
-                    </span>
-                    <span class="playlist-seta" aria-hidden="true">↗</span>
-                  </a>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <ul class="peca-modulos">
                     <li>
                       <span class="mod"><img data-deitado src="../assets/posters/maracutaia/azo.jpg" alt="Azo in a set recorded for Maracutaia.fm" loading="lazy" decoding="async"></span>
@@ -809,39 +677,28 @@
                       <span><b>004</b> Rafael Não Existe</span>
                     </li>
                   </ul>
-                </div>
+                
               </div>
-              <div class="peca-rodape"><span>Sets recorded live</span><span><span class="acento">◆</span> no reino étereo das ondas, maracutaia ressoa</span></div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">13</span>
-          <span class="row-marca row-marca--duo" aria-hidden="true"><img src="../assets/posters/marcas/graus.png" alt="" loading="lazy" decoding="async" style="--otica:.62"><img src="../assets/posters/marcas/paredon.png" alt="" loading="lazy" decoding="async" style="--otica:.95"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-pista">Graus de Distúrbio · Paredon</button>
-          <span class="row-meta">Editing and color · reels</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-pista" data-tela="Instagram"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">13</span>
-              <p class="peca-topo">Editing and color · electronic music scene</p>
-              <div class="peca-cabeca">
-                <h3>On the<br>dancefloor's beat</h3>
+        <li class="linha linha--pista row" style="--luz:255 92 44">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:60% 40%"><img src="../assets/capas/pista.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="../assets/capas/j/pista.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca"><img src="../assets/posters/marcas/graus.png" alt="" decoding="async"><img src="../assets/posters/marcas/paredon.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-pista">Graus de Distúrbio<span class="sep"> · </span>Paredon</button></h4>
+            <p class="dica"><span class="dica-frase">On the dancefloor's beat</span><span class="dica-miudo"><i class="led led--edicao" aria-hidden="true"></i>Editing and color<span class="dica-mais"> · reels</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">13</b><span> of 13</span></span><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="p-pista" data-tela="Instagram"><div>
+            <div class="obra obra--pista obra--foto" style="--n:7">
+              <div class="obra-texto">
+                <p class="obra-topo">Editing and color · electronic music scene</p>
+                <h5 class="obra-frase" style="--c:17">On the<br>dancefloor's beat</h5>
+                <p class="obra-lede">I handle <strong>editing and color</strong> on the reels for <strong>Graus de Distúrbio</strong> and <strong>Paredon</strong>: short vertical pieces for Instagram, cut to the rhythm of the music, carrying the energy of the night into the feed and calling people to the next date.</p>
+                <ul class="ficha"><li><b>02</b> parties</li><li><b>07</b> featured reels</li><li><b>Editing</b> and color</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">I handle <strong>editing and color</strong> on the reels for <strong>Graus de Distúrbio</strong> and <strong>Paredon</strong>: short vertical pieces for Instagram, cut to the rhythm of the music, carrying the energy of the night into the feed and calling people to the next date.</p>
-                  <ul class="peca-ficha">
-                    <li><b>02</b> parties</li>
-                    <li><b>07</b> featured reels</li>
-                    <li><b>Editing</b> and color</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
-                  <!-- reels 9:16. Sem frame ainda: a capa é a logo da festa. Quando
-                       chegar o frame, entra um <img> dentro de .reel-capa e ele
-                       cobre o cartão sozinho (css: .sheet .reel) -->
+              <div class="peca-visual">
                   <div class="sheet sheet--reels">
             <figure class="reel"><a href="https://www.instagram.com/grausdedisturbio/reel/Df2yizISWCj/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/Df2yizISWCj" data-teaser="../assets/teasers/graus-de-conspiracao.mp4" aria-label="Open the Graus de Conspiração reel on Instagram"><span class="reel-capa"><img src="../assets/posters/reels/graus-de-conspiracao.jpg" alt="Frame from the Graus de Conspiração reel" loading="lazy" decoding="async"><span class="reel-casa reel-casa--graus" aria-hidden="true"><img src="../assets/posters/marcas/graus.png" alt="" loading="lazy" decoding="async"></span><span class="reel-n" aria-hidden="true">01</span></span></a><figcaption>Graus de Conspiração</figcaption></figure>
             <figure class="reel"><a href="https://www.instagram.com/grausdedisturbio/reel/DW5BXf2DNV4/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/DW5BXf2DNV4" data-teaser="../assets/teasers/graus-crua-azo.mp4" aria-label="Open the Graus + Crua with Azo reel on Instagram"><span class="reel-capa"><img src="../assets/posters/reels/graus-crua-azo.jpg" alt="Frame from the Graus + Crua with Azo reel" loading="lazy" decoding="async"><span class="reel-casa reel-casa--graus" aria-hidden="true"><img src="../assets/posters/marcas/graus.png" alt="" loading="lazy" decoding="async"></span><span class="reel-n" aria-hidden="true">02</span></span></a><figcaption>Graus + Crua with Azo</figcaption></figure>
@@ -851,58 +708,51 @@
             <figure class="reel"><a href="https://www.instagram.com/paredonnnn/reel/Dfr-bGtoU1Z/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/Dfr-bGtoU1Z" data-teaser="../assets/teasers/paredon-historia.mp4" aria-label="Open the The Paredon story reel on Instagram"><span class="reel-capa"><img src="../assets/posters/reels/paredon-historia.jpg" alt="Frame from the The Paredon story reel" loading="lazy" decoding="async"><span class="reel-casa reel-casa--paredon" aria-hidden="true"><img src="../assets/posters/marcas/paredon.png" alt="" loading="lazy" decoding="async"></span><span class="reel-n" aria-hidden="true">02</span></span></a><figcaption>The Paredon story</figcaption></figure>
             <figure class="reel"><a href="https://www.instagram.com/paredonnnn/reel/DeKxVLyJ_-j/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/DeKxVLyJ_-j" aria-label="Open reel 03 of Paredon on Instagram"><span class="reel-capa"><span class="reel-casa reel-casa--paredon" aria-hidden="true"><img src="../assets/posters/marcas/paredon.png" alt="" loading="lazy" decoding="async"></span><span class="reel-n" aria-hidden="true">03</span></span></a><figcaption>Paredon · 03</figcaption></figure>
             </div>
-                </div>
+                
               </div>
-              <div class="peca-rodape"><span>Reels on Instagram</span><span><span class="acento">◆</span> cut on the BPM</span></div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
       </ul>
     </section>
 
-    <!-- 03 SKILLS -->
-    <section id="skills" aria-label="Skills">
-      <div class="head cut"><span class="n">03</span><h2>Skills</h2></div>
-      <!-- abertura da seção: a tese da IA no fluxo, em display, antes das
-           colunas. Vive num .cut próprio para não entrar na contagem do
-           escalonamento das colunas (.cols.cut > *:nth-child). -->
-      <div class="comp-abre cut"><p class="comp-lede"><em>AI</em> accelerates the pipeline. Judgment stays human.</p></div>
-      <div class="cols cut">
-        <div class="col col-ia">
-          <!-- por quê (a intenção) e onde (os usos): primeiro a GESTÃO, com a experiência,
-               o painel de coordenação e o que cabe à IA e a ele em cada frente; depois
-               o método; depois as etapas da pós. O dono se posiciona para vagas de
-               coordenação e gerenciamento: não inverter a ordem.
-               Cada tela mostra entrada, IA prepara, pessoa decide. O HTML traz a tela no
-               estado final; quem toca a cena é o js/ia.js. As telas são ilustração
-               (aria-hidden): o que elas mostram está dito na frase .ia-simples e no texto. -->
-          <div class="ia-topo">
-            <h3>AI in management and post</h3>
-            <p class="ia-intencao">I use AI to make post-production easier and faster, from management to delivery. It takes on the repetitive work and gives time back for what needs a human eye and a decision. Every tool is adopted with a clear purpose and tested first, always aiming at what is best for teams, workflows and processes.</p>
+    <!-- 03 COMPETÊNCIAS: a gestão abre, os quatro capítulos vêm depois, na mesma
+         lista de Trabalho. Cada tela mostra entrada, IA prepara, pessoa decide;
+         o HTML traz a tela no estado final e quem toca a cena é o js/ia.js. -->
+    <section class="sec sec--ia" id="skills" aria-label="Skills">
+      <header class="sec-cab">
+        <h2 class="sec-tit">Skills</h2>
+        <p class="sec-lede"><span><em>AI</em> accelerates the pipeline.</span> <span>Judgment stays human.</span></p>
+      </header>
+      <div class="duas">
+        <h3>AI in management and post</h3>
+        <p>I use AI to make post-production easier and faster, from management to delivery. It takes on the repetitive work and gives time back for what needs a human eye and a decision. Every tool is adopted with a clear purpose and tested first, always aiming at what is best for teams, workflows and processes.</p>
+      </div>
+      <div class="gestao" id="management">
+        <div class="duas">
+          <h3>Management &amp; coordination</h3>
+          <p>Coordinating post means keeping schedule, budget, team and delivery moving together. Today I do it with spreadsheets that AI organizes and recalculates with every change, so decisions come early and with the numbers at hand.</p>
+        </div>
+        <p class="rotulo">Where I have done it</p>
+        <dl class="provas">
+          <div class="prova"><dt>Schedule</dt><dd><b>05</b><span class="prova-txt">TV campaigns, with spots on air every day</span><a class="prova-onde" href="#p-campanhas" data-alvo="p-campanhas" data-origem="gestao"><img src="../assets/capas/j/campanhas.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span><b>TV campaigns</b> coordinator on three</span></a></dd></div>
+          <div class="prova"><dt>Budget</dt><dd><b>04</b><span class="prova-txt">productions, with budgets, contracts, variance analysis and resource reallocation</span><a class="prova-onde" href="#p-fabrica" data-alvo="p-fabrica" data-origem="gestao"><img src="../assets/capas/j/fabrica.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span><b>A Fábrica</b> coordinator</span></a></dd></div>
+          <div class="prova"><dt>Team</dt><dd><b>03</b><span class="prova-txt">sketches a week, with three departments in parallel and hours allocated per team</span><a class="prova-onde" href="#p-porta" data-alvo="p-porta" data-origem="gestao"><img src="../assets/capas/j/porta.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span><b>Porta dos Fundos</b> coordinator</span></a></dd></div>
+          <div class="prova"><dt>Delivery</dt><dd><b>06</b><span class="prova-txt">originals to the technical spec of four global streamers</span><a class="prova-onde" href="#p-dot" data-alvo="p-dot" data-origem="gestao"><img src="../assets/capas/j/dot.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span><b>DOT Cine</b> assistant coordinator</span></a></dd></div>
+        </dl>
+      </div>
+      <p class="chave">At every stage, <em>AI prepares</em> and a <strong>person decides</strong>.</p>
+      <ul class="lista lista--ia">
+        <li class="linha ia-cap" style="--luz:150 124 255">
+          <div class="vidro" aria-hidden="true"></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-f" d="M0 5h34M22 16h40"/><path class="m-v m-anda" d="M40 27h34"/><path class="m-v m-anda m-2" d="M62 38h24"/><path class="m-p" d="M106 0v44"/><path class="m-b m-marco" d="M88 38l4-4 4 4-4 4z"/></svg></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name ia-capt" aria-expanded="false" aria-controls="cap-painel">Coordination board</button></h4>
+            <p class="dica"><span class="dica-frase">The network asks for one more round of notes. Does delivery still fit the deadline?</span><span class="dica-miudo">animated screen</span></p>
+            <span class="sinal" aria-hidden="true"><span class="gel"><i>Up next</i></span></span>
           </div>
-          <div class="ia-gestao" id="management">
-            <div class="ia-abre">
-              <h4>Management &amp; coordination</h4>
-              <p>Coordinating post means keeping schedule, budget, team and delivery moving together. Today I do it with spreadsheets that AI organizes and recalculates with every change, so decisions come early and with the numbers at hand.</p>
-            </div>
-            <div class="ia-experiencia">
-              <p class="ia-rotulo">Where I have done it</p>
-              <dl class="ia-provas">
-                <div class="ia-prova"><dt>Schedule</dt><dd><b>05</b><span>TV campaigns, with spots on air every day</span><span class="ia-onde"><a href="#work" data-alvo="p-campanhas" data-origem="gestao">TV campaigns</a> <span>coordinator on three</span></span></dd></div>
-                <div class="ia-prova"><dt>Budget</dt><dd><b>04</b><span>productions, with budgets, contracts, variance analysis and resource reallocation</span><span class="ia-onde"><a href="#work" data-alvo="p-fabrica" data-origem="gestao">A Fábrica</a> <span>coordinator</span></span></dd></div>
-                <div class="ia-prova"><dt>Team</dt><dd><b>03</b><span>sketches a week, with three departments in parallel and hours allocated per team</span><span class="ia-onde"><a href="#work" data-alvo="p-porta" data-origem="gestao">Porta dos Fundos</a> <span>coordinator</span></span></dd></div>
-                <div class="ia-prova"><dt>Delivery</dt><dd><b>06</b><span>originals to the technical spec of four global streamers</span><span class="ia-onde"><a href="#work" data-alvo="p-dot" data-origem="gestao">DOT Cine</a> <span>assistant coordinator</span></span></dd></div>
-              </dl>
-            </div>
-          </div>
-          <!-- o índice da seção: quatro capítulos, fechados na chegada e um aberto por
-               vez, como em Trabalho (js/site.js). Cada um tem nome, quantidade, uma
-               frase que pede resposta e o desenho do que há dentro. Sem JS, abertos. -->
-          <div class="ia-indice">
-            <div class="ia-pratica"><p class="ia-chave">At every stage, <em>AI prepares</em> and a <strong>person decides</strong>.</p></div>
-            <div class="ia-cap">
-              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-painel"><span class="ia-capn">Coordination board<small>animated screen</small></span><span class="ia-gancho">The network asks for one more round of notes. Does delivery still fit the deadline?</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-f" d="M0 5h34M22 16h40"/><path class="m-v m-anda" d="M40 27h34"/><path class="m-v m-anda m-2" d="M62 38h24"/><path class="m-p" d="M106 0v44"/><path class="m-b m-marco" d="M88 38l4-4 4 4-4 4z"/></svg></button></h4>
-              <div class="ia-corpo" id="cap-painel">
+          <div class="panel" id="cap-painel"><div>
+            <div class="ia-corpo">
             <div class="ia-ctl"><button type="button" class="ia-pausa" data-retomar="Resume animations" hidden>Pause animations</button></div>
             <div class="ia-etapa ia-painel">
               <div class="ia-tela ia-mesa" data-cena="mesa" aria-hidden="true">
@@ -958,12 +808,20 @@
               </div>
               <p class="ia-simples">The network asks for one more round of notes. The board shows what that changes in schedule and spending, I find the way through, and leadership gets the summary the same day.</p>
             </div>
-            <p class="ia-fim"><button type="button" class="ia-segue"><small>Up next</small> <span>AI prepares, I decide</span></button><button type="button" class="ia-volta">Collapse</button></p>
-              </div>
+              
             </div>
-            <div class="ia-cap">
-              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-frentes"><span class="ia-capn">AI prepares, I decide<small>6 fronts</small></span><span class="ia-gancho">Schedule, budget, team, status, risks and deliveries: where AI stops and where I step in.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-ia" style="--i:0" d="M0 4.0h64"/><path class="m-b m-eu" style="--i:0" d="M78 4.0h42"/><path class="m-v m-ia" style="--i:1" d="M0 11.2h64"/><path class="m-b m-eu" style="--i:1" d="M78 11.2h42"/><path class="m-v m-ia" style="--i:2" d="M0 18.4h64"/><path class="m-b m-eu" style="--i:2" d="M78 18.4h42"/><path class="m-v m-ia" style="--i:3" d="M0 25.6h64"/><path class="m-b m-eu" style="--i:3" d="M78 25.6h42"/><path class="m-v m-ia" style="--i:4" d="M0 32.8h64"/><path class="m-b m-eu" style="--i:4" d="M78 32.8h42"/><path class="m-v m-ia" style="--i:5" d="M0 40.0h64"/><path class="m-b m-eu" style="--i:5" d="M78 40.0h42"/></svg></button></h4>
-              <div class="ia-corpo" id="cap-frentes">
+          </div></div>
+        </li>
+        <li class="linha ia-cap" style="--luz:150 124 255">
+          <div class="vidro" aria-hidden="true"></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-ia" style="--i:0" d="M0 4.0h64"/><path class="m-b m-eu" style="--i:0" d="M78 4.0h42"/><path class="m-v m-ia" style="--i:1" d="M0 11.2h64"/><path class="m-b m-eu" style="--i:1" d="M78 11.2h42"/><path class="m-v m-ia" style="--i:2" d="M0 18.4h64"/><path class="m-b m-eu" style="--i:2" d="M78 18.4h42"/><path class="m-v m-ia" style="--i:3" d="M0 25.6h64"/><path class="m-b m-eu" style="--i:3" d="M78 25.6h42"/><path class="m-v m-ia" style="--i:4" d="M0 32.8h64"/><path class="m-b m-eu" style="--i:4" d="M78 32.8h42"/><path class="m-v m-ia" style="--i:5" d="M0 40.0h64"/><path class="m-b m-eu" style="--i:5" d="M78 40.0h42"/></svg></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name ia-capt" aria-expanded="false" aria-controls="cap-frentes">AI prepares, I decide</button></h4>
+            <p class="dica"><span class="dica-frase">Schedule, budget, team, status, risks and deliveries: where AI stops and where I step in.</span><span class="dica-miudo">6 fronts</span></p>
+            <span class="sinal" aria-hidden="true"><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="cap-frentes"><div>
+            <div class="ia-corpo">
             <table class="ia-frentes">
               <caption class="visually-hidden">Management fronts: what AI prepares and what I decide</caption>
               <thead><tr><th scope="col">Front</th><th scope="col">AI prepares</th><th scope="col">I decide</th></tr></thead>
@@ -976,12 +834,20 @@
                 <tr><th scope="row">Deliveries <span>specs, QC, versions</span></th><td>Checks name, duration, audio and subtitles against each network's spec.</td><td>What is ready to go on air.</td></tr>
               </tbody>
             </table>
-            <p class="ia-fim"><button type="button" class="ia-segue"><small>Up next</small> <span>Method</span></button><button type="button" class="ia-volta">Collapse</button></p>
-              </div>
+              
             </div>
-            <div class="ia-cap">
-              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-metodo"><span class="ia-capn">Method<small>5 rules</small></span><span class="ia-gancho">What every tool has to meet before it joins the workflow.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-regra" style="--i:0" d="M2 2v40"/><path class="m-v m-regra" style="--i:1" d="M31 2v40"/><path class="m-v m-regra" style="--i:2" d="M60 2v40"/><path class="m-v m-regra" style="--i:3" d="M89 2v40"/><path class="m-v m-regra" style="--i:4" d="M118 2v40"/></svg></button></h4>
-              <div class="ia-corpo" id="cap-metodo">
+          </div></div>
+        </li>
+        <li class="linha ia-cap" style="--luz:150 124 255">
+          <div class="vidro" aria-hidden="true"></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-regra" style="--i:0" d="M2 2v40"/><path class="m-v m-regra" style="--i:1" d="M31 2v40"/><path class="m-v m-regra" style="--i:2" d="M60 2v40"/><path class="m-v m-regra" style="--i:3" d="M89 2v40"/><path class="m-v m-regra" style="--i:4" d="M118 2v40"/></svg></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name ia-capt" aria-expanded="false" aria-controls="cap-metodo">Method</button></h4>
+            <p class="dica"><span class="dica-frase">What every tool has to meet before it joins the workflow.</span><span class="dica-miudo">5 rules</span></p>
+            <span class="sinal" aria-hidden="true"><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="cap-metodo"><div>
+            <div class="ia-corpo">
           <div class="ia-metodo">
             <dl>
               <div class="ia-regra"><dt>Focus</dt><dd>Every tool solves a real workflow bottleneck. Nothing is added for novelty.</dd></div>
@@ -991,12 +857,20 @@
               <div class="ia-regra"><dt>Innovation</dt><dd>Custom tools, built with AI and refined with every project.</dd></div>
             </dl>
           </div>
-            <p class="ia-fim"><button type="button" class="ia-segue"><small>Up next</small> <span>From ingest to delivery</span></button><button type="button" class="ia-volta">Collapse</button></p>
-              </div>
+              
             </div>
-            <div class="ia-cap">
-              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-etapas"><span class="ia-capn">From ingest to delivery<small>16 uses · 6 stages</small></span><span class="ia-gancho">Across the stages of post, AI gets the repetitive work out of the way, so the team reaches what needs a human eye sooner.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><rect class="m-tela" style="--i:0" x="1" y="1" width="36" height="19"/><rect class="m-tela" style="--i:1" x="42" y="1" width="36" height="19"/><rect class="m-tela" style="--i:2" x="83" y="1" width="36" height="19"/><rect class="m-tela" style="--i:3" x="1" y="24" width="36" height="19"/><rect class="m-tela" style="--i:4" x="42" y="24" width="36" height="19"/><rect class="m-tela" style="--i:5" x="83" y="24" width="36" height="19"/></svg></button></h4>
-              <div class="ia-corpo" id="cap-etapas">
+          </div></div>
+        </li>
+        <li class="linha ia-cap" style="--luz:150 124 255">
+          <div class="vidro" aria-hidden="true"></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><rect class="m-tela" style="--i:0" x="1" y="1" width="36" height="19"/><rect class="m-tela" style="--i:1" x="42" y="1" width="36" height="19"/><rect class="m-tela" style="--i:2" x="83" y="1" width="36" height="19"/><rect class="m-tela" style="--i:3" x="1" y="24" width="36" height="19"/><rect class="m-tela" style="--i:4" x="42" y="24" width="36" height="19"/><rect class="m-tela" style="--i:5" x="83" y="24" width="36" height="19"/></svg></span>
+            <h4 class="linha-tit" data-seguir="Up next"><button type="button" class="row-name ia-capt" aria-expanded="false" aria-controls="cap-etapas">From ingest to delivery</button></h4>
+            <p class="dica"><span class="dica-frase">Across the stages of post, AI gets the repetitive work out of the way, so the team reaches what needs a human eye sooner.</span><span class="dica-miudo">16 uses<span class="dica-mais"> · 6 stages</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="gel"><i>Up next</i></span></span>
+          </div>
+          <div class="panel" id="cap-etapas"><div>
+            <div class="ia-corpo">
             <div class="ia-ctl"><button type="button" class="ia-pausa" data-retomar="Resume animations" hidden>Pause animations</button></div>
             <div class="ia-etapas">
               <div class="ia-etapa">
@@ -1107,37 +981,26 @@
                 </ul>
               </div>
             </div>
-            <p class="ia-fim"><button type="button" class="ia-volta">Collapse</button></p>
-              </div>
+              
             </div>
-          </div>
-        </div>
-        <div class="col">
-          <h3>Operations &amp; management</h3>
-          <ul><li>Master scheduling</li><li>Budgets and contracts</li><li>Team allocation</li><li>Status reporting</li><li>Asset management</li><li>Pipeline standardization</li><li>Streaming delivery specs</li></ul>
-        </div>
-        <div class="col">
-          <h3>Editing &amp; finishing</h3>
-          <ul><li>DaVinci Resolve</li><li>Adobe Premiere Pro</li><li>Technical conform and final QC</li><li>Media management</li><li>Backup workflows</li></ul>
-        </div>
-        <div class="col">
-          <h3>Content &amp; editorial</h3>
-          <ul><li>Scriptwriting for formats</li><li>Promos</li><li>Content curation</li><li>NLP-assisted script analysis</li><li>Critical &amp; curatorial writing</li></ul>
-        </div>
+          </div></div>
+        </li>
+      </ul>
+      <div class="colunas">
+        <div class="coluna"><h3>Operations &amp; management</h3><ul><li>Master scheduling</li><li>Budgets and contracts</li><li>Team allocation</li><li>Status reporting</li><li>Asset management</li><li>Pipeline standardization</li><li>Streaming delivery specs</li></ul></div>
+        <div class="coluna"><h3>Editing &amp; finishing</h3><ul><li>DaVinci Resolve</li><li>Adobe Premiere Pro</li><li>Technical conform and final QC</li><li>Media management</li><li>Backup workflows</li></ul></div>
+        <div class="coluna"><h3>Content &amp; editorial</h3><ul><li>Scriptwriting for formats</li><li>Promos</li><li>Content curation</li><li>NLP-assisted script analysis</li><li>Critical &amp; curatorial writing</li></ul></div>
       </div>
     </section>
 
-    <!-- 04 WRITING
-         Three texts, three formats, one question. All three pieces share one
-         document mould (venue and year, title, opening line, four-item list,
-         reference) so they read side by side. Everything inside the mock-ups is real text from
-         the publications (kept in Portuguese, as published). -->
-    <section id="writing" aria-label="Writing">
-      <div class="head cut"><span class="n">04</span><h2>Writing</h2></div>
-      <div class="esc-abre cut">
-        <p class="esc-lede">Three texts, one question: who profits from what TV calls <em>quality</em>?</p>
-      </div>
-      <ul class="esc cut">
+    <!-- 04 ESCRITA: três textos, uma pergunta. Frases e trechos são citações dos
+         próprios textos (página no pé da folha); nada inventado para enfeitar. -->
+    <section class="sec sec--escrita" id="writing" aria-label="Writing">
+      <header class="sec-cab">
+        <h2 class="sec-tit">Writing</h2>
+        <p class="sec-lede">Three texts, one question: who profits from what TV calls <em>quality</em>?</p>
+      </header>
+      <ul class="esc">
         <li class="esc-item esc-blog">
           <p class="esc-tipo"><span class="esc-n">01</span><b>Blog</b><span class="esc-escala">One decade</span></p>
           <div class="esc-folha">
@@ -1180,26 +1043,20 @@
           <p class="esc-sinopse"><em>Enlightened</em> (HBO, 2011) as a limit case: a dramedy that exposes the market paradoxes of pay TV and the cost of sustaining a discourse of differentiation. The paper unpacks how the channel built a brand on “it’s not TV” and what happens when its own product does not fit the ruler it created.</p>
           <span class="esc-cta" aria-hidden="true">Read the paper · in Portuguese<span class="esc-seta">↗</span></span>
         </li>
-        <!-- NLP Lab off for now. analise.html and js/analise.js stay in the
-             repository. To bring it back, add
-             <a href="../analise.html">NLP Lab · Ex-TV Nerd under analysis</a>
-             as a fourth .esc-item. -->
       </ul>
     </section>
 
-    <!-- 05 CONTACT -->
-    <section class="end cut" id="contact" aria-label="Contact">
-      <h2 class="end-big"><span class="end-ln"><span>Let's</span></span> <span class="end-ln"><span><a class="mail" href="mailto:regispereiraregi@gmail.com">talk.</a></span></span></h2>
-      <a class="end-mail" href="mailto:regispereiraregi@gmail.com">regispereiraregi@gmail.com<span class="end-mail-seta" aria-hidden="true">→</span></a>
-      <div class="end-links">
-        <a href="https://www.linkedin.com/in/regisregi" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf" download data-cv>CV in PDF ↓</a>
-      </div>
+    <!-- 05 CONTATO: a luz que abriu o site volta para fechar -->
+    <section class="fim" id="contact" aria-label="Contact">
+      <div class="fim-luz" aria-hidden="true"><img src="../assets/luz.webp" alt="" loading="lazy" decoding="async"></div>
+      <h2 class="fim-tit"><span>Let's</span> <span><a class="mail" href="mailto:regispereiraregi@gmail.com">talk.</a></span></h2>
+      <p class="acoes"><a class="pilula pilula--branca fim-mail" href="mailto:regispereiraregi@gmail.com">regispereiraregi@gmail.com</a><a class="pilula pilula--vidro" href="https://www.linkedin.com/in/regisregi" target="_blank" rel="noopener">LinkedIn ↗</a><a class="pilula pilula--vidro" href="../assets/RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf" download data-cv>CV in PDF ↓</a></p>
     </section>
 
-    <footer class="foot">
+    <footer class="rodape">
       <span>© 2027 Régis Regi · Rio de Janeiro</span>
       <span>Portfolio 2027</span>
+      <span class="rodape-lang"><a href="../" hreflang="pt-BR" lang="pt-BR">Português</a></span>
     </footer>
 
   </main>
@@ -1375,8 +1232,11 @@
   ]
 }
   </script>
-  <script src="../js/entrada.js?v=0d7404f2"></script>
-  <script src="../js/site.js?v=c1f08af0"></script>
+  <script src="../js/streaming.js?v=51d9c66b"></script>
+  <script src="../js/nome.js?v=1354b95e"></script>
+  <script src="../js/cenas.js?v=7eb7670a"></script>
+  <script src="../js/entrada.js?v=c4125fb5"></script>
+  <script src="../js/site.js?v=c9d64e1c"></script>
   <script type="module" src="../js/cv.js?v=ec59e970"></script>
   <script type="module" src="../js/ia.js?v=a716486c"></script>
 </body>

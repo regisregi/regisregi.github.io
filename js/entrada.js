@@ -235,8 +235,9 @@ void main() {
     }
     /* o tubo no meio da janela, o olho no eixo dela e na altura do nome (uma
        linha no computador, duas no celular) */
-    var nome = document.querySelectorAll(".hero-name .ln"), corpo = parseFloat(getComputedStyle(nome[0]).fontSize),
+    var nome = document.querySelectorAll(".nome .ln"), corpo = parseFloat(getComputedStyle(nome[0]).fontSize), luzes = desenhado(),
         base = [nome[0], nome[nome.length - 1]].map(function (ln) { return ln.getBoundingClientRect().bottom; });
+    if (luzes) { corpo = luzes.H * 1.164; base = [luzes.y + 1.024 * luzes.H, luzes.y + (luzes.alt + .024) * luzes.H]; }
     alto = Math.min(H * .52, W * .74 / 1.3333) / 2;
     s0 = alto * 2.6667 / W;
     foco = [W / 2, (base[0] + base[1]) / 2 - corpo * .45]; centro = [W / 2, H * .47];
@@ -251,8 +252,23 @@ void main() {
   /* o nome, letra a letra, no lugar em que a página o desenha. A linha de base
      sai de um elemento vazio posto (e tirado) no fim de cada linha */
   var nomeT, nomeC, letra, longe;
+  /* o nome desenhado (js/nome.js): onde está e que altura tem a letra */
+  function desenhado() {
+    var d = window.nomeLuz && window.nomeLuz.info(), b;
+    if (!d) { return null; }
+    b = document.querySelector(".nome").getBoundingClientRect(); d.x = b.left; d.y = b.top; return d;
+  }
   function escreve() {
-    var nome = document.querySelector(".hero-name"), cs = getComputedStyle(nome), corpo = parseFloat(cs.fontSize),
+    var d = desenhado(), m = d && window.nomeLuz.mascara();
+    if (m) {
+      letra = [d.x + m.x, d.y + m.y, m.w, m.h];
+      nomeT = nomeT || g.createTexture(); g.bindTexture(g.TEXTURE_2D, nomeT);
+      g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, m.papel); g.generateMipmap(g.TEXTURE_2D); filtro(g.LINEAR_MIPMAP_LINEAR);
+      nomeC = [d.x + d.larg * d.H / 2, d.y + d.alt * d.H / 2];
+      longe = Math.hypot(Math.max(nomeC[0], W - nomeC[0]), 1.35 * Math.max(nomeC[1], H - nomeC[1]));
+      return;
+    }
+    var nome = document.querySelector(".nome"), cs = getComputedStyle(nome), corpo = parseFloat(cs.fontSize),
         faixa = document.createRange(), pino = document.createElement("i"), letras = [], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     pino.style.cssText = "display:inline-block;width:0;height:0";
     nome.querySelectorAll(".ln").forEach(function (ln) {

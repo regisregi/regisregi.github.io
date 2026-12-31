@@ -177,8 +177,8 @@ function naPagina(k) {
     for (let k = 0; k < quantas; k++) {
       if (CENAS && !CENAS.includes(k)) { continue; }
       await p.evaluate(() => { const bt = document.querySelector('.ia-pausa'); if (!bt.classList.contains('parado')) { bt.click(); } });
-      await p.locator('.ia-tela').nth(k).evaluate((e) => { const c = e.closest('.ia-cap'); if (!c.classList.contains('aberto')) { c.querySelector('.ia-capt').click(); } });   // o capítulo dela
-      await p.waitForTimeout(600);
+      await p.locator('.ia-tela').nth(k).evaluate((e) => { const c = e.closest('.linha'); if (!c.classList.contains('open')) { c.querySelector('.row-name').click(); } });   // o capítulo dela
+      await p.waitForTimeout(900);
       await p.locator('.ia-tela').nth(k).evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await p.mouse.move(2, 2);
       await p.waitForTimeout(350);

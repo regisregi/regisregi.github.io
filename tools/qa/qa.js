@@ -4,10 +4,11 @@
  * por cima do texto em notebooks e, de carona, esticou o mosaico da
  * Maracutaia para fora da coluna. Ninguém viu porque cada um olhou só o
  * tamanho de tela da sua mudança. Este script olha TODOS os tamanhos, nas
- * DUAS línguas, com CADA linha de Trabalho aberta, e reprova o que quebra as
- * regras da casa:
+ * DUAS línguas, com CADA linha aberta (os 13 trabalhos e os 4 capítulos da
+ * seção de IA), e reprova o que quebra as regras da casa:
  *
- *   1. nada cobre texto (texto sobre texto, imagem/vitrine sobre texto);
+ *   1. nada cobre texto (texto sobre texto, imagem ou cena sobre texto), e
+ *      texto nenhum é cortado pela própria caixa;
  *   2. nada sai da coluna (filho de grade mais largo que a célula) nem da tela;
  *   3. a página não rola de lado;
  *   4. letra nunca abaixo de .7rem (11,2px);
@@ -16,32 +17,33 @@
  *   7. PT e EN com a mesma estrutura (seções, linhas, imagens por painel);
  *   8. o CV abre no visualizador: páginas desenhadas, controles inteiros na
  *      tela e no tamanho de toque, contato acessível, e a página volta ao
- *      lugar ao fechar.
- *   9. no celular baixo (560px de altura), tocar em cada cena da barra do pé
- *      mostra o conteúdo dela na hora, e os nomes da barra cabem inteiros.
- *  10. a faixa "Exibido em" nasce do tamanho final: com imagens e fontes
- *      atrasadas, a largura dela não muda depois que começou a andar.
+ *      lugar ao fechar;
+ *   9. no celular baixo (560px de altura), tocar em cada seção da guia do pé
+ *      mostra o conteúdo dela na hora, e os nomes da guia cabem inteiros;
+ *  10. a prateleira "Exibido em" nasce do tamanho final (imagens atrasadas não
+ *      empurram nada) e as setas andam até a última;
  *  11. o endereço direto de uma seção (regisregi.com/#gestao) pousa no título
- *      dela, mesmo com as fontes atrasadas (390, 1024 e 1440).
- *  12. um eixo só: número, título, frase de abertura e conteúdo de cada seção
- *      começam na mesma margem; colunas de um bloco têm a mesma largura e a
- *      última fecha na margem direita; o painel aberto começa no x do nome
- *      (computador) ou da margem (celular e tablet); o rail não pisa no
- *      conteúdo. Em dez/2026 havia três margens diferentes na mesma seção.
- *
+ *      dela, mesmo com as fontes atrasadas (390, 1024 e 1440);
+ *  12. um eixo só: títulos, frases, miniaturas e textos começam na mesma
+ *      margem, e o que fecha à direita fecha na mesma margem;
  *  13. a entrada (a TV acorda) toca uma vez, termina sozinha e devolve a página
  *      inteira; qualquer tecla pula; não toca com endereço direto nem na
  *      segunda página da visita. A cena desenha de verdade (WebGL), e sem
- *      placa de vídeo o site abre direto.
- *  14. os capítulos da seção de IA chegam fechados, abrem um por vez sem a
- *      linha tocada sair do lugar, tudo o que está dentro passa pelas regras
- *      acima, "A seguir" pousa no próximo e recolher devolve ao título.
+ *      placa de vídeo o site abre direto;
+ *  14. as linhas: chegam fechadas, abrem uma por vez, pousam à vista, cabem na
+ *      tela do computador, fecham com Esc, e "Abrir todos" abre e recolhe;
+ *  15. a abertura: os destaques passam sozinhos, param quando a pessoa escolhe,
+ *      a pausa pausa; o nome é desenhado, e fica escrito quando a placa de
+ *      vídeo falha (nunca um vazio no lugar do nome). Em tela baixa, nenhum
+ *      destaque entra debaixo da barra do topo;
+ *  16. as cenas desenhadas (canvas) desenham e andam.
  *
  * Como rodar (na raiz do repositório):
  *   python3 -m http.server 8080 &      # ou qualquer servidor estático
  *   node tools/qa/qa.js                # BASE=http://localhost:8080 por padrão
  *   node tools/qa/qa.js --rapido       # só 390, 820, 1280 e 1440
- *   LARGURAS=320,1440 node tools/qa/qa.js   # só essas (para dividir em partes)
+ *   LARGURAS=320,1440 LINGUAS=pt node tools/qa/qa.js   # só essas
+ *   JUNTOS=2 node tools/qa/qa.js       # quantas telas ao mesmo tempo (padrão 4)
  * Sai com código 1 se houver falha. Fotos de cada tamanho ficam em
  * tools/qa/saida/ (fora do git) para conferir de olho.
  */
@@ -54,20 +56,33 @@ const RAPIDO = process.argv.includes("--rapido");
 const LARGURAS = process.env.LARGURAS ? process.env.LARGURAS.split(",").map(Number)
   : RAPIDO ? [390, 820, 1280, 1440]
   : [320, 360, 390, 414, 600, 700, 768, 820, 900, 1024, 1180, 1280, 1366, 1440, 1600, 1920];
-const LINGUAS = [["pt", "/"], ["en", "/en/"]];
+const LINGUAS = [["pt", "/"], ["en", "/en/"]].filter(([l]) => !process.env.LINGUAS || process.env.LINGUAS.split(",").includes(l));
+const JUNTOS = +(process.env.JUNTOS || 4);
 const SAIDA = path.join(__dirname, "saida");
 const PISO_LETRA = 11.2;           // .7rem
+const LINHAS_POR_PAGINA = 17;      // 13 trabalhos + 4 capítulos da seção de IA
 /* sangrias DE PROPÓSITO: passam da coluna por desenho. Cada uma com o porquê.
    Para incluir outra, o motivo vai junto — senão o teste vira peneira. */
 const SANGRIAS = [
-  ".row-plus",                 // o + da linha encosta na régua da direita (optical alignment)
+  ".nome", ".sec-tit", ".fim-tit",   // letra grande: a caixa recua uns pixels para a TINTA da letra cair na margem
+  ".panel > div",                    // o miolo do painel, que abre em altura
+  ".sheet--reels", ".pista-plano",   // Paredon: a fita de quadros corre para fora da moldura
+  ".vidro", ".cena", ".cena img", ".janela-img", ".fim-luz img",   // cenário atrás do vidro, maior que ele e cortado por ele
 ];
+/* cenário: fica ATRÁS do texto por desenho, com véu ou máscara. Não conta como
+   coisa que cobre texto (e o texto sobre ele tem conferência de contraste à mão). */
+const FUNDOS = ".nome-luz, .humor canvas, .vidro, .parede, .dq-fundo, .fim-luz, .janela, .dq:not(.na-vez), .led";
+/* estes cortam o próprio conteúdo de propósito: botão que estica, texto só para
+   leitor de tela, destaque fora de cena, barra */
+const VAZA = ".gel, .ia-ctl, .visually-hidden, .dq:not(.na-vez), .barra";
+const opcoes = (celular, so) => ({ celular, piso: PISO_LETRA, sangrias: SANGRIAS, fundos: FUNDOS, vaza: VAZA, so });
 fs.mkdirSync(SAIDA, { recursive: true });
 
 /* congela transição e animação no estado final: o QA mede onde as coisas
-   PARAM, não o meio do movimento. Os loops infinitos (faixa de telas) param
-   no começo, o que também é uma posição legítima. */
-const CONGELA = `*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}`;
+   PARAM, não o meio do movimento. A rolagem suave continua: é ela que se testa
+   quando uma linha abre. */
+const CONGELA = `*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}`;
+const SO_CASA = (u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href);   // terceiros (analytics, pixel, YouTube) não entram no teste
 
 /* tudo o que roda dentro da página */
 function medir(opts) {
@@ -77,9 +92,9 @@ function medir(opts) {
     let s = e.tagName.toLowerCase();
     if (e.id) s += "#" + e.id;
     if (typeof e.className === "string" && e.className.trim()) s += "." + e.className.trim().split(/\s+/).slice(0, 2).join(".");
-    const sec = e.closest("section[id], .row");
-    const row = e.closest(".row");
-    const onde = row ? "linha " + (row.querySelector(".row-idx") || {}).textContent : sec ? "#" + sec.id : "";
+    const sec = e.closest("section[id], .linha");
+    const row = e.closest(".linha");
+    const onde = row ? "linha " + row.querySelector(".panel").id : sec ? "#" + sec.id : "";
     return (onde ? "[" + onde + "] " : "") + s;
   };
   const cs = (e) => getComputedStyle(e);
@@ -124,13 +139,13 @@ function medir(opts) {
       const rg = document.createRange(); rg.selectNodeContents(n);
       // a caixa da linha inclui o respiro do entrelinhamento (e o display
       // Anton tem entrelinha menor que 1): mede o miolo onde a letra está
-      for (const r of rg.getClientRects()) { const v = recorte(e, r); if (v) { const h = v.b - v.t; textos.push({ e, v: { l: v.l, r: v.r, t: v.t + h * 0.2, b: v.b - h * 0.12 } }); } }
+      for (const r of rg.getClientRects()) { const v = recorte(e, r); if (v) { const h = v.b - v.t; textos.push({ e, v: { l: v.l, r: v.r, t: v.t + h * 0.2, b: v.b - h * (e.closest(".nome") ? 0.21 : 0.12) } }); } }
     }
   }
   // mídias e caixas que podem cobrir texto
   const caixas = [];
   for (const e of raiz.querySelectorAll("img, video, svg, canvas, iframe, .mod, .esc-folha")) {
-    if (fixo(e) || escondido(e) || rolante(e)) continue;
+    if (fixo(e) || escondido(e) || rolante(e) || e.closest(opts.fundos)) continue;
     const v = recorte(e, e.getBoundingClientRect()); if (v) caixas.push({ e, v });
   }
   // 1. nada cobre texto
@@ -140,6 +155,7 @@ function medir(opts) {
     for (let j = i + 1; j < textos.length; j++) {
       const b = textos[j];
       if (a.e === b.e || a.e.contains(b.e) || b.e.contains(a.e)) continue;
+      const ta = a.e.closest(".nome, .fim-tit"); if (ta && ta === b.e.closest(".nome, .fim-tit")) continue;   // linhas do mesmo titulo
       if (cruza(a.v, b.v, 2)) { const k = nome(a.e) + "|" + nome(b.e); if (!vistos.has(k)) { vistos.add(k); falhas.push({ el: a.e, regra: "texto-sobre-texto", det: nome(a.e) + " \"" + a.e.textContent.trim().slice(0, 25) + "\" × " + nome(b.e) + " \"" + b.e.textContent.trim().slice(0, 25) + "\"" }); } }
     }
     for (const c of caixas) {
@@ -148,6 +164,19 @@ function medir(opts) {
       if (c.e.parentElement && c.e.parentElement.contains(a.e) && cs(a.e).position === "absolute") continue;
       if (cruza(a.v, c.v, 2)) { const k = nome(a.e) + "|" + nome(c.e); if (!vistos.has(k)) { vistos.add(k); falhas.push({ el: a.e, regra: "cobre-texto", det: nome(c.e) + " por cima de " + nome(a.e) + " \"" + a.e.textContent.trim().slice(0, 30) + "\"" }); } }
     }
+  }
+  // texto cortado pela propria caixa
+  for (const e of todos) {
+    if (escondido(e) || rolante(e)) continue;
+    const c = cs(e); if (c.overflowX === "visible" || /auto|scroll/.test(c.overflowX)) continue;
+    if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+    if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth) falhas.push({ el: e, regra: "texto-cortado", det: nome(e) + " \"" + e.textContent.trim().slice(0, 40) + "\" " + e.scrollWidth + ">" + e.clientWidth });
+  }
+  // texto recortado por um ancestral que esconde
+  for (const e of todos) {
+    if (fixo(e) || escondido(e) || rolante(e) || e.closest(opts.vaza)) continue;
+    const nos = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()); if (!nos.length) continue;
+    for (const n of nos) { const rg = document.createRange(); rg.selectNodeContents(n); for (const r of rg.getClientRects()) { if (r.width < 1) continue; const v = recorte(e, r); if (!v || v.l > r.left + 1.5 || v.r < r.right - 1.5) { falhas.push({ el: e, regra: "texto-recortado", det: nome(e) + " \"" + e.textContent.trim().slice(0, 40) + "\" " + Math.round(r.left) + "-" + Math.round(r.right) + " visivel " + (v ? Math.round(v.l) + "-" + Math.round(v.r) : "nada") }); break; } } }
   }
   // 2. nada sai da coluna nem da tela
   for (const e of todos) {
@@ -192,34 +221,19 @@ function medir(opts) {
 }
 
 /* 12. alinhamento. Mede a caixa, não a tinta da letra. */
-function medirEixos(aberta) {
-  const f = [], vw = document.documentElement.clientWidth;
-  const esq = parseFloat(getComputedStyle(document.querySelector("section[id]")).paddingLeft), dir = vw - esq;
-  const x = (e) => e.getBoundingClientRect();
-  const visivel = (e) => { const r = x(e); return r.width > 1 && r.height > 1 && e.checkVisibility(); };   // capítulo fechado não conta
-  const cobra = (e, quer, tem, lado) => { if (Math.abs(quer - tem) > 1.5) f.push({ regra: "fora-do-eixo", det: (e.className || e.tagName).toString().split(" ").slice(0, 2).join(".") + ": " + lado + " em " + Math.round(tem) + "px, devia ser " + Math.round(quer) }); };
-  if (aberta) {
-    const row = document.querySelector(".row.open"); if (!row) return [{ regra: "fora-do-eixo", det: "nenhuma linha aberta para medir" }];
-    const quer = vw > 860 ? x(row.querySelector(".row-name")).left : esq;
-    for (const q of [".peca-topo", ".peca h3", ".peca-lede", ".peca .sheet figure", ".peca-rodape"]) { const e = row.querySelector(q); if (e && visivel(e)) cobra(e, quer, x(e).left, "esquerda"); }
-    return f;
-  }
-  const inicio = ".stats, .stat:first-child dd, .head .n, .head h2, .sobre-lede, .sobre-tres, .work-dica, .work, .row-idx, .comp-lede, .cols, .ia-topo h3, .ia-abre h4, .ia-capn, .ia-provas, .ia-chave, .ia-mesa, .ia-frentes, .ia-metodo, .esc-lede, .esc, .esc-item:first-child .esc-folha, .end-big, .foot > :first-child";
-  for (const e of document.querySelectorAll(inicio)) if (visivel(e)) cobra(e, esq, x(e).left, "esquerda");
-  for (const e of document.querySelectorAll(".stats, .sobre-tres, .work, .cols, .ia-provas, .ia-indice, .ia-capt, .ia-mesa, .ia-frentes, .esc")) if (visivel(e)) cobra(e, dir, x(e).right, "direita");
-  // colunas: larguras iguais por fileira, última na margem direita
-  for (const g of document.querySelectorAll(".stats, .sobre-tres, .ia-provas, .ia-etapas, .ia-metodo dl, .esc")) {
-    const filhos = [...g.children].filter(visivel), larg = filhos.length ? x(filhos[0]).width : 0;
-    if (!filhos.length) continue;
-    for (const e of filhos) cobra(e, larg, x(e).width, "largura");
-    cobra(g, dir, Math.max(...filhos.map((e) => x(e).right)), "última coluna");
-  }
-  // blocos de três e de quatro caem sobre as mesmas colunas
-  const col = (s) => [...document.querySelectorAll(s)].filter(visivel).map((e) => Math.round(x(e).left)).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b);
-  const pares = vw >= 1200 ? [[".stat", ".sobre-bloco"], [".stat", ".ia-prova"], [".ia-etapas .ia-etapa", ".esc-item"], [".esc-item", ".col-ia ~ .col"]] : vw > 860 ? [[".stat", ".ia-prova"]].filter(() => vw >= 1100) : [];
-  for (const [a, b] of pares) { const p = col(a), q = col(b); if (p.length && q.length && (p.length !== q.length || p.some((v, i) => Math.abs(v - q[i]) > 1))) f.push({ regra: "fora-do-eixo", det: "colunas de " + a + " (" + p + ") × " + b + " (" + q + ")" }); }
-  // o rail mora na margem
-  for (const e of document.querySelectorAll(".rail a, .rail-tc")) if (vw > 1100 && visivel(e) && x(e).right > esq - 2) f.push({ regra: "fora-do-eixo", det: "rail vai até " + Math.round(x(e).right) + "px e o conteúdo começa em " + Math.round(esq) });
+function medirEixos() {
+  const f = [], vw = document.documentElement.clientWidth, borda = parseFloat(getComputedStyle(document.querySelector("section.sec")).paddingLeft);
+  const ver = (e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && e.checkVisibility(); };   // linha fechada não conta
+  const cobra = (seletor, quer, lado, folga) => {
+    for (const e of document.querySelectorAll(seletor)) {
+      if (!ver(e)) continue;
+      const r = e.getBoundingClientRect(), tem = lado === "esquerda" ? r.left : r.right, l = e.closest(".linha");
+      if (Math.abs(tem - quer) > folga) f.push({ el: l ? l.querySelector(".panel").id : "", regra: "fora-do-eixo", det: (l ? l.querySelector(".panel").id + " " : "") + e.tagName.toLowerCase() + "." + String(e.className.baseVal || e.className).split(" ").slice(0, 2).join(".") + ": " + lado + " em " + Math.round(tem) + "px, devia ser " + Math.round(quer) });
+    }
+  };
+  cobra(".trilho > li:first-child .poster-arte, .frente:first-child, .grupo-tit, .janela, .duas > :first-child, .provas, .chave, .colunas, .coluna:first-child, .esc-item:first-child, .obra-texto > *, .ia-corpo > *:not(.ia-ctl), .fim .pilula:first-child, .rodape > :first-child", borda, "esquerda", 1.6);
+  cobra(".sec-tit, .fim-tit", borda, "esquerda", 6);      // letra grande: recuada para a tinta cair na margem
+  cobra(".gel, .frentes, .colunas, .esc, .cabeca, .barra-fim", vw - borda, "direita", 1.6);
   return f;
 }
 
@@ -230,7 +244,7 @@ async function conferirCV(pg, celular, foto) {
   const falha = (regra, det) => f.push({ regra, det });
   await pg.evaluate(() => window.scrollTo(0, 700));
   const antes = await pg.evaluate(() => window.scrollY);
-  await pg.locator(".top [data-cv]").click();
+  await pg.locator(".barra [data-cv]").click();
   try { await pg.waitForSelector(".cvw-folha.is-pronta canvas", { timeout: 15000 }); }
   catch (err) { falha("cv-nao-abre", "nenhuma página do PDF foi desenhada em 15s"); return f; }
   await pg.waitForTimeout(1700);        // a entrada das páginas
@@ -271,7 +285,7 @@ async function conferirCV(pg, celular, foto) {
   return f;
 }
 
-/* 9. blocos que entram com a rolagem (.cut). Em dez/2026 Competências cresceu
+/* 9. blocos que entram com a rolagem (.surge). Em dez/2026 Competências cresceu
    e, em celular, ficou em branco: a revelação pedia 12% do bloco na tela, mais
    do que a tela tem. A página de cima é alta (844px) e não pegava; aqui a tela
    é baixa, como a de um celular pequeno com a barra do navegador. */
@@ -279,55 +293,54 @@ async function conferirChegada(navegador, w, rota) {
   const f = [];
   const ctx = await navegador.newContext({ viewport: { width: w, height: 560 }, reducedMotion: "reduce", hasTouch: true, isMobile: true });
   const pg = await ctx.newPage();
-  await pg.route((u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), (r) => r.abort());
+  await pg.route(SO_CASA, (r) => r.abort());
   await pg.goto(BASE + rota, { waitUntil: "load" });
   await pg.evaluate(() => document.fonts.ready);
-  for (const id of await pg.evaluate(() => [...document.querySelectorAll(".rail a")].map((a) => a.dataset.sec))) {
+  for (const id of await pg.evaluate(() => [...document.querySelectorAll(".guia a")].map((a) => a.dataset.sec))) {
     await pg.evaluate((i) => document.getElementById(i).scrollIntoView({ behavior: "instant" }), id);
-    await pg.waitForTimeout(400);
-    const vazios = await pg.evaluate(() => [...document.querySelectorAll(".cut:not(.in)")].filter((e) => {
+    await pg.waitForTimeout(500);
+    const vazios = await pg.evaluate(() => [...document.querySelectorAll(".surge:not(.veio)")].filter((e) => {
       const q = e.getBoundingClientRect();
-      return Math.min(q.bottom, innerHeight * .92) - Math.max(q.top, 0) > 180;
+      return Math.min(q.bottom, innerHeight * .9) - Math.max(q.top, 0) > 60;
     }).map((e) => e.className));
     vazios.forEach((c) => f.push({ regra: "bloco-em-branco", det: "#" + id + ": ." + c + " está na tela e não apareceu" }));
   }
-  (await pg.evaluate(() => [...document.querySelectorAll(".rail-nome")].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim())))
-    .forEach((n) => f.push({ regra: "texto-cortado", det: "barra do pé: " + n }));
+  (await pg.evaluate(() => [...document.querySelectorAll(".guia span")].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim())))
+    .forEach((n) => f.push({ regra: "texto-cortado", det: "guia do pé: " + n }));
   await ctx.close();
   return f;
 }
 
-/* 10. faixa "Exibido em" com a rede lenta. Em 28/12/2026 o dono filmou a faixa
-   piscando no iPhone: ela anda em % da própria largura, as telas deitadas só
-   alargavam quando a imagem chegava, e o Safari alternava entre a posição
-   velha e a nova. O resto do QA não via: congela a animação, isenta a faixa e
-   só mede depois de tudo carregado. O Chromium não pisca, então aqui se
-   reprova a CAUSA: largura diferente antes e depois de as imagens chegarem. */
-async function conferirFaixa(navegador, w, rota) {
+/* 10. a prateleira "Exibido em" com a rede lenta. Em 28/12/2026 a faixa que
+   existia ali mudava de largura quando as imagens chegavam, e o Safari do
+   iPhone piscava. A prateleira não anda sozinha, mas a regra ficou: nada na
+   abertura muda de tamanho quando as imagens chegam. */
+async function conferirFila(navegador, w, rota) {
   const f = [];
   const ctx = await navegador.newContext({ viewport: { width: w, height: 844 }, reducedMotion: "reduce" });
   const pg = await ctx.newPage();
   let solta; const chegou = new Promise((r) => { solta = r; });
-  await pg.route((u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), (r) => r.abort());
-  await pg.route((u) => /\/assets\/posters\//.test(u.href) || /\.(woff2?|ttf|otf)$/.test(u.pathname), async (r) => { await chegou; await r.continue().catch(() => {}); });
+  await pg.route(SO_CASA, (r) => r.abort());
+  await pg.route((u) => /\/assets\/.*\.(webp|jpg|png|svg)$/.test(u.pathname), async (r) => { await chegou; await r.continue().catch(() => {}); });
   await pg.goto(BASE + rota, { waitUntil: "domcontentloaded" });
-  const mede = () => pg.evaluate(() => { const t = document.querySelector(".telas-trilho"); return t && { w: t.offsetWidth, x: new DOMMatrix(getComputedStyle(t).transform).e }; });
+  await pg.evaluate(() => document.fonts.ready);
+  const mede = () => pg.evaluate(() => { const t = document.querySelector(".fila--exibido .trilho"), s = t.closest("section"); return { cartoes: t.children.length, largura: t.scrollWidth, altura: Math.round(s.offsetHeight), topo: Math.round(s.getBoundingClientRect().top + scrollY) }; });
   const antes = await mede();
-  if (!antes) { f.push({ regra: "faixa-ausente", det: "a faixa Exibido em não foi montada" }); solta(); await ctx.close(); return f; }
   solta();
   await pg.waitForLoadState("load");
-  await pg.evaluate(() => Promise.all([document.fonts.ready, ...[...document.querySelectorAll(".telas-trilho img")].map((i) => i.decode().catch(() => {}))]));
-  await pg.waitForTimeout(100);
+  await pg.evaluate(async () => { const t = document.querySelector(".fila--exibido .trilho"); t.scrollIntoView({ block: "center", behavior: "instant" }); for (const i of t.querySelectorAll("img")) i.loading = "eager"; await Promise.all([...t.querySelectorAll("img")].map((i) => i.decode().catch(() => {}))); });
   const depois = await mede();
-  if (Math.abs(depois.w - antes.w) > 1) f.push({ regra: "faixa-muda-de-largura", det: "Exibido em: " + antes.w + "px antes das imagens, " + depois.w + "px depois" });
-  await pg.waitForTimeout(400);
-  if ((await mede()).x >= depois.x) f.push({ regra: "faixa-parada", det: "Exibido em não anda" });
-  (await pg.evaluate(() => [...document.querySelectorAll(".telas-trilho ul:first-child .tela")].flatMap((a) => {
-    const r = [], i = a.querySelector("img");
-    if (i && i.naturalWidth && (i.naturalWidth > i.naturalHeight) !== a.classList.contains("deitado")) r.push(["faixa-formato-errado", "data-deitado não bate com a imagem: " + i.getAttribute("src")]);
-    for (const e of a.querySelectorAll(".tela-nome, .tela-grande")) { const g = document.createRange(); g.selectNodeContents(e); if (g.getBoundingClientRect().width > a.offsetWidth + 1) r.push(["texto-cortado", "nome maior que a tela da faixa: " + e.textContent]); }
-    return r;
-  }))).forEach(([regra, det]) => f.push({ regra, det }));
+  if (JSON.stringify(antes) !== JSON.stringify(depois)) f.push({ regra: "fila-muda-de-tamanho", det: "Exibido em: " + JSON.stringify(antes) + " antes das imagens, " + JSON.stringify(depois) + " depois" });
+  /* computador: a seta anda até o fim e some lá; a de voltar aparece */
+  if (await pg.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)) {
+    const seta = pg.locator(".fila--exibido .seta--prox");
+    if (!await seta.count()) f.push({ regra: "seta", det: "a prateleira não tem seta" });
+    else {
+      for (let i = 0; i < 12 && !await seta.evaluate((e) => e.classList.contains("some")); i++) { await seta.evaluate((e) => e.click()); await pg.waitForTimeout(420); }
+      const fim = await pg.evaluate(() => { const t = document.querySelector(".fila--exibido .trilho"); return { falta: Math.round(t.scrollWidth - t.clientWidth - t.scrollLeft), prox: document.querySelector(".seta--prox").classList.contains("some"), ant: document.querySelector(".seta--ant").classList.contains("some") }; });
+      if (fim.falta > 4 || !fim.prox || fim.ant) f.push({ regra: "seta", det: "no fim da prateleira: " + JSON.stringify(fim) });
+    }
+  }
   await ctx.close();
   return f;
 }
@@ -342,7 +355,7 @@ async function conferirPouso(navegador, w, rota) {
   for (const alvo of rota === "/" ? ["gestao", "escrita"] : ["management", "writing"]) {
     const ctx = await navegador.newContext({ viewport: { width: w, height: w <= 640 ? 700 : 800 } });
     const pg = await ctx.newPage();
-    await pg.route((u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), (r) => r.abort());
+    await pg.route(SO_CASA, (r) => r.abort());
     await pg.route((u) => /\.(woff2?|ttf|otf)$/.test(u.pathname), async (r) => { await new Promise((z) => setTimeout(z, 500)); await r.continue().catch(() => {}); });
     await pg.goto(BASE + rota + "#" + alvo, { waitUntil: "load" });
     await pg.evaluate(() => document.fonts.ready);
@@ -402,7 +415,7 @@ async function conferirEntrada(navegador, w, rota) {
     for (const s of [ANOTA_CORTINA, preparo]) if (s) await ctx.addInitScript(s);
     const pg = await ctx.newPage();
     pg.on("pageerror", (e) => falha("erro de JS: " + e));
-    await pg.route((u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), (r) => r.abort());
+    await pg.route(SO_CASA, (r) => r.abort());
     return {
       pg, fecha: () => ctx.close(),
       vai: (fim) => pg.goto(BASE + rota + fim, { waitUntil: "domcontentloaded" }),
@@ -410,7 +423,7 @@ async function conferirEntrada(navegador, w, rota) {
       saiu: (prazo) => pg.waitForFunction(() => !document.documentElement.classList.contains("tv") && !document.querySelector(".tv-entrada"), null, { timeout: prazo }).then(() => true, () => false),
       livre: async (quando) => {
         await pg.waitForTimeout(400);
-        const r = await pg.evaluate(() => ({ t: document.querySelector("main").style.transform, topo: +getComputedStyle(document.querySelector(".top")).opacity, x: document.elementFromPoint(innerWidth / 2, innerHeight / 2).className }));
+        const r = await pg.evaluate(() => ({ t: document.querySelector("main").style.transform, topo: +getComputedStyle(document.querySelector(".barra")).opacity, x: document.elementFromPoint(innerWidth / 2, innerHeight / 2).className }));
         if (r.t || r.topo < 1 || r.x === "tv-entrada") falha(quando + ": a página não voltou inteira " + JSON.stringify(r));
       },
     };
@@ -451,131 +464,207 @@ async function conferirEntrada(navegador, w, rota) {
   return f;
 }
 
-/* 14. capítulos da seção de IA: um aberto por vez. A linha tocada não pode
-   sair do lugar, "A seguir" pousa no próximo e recolher devolve ao título. */
-async function conferirCapitulos(pg, celular, foto) {
-  const f = [], n = await pg.locator(".ia-cap").count();
-  const falha = (det) => f.push({ regra: "capitulo", det });
-  const topo = (i) => pg.locator(".ia-capt").nth(i).evaluate((e) => Math.round(e.getBoundingClientRect().top));
-  const abertos = () => pg.evaluate(() => [...document.querySelectorAll(".ia-cap")].map((c, i) => c.classList.contains("aberto") && c.querySelector(".ia-capt").getAttribute("aria-expanded") === "true" && !c.querySelector(".ia-corpo").hasAttribute("hidden") ? i + 1 : 0).filter(Boolean).join());
-  if (n !== 4) falha("esperava 4, achei " + n);
-  if (await abertos()) falha("chegou com capítulo aberto: " + await abertos());
-  const mede = async (nome) => {
-    await pg.waitForTimeout(650);
-    for (const x of [...await pg.evaluate(medir, { celular, piso: PISO_LETRA, sangrias: SANGRIAS, so: ".col-ia" }), ...await pg.evaluate(medirEixos, false)]) f.push({ ...x, det: nome + ": " + x.det });
-  };
+/* 14. as linhas (trabalhos e capítulos da seção de IA). Uma aberta por vez em
+   cada seção: a que se toca abre, sobe até o alto se não couber onde está, e a
+   de cima fecha fora da vista. Medida depois que a rolagem assenta. */
+const ASSENTOU = (id) => {
+  const l = document.getElementById(id).closest(".linha"), y = scrollY;
+  const ok = l.classList.contains("open") && l.closest("section").querySelectorAll(".linha.open").length === 1 && window.qaY === y;
+  window.qaN = ok ? (window.qaN || 0) + 1 : 0; window.qaY = y;
+  return window.qaN > 6;
+};
+async function conferirLinhas(pg, w, celular, anota, foto) {
+  const alto = pg.viewportSize().height, botoes = pg.locator(".linha .row-name"), n = await botoes.count();
+  if (n !== LINHAS_POR_PAGINA) anota("página", [{ regra: "contagem", det: n + " linhas, esperava " + LINHAS_POR_PAGINA }]);
+  const abertas = await pg.evaluate(() => [...document.querySelectorAll(".linha.open .panel")].map((p) => p.id));
+  if (abertas.join() !== "p-fabrica") anota("página", [{ regra: "linhas", det: "na chegada só a primeira vem aberta; vieram: " + (abertas.join() || "nenhuma") }]);
   for (let i = 0; i < n; i++) {
-    const b = pg.locator(".ia-capt").nth(i);
-    await b.evaluate((e) => e.scrollIntoView({ block: "center" }));
-    const antes = await topo(i);
-    try { await b.click({ timeout: 3000 }); } catch (e) { f.push({ regra: "clique-bloqueado", det: "capítulo " + (i + 1) }); continue; }
-    if (await abertos() !== String(i + 1)) falha("toquei no " + (i + 1) + ", abertos: " + await abertos());
-    if (Math.abs(await topo(i) - antes) > 2) falha("a linha " + (i + 1) + " andou " + (await topo(i) - antes) + "px ao abrir");
-    await mede("capítulo " + (i + 1));
-    if (foto) await pg.locator(".ia-cap").nth(i).screenshot({ path: foto + "-capitulo-" + (i + 1) + ".png" });
+    const b = botoes.nth(i), id = await b.getAttribute("aria-controls"), onde = "linha " + id, ja = await b.evaluate((e) => e.closest(".linha").classList.contains("open"));
+    await b.evaluate((e, y) => window.scrollTo({ top: e.closest(".linha").getBoundingClientRect().top + scrollY - y, behavior: "instant" }), ja ? 70 : alto * .45);
+    await pg.waitForTimeout(60);
+    // o nome da linha tem de receber o clique: se outra coisa está por cima
+    // (guia, barra, outra linha), é falha — e o teste segue
+    try { if (!ja) await b.click({ timeout: 3000 }); }
+    catch (err) {
+      const quem = await b.evaluate((e) => { const r = e.getBoundingClientRect(), x = document.elementFromPoint(r.left + Math.min(20, r.width / 2), r.top + r.height / 2); return x ? x.tagName.toLowerCase() + "." + String(x.className.baseVal || x.className).split(" ")[0] : "nada"; });
+      anota(onde, [{ regra: "clique-bloqueado", det: "nome da linha coberto por " + quem }]);
+      await b.evaluate((e) => e.click());
+    }
+    await pg.waitForFunction(ASSENTOU, id, { timeout: 6000 }).catch(() => anota(onde, [{ regra: "linhas", det: "não assentou: mais de uma aberta, ou a página não parou" }]));
+    const r = await pg.evaluate((id) => { const q = document.getElementById(id).closest(".linha").getBoundingClientRect(); return { topo: Math.round(q.top), pe: Math.round(q.bottom), alt: Math.round(q.height) }; }, id);
+    if (r.topo < 40 || (r.topo > 120 && r.pe > alto)) anota(onde, [{ regra: "pouso-errado", det: "a linha aberta parou a " + r.topo + "px do topo e termina a " + r.pe + "px, numa tela de " + alto }]);
+    if (w > 1000 && id !== "cap-etapas" && r.alt > alto - 64) anota(onde, [{ regra: "nao-cabe", det: "a linha aberta tem " + r.alt + "px numa tela de " + alto }]);
+    anota(onde, await pg.evaluate(medir, opcoes(celular, ".linha.open:has(#" + id + ")")));
+    anota(onde, (await pg.evaluate(medirEixos)).filter((x) => x.el === id));
+    if (foto) await pg.locator(".linha:has(#" + id + ")").screenshot({ path: foto + "-" + id + ".png" });
   }
-  await pg.locator(".ia-capt").first().click();
-  // espera o capítulo acabar de abrir, como uma pessoa: até lá "A seguir" está
-  // escondido, e o clique do teste às vezes caía no texto ao lado
-  await pg.waitForFunction(() => !document.getAnimations().some((a) => a.effect.target && a.effect.target.matches(".ia-corpo")));
-  for (let i = 0; i < n - 1; i++) {
-    try { await pg.locator(".ia-cap").nth(i).locator(".ia-segue").click({ timeout: 3000 }); }
-    catch (e) { falha("A seguir, do " + (i + 1) + ": não recebeu o clique; abertos " + await abertos()); return f; }
-    const y = await topo(i + 1);
-    if (await abertos() !== String(i + 2) || y < 30 || y > 160) falha("A seguir, do " + (i + 1) + ": abertos " + await abertos() + ", título a " + y + "px");
+  // Esc fecha a última; "Abrir todos" abre as 13 e recolhe
+  await pg.keyboard.press("Escape");
+  await pg.waitForTimeout(150);
+  const resta = await pg.evaluate(() => [...document.querySelectorAll(".sec:has(.lista--ia) .linha.open .panel")].map((p) => p.id));
+  if (resta.length) anota("página", [{ regra: "linhas", det: "Esc não fechou " + resta }]);
+  const conta = () => pg.evaluate(() => { document.querySelector(".todos").click(); return document.querySelectorAll(".sec--trabalho .linha.open").length + "/" + document.querySelectorAll(".sec--trabalho .linha").length; });
+  const abriu = await conta(), fechou = await conta();
+  if (abriu !== "13/13" || fechou !== "0/13") anota("página", [{ regra: "linhas", det: "Abrir todos: " + abriu + " abertas, depois de recolher " + fechou }]);
+}
+
+/* 15. a abertura. Os destaques passam sozinhos (quem marca o tempo é a
+   animação da barrinha), param quando a pessoa escolhe um, e o botão pausa.
+   O nome é desenhado pela placa de vídeo; toda falha dela tem de deixar o nome
+   escrito na página. */
+const NOME = () => { const n = document.querySelector(".nome"), t = n.querySelector(".nome-txt"); return { desenhado: n.classList.contains("vivo"), escrito: +getComputedStyle(t).opacity > .9, tela: !!n.querySelector("canvas") }; };
+async function conferirAbertura(navegador, w, rota) {
+  const f = [];
+  const falha = (det) => f.push({ regra: "abertura", det });
+  const celular = w <= 860;
+  const abre = async (preparo, tela) => {
+    const ctx = await navegador.newContext({ viewport: tela || { width: w, height: celular ? 700 : 800 }, reducedMotion: "reduce", hasTouch: celular, isMobile: celular });
+    if (preparo) await ctx.addInitScript(preparo);
+    const pg = await ctx.newPage();
+    pg.on("pageerror", (e) => falha("erro de JS: " + e));
+    await pg.route(SO_CASA, (r) => r.abort());
+    await pg.goto(BASE + rota, { waitUntil: "load" });
+    await pg.waitForTimeout(500);
+    return { pg, vez: () => pg.evaluate(() => [...document.querySelectorAll(".dq")].findIndex((s) => s.classList.contains("na-vez"))), fecha: () => ctx.close() };
+  };
+  let a = await abre();
+  const total = await a.pg.locator(".dq").count(), pontos = await a.pg.locator(".dq-ponto").count();
+  if (total !== 6 || pontos !== 6) falha(total + " destaques e " + pontos + " pontos, esperava 6");
+  // adianta o relógio da barrinha em vez de esperar os segundos de cada destaque
+  const adianta = async () => { await a.pg.evaluate(() => document.querySelector(".dq-ponto.on i").getAnimations().forEach((x) => x.finish())); await a.pg.waitForTimeout(120); };
+  await adianta(); if (await a.vez() !== 1) falha("o segundo destaque não entrou sozinho");
+  await adianta(); if (await a.vez() !== 2) falha("o terceiro destaque não entrou sozinho");
+  await a.pg.locator(".dq-pausa").click(); const parou = await a.vez();
+  if (!await a.pg.evaluate(() => document.querySelector(".destaque").classList.contains("parado"))) falha("a pausa não pausou");
+  await a.pg.locator(".dq-ponto").nth(4).click(); await a.pg.waitForTimeout(150);
+  if (await a.vez() !== 4) falha("o ponto não leva ao destaque (parou no " + parou + ")");
+  await a.pg.locator(".dq-ponto").first().click(); await a.pg.waitForTimeout(300);
+  const nome = await a.pg.evaluate(NOME);
+  if (!nome.desenhado || nome.escrito) falha("o nome não foi desenhado: " + JSON.stringify(nome));
+  await a.fecha();
+  for (const [caso, preparo] of [
+    ["sem placa de vídeo", SEM_PLACA],
+    ["placa que recusa o desenho", () => { const g = WebGL2RenderingContext.prototype, s = g.shaderSource; g.shaderSource = function (x, t) { return s.call(this, x, t.replace("void main() {", "void main() { quebrado;")); }; }],
+  ]) {
+    a = await abre(preparo);
+    const n = await a.pg.evaluate(NOME);
+    if (n.desenhado || !n.escrito) falha(caso + ": o nome sumiu " + JSON.stringify(n));
+    await a.fecha();
   }
-  await pg.locator(".ia-cap").last().locator(".ia-volta").click();
-  if (await abertos() || await topo(n - 1) < 30) falha("recolher: abertos " + await abertos() + ", título a " + await topo(n - 1) + "px");
+  // celular com as barras do navegador abertas, notebook baixo: o texto cabe entre a barra do topo e o pé
+  for (const [largura, altura] of w === 390 ? [[320, 568], [360, 560], [390, 664]] : w === 1440 ? [[1366, 620]] : [[768, 600]]) {
+    a = await abre(null, { width: largura, height: altura });
+    for (let i = 0; i < total; i++) {
+      await a.pg.evaluate((i) => document.querySelectorAll(".dq-ponto")[i].click(), i); await a.pg.waitForTimeout(1250);
+      const folga = await a.pg.evaluate(() => {
+        const d = document.querySelector(".dq.na-vez"), nome = d.querySelector(".nome"), topos = [...d.querySelector(".dq-corpo").children].map((e) => e.getBoundingClientRect()).filter((r) => r.height).map((r) => r.top);
+        if (nome) topos.push(nome.getBoundingClientRect().top - .3 * parseFloat(getComputedStyle(nome).fontSize));   // o acento do É passa da caixa
+        return Math.round(Math.min(...topos) - document.querySelector(".barra").getBoundingClientRect().bottom);
+      });
+      if (folga < 0) falha(largura + "x" + altura + ": o destaque " + (i + 1) + " entra " + -folga + "px debaixo da barra do topo");
+    }
+    await a.fecha();
+  }
+  return f;
+}
+
+/* 16. cenas desenhadas: cada canvas de uma linha aberta tem tinta e muda. */
+async function conferirCenas(navegador, w, rota) {
+  const f = [];
+  const celular = w <= 860;
+  const ctx = await navegador.newContext({ viewport: { width: w, height: celular ? 844 : 900 }, reducedMotion: "reduce", hasTouch: celular, isMobile: celular });
+  const pg = await ctx.newPage();
+  await pg.route(SO_CASA, (r) => r.abort());
+  await pg.goto(BASE + rota, { waitUntil: "load" });
+  const ids = await pg.evaluate(() => [...document.querySelectorAll(".linha")].filter((l) => l.querySelector(".panel canvas")).map((l) => l.querySelector(".panel").id));
+  if (ids.length < 4) f.push({ regra: "cena", det: "só " + ids.length + " linhas com cena desenhada" });
+  for (const id of ids) {
+    await pg.evaluate((id) => document.getElementById(id).closest(".linha").querySelector(".row-name").click(), id);
+    await pg.waitForFunction(ASSENTOU, id, { timeout: 6000 }).catch(() => {});
+    for (let k = 0, n = await pg.locator("#" + id + " canvas").count(); k < n; k++) {
+      const c = pg.locator("#" + id + " canvas").nth(k);
+      await c.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      const foto = () => c.evaluate((e) => { const p = document.createElement("canvas"); p.width = 48; p.height = 30; const g = p.getContext("2d", { willReadFrequently: true }); g.drawImage(e, 0, 0, 48, 30); return [...g.getImageData(0, 0, 48, 30).data]; });
+      await pg.waitForTimeout(700); const a = await foto(); await pg.waitForTimeout(700); const b = await foto();
+      const tinta = b.reduce((s, v, i) => s + (i % 4 === 3 && v > 8 ? 1 : 0), 0), mudou = b.reduce((s, v, i) => s + (Math.abs(v - a[i]) > 6 ? 1 : 0), 0);
+      if (tinta < 12) f.push({ regra: "cena", det: id + ": a cena está vazia" });
+      else if (mudou < 3) f.push({ regra: "cena", det: id + ": a cena está parada" });
+    }
+  }
+  await ctx.close();
   return f;
 }
 
 function estrutura() {
   const q = (s) => document.querySelectorAll(s).length;
   return {
-    secoes: q("main > section, body > section, section[id]"),
-    linhas: q(".row"),
-    paineis: [...document.querySelectorAll(".row .panel")].map((p) => p.querySelectorAll("img").length + "img/" + p.querySelectorAll("a[href]").length + "link"),
-    telas: q("[data-tela]"),
+    secoes: q("main > section, section[id]"),
+    linhas: q(".linha"),
+    paineis: [...document.querySelectorAll(".linha .panel")].map((p) => p.querySelectorAll("img").length + "img/" + p.querySelectorAll("a[href]").length + "link"),
+    destaques: q(".dq"),
+    exibido: q(".fila--exibido .trilho > li"),
+    telas: q(".ia-tela"),
     escrita: q(".esc-item"),
-    capitulos: q(".ia-cap .ia-corpo") + "/" + q(".ia-capt") + "/" + q(".ia-segue"),
-    competencias: q("#competencias li, #skills li"),
+    competencias: q(".colunas li"),
   };
 }
 
 (async () => {
-  /* WebGL feito pelo processador: é com ele que a cena da entrada é conferida */
-  const navegador = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
+  /* WebGL feito pelo processador: é com ele que a entrada e o nome são conferidos */
+  const cru = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
   /* a entrada tem conferência própria; as outras medem a página já sem ela */
-  const cru = { newContext: navegador.newContext.bind(navegador) };
-  navegador.newContext = async (o) => { const c = await cru.newContext(o); await c.addInitScript(SEM_ENTRADA); return c; };
+  const navegador = { newContext: async (o) => { const c = await cru.newContext(o); await c.addInitScript(SEM_ENTRADA); return c; } };
   const todas = [];
   const estruturas = {};
-  for (const [lingua, rota] of LINGUAS) {
-    for (const w of LARGURAS) {
-      const celular = w <= 640;
-      const ctx = await navegador.newContext({ viewport: { width: w, height: celular ? 844 : 900 }, reducedMotion: "reduce", hasTouch: celular, isMobile: celular });
-      const pg = await ctx.newPage();
-      const erros = [];
-      pg.on("pageerror", (e) => erros.push(String(e)));
-      pg.on("console", (m) => { if (m.type() === "error" && !/ERR_|net::|Failed to load resource/.test(m.text())) erros.push(m.text()); });
-      pg.on("response", (r) => { if (r.url().startsWith(BASE) && r.status() >= 400) erros.push(r.status() + " " + r.url()); });
-      // terceiros (analytics, pixel, YouTube) não entram no teste
-      await pg.route((u) => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), (r) => r.abort());
-      await pg.goto(BASE + rota, { waitUntil: "load" });
-      await pg.addStyleTag({ content: CONGELA });
-      await pg.evaluate(() => document.fonts.ready);
-      // rola até o fim para disparar as revelações por rolagem e carregar as imagens
-      await pg.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 15)); } window.scrollTo(0, 0); });
-      await pg.waitForTimeout(300);
-      if (!estruturas[lingua] && w === 1440) estruturas[lingua] = await pg.evaluate(estrutura);
-      const anota = (estado, fs_) => fs_.forEach((f) => todas.push({ lingua, w, estado, ...f }));
-      anota("página", await pg.evaluate(medir, { celular, piso: PISO_LETRA, sangrias: SANGRIAS }));
-      anota("alinhamento", await pg.evaluate(medirEixos, false));
-      if (w === 390 || w === 820 || w === 1280 || w === 1440) await pg.screenshot({ path: path.join(SAIDA, `${lingua}-${w}.png`), fullPage: true });
-      anota("capítulos da seção de IA", await conferirCapitulos(pg, celular, w === 390 || w === 1440 ? path.join(SAIDA, `${lingua}-${w}`) : ""));
-      anota("CV aberto", await conferirCV(pg, celular, w === 390 || w === 820 || w === 1440 ? path.join(SAIDA, `${lingua}-${w}`) : ""));
-      // cada linha de Trabalho aberta, uma de cada vez (o site fecha as outras)
-      const n = await pg.locator(".row .row-name").count();
-      for (let i = 0; i < n; i++) {
-        const b = pg.locator(".row .row-name").nth(i);
-        // centro da tela: no celular o pé tem a barra de cenas fixa
-        await b.evaluate((e) => e.scrollIntoView({ block: "center" }));
-        // o nome da linha tem de receber o clique: se outra coisa está por
-        // cima (rail, barra, outra linha), é falha — e o teste segue
-        try { await b.click({ timeout: 3000 }); }
-        catch (err) {
-          const quem = await b.evaluate((e) => { const r = e.getBoundingClientRect(); const x = document.elementFromPoint(r.left + Math.min(20, r.width / 2), r.top + r.height / 2); return x ? x.tagName.toLowerCase() + (x.className && typeof x.className === "string" ? "." + x.className.split(" ")[0] : "") + " \"" + (x.textContent || "").trim().slice(0, 20) + "\"" : "?"; });
-          todas.push({ lingua, w, estado: "clique", regra: "clique-bloqueado", det: "nome da linha " + (i + 1) + " coberto por " + quem });
-          await b.evaluate((e) => e.click());
-        }
-        await pg.waitForTimeout(250);
-        const idx = await b.evaluate((e) => e.closest(".row").querySelector(".row-idx").textContent.trim());
-        anota("linha " + idx + " aberta", await pg.evaluate(medir, { celular, piso: PISO_LETRA, sangrias: SANGRIAS, so: ".row.open" }));
-        anota("linha " + idx + " aberta", await pg.evaluate(medirEixos, true));
-        if (w === 390 || w === 1280) { const row = b.locator("xpath=ancestor::li[1]"); await row.screenshot({ path: path.join(SAIDA, `${lingua}-${w}-linha-${idx}.png`) }); }
-      }
-      await b_fecha(pg);
-      anota("faixa Exibido em, rede lenta", await conferirFaixa(navegador, w, rota));
-      if (celular) anota("chegada pela barra do pé", await conferirChegada(navegador, w, rota));
-      if (w === 390 || w === 1024 || w === 1440) anota("endereço direto da seção", await conferirPouso(navegador, w, rota));
-      if (w === 390 || w === 820 || w === 1440) anota("entrada", await conferirEntrada(cru, w, rota));
-      erros.forEach((e) => todas.push({ lingua, w, estado: "console", regra: "erro-js", det: e }));
-      await ctx.close();
-    }
+  async function confere([lingua, rota, w]) {
+    const celular = w <= 860, alto = w <= 640 ? 844 : 900, foto = w === 390 || w === 820 || w === 1440 ? path.join(SAIDA, `${lingua}-${w}`) : "";
+    const anota = (estado, fs_) => fs_.forEach(({ el, ...x }) => todas.push({ lingua, w, estado, ...x }));
+    const ctx = await navegador.newContext({ viewport: { width: w, height: alto }, reducedMotion: "reduce", hasTouch: celular, isMobile: celular });
+    const pg = await ctx.newPage();
+    pg.on("pageerror", (e) => anota("console", [{ regra: "erro-js", det: String(e) }]));
+    pg.on("console", (m) => { if (m.type() === "error" && !/ERR_|net::|Failed to load resource/.test(m.text())) anota("console", [{ regra: "erro-js", det: m.text() }]); });
+    pg.on("response", (r) => { if (r.url().startsWith(BASE) && r.status() >= 400) anota("console", [{ regra: "erro-js", det: r.status() + " " + r.url() }]); });
+    await pg.route(SO_CASA, (r) => r.abort());
+    await pg.goto(BASE + rota, { waitUntil: "load" });
+    await pg.addStyleTag({ content: CONGELA });
+    await pg.evaluate(() => document.fonts.ready);
+    // rola até o fim para disparar as revelações e carregar as imagens; quem ficou na tela tem de aparecer
+    await pg.evaluate(async () => {
+      const vai = (y) => window.scrollTo({ top: y, behavior: "instant" }), pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { vai(y); await pausa(40); }
+      for (const e of document.querySelectorAll(".surge:not(.veio)")) { e.scrollIntoView({ block: "center", behavior: "instant" }); for (let i = 0; i < 25 && !e.classList.contains("veio"); i++) await pausa(40); }
+      vai(0);
+    });
+    await pg.waitForTimeout(250);
+    (await pg.evaluate(() => [...document.querySelectorAll(".surge:not(.veio)")].map((e) => e.className))).forEach((c) => anota("página", [{ regra: "bloco-em-branco", det: "." + c + " não apareceu" }]));
+    if (!estruturas[lingua]) estruturas[lingua] = await pg.evaluate(estrutura);
+    anota("página", await pg.evaluate(medir, opcoes(celular)));
+    anota("alinhamento", await pg.evaluate(medirEixos));
+    if (foto) await pg.screenshot({ path: foto + ".png", fullPage: true });
+    anota("CV aberto", await conferirCV(pg, celular, foto));
+    await conferirLinhas(pg, w, celular, anota, foto);
+    await ctx.close();
+    anota("Exibido em, rede lenta", await conferirFila(navegador, w, rota));
+    if (w <= 640) anota("chegada pela guia do pé", await conferirChegada(navegador, w, rota));
+    if (w === 390 || w === 1024 || w === 1440) anota("endereço direto da seção", await conferirPouso(navegador, w, rota));
+    if (w === 390 || w === 820 || w === 1440) { anota("abertura", await conferirAbertura(navegador, w, rota)); anota("cenas", await conferirCenas(navegador, w, rota)); }
   }
+  const fila = LINGUAS.flatMap(([l, r]) => LARGURAS.map((w) => [l, r, w]));
+  await Promise.all(Array.from({ length: Math.max(1, JUNTOS) }, async () => { while (fila.length) { const x = fila.shift(); try { await confere(x); } catch (e) { todas.push({ lingua: x[0], w: x[2], estado: "teste", regra: "parou-no-meio", det: String(e).split("\n")[0] }); } } }));
+  /* a entrada depende do relógio: sozinha, com a máquina livre */
+  for (const [lingua, rota] of LINGUAS) for (const w of LARGURAS) if (w === 390 || w === 820 || w === 1440) (await conferirEntrada(cru, w, rota)).forEach((x) => todas.push({ lingua, w, estado: "entrada", ...x }));
   // 7. PT e EN iguais
   const pt = estruturas.pt, en = estruturas.en;
   if (pt && en) for (const k of Object.keys(pt)) if (JSON.stringify(pt[k]) !== JSON.stringify(en[k])) todas.push({ lingua: "pt×en", w: "-", estado: "estrutura", regra: "pt-en-diferentes", det: k + ": PT " + JSON.stringify(pt[k]) + " / EN " + JSON.stringify(en[k]) });
-  await navegador.close();
+  await cru.close();
 
   // relatório: agrupa a mesma falha vista em vários tamanhos
   const grupos = new Map();
-  for (const f of todas) { const k = f.lingua + "|" + f.estado + "|" + f.regra + "|" + f.det; if (!grupos.has(k)) grupos.set(k, { ...f, ws: [] }); grupos.get(k).ws.push(f.w); }
+  for (const f of todas) { const k = f.lingua + "|" + f.estado + "|" + f.regra + "|" + f.det.replace(/\d+/g, "#"); if (!grupos.has(k)) grupos.set(k, { ...f, ws: [] }); if (!grupos.get(k).ws.includes(f.w)) grupos.get(k).ws.push(f.w); }
   const linhas = [...grupos.values()].map((g) => `- **${g.regra}** · ${g.lingua.toUpperCase()} · ${g.estado} · ${g.ws.length === LARGURAS.length ? "todas as larguras" : g.ws.join(", ") + "px"}\n  ${g.det}`);
-  const md = `# QA do site\n\n${LARGURAS.length} larguras × 2 línguas × página + ${13} linhas abertas.\n\n` + (linhas.length ? `## ${linhas.length} falha(s)\n\n${linhas.join("\n")}\n` : "## Tudo certo ✓\n");
+  const md = `# QA do site\n\n${LARGURAS.length} largura(s) × ${LINGUAS.length} língua(s) × página + ${LINHAS_POR_PAGINA} linhas abertas.\n\n` + (linhas.length ? `## ${linhas.length} falha(s)\n\n${linhas.join("\n")}\n` : "## Tudo certo ✓\n");
   fs.writeFileSync(path.join(SAIDA, "relatorio.md"), md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
   console.log(md);
   process.exit(linhas.length ? 1 : 0);
 })();
-async function b_fecha() {}
