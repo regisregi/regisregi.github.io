@@ -387,7 +387,7 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .dica-miudo { font-size: .88rem; line-height: 1.35; color: var(--cinza-2); }
 .dica-miudo .led { margin-right: .5em; }
 
-/* a janela: vidro fosco com a marca; limpa quando chamam e fica limpa depois de lida */
+/* a janela: vidro fosco com a marca; limpa sob o ponteiro e volta para a marca quando ele sai */
 .janela { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #100d18; }
 .janela-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(6px) saturate(1.25) brightness(.62); transform: scale(1.14); transition: filter .45s linear, transform .7s var(--suave), opacity .3s linear; }
 .janela .marca { position: absolute; inset: 0; min-height: 0; display: flex; align-items: center; justify-content: center; gap: .5rem; transition: opacity .35s linear; filter: drop-shadow(0 1px 5px rgba(0, 0, 0, .55)); }
@@ -398,8 +398,6 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .janela::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(166deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .1) 43%, transparent 44%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), inset 0 1px 0 rgba(255, 255, 255, .5); }
-.linha.lida .janela-img { filter: none; transform: none; }
-.linha.lida .janela .marca { opacity: 0; }
 .linha.open .janela { background: linear-gradient(rgb(var(--luz) / .3), rgb(var(--luz) / .12)), #0b0a10; }
 .linha.row.open .janela-img { opacity: 0; transition: none; } .linha.open .janela .marca { opacity: 1; }
 
@@ -540,8 +538,10 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .prova dd { display: contents; }
 .prova dd > b { font: 400 clamp(4.6rem, 7.4vw, 7.8rem)/1.06 var(--display); letter-spacing: -.02em; color: var(--ink); -webkit-box-reflect: below -.24em linear-gradient(transparent 64%, rgba(0, 0, 0, .28)); }
 .prova-txt { margin-top: 1.5rem; max-width: 27ch; font-size: .96rem; line-height: 1.44; color: #c3bdcf; text-wrap: pretty; }
-.prova-onde { display: flex; align-items: center; gap: .75rem; align-self: end; margin-top: 1.1rem; font-size: .88rem; line-height: 1.32; color: var(--cinza-2); text-decoration: none; }
-.prova-onde img { flex: none; width: 4.6rem; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); transition: transform .4s var(--suave); }
+/* o still com a marca: a foto em cima, a logo embaixo, lida já neste tamanho.
+   Os arquivos (assets/capas/m/) já vêm montados com a marca dentro. */
+.prova-onde { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; align-self: start; margin-top: 1.3rem; font-size: .88rem; line-height: 1.32; color: var(--cinza-2); text-decoration: none; }
+.prova-onde img { flex: none; width: min(100%, 12rem); height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); transition: transform .4s var(--suave); }
 .prova-onde b { display: block; font-weight: 600; color: var(--ink); }
 .chave { margin: clamp(3rem, 5vw, 5.2rem) 0 1.4rem; }
 .chave em { font-style: normal; color: #b9a6ff; } .chave strong { font-weight: inherit; }
@@ -625,7 +625,7 @@ main .fim { position: relative; isolation: isolate; display: grid; justify-items
   .linha:hover:not(.open) .janela-img { filter: none; transform: scale(1.04); }
   .linha:hover:not(.open) .janela .marca { opacity: 0; }
   .cabeca:hover .gel { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3), inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -14px 16px -8px rgb(var(--luz) / .9), 0 4px 24px -4px rgb(var(--luz) / .7); }
-  .prova-onde:hover img { transform: scale(1.07); }
+  .prova-onde:hover img { transform: scale(1.03); }
   .prova-onde:hover b { text-decoration: underline; text-underline-offset: .2em; }
   .obra .sheet a:hover img { transform: scale(1.045); filter: none; box-shadow: none; }
 }
@@ -720,8 +720,8 @@ html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .
   .linha.a-seguir .gel i { display: none; }
   .linha.a-seguir .linha-tit::before { content: attr(data-seguir); display: block; margin-bottom: .28rem; font: 600 .84rem/1.2 var(--body); letter-spacing: -.008em; color: rgb(var(--luz)); filter: brightness(1.35) saturate(.8); }
   .frentes { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .prova-onde { flex-direction: column; align-items: flex-start; gap: .55rem; }
-  .prova-onde img { width: 6.6rem; border-radius: 8px; }
+  .prova-onde { gap: .55rem; }
+  .prova-onde img { border-radius: 8px; }
   .obra--mara .peca-modulos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem .7rem; }
   /* os reels são sete: passam com o dedo, até a beira do vidro */
   .obra .sheet--reels.sheet--reels { display: flex; justify-content: flex-start; gap: .7rem; margin-inline: calc(var(--sai) * -1); padding-inline: var(--sai); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--sai); scrollbar-width: none; }
