@@ -27,7 +27,7 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 │   ├── RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf → CV em inglês, linkado em "Download CV" (/en/)
 │   ├── og-regis-regi-2.jpg / -2-en.jpg      → imagens de compartilhamento 1200x630 (pt / en)
 │   ├── posters/                             → pôsteres e marcas dos painéis (ver posters/README.md)
-│   ├── capas/                               → a cena de cada linha (`-c` = celular, `j/` = janela, `marcas/` = marcas dos destaques)
+│   ├── capas/                               → a cena de cada linha (`-c` = celular, `j/` = janela, `m/` = still com a logo, em Competências, `marcas/` = marcas dos destaques)
 │   ├── mini/                                → pôsteres pequenos da parede da abertura
 │   └── favicon.svg
 ├── .github/workflows/atualiza-cv.yml     → sincroniza os dois CVs do Drive a cada 6 horas
