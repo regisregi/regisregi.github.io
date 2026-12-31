@@ -675,6 +675,13 @@ function armar() {
     else { document.documentElement.classList.remove("coberta"); }
   }
 
+  /* Ao voltar no histórico o navegador devolve a rolagem que guardou, e a que ele
+     guardou é a da página travada: o topo. Em aparelho lento isso chegava depois
+     de o CV fechar, e o site deslizava para o começo (dez/2026). Com o CV aberto,
+     da rolagem cuida limpar(); o navegador volta a cuidar quando a volta acabou. */
+  const segurar = (sim) => { try { history.scrollRestoration = sim ? "manual" : "auto"; } catch (err) {} };
+  const soltar = () => setTimeout(() => { if (!document.querySelector("dialog[open]") && !(history.state && history.state.cv)) { segurar(false); } }, 400);
+
   /* ---------- abrir e fechar ---------- */
   function abrir(a) {
     abriuPor = a;
@@ -686,6 +693,7 @@ function armar() {
     caixa.showModal();
     descansar(true);
     palco.focus({ preventScroll: true });
+    segurar(true);
     try { history.pushState({ cv: 1 }, ""); } catch (err) {}      // voltar do Android fecha
     /* tela baixa (celular deitado): a tira ficaria miúda, abre lendo */
     if (window.innerHeight < 480 && !lendo) { modo(true); }
@@ -718,13 +726,14 @@ function armar() {
     h.scrollBehavior = antes;
     abriuPor.focus({ preventScroll: true });
     abriuPor = null;
+    soltar();
   }
   caixa.addEventListener("close", limpar);
   caixa.addEventListener("cancel", (e) => {
     e.preventDefault();
     if (lendo && window.innerHeight >= 480) { alternar(false); } else { fechar(); }
   });
-  window.addEventListener("popstate", () => fechar(true));
+  window.addEventListener("popstate", () => { fechar(true); soltar(); });
   $(".cvw-x").addEventListener("click", () => fechar());
   $(".cvw-x").addEventListener("pointerdown", () => descansar(false));      // o dedo já desceu: a página de trás se apronta
   $(".cvw-tentar").addEventListener("click", () => { palco.focus({ preventScroll: true }); carregar(abriuPor.href); });

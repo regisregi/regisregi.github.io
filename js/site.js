@@ -730,8 +730,20 @@
       travarRolagem();
       proj.showModal();
       btnX.focus({ preventScroll: true });
+      segurar(true);
       try { history.pushState({ proj: 1 }, ""); } catch (err) {}   /* voltar do Android fecha */
       return true;
+    }
+
+    /* Ao voltar no histórico o navegador devolve a rolagem que guardou, e a que
+       ele guardou é a da página travada: o topo. Quando isso chegava depois de
+       limpar() (aparelho lento, ou movimento reduzido, em que a sala fecha na
+       hora), o site deslizava para o começo (dez/2026). Com a sala aberta, da
+       rolagem cuida limpar(); o navegador volta a cuidar quando a volta acabou.
+       O visualizador do CV (cv.js) faz igual. */
+    function segurar(sim) { try { history.scrollRestoration = sim ? "manual" : "auto"; } catch (err) {} }
+    function soltar() {
+      window.setTimeout(function () { if (!document.querySelector("dialog[open]") && !(history.state && history.state.proj)) { segurar(false); } }, 400);
     }
 
     function pedirFechar(viaPop) {
@@ -775,10 +787,11 @@
       closing = false; atual = null; rolo = [];
       destravarRolagem();
       if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+      soltar();
     }
     proj.addEventListener("close", limpar);
     proj.addEventListener("cancel", function (e) { e.preventDefault(); pedirFechar(); });
-    window.addEventListener("popstate", function () { if (proj.open) { pedirFechar(true); } });
+    window.addEventListener("popstate", function () { if (proj.open) { pedirFechar(true); } soltar(); });
 
     btnPrev.addEventListener("click", function () { andar(-1); });
     btnNext.addEventListener("click", function () { andar(1); });
