@@ -32,6 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Nothing+You+Could+Do&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=bbcd8609">
   <link rel="stylesheet" href="css/site.css?v=a8410845">
+  <link rel="stylesheet" href="css/streaming.css?v=3e57dd6e">
   <!-- Google Analytics 4 (mesmo bloco em analise.html) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R19SB2FGP1"></script>
   <script>
@@ -123,241 +124,241 @@
 </head>
 <body>
   <a class="skip" href="#trabalho">Pular para o trabalho</a>
-  <div class="grain" aria-hidden="true"></div>
 
-  <nav class="rail" aria-label="Índice de cenas">
-    <a href="#sobre" data-sec="sobre">01<span class="rail-nome"> Sobre</span></a>
-    <a href="#trabalho" data-sec="trabalho">02<span class="rail-nome"> Trabalho</span></a>
-    <a href="#competencias" data-sec="competencias">03<span class="rail-nome"> Competências</span></a>
-    <a href="#escrita" data-sec="escrita">04<span class="rail-nome"> Escrita</span></a>
-    <a href="#contato" data-sec="contato">05<span class="rail-nome"> Contato</span></a>
-    <!-- playhead: js/site.js faz o timecode correr com a rolagem -->
-    <span class="rail-tc mono" aria-hidden="true">00:00:00:00</span>
-  </nav>
-
-  <header class="top">
-    <!-- três grupos na mesma linha de base: para onde ir (seções), quem é
-         (o nome, no eixo da página, que só entra quando o nome gigante da
-         abertura sai de cena) e o que levar (idioma, LinkedIn e CV). Abaixo de 861px
-         as seções moram na barra de cenas do pé da tela. -->
-    <nav class="top-nav" aria-label="Seções">
-      <a href="#sobre" data-sec="sobre">Sobre</a>
-      <a href="#trabalho" data-sec="trabalho">Trabalho</a>
-      <a href="#competencias" data-sec="competencias">Competências</a>
-      <a href="#escrita" data-sec="escrita">Escrita</a>
-      <a href="#contato" data-sec="contato">Contato</a>
-    </nav>
-    <a class="wm" href="#top">Régis Regi</a>
-    <div class="top-end">
+  <header class="barra">
+    <!-- três grupos, como numa TV: quem é, para onde ir e o que levar.
+         No celular as seções moram na guia do pé. -->
+    <div class="barra-ini"><a class="barra-nome" href="#top">Régis Regi</a></div>
+    <nav class="abas" aria-label="Seções"><a href="#sobre" data-sec="sobre"><span>Sobre</span></a><a href="#trabalho" data-sec="trabalho"><span>Trabalho</span></a><a href="#competencias" data-sec="competencias"><span>Competências</span></a><a href="#escrita" data-sec="escrita"><span>Escrita</span></a><a href="#contato" data-sec="contato"><span>Contato</span></a></nav>
+    <div class="barra-fim">
       <div class="lang" role="group" aria-label="Idioma"><span class="lang-bt is-on" aria-current="true"><span aria-hidden="true">PT</span><span class="visually-hidden">Português · página atual</span></span><a class="lang-bt" href="en/" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></div>
       <a class="social" href="https://www.linkedin.com/in/regisregi/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM5 8H0v16h5V8Zm7.98 0H8.02v16h4.97v-8.4c0-4.67 6.03-5.05 6.03 0V24h4.99V13.87c0-7.88-8.93-7.6-11.02-3.72V8Z"/></svg><span class="social-txt">LinkedIn <span aria-hidden="true">↗</span></span></a>
       <a class="cv" href="assets/RE_GIS_REGI_PORTFOLIO_CV_2027.pdf" download data-cv>Baixar CV</a>
     </div>
   </header>
+  <nav class="guia" aria-label="Seções"><a href="#sobre" data-sec="sobre"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Sobre</span></a><a href="#trabalho" data-sec="trabalho"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.8" y="4.5" width="18.4" height="13" rx="2.4"/><path d="M8.5 20.5h7M10.2 8.2v5.6l4.7-2.8z"/></svg><span>Trabalho</span></a><a href="#competencias" data-sec="competencias"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h9M18 7.5h2M4 16.5h2M11 16.5h9"/><circle cx="15.5" cy="7.5" r="2.5"/><circle cx="8.5" cy="16.5" r="2.5"/></svg><span>Competências</span></a><a href="#escrita" data-sec="escrita"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8.5L19 8v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V4.5a1 1 0 0 1 1-1z"/><path d="M8.5 11.5h7M8.5 15.5h4.5"/></svg><span>Escrita</span></a><a href="#contato" data-sec="contato"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v9a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.5V17h-3A1.5 1.5 0 0 1 3 15.5v-9A1.5 1.5 0 0 1 4.5 5z"/></svg><span>Contato</span></a></nav>
 
   <main id="top">
-
-    <!-- HERO -->
-    <section class="hero" aria-label="Abertura">
-      <!-- o espaço entre os dois .ln é obrigatório e NÃO aparece na tela: os
-           dois spans são display:block, então o nó de texto entre eles não é
-           renderizado. Sem ele o texto extraído do h1 sai "RégisRegi", colado,
-           e o buscador não encontra o nome próprio no título principal da
-           página — que é o sinal mais forte que existe para quem procura por
-           "Régis Regi". Vale para o h2 do contato pelo mesmo motivo. -->
-      <h1 class="hero-name"><span class="ln" data-txt="Régis">Régis</span> <span class="ln" data-txt="Regi">Regi</span></h1>
-
-      <div class="hero-pe">
-        <p class="hero-roles">
-          <span><span class="dot dot-coord" aria-hidden="true"></span>Coordenador de Pós-Produção</span>
+    <!-- ABERTURA: seis destaques. O primeiro é o nome, com a parede de pôsteres;
+         os outros são trabalhos. Troca sozinha, para com o mouse, o foco ou o
+         botão, e termina no nome (js/streaming.js). -->
+    <section class="destaque" aria-roledescription="carrossel" aria-label="Em destaque">
+      <div class="dq-palco">
+        <article class="dq dq-nome na-vez" role="group" aria-roledescription="slide" aria-label="Destaque 1 de 6">
+          <div class="parede" aria-hidden="true"><div class="parede-plano">
+            <div class="parede-col"><div class="parede-anda"><img src="assets/mini/era-de-ouro.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/galera-fc.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/serie-302.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/temporada-de-bonus.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/era-de-ouro.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/galera-fc.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/serie-302.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/temporada-de-bonus.webp" alt="" width="380" height="570" decoding="async"></div></div>
+            <div class="parede-col"><div class="parede-anda"><img src="assets/mini/bom-dia-veronica.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/e-tudo-delas.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/desejos-sa.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/ninguem-me-domina.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/bom-dia-veronica.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/e-tudo-delas.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/desejos-sa.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/ninguem-me-domina.webp" alt="" width="380" height="570" decoding="async"></div></div>
+            <div class="parede-col"><div class="parede-anda"><img src="assets/mini/a-magia-de-aruna.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/luva-de-pedreiro.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/coracao-suburbano.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/historias-do-coletivo.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/a-magia-de-aruna.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/luva-de-pedreiro.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/coracao-suburbano.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/historias-do-coletivo.webp" alt="" width="380" height="570" decoding="async"></div></div>
+            <div class="parede-col"><div class="parede-anda"><img src="assets/mini/agentes-muito-especiais.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/as-seguidoras.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/por-tras-do-desafio.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/isabella-o-caso-nardoni.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/agentes-muito-especiais.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/as-seguidoras.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/por-tras-do-desafio.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/isabella-o-caso-nardoni.webp" alt="" width="380" height="570" decoding="async"></div></div>
+            <div class="parede-col"><div class="parede-anda"><img src="assets/mini/a-estranha-na-cama.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/o-lado-bom-de-ser-traida.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/serie-502.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/verao-da-lata.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/a-estranha-na-cama.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/o-lado-bom-de-ser-traida.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/serie-502.webp" alt="" width="380" height="570" decoding="async"><img src="assets/mini/verao-da-lata.webp" alt="" width="380" height="570" decoding="async"></div></div>
+          </div></div>
+          <div class="dq-corpo">
+            <!-- o espaço entre os dois .ln não aparece na tela, mas sem ele o
+                 buscador lê "RégisRegi" no título principal da página -->
+            <div class="nome-lugar"><h1 class="nome"><span class="nome-txt"><span class="ln">Régis</span> <span class="ln">Regi</span></span></h1></div>
+            <p class="funcoes"><span><i class="led led--coord" aria-hidden="true"></i>Coordenador de Pós-Produção</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span><span class="dot dot-roteiro" aria-hidden="true"></span>Roteirista</span>
+          <span><i class="led led--roteiro" aria-hidden="true"></i>Roteirista</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span><span class="dot dot-edicao" aria-hidden="true"></span>Editor</span>
+          <span><i class="led led--edicao" aria-hidden="true"></i>Editor</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span><span class="dot dot-curadoria" aria-hidden="true"></span>Curador</span>
-        </p>
-        <p class="hero-onde mono">Streaming · TV · Longas</p>
-      </div>
-
-      <div class="marcas">
-        <span class="marcas-rot" aria-hidden="true">Exibido em</span>
-        <div class="marcas-faixa">
-          <!-- telas extras: material que não mora em painel (promos e episódios
-               no YouTube). <template> não baixa nada até o JS usar.
-               data-deitado = imagem mais larga que alta: a faixa precisa
-               saber ANTES de a imagem chegar (ver site.js, bloco 1). -->
-          <template class="telas-extra">
-            <img data-deitado src="assets/posters/frames/302-maternidade.jpg" alt="Promo 302 · Maternidade" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="assets/posters/frames/302-superacao-de-trauma.jpg" alt="Promo 302 · Superação de trauma" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="assets/posters/frames/302-a-forca-da-arte.jpg" alt="Promo 302 · A força da arte" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="assets/posters/frames/502-masculinidade-toxica.jpg" alt="Promo 502 · Masculinidade tóxica" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="assets/posters/frames/502-preconceito.jpg" alt="Promo 502 · Preconceito" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="assets/posters/frames/502-corpo-masculino.jpg" alt="Promo 502 · Corpo masculino" data-tela="Canal Brasil" data-alvo="p-dafinae">
-            <img data-deitado src="assets/posters/frames/era-de-ouro-ep1.jpg" alt="Era de Ouro · Ep. 1" data-tela="A&amp;E" data-alvo="p-dafinae">
-            <img data-deitado src="assets/posters/frames/era-de-ouro-ep2.jpg" alt="Era de Ouro · Ep. 2" data-tela="A&amp;E" data-alvo="p-dafinae">
-            <img data-deitado src="assets/posters/frames/era-de-ouro-ep3.jpg" alt="Era de Ouro · Ep. 3" data-tela="A&amp;E" data-alvo="p-dafinae">
-            <img data-deitado src="assets/posters/frames/era-de-ouro-ep4.jpg" alt="Era de Ouro · Ep. 4" data-tela="A&amp;E" data-alvo="p-dafinae">
-          </template>
-          <!-- cada canal leva à subseção de Trabalho mais relevante para ele:
-               data-alvo é o id do painel, e js/site.js abre a linha e rola até
-               lá. Sem JS o href leva à seção de Trabalho inteira, degradação
-               honesta. Os quatro streamings globais caem no painel da DOT,
-               que é o trabalho de originais para essas plataformas. A cópia
-               do laço é decorativa (aria-hidden) e sai do teclado com
-               tabindex="-1", senão o Tab visitaria cada canal duas vezes. -->
-          <div class="marcas-trilho" role="list" aria-label="Plataformas e canais onde o trabalho foi exibido">
-            <ul>
-              <li><a href="#trabalho" data-alvo="p-dot">Netflix</a></li><li><a href="#trabalho" data-alvo="p-dot">Disney+</a></li><li><a href="#trabalho" data-alvo="p-dot">Star+</a></li><li><a href="#trabalho" data-alvo="p-dot">HBO Max</a></li><li><a href="#trabalho" data-alvo="p-para">Paramount+</a></li>
-              <li><a href="#trabalho" data-alvo="p-dafinaf">Discovery+</a></li><li><a href="#trabalho" data-alvo="p-dafinae">A&amp;E</a></li><li><a href="#trabalho" data-alvo="p-dafinae">Canal Brasil</a></li><li><a href="#trabalho" data-alvo="p-mellin">Canal OFF</a></li><li><a href="#trabalho" data-alvo="p-fabrica">TNT</a></li><li><a href="#trabalho" data-alvo="p-porta">Porta dos Fundos</a></li>
-            </ul>
-            <ul aria-hidden="true">
-              <li><a href="#trabalho" data-alvo="p-dot" tabindex="-1">Netflix</a></li><li><a href="#trabalho" data-alvo="p-dot" tabindex="-1">Disney+</a></li><li><a href="#trabalho" data-alvo="p-dot" tabindex="-1">Star+</a></li><li><a href="#trabalho" data-alvo="p-dot" tabindex="-1">HBO Max</a></li><li><a href="#trabalho" data-alvo="p-para" tabindex="-1">Paramount+</a></li>
-              <li><a href="#trabalho" data-alvo="p-dafinaf" tabindex="-1">Discovery+</a></li><li><a href="#trabalho" data-alvo="p-dafinae" tabindex="-1">A&amp;E</a></li><li><a href="#trabalho" data-alvo="p-dafinae" tabindex="-1">Canal Brasil</a></li><li><a href="#trabalho" data-alvo="p-mellin" tabindex="-1">Canal OFF</a></li><li><a href="#trabalho" data-alvo="p-fabrica" tabindex="-1">TNT</a></li><li><a href="#trabalho" data-alvo="p-porta" tabindex="-1">Porta dos Fundos</a></li>
-            </ul>
+          <span><i class="led led--curadoria" aria-hidden="true"></i>Curador</span></p>
+            <p class="fatos"><span><b>10</b> anos de audiovisual</span> <i aria-hidden="true">·</i> <span><b>11</b> streamings e canais</span> <i aria-hidden="true">·</i> <span><b>20+</b> produções entregues</span> <i aria-hidden="true">·</i> <span><b>04</b> frentes de atuação</span></p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#trabalho">Ver trabalhos</a><a class="pilula pilula--vidro" href="#contato">Vamos conversar</a></p>
           </div>
-        </div>
+        </article>
+        <article class="dq dq-obra" role="group" aria-roledescription="slide" aria-label="Destaque 2 de 6" data-k="fabrica" style="--luz:96 190 184">
+          <div class="dq-arte" aria-hidden="true" style="--foco:62% 30%"><picture><source media="(max-width: 700px)" srcset="assets/capas/fabrica-c.webp"><img src="assets/capas/fabrica.webp" alt="" decoding="async" loading="lazy"></picture></div>
+          <div class="dq-corpo">
+            <p class="marca" style="--otica:.69" aria-hidden="true"><img src="assets/posters/marcas/a-fabrica.png" alt="" decoding="async"></p>
+            <h2 class="dq-frase" style="--c:13">Entre equipes<br>e entregas</h2>
+            <p class="dq-meta"><b>A Fábrica</b> <span aria-hidden="true">·</span> Coordenação de pós · série e longas</p>
+            <p class="dq-texto">Cinco produções entre série e longa. Orçamento, contratos, cronograma macro, análise de desvio e realocação de recurso.</p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#p-fabrica" data-alvo="p-fabrica" data-origem="destaque">Ver projeto</a></p>
+          </div>
+        </article>
+        <article class="dq dq-obra" role="group" aria-roledescription="slide" aria-label="Destaque 3 de 6" data-k="campanhas" style="--luz:124 98 240">
+          <div class="dq-arte" aria-hidden="true" style="--foco:60% 60%"><picture><source media="(max-width: 700px)" srcset="assets/capas/campanhas-c.webp"><img src="assets/capas/campanhas.webp" alt="" decoding="async" loading="lazy"></picture></div>
+          <div class="dq-corpo">
+            <p class="marca" aria-hidden="true"><span class="marca-txt">TV</span></p>
+            <h2 class="dq-frase" style="--c:10">Do ingest<br>à emissora</h2>
+            <p class="dq-meta"><b>Campanhas de TV</b> <span aria-hidden="true">·</span> Coordenação de pós · campanha política</p>
+            <p class="dq-texto">Cinco campanhas políticas na televisão, com peças no ar todos os dias.</p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#p-campanhas" data-alvo="p-campanhas" data-origem="destaque">Ver projeto</a></p>
+          </div>
+        </article>
+        <article class="dq dq-obra" role="group" aria-roledescription="slide" aria-label="Destaque 4 de 6" data-k="porta" style="--luz:240 66 84">
+          <div class="dq-arte" aria-hidden="true" style="--foco:50% 30%"><picture><source media="(max-width: 700px)" srcset="assets/capas/porta-c.webp"><img src="assets/capas/porta.webp" alt="" decoding="async" loading="lazy"></picture></div>
+          <div class="dq-corpo">
+            <p class="marca" style="--otica:.65" aria-hidden="true"><img src="assets/posters/marcas/porta-dos-fundos.png" alt="" decoding="async"></p>
+            <h2 class="dq-frase" style="--c:17">Linha de produção<br>do humor</h2>
+            <p class="dq-meta"><b>Porta dos Fundos</b> <span aria-hidden="true">·</span> Coordenação de pós-produção · humor semanal</p>
+            <p class="dq-texto">Três esquetes novas no ar por semana, com edição, motion e finalização rodando em paralelo.</p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#p-porta" data-alvo="p-porta" data-origem="destaque">Ver projeto</a></p>
+          </div>
+        </article>
+        <article class="dq dq-obra" role="group" aria-roledescription="slide" aria-label="Destaque 5 de 6" data-k="dot" style="--luz:206 172 120">
+          <div class="dq-arte" aria-hidden="true" style="--foco:72% 30%"><picture><source media="(max-width: 700px)" srcset="assets/capas/dot-c.webp"><img src="assets/capas/dot.webp" alt="" decoding="async" loading="lazy"></picture></div>
+          <div class="dq-corpo">
+            <p class="marca" style="--otica:.73" aria-hidden="true"><img src="assets/posters/marcas/dot.png" alt="" decoding="async"></p>
+            <h2 class="dq-frase" style="--c:16">Originais para<br>streaming global</h2>
+            <p class="dq-meta"><b>DOT Cine</b> <span aria-hidden="true">·</span> Assistência de coordenação · streamings globais</p>
+            <p class="dq-texto">Seis produções para Netflix, Disney+, Star+ e HBO Max, sob padrão técnico internacional e prazo rígido.</p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#p-dot" data-alvo="p-dot" data-origem="destaque">Ver projeto</a></p>
+          </div>
+        </article>
+        <article class="dq dq-obra" role="group" aria-roledescription="slide" aria-label="Destaque 6 de 6" data-k="para" style="--luz:255 122 58">
+          <div class="dq-arte" aria-hidden="true" style="--foco:50% 22%"><picture><source media="(max-width: 700px)" srcset="assets/capas/para-c.webp"><img src="assets/capas/para.webp" alt="" decoding="async" loading="lazy"></picture></div>
+          <div class="dq-corpo">
+            <p class="marca" style="--otica:.89" aria-hidden="true"><img src="assets/posters/marcas/paramount.png" alt="" decoding="async"></p>
+            <h2 class="dq-frase" style="--c:22">A primeira ficção<br>original da Paramount+</h2>
+            <p class="dq-meta"><b>Paramount+</b> <span aria-hidden="true">·</span> Assistência de coordenação · originais brasileiros</p>
+            <p class="dq-texto">As Seguidoras, primeira produção original de ficção da Paramount+ no Brasil: conform em todas as etapas da pós.</p>
+            <p class="acoes"><a class="pilula pilula--branca" href="#p-para" data-alvo="p-para" data-origem="destaque">Ver projeto</a></p>
+          </div>
+        </article>
       </div>
+      <div class="dq-guia"><button type="button" class="dq-pausa" data-pausar="Pausar os destaques" data-tocar="Retomar os destaques" aria-label="Pausar os destaques"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="p-pausa" d="M8 6v12M16 6v12"/><path class="p-toca" d="M8.5 5.5v13l10-6.5z"/></svg></button><div class="dq-pontos"></div></div>
     </section>
 
-    <!-- ESTATÍSTICAS -->
-    <div class="stats-band" aria-label="Panorama">
-      <dl class="stats">
-        <div class="stat"><dt>Anos de audiovisual</dt><dd>10</dd></div>
-        <div class="stat"><dt>Streamings &amp; canais</dt><dd>11</dd></div>
-        <div class="stat"><dt>Produções entregues</dt><dd>20+</dd></div>
-        <div class="stat"><dt>Frentes de atuação</dt><dd>04</dd></div>
-      </dl>
-    </div>
+    <section class="fila--exibido" aria-label="Plataformas e canais onde o trabalho foi exibido">
+      <h2 class="fila-tit">Exibido em</h2>
+      <div class="fila-caixa">
+          <ul class="trilho trilho--poster" aria-label="Plataformas e canais onde o trabalho foi exibido">
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/bom-dia-veronica.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Bom Dia, Verônica</span><span class="poster-tela">Netflix</span></a></li>
+            <li><a class="poster" href="#p-para" data-alvo="p-para" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/as-seguidoras.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">As Seguidoras</span><span class="poster-tela">Paramount+</span></a></li>
+            <li><a class="poster" href="#p-fabrica" data-alvo="p-fabrica" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/galera-fc.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Galera FC</span><span class="poster-tela">TNT</span></a></li>
+            <li><a class="poster" href="#p-fabrica" data-alvo="p-fabrica" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/verao-da-lata.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Verão da Lata</span><span class="poster-tela">Cinema</span></a></li>
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/a-magia-de-aruna.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">A Magia de Aruna</span><span class="poster-tela">Disney+</span></a></li>
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/luva-de-pedreiro.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Luva de Pedreiro</span><span class="poster-tela">HBO Max</span></a></li>
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/desejos-sa.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Desejos S.A.</span><span class="poster-tela">Star+</span></a></li>
+            <li><a class="poster" href="#p-porta" data-alvo="p-porta" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/porta-dos-fundos.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Dia da Mulher</span><span class="poster-tela">Porta dos Fundos</span></a></li>
+            <li><a class="poster" href="#p-fabrica" data-alvo="p-fabrica" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/a-estranha-na-cama.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">A Estranha na Cama</span><span class="poster-tela">Netflix</span></a></li>
+            <li><a class="poster" href="#p-dafinae" data-alvo="p-dafinae" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/era-de-ouro.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Era de Ouro</span><span class="poster-tela">A&amp;E</span></a></li>
+            <li><a class="poster" href="#p-dafinaf" data-alvo="p-dafinaf" data-origem="exibido_em"><span class="poster-arte poster-arte--marca brilha"><img src="assets/posters/marcas/discovery.png" alt="" loading="lazy" decoding="async"></span><span class="poster-nome">Dafina · Formatos</span><span class="poster-tela">Discovery+</span></a></li>
+            <li><a class="poster" href="#p-fabrica" data-alvo="p-fabrica" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/agentes-muito-especiais.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Agentes Muito Especiais</span><span class="poster-tela">Cinema</span></a></li>
+            <li><a class="poster" href="#p-dafinae" data-alvo="p-dafinae" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/serie-302.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Série 302</span><span class="poster-tela">Canal Brasil</span></a></li>
+            <li><a class="poster" href="#p-gruposal" data-alvo="p-gruposal" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/e-tudo-delas.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">É Tudo Delas</span><span class="poster-tela">Canal OFF</span></a></li>
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/o-lado-bom-de-ser-traida.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">O Lado Bom de Ser Traída</span><span class="poster-tela">Netflix</span></a></li>
+            <li><a class="poster" href="#p-para" data-alvo="p-para" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/coracao-suburbano.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Coração Suburbano</span><span class="poster-tela">Paramount+</span></a></li>
+            <li><a class="poster" href="#p-gruposal" data-alvo="p-gruposal" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/ninguem-me-domina.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Ninguém Me Domina</span><span class="poster-tela">Canal OFF</span></a></li>
+            <li><a class="poster" href="#p-dafinae" data-alvo="p-dafinae" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/serie-502.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Série 502</span><span class="poster-tela">Canal Brasil</span></a></li>
+            <li><a class="poster" href="#p-dot" data-alvo="p-dot" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/isabella-o-caso-nardoni.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Isabella: o Caso Nardoni</span><span class="poster-tela">Netflix</span></a></li>
+            <li><a class="poster" href="#p-gruposal" data-alvo="p-gruposal" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/historias-do-coletivo.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Histórias do Coletivo</span><span class="poster-tela">Canal OFF</span></a></li>
+            <li><a class="poster" href="#p-gruposal" data-alvo="p-gruposal" data-origem="exibido_em"><span class="poster-arte brilha"><img src="assets/mini/por-tras-do-desafio.webp" alt="" width="380" height="570" loading="lazy" decoding="async"></span><span class="poster-nome">Por Trás do Desafio</span><span class="poster-tela">Canal OFF</span></a></li>
+          </ul>
+        </div>
+    </section>
 
     <!-- 01 SOBRE -->
-    <section id="sobre" aria-label="Sobre">
-      <div class="head cut"><span class="n">01</span><h2>Sobre</h2></div>
-      <div class="about cut">
-        <p class="sobre-lede">Quatro frentes que <em>raramente</em> andam juntas.</p>
-        <div class="sobre-tres">
-          <div class="sobre-bloco">
-            <p class="sobre-rotulo"><span class="dot dot-coord" aria-hidden="true"></span>Coordenação &amp; gestão</p>
-            <p>Entre produtoras, ilhas e plataformas: cronograma macro, orçamento, contratos e alocação de equipe, com gestão de ativos, conform e controle de qualidade no padrão dos streamings globais. De <i>Bom Dia, Verônica</i> à primeira ficção original da Paramount+ no Brasil.</p>
-          </div>
-          <div class="sobre-bloco">
-            <p class="sobre-rotulo"><span class="dot dot-roteiro" aria-hidden="true"></span>Roteiro &amp; formatos</p>
-            <p>Criação de formatos originais para Discovery+, NotCo e Descomplica, do conteúdo educacional ao branded content, e roteiro diário de um game show ao vivo. Cinema e Audiovisual na UFF, especialização em Roteiro na AIC.</p>
-          </div>
-          <div class="sobre-bloco">
-            <p class="sobre-rotulo"><span class="dot dot-edicao" aria-hidden="true"></span>Edição &amp; finalização</p>
-            <p>Na ilha, do corte à entrega: campanhas para Banco C6 e Cerveja Praya, quatro anos editando o podcast Mulheres que Escrevem e reels com edição e cor para a Graus de Distúrbio e a Paredon.</p>
-          </div>
-          <div class="sobre-bloco">
-            <p class="sobre-rotulo"><span class="dot dot-curadoria" aria-hidden="true"></span>Crítica &amp; curadoria</p>
-            <p>Escrita sobre a televisão de prestígio no Medium ex-TV Nerd; curadoria musical e finalização de mais de 50 sets gravados na Maracutaia.fm, da cena eletrônica underground carioca.</p>
-          </div>
+    <section class="sec" id="sobre" aria-label="Sobre">
+      <header class="sec-cab">
+        <h2 class="sec-tit">Sobre</h2>
+        <p class="sec-lede">Quatro frentes que <em>raramente</em> andam juntas.</p>
+      </header>
+      <div class="frentes">
+        <div class="frente frente--coord">
+          <h3><i class="led led--coord" aria-hidden="true"></i>Coordenação &amp; gestão</h3>
+          <p>Entre produtoras, ilhas e plataformas: cronograma macro, orçamento, contratos e alocação de equipe, com gestão de ativos, conform e controle de qualidade no padrão dos streamings globais. De <i>Bom Dia, Verônica</i> à primeira ficção original da Paramount+ no Brasil.</p>
+        </div>
+        <div class="frente frente--roteiro">
+          <h3><i class="led led--roteiro" aria-hidden="true"></i>Roteiro &amp; formatos</h3>
+          <p>Criação de formatos originais para Discovery+, NotCo e Descomplica, do conteúdo educacional ao branded content, e roteiro diário de um game show ao vivo. Cinema e Audiovisual na UFF, especialização em Roteiro na AIC.</p>
+        </div>
+        <div class="frente frente--edicao">
+          <h3><i class="led led--edicao" aria-hidden="true"></i>Edição &amp; finalização</h3>
+          <p>Na ilha, do corte à entrega: campanhas para Banco C6 e Cerveja Praya, quatro anos editando o podcast Mulheres que Escrevem e reels com edição e cor para a Graus de Distúrbio e a Paredon.</p>
+        </div>
+        <div class="frente frente--curadoria">
+          <h3><i class="led led--curadoria" aria-hidden="true"></i>Crítica &amp; curadoria</h3>
+          <p>Escrita sobre a televisão de prestígio no Medium ex-TV Nerd; curadoria musical e finalização de mais de 50 sets gravados na Maracutaia.fm, da cena eletrônica underground carioca.</p>
         </div>
       </div>
     </section>
 
-    <!-- 02 TRABALHO -->
-    <section id="trabalho" aria-label="Trabalho">
-      <div class="head cut"><span class="n">02</span><h2>Trabalho</h2></div>
-      <div class="work-abre cut"><p class="work-dica"><b>13</b> trabalhos, do streaming à pista <span aria-hidden="true">·</span> abra uma linha para ver o projeto</p></div>
-      <ul class="work cut">
-
-        <li class="row">
-          <span class="row-idx">01</span>
-          <span class="row-marca" style="--otica:.69" aria-hidden="true"><img src="assets/posters/marcas/a-fabrica.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-fabrica">A Fábrica</button>
-          <span class="row-meta">Coord. de Pós · Netflix · TNT</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-fabrica"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">01</span>
-              <p class="peca-topo">Coordenação de pós · série e longas</p>
-              <div class="peca-cabeca">
-                <h3>Entre equipes<br>e entregas</h3>
+    <!-- 02 TRABALHO: uma lista que abre no lugar, um trabalho por vez, e o
+         próximo já aceso embaixo. Coordenação e gestão vêm primeiro, que é a
+         vaga que o dono procura: não inverter a ordem. -->
+    <section class="sec sec--trabalho" id="trabalho" aria-label="Trabalho" data-de="de">
+      <header class="sec-cab">
+        <h2 class="sec-tit">Trabalho</h2>
+        <p class="sec-lede"><b>13</b> trabalhos, do streaming à pista.</p>
+        <button type="button" class="pilula pilula--vidro todos" aria-pressed="false" data-recolher="Recolher todos" data-abrir="Abrir todos" hidden>Abrir todos</button>
+      </header>
+      <h3 class="grupo-tit">Coordenação &amp; gestão</h3>
+      <ul class="lista">
+        <li class="linha linha--fabrica row" style="--luz:96 190 184">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:62% 30%"><img src="assets/capas/fabrica.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/fabrica.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.69"><img src="assets/posters/marcas/a-fabrica.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-fabrica">A Fábrica</button></h4>
+            <p class="dica"><span class="dica-frase">Entre equipes e entregas</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Coord. de Pós<span class="dica-mais"> · Netflix · TNT</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">01</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-fabrica"><div>
+            <div class="obra obra--fabrica obra--foto" style="--n:5">
+              <div class="obra-texto">
+                <p class="obra-topo">Coordenação de pós · série e longas</p>
+                <h5 class="obra-frase" style="--c:13">Entre equipes<br>e entregas</h5>
+                <p class="obra-lede">Estive diretamente envolvido na pós de <strong>cinco produções</strong> entre série e longa, incluindo <strong>A&nbsp;Estranha na Cama</strong> (Netflix), <strong>Galera FC</strong> (TNT) e <strong>Verão da Lata</strong> (cinemas). Como coordenador de pós, atuei na interlocução entre equipes e nas entregas, com participação multidisciplinar em etapas específicas de várias delas. Lidei com orçamento, contratos, cronograma macro, análise de desvio e realocação de recurso, com pipeline e gestão de ativos padronizados entre a produção executiva e as áreas técnicas. Em parte das produções, respondi também pela viabilidade técnica e financeira do projeto.</p>
+                <ul class="ficha"><li><b>05</b> produções</li><li><b>Série</b> e longas</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Estive diretamente envolvido na pós de <strong>quatro produções</strong> entre série e longa, incluindo <strong>A Estranha na Cama</strong> (Netflix) e <strong>Galera FC</strong> (TNT). Como coordenador de pós, atuei na interlocução entre equipes e nas entregas, com participação multidisciplinar em etapas específicas de várias delas. Lidei com orçamento, contratos, cronograma macro, análise de desvio e realocação de recurso, com pipeline e gestão de ativos padronizados entre a produção executiva e as áreas técnicas. Em parte das produções, respondi também pela viabilidade técnica e financeira do projeto.</p>
-                  <ul class="peca-ficha">
-                    <li><b>04</b> produções</li>
-                    <li><b>Série</b> e longas</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="sheet">
+            <figure><a href="https://www.youtube.com/watch?v=w0MPzsQHEAM" target="_blank" rel="noopener" data-embed="yt" data-id="w0MPzsQHEAM"><img src="assets/posters/verao-da-lata.jpg" data-tela="Cinema" alt="Pôster de Verão da Lata" loading="lazy" decoding="async"></a><figcaption>Verão da Lata</figcaption></figure>
             <figure><a href="https://www.youtube.com/watch?v=bZp_isvYVZc" target="_blank" rel="noopener" data-embed="yt" data-id="bZp_isvYVZc"><img src="assets/posters/galera-fc.jpg" data-tela="TNT" alt="Pôster de Galera FC" loading="lazy" decoding="async"></a><figcaption>Galera FC</figcaption></figure>
             <figure><a href="https://www.youtube.com/watch?v=LvlqcTjahDE" target="_blank" rel="noopener" data-embed="yt" data-id="LvlqcTjahDE"><img src="assets/posters/agentes-muito-especiais.jpg" data-tela="Cinema" alt="Pôster de Agentes Muito Especiais" loading="lazy" decoding="async"></a><figcaption>Agentes Muito Especiais</figcaption></figure>
             <figure class="mute"><img src="assets/posters/temporada-de-bonus.jpg" data-tela="A Fábrica" alt="Pôster de Temporada de Bônus" loading="lazy" decoding="async"><figcaption>Temporada de Bônus</figcaption></figure>
             <figure class="mute"><img src="assets/posters/a-estranha-na-cama.jpg" data-tela="Netflix" alt="Pôster de A Estranha na Cama" loading="lazy" decoding="async"><figcaption>A Estranha na Cama</figcaption></figure>
             </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">02</span>
-          <span class="row-marca row-marca--txt" aria-hidden="true">TV</span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-campanhas">Campanhas de TV</button>
-          <span class="row-meta">Coord. de Pós · 05 campanhas políticas</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-campanhas"><div><div class="panel-inner">
-            <div class="peca peca--campanhas">
-              <span class="peca-indice" aria-hidden="true">02</span>
-              <p class="peca-topo">Coordenação de pós · campanha política</p>
-              <div class="peca-cabeca">
-                <h3>Do ingest<br>à emissora</h3>
+        <li class="linha linha--campanhas linha--peca row" style="--luz:124 98 240">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:60% 60%"><img src="assets/capas/campanhas.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/campanhas.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca"><span class="marca-txt">TV</span></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-campanhas">Campanhas de TV</button></h4>
+            <p class="dica"><span class="dica-frase">Do ingest à emissora</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Coord. de Pós<span class="dica-mais"> · 05 campanhas políticas</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">02</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-campanhas"><div>
+            <div class="obra obra--campanhas obra--cena">
+              <div class="obra-texto">
+                <p class="obra-topo">Coordenação de pós · campanha política</p>
+                <h5 class="obra-frase" style="--c:10">Do ingest<br>à emissora</h5>
+                <p class="obra-lede">Cinco campanhas políticas na televisão, com peças no ar <strong>todos os dias</strong>. Na mais recente, desenvolvi quase todos os processos de IA que mostro em <a class="plink" href="#competencias" data-embed="off">Competências</a>.</p>
+                <ul class="ficha"><li><b>2016</b> assist. de coordenação de pós</li><li><b>2020</b> assist. de coordenação de pós</li><li><b>2022</b> coordenador de pós</li><li><b>2024</b> coordenador de pós</li><li><b>2026</b> coordenador de pós</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Cinco campanhas políticas na televisão, com peças no ar <strong>todos os dias</strong>. Na mais recente, desenvolvi quase todos os processos de IA que mostro em <a class="plink" href="#competencias" data-embed="off">Competências</a>.</p>
-                  <ul class="peca-ficha">
-                    <li><b>2016</b> assist. de coordenação de pós</li>
-                    <li><b>2020</b> assist. de coordenação de pós</li>
-                    <li><b>2022</b> coordenador de pós</li>
-                    <li><b>2024</b> coordenador de pós</li>
-                    <li><b>2026</b> coordenador de pós</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
-                  <!-- a cena é desenhada no js/site.js (bloco CAMPANHAS) -->
+              <div class="peca-visual">
                   <div class="no-ar">
                     <canvas role="img" aria-label="Animação: imagens brutas chegam soltas, se encaixam, ganham acabamento e vão ao ar, um dia depois do outro, cada vez mais rápido."></canvas>
                     <ol aria-hidden="true"><li>Ingest</li><li>Edição</li><li>Finalização</li><li>No ar</li></ol>
                   </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">03</span>
-          <span class="row-marca" style="--otica:.65" aria-hidden="true"><img src="assets/posters/marcas/porta-dos-fundos.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-porta">Porta dos Fundos</button>
-          <span class="row-meta">Coord. de Pós · 03 esquetes por semana</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-porta" data-tela="Porta dos Fundos"><div><div class="panel-inner">
-            <div class="peca peca--humor">
-              <span class="peca-indice" aria-hidden="true">03</span>
-              <p class="peca-topo">Coordenação de pós-produção · humor semanal</p>
-              <div class="peca-cabeca">
-                <h3>Linha de produção<br>do humor</h3>
+        <li class="linha linha--porta linha--peca row" style="--luz:240 66 84">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:50% 30%"><img src="assets/capas/porta.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/porta.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.65"><img src="assets/posters/marcas/porta-dos-fundos.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-porta">Porta dos Fundos</button></h4>
+            <p class="dica"><span class="dica-frase">Linha de produção do humor</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Coord. de Pós<span class="dica-mais"> · 03 esquetes por semana</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">03</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-porta" data-tela="Porta dos Fundos"><div>
+            <div class="obra obra--porta obra--cena" style="--n:1">
+              <div class="obra-texto">
+                <p class="obra-topo">Coordenação de pós-produção · humor semanal</p>
+                <h5 class="obra-frase" style="--c:17">Linha de produção<br>do humor</h5>
+                <p class="obra-lede">Conduzi a operação que colocava <strong>três esquetes novas no ar por semana</strong>, para múltiplas plataformas, em alta demanda e prazo crítico: <strong>edição, motion e finalização rodando em paralelo</strong>, alocação de horas por equipe e processo padronizado entre criação, produção e pós. Os relatórios de fluxo e de controle de qualidade que montei sustentaram as decisões de capacidade produtiva.</p>
+                <ul class="ficha"><li><b>03</b> entregas por semana</li><li><b>Multiplataforma</b></li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Conduzi a operação que colocava <strong>três esquetes novas no ar por semana</strong>, para múltiplas plataformas, em alta demanda e prazo crítico: <strong>edição, motion e finalização rodando em paralelo</strong>, alocação de horas por equipe e processo padronizado entre criação, produção e pós. Os relatórios de fluxo e de controle de qualidade que montei sustentaram as decisões de capacidade produtiva.</p>
-                  <ul class="peca-ficha">
-                    <li><b>03</b> entregas por semana</li>
-                    <li><b>Multiplataforma</b></li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
-                  <!-- televisão: o mesmo desenho do favicon (tubo com antenas)
-                       virado moldura. A antena e o gabinete são pseudo-elementos;
-                       o clique continua sendo o <a> de sempre, com data-embed. -->
-                  <!-- a cena é desenhada no js/site.js (bloco PORTA DOS FUNDOS) -->
+              <div class="peca-visual">
                   <div class="humor" data-base="assets/posters/porta-esquete-base.jpg" data-letreiro="assets/posters/porta-esquete-letreiro.webp">
                   <ol class="humor-ilhas" aria-hidden="true"><li><span>Edição</span><i></i></li><li><span>Motion</span><i></i></li><li><span>Finalização</span><i></i></li></ol>
                   <div class="tv">
@@ -373,34 +374,28 @@
                   </div>
                   <canvas role="img" aria-label="Animação: três esquetes passam ao mesmo tempo por edição, motion e finalização; a cada batida, uma fica pronta, cai na TV e vai ao ar."></canvas>
                   </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">04</span>
-          <span class="row-marca" style="--otica:.73" aria-hidden="true"><img src="assets/posters/marcas/dot.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-dot">DOT Cine</button>
-          <span class="row-meta">Assist. Coord. · 06 originais · 04 streamings</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-dot"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">04</span>
-              <p class="peca-topo">Assistência de coordenação · streamings globais</p>
-              <div class="peca-cabeca">
-                <h3>Originais para<br>streaming global</h3>
+        <li class="linha linha--dot row" style="--luz:206 172 120">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:72% 30%"><img src="assets/capas/dot.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/dot.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.73"><img src="assets/posters/marcas/dot.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-dot">DOT Cine</button></h4>
+            <p class="dica"><span class="dica-frase">Originais para streaming global</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Assist. Coord.<span class="dica-mais"> · 06 originais · 04 streamings</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">04</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-dot"><div>
+            <div class="obra obra--dot obra--foto" style="--n:6">
+              <div class="obra-texto">
+                <p class="obra-topo">Assistência de coordenação · streamings globais</p>
+                <h5 class="obra-frase" style="--c:16">Originais para<br>streaming global</h5>
+                <p class="obra-lede">Geri o fluxo de materiais e entregáveis de <strong>seis produções</strong> para <strong>Netflix, Disney+, Star+ e HBO Max</strong>, sob padrão técnico internacional e prazo rígido. Fui a interlocução entre produtoras, ilhas de edição e plataformas, antecipando gargalo em projeto multiepisódico e respondendo pelo conform técnico de cada especificação.</p>
+                <ul class="ficha"><li><b>06</b> produções</li><li><b>04</b> plataformas globais</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Geri o fluxo de materiais e entregáveis de <strong>seis produções</strong> para <strong>Netflix, Disney+, Star+ e HBO Max</strong>, sob padrão técnico internacional e prazo rígido. Fui a interlocução entre produtoras, ilhas de edição e plataformas, antecipando gargalo em projeto multiepisódico e respondendo pelo conform técnico de cada especificação.</p>
-                  <ul class="peca-ficha">
-                    <li><b>06</b> produções</li>
-                    <li><b>04</b> plataformas globais</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="sheet">
             <figure><a href="https://www.youtube.com/watch?v=4oDn5TBJA84" target="_blank" rel="noopener" data-embed="yt" data-id="4oDn5TBJA84"><img src="assets/posters/bom-dia-veronica.jpg" data-tela="Netflix" alt="Pôster de Bom Dia, Verônica" loading="lazy" decoding="async"></a><figcaption>Bom Dia, Verônica</figcaption></figure>
             <figure><a href="https://www.youtube.com/watch?v=q9xURvz3fCM" target="_blank" rel="noopener" data-embed="yt" data-id="q9xURvz3fCM"><img src="assets/posters/a-magia-de-aruna.jpg" data-tela="Disney+" alt="Pôster de A Magia de Aruna" loading="lazy" decoding="async"></a><figcaption>A Magia de Aruna</figcaption></figure>
@@ -409,233 +404,177 @@
             <figure><a href="https://www.youtube.com/watch?v=TDi4yirmR00" target="_blank" rel="noopener" data-embed="yt" data-id="TDi4yirmR00"><img src="assets/posters/luva-de-pedreiro.jpg" data-tela="HBO Max" alt="Pôster de Luva de Pedreiro" loading="lazy" decoding="async"></a><figcaption>Luva de Pedreiro</figcaption></figure>
             <figure><a href="https://www.youtube.com/watch?v=zvDnxmhlc9Y" target="_blank" rel="noopener" data-embed="yt" data-id="zvDnxmhlc9Y"><img src="assets/posters/isabella-o-caso-nardoni.jpg" data-tela="Netflix" alt="Pôster de Isabella: o Caso Nardoni" loading="lazy" decoding="async"></a><figcaption>Isabella: o Caso Nardoni</figcaption></figure>
             </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">05</span>
-          <span class="row-marca" style="--otica:.89" aria-hidden="true"><img src="assets/posters/marcas/paramount.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-para">Paramount+</button>
-          <span class="row-meta">Assist. Coord. · originais brasileiros</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-para" data-tela="Paramount+"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">05</span>
-              <p class="peca-topo">Assistência de coordenação · originais brasileiros</p>
-              <div class="peca-cabeca">
-                <h3>A primeira ficção<br>original da Paramount+</h3>
+        <li class="linha linha--para row" style="--luz:255 122 58">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:50% 22%"><img src="assets/capas/para.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/para.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.89"><img src="assets/posters/marcas/paramount.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-para">Paramount+</button></h4>
+            <p class="dica"><span class="dica-frase">A primeira ficção original da Paramount+</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Assist. Coord.<span class="dica-mais"> · originais brasileiros</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">05</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-para" data-tela="Paramount+"><div>
+            <div class="obra obra--para obra--foto" style="--n:2">
+              <div class="obra-texto">
+                <p class="obra-topo">Assistência de coordenação · originais brasileiros</p>
+                <h5 class="obra-frase" style="--c:22">A primeira ficção<br>original da Paramount+</h5>
+                <p class="obra-lede">Em <strong>As Seguidoras</strong>, primeira produção original de ficção da Paramount+ no Brasil, conformei materiais em todas as etapas da pós e supervisionei a criação e a integração das telas de dispositivos, elemento dramático central da série. Em <strong>Coração Suburbano</strong>, documental estrelado por Rafael Portugal, organizei e conformei materiais e padronizei as entregas dentro do prazo da plataforma.</p>
+                <ul class="ficha"><li><b>02</b> produções</li><li><b>Paramount+</b> Brasil</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Em <strong>As Seguidoras</strong>, primeira produção original de ficção da Paramount+ no Brasil, conformei materiais em todas as etapas da pós e supervisionei a criação e a integração das telas de dispositivos, elemento dramático central da série. Em <strong>Coração Suburbano</strong>, documental estrelado por Rafael Portugal, organizei e conformei materiais e padronizei as entregas dentro do prazo da plataforma.</p>
-                  <ul class="peca-ficha">
-                    <li><b>02</b> produções</li>
-                    <li><b>Paramount+</b> Brasil</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="sheet">
             <figure><a href="https://www.youtube.com/watch?v=8ZNqLAqp_Y8" target="_blank" rel="noopener" data-embed="yt" data-id="8ZNqLAqp_Y8"><img src="assets/posters/as-seguidoras.jpg" alt="Pôster de As Seguidoras" loading="lazy" decoding="async"></a><figcaption>As Seguidoras</figcaption></figure>
             <figure><a href="https://www.youtube.com/watch?v=HC9PjbCKTT0" target="_blank" rel="noopener" data-embed="yt" data-id="HC9PjbCKTT0"><img src="assets/posters/coracao-suburbano.jpg" alt="Pôster de Coração Suburbano" loading="lazy" decoding="async"></a><figcaption>Coração Suburbano</figcaption></figure>
             </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">06</span>
-          <span class="row-marca" style="--otica:1.15" aria-hidden="true"><img src="assets/posters/marcas/grupo-sal.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-gruposal">Grupo Sal</button>
-          <span class="row-meta">Assist. Coord. · Canal OFF · 32 episódios</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-gruposal" data-tela="Canal OFF"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">06</span>
-              <p class="peca-topo">Assistência de coordenação · Canal OFF</p>
-              <div class="peca-cabeca">
-                <h3>Episódio a episódio,<br>no padrão do canal</h3>
+        <li class="linha linha--gruposal row" style="--luz:242 182 58">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:60% 40%"><img src="assets/capas/gruposal.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/gruposal.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:1.15"><img src="assets/posters/marcas/grupo-sal.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-gruposal">Grupo Sal</button></h4>
+            <p class="dica"><span class="dica-frase">Episódio a episódio, no padrão do canal</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Assist. Coord.<span class="dica-mais"> · Canal OFF · 32 episódios</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">06</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-gruposal" data-tela="Canal OFF"><div>
+            <div class="obra obra--gruposal obra--foto" style="--n:4">
+              <div class="obra-texto">
+                <p class="obra-topo">Assistência de coordenação · Canal OFF</p>
+                <h5 class="obra-frase" style="--c:20">Episódio a episódio,<br>no padrão do canal</h5>
+                <p class="obra-lede">Organizei e supervisionei a pós de <strong>quatro séries do Canal OFF</strong>, 32 episódios entre documental e lifestyle, alinhando prazo, equipe e entrega ao padrão do canal e sustentando a coesão técnica e narrativa episódio a episódio.</p>
+                <ul class="ficha"><li><b>04</b> séries do Canal OFF</li><li><b>32</b> episódios</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Organizei e supervisionei a pós de <strong>quatro séries do Canal OFF</strong>, 32 episódios entre documental e lifestyle, alinhando prazo, equipe e entrega ao padrão do canal e sustentando a coesão técnica e narrativa episódio a episódio.</p>
-                  <ul class="peca-ficha">
-                    <li><b>04</b> séries do Canal OFF</li>
-                    <li><b>32</b> episódios</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="sheet">
             <figure><a href="https://www.instagram.com/reel/DCkTfXAx_Wl/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/DCkTfXAx_Wl"><img src="assets/posters/e-tudo-delas.jpg" alt="Pôster de É Tudo Delas" loading="lazy" decoding="async"></a><figcaption>É Tudo Delas</figcaption></figure>
             <figure><a href="https://www.instagram.com/p/DPMf_8aDmNV/" target="_blank" rel="noopener" data-embed="ig" data-id="p/DPMf_8aDmNV"><img src="assets/posters/ninguem-me-domina.jpg" alt="Pôster de Ninguém Me Domina" loading="lazy" decoding="async"></a><figcaption>Ninguém Me Domina</figcaption></figure>
             <figure><a href="https://www.instagram.com/mellinstudio.br/reel/DPkCyBqEtCL/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/DPkCyBqEtCL"><img src="assets/posters/historias-do-coletivo.jpg" alt="Pôster de Histórias do Coletivo" loading="lazy" decoding="async"></a><figcaption>Histórias do Coletivo</figcaption></figure>
             <figure><a href="https://www.instagram.com/p/DQEdCi7jiX0/" target="_blank" rel="noopener" data-embed="ig" data-id="p/DQEdCi7jiX0"><img src="assets/posters/por-tras-do-desafio.jpg" alt="Pôster de Por Trás do Desafio" loading="lazy" decoding="async"></a><figcaption>Por Trás do Desafio</figcaption></figure>
             </div>
+                
+              </div>
+            </div>
+          </div></div>
+        </li>
+        <li class="linha linha--mellin linha--peca row" style="--luz:34 186 178">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:60% 50%"><img src="assets/capas/mellin.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/mellin.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:1.08"><img src="assets/posters/marcas/mellin.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-mellin">Mellin Studio</button></h4>
+            <p class="dica"><span class="dica-frase">Padrão de canal, ritmo de agência</span><span class="dica-miudo"><i class="led led--coord" aria-hidden="true"></i>Assist. Coord.<span class="dica-mais"> · Canal OFF e marcas</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">07</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-mellin"><div>
+            <div class="obra obra--mellin obra--cena">
+              <div class="obra-texto">
+                <p class="obra-topo">Assistência de coordenação de pós-produção · Canal OFF</p>
+                <h5 class="obra-frase" style="--c:16">Padrão de canal,<br>ritmo de agência</h5>
+                <p class="obra-lede">Respondi pelo fluxo de pós das séries documentais e dos programas lifestyle do <strong>Canal OFF</strong>: prazo, alocação de equipe e entrega dentro do padrão técnico do canal. Em paralelo, conduzi a edição e a finalização das campanhas da agência para <strong>Banco C6</strong>, <strong>Cerveja Praya</strong> e <strong>Brasil Surfe Clube</strong>, com gestão de ativos e controle de processo.</p>
+                <ul class="ficha"><li><b>Séries documentais</b> e lifestyle</li><li><b>Campanhas</b> de marca</li></ul>
+              </div>
+              <div class="peca-visual">
+                <div class="trio" data-marcas="assets/posters/marcas/" data-etapas="Ingest|Conversão|Organização|Conform|V1|Aprovação|Online">
+                  <canvas role="img" aria-label="Animação: três campanhas andam em paralelo, do ingest ao online. Uma de cada vez é aprovada, ganha a tela e vai ao ar."></canvas>
+                  <ol class="trio-fila" aria-hidden="true">
+                    <li><i></i><b>Banco C6</b><span>Ingest</span></li>
+                    <li><i></i><b>Cerveja Praya</b><span>Ingest</span></li>
+                    <li><i></i><b>Brasil Surfe Clube</b><span>Ingest</span></li>
+                  </ol>
                 </div>
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">07</span>
-          <span class="row-marca" style="--otica:1.08" aria-hidden="true"><img src="assets/posters/marcas/mellin.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-mellin">Mellin Studio</button>
-          <span class="row-meta">Assist. Coord. · Canal OFF e marcas</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-mellin"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">07</span>
-              <p class="peca-topo">Assistência de coordenação de pós-produção · Canal OFF</p>
-              <div class="peca-cabeca">
-                <h3>Padrão de canal,<br>ritmo de agência</h3>
+      </ul>
+      <h3 class="grupo-tit">Finalização, roteiro, edição &amp; curadoria</h3>
+      <ul class="lista">
+        <li class="linha linha--dafinae row" style="--luz:196 196 214">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:58% 26%"><img src="assets/capas/dafinae.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/dafinae.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.76"><img src="assets/posters/marcas/dafina.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-dafinae">Dafina · Finalização</button></h4>
+            <p class="dica"><span class="dica-frase">Finalização técnica, refino de roteiro</span><span class="dica-miudo"><i class="led led--edicao" aria-hidden="true"></i>Assist. Finalização<span class="dica-mais"> · Canal Brasil · A&amp;E</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">08</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-dafinae"><div>
+            <div class="obra obra--dafinae obra--foto" style="--n:3">
+              <div class="obra-texto">
+                <p class="obra-topo">Assistência de finalização e roteiro · Canal Brasil e A&amp;E</p>
+                <h5 class="obra-frase" style="--c:20">Finalização técnica,<br>refino de roteiro</h5>
+                <p class="obra-lede">Nas séries <strong>302</strong> e <strong>502</strong>, do Canal Brasil, preparei e finalizei tecnicamente os episódios sustentando a consistência visual e narrativa entre temporadas, e escrevi promos e conteúdo digital para redes. Em <strong>Era de Ouro</strong>, da A&amp;E, apoiei a finalização e colaborei no refinamento de roteiro e edição em parceria com o Omelete.</p>
+                <ul class="ficha"><li><b>03</b> produções</li><li><b>Canal Brasil</b> · A&amp;E</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Respondi pelo fluxo de pós das séries documentais e dos programas lifestyle do <strong>Canal OFF</strong>: prazo, alocação de equipe e entrega dentro do padrão técnico do canal. Em paralelo, conduzi a edição e a finalização das campanhas da agência para <strong>Banco C6</strong>, <strong>Cerveja Praya</strong> e <strong>Brasil Surfe Clube</strong>, com gestão de ativos e controle de processo.</p>
-                  <ul class="peca-ficha">
-                    <li><b>Séries documentais</b> e lifestyle</li>
-                    <li><b>Campanhas</b> de marca</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
-                  <!-- PROTÓTIPO: as três marcas como entregas em andamento, cada
-                       uma com a régua de status da pós rodando embaixo, defasadas
-                       de um terço de ciclo (css: .peca-entregas) -->
-                  <div class="peca-entregas">
-                    <p class="peca-entregas-cab"><span>Organização de fluxo</span><span><b>03</b> campanhas em paralelo</span></p>
-                    <ul>
-                      <li class="entrega" style="--f:0s">
-                        <span class="entrega-palco"><span class="entrega-logo" role="img" aria-label="Banco C6" style="--logo:url('/assets/posters/marcas/c6.png');aspect-ratio:892/186"></span></span>
-                        <span class="entrega-fila" aria-hidden="true"><b style="--k:0">Ingest</b><b style="--k:1">Conversão</b><b style="--k:2">Organização</b><b style="--k:3">Conform</b><b style="--k:4">V1</b><b style="--k:5">Aprovação</b><b class="final">Online</b></span>
-                      </li>
-                      <li class="entrega alta" style="--f:-4s">
-                        <span class="entrega-palco"><span class="entrega-logo" role="img" aria-label="Cerveja Praya" style="--logo:url('/assets/posters/marcas/praya.png');aspect-ratio:262/320"></span></span>
-                        <span class="entrega-fila" aria-hidden="true"><b style="--k:0">Ingest</b><b style="--k:1">Conversão</b><b style="--k:2">Organização</b><b style="--k:3">Conform</b><b style="--k:4">V1</b><b style="--k:5">Aprovação</b><b class="final">Online</b></span>
-                      </li>
-                      <li class="entrega alta" style="--f:-8s">
-                        <span class="entrega-palco"><span class="entrega-logo" role="img" aria-label="Brasil Surfe Clube" style="--logo:url('/assets/posters/marcas/bsc.png');aspect-ratio:488/320"></span></span>
-                        <span class="entrega-fila" aria-hidden="true"><b style="--k:0">Ingest</b><b style="--k:1">Conversão</b><b style="--k:2">Organização</b><b style="--k:3">Conform</b><b style="--k:4">V1</b><b style="--k:5">Aprovação</b><b class="final">Online</b></span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div></div></div>
-        </li>
-
-        <li class="row">
-          <span class="row-idx">08</span>
-          <span class="row-marca" style="--otica:.76" aria-hidden="true"><img src="assets/posters/marcas/dafina.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-dafinae">Dafina · Finalização</button>
-          <span class="row-meta">Assist. Finalização · Canal Brasil · A&amp;E</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-dafinae"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">08</span>
-              <p class="peca-topo">Assistência de finalização e roteiro · Canal Brasil e A&amp;E</p>
-              <div class="peca-cabeca">
-                <h3>Finalização técnica,<br>refino de roteiro</h3>
-              </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Nas séries <strong>302</strong> e <strong>502</strong>, do Canal Brasil, preparei e finalizei tecnicamente os episódios sustentando a consistência visual e narrativa entre temporadas, e escrevi promos e conteúdo digital para redes. Em <strong>Era de Ouro</strong>, da A&amp;E, apoiei a finalização e colaborei no refinamento de roteiro e edição em parceria com o Omelete.</p>
-                  <ul class="peca-ficha">
-                    <li><b>03</b> produções</li>
-                    <li><b>Canal Brasil</b> · A&amp;E</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="sheet">
             <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" data-start="0"><img src="assets/posters/serie-302.jpg" data-tela="Canal Brasil" alt="Pôster de Série 302" loading="lazy" decoding="async"></a><figcaption>Série 302</figcaption></figure>
             <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCBxwSvJLfvS7eYRyJUZ6id" data-start="3"><img src="assets/posters/serie-502.jpg" data-tela="Canal Brasil" alt="Pôster de Série 502" loading="lazy" decoding="async"></a><figcaption>Série 502</figcaption></figure>
             <figure><a href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfCU5ZhM3XQBPJQpcydHrGg6" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfCU5ZhM3XQBPJQpcydHrGg6"><img src="assets/posters/era-de-ouro.jpg" data-tela="A&amp;E" alt="Pôster de Era de Ouro: O Nascimento dos Super-Heróis" loading="lazy" decoding="async"></a><figcaption>Era de Ouro</figcaption></figure>
             </div>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">09</span>
-          <span class="row-marca" style="--otica:.76" aria-hidden="true"><img src="assets/posters/marcas/dafina.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-dafinaf">Dafina · Formatos</button>
-          <span class="row-meta">Criação de formatos · 03 frentes</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-dafinaf"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">09</span>
-              <p class="peca-topo">Roteiro de formatos · Discovery+, NotCo e Descomplica</p>
-              <div class="peca-cabeca">
-                <h3><em>Três</em> frentes,<br>três públicos</h3>
+        <li class="linha linha--dafinaf linha--peca row" style="--luz:236 146 40">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:60% 50%"><img src="assets/capas/dafinaf.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/dafinaf.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.76"><img src="assets/posters/marcas/dafina.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-dafinaf">Dafina · Formatos</button></h4>
+            <p class="dica"><span class="dica-frase">Três frentes, três públicos</span><span class="dica-miudo"><i class="led led--roteiro" aria-hidden="true"></i>Criação de formatos<span class="dica-mais"> · 03 frentes</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">09</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-dafinaf"><div>
+            <div class="obra obra--dafinaf obra--cena">
+              <div class="obra-texto">
+                <p class="obra-topo">Roteiro de formatos · Discovery+, NotCo e Descomplica</p>
+                <h5 class="obra-frase" style="--c:13"><em>Três</em> frentes,<br>três públicos</h5>
+                <p class="obra-lede">Na mesma produtora onde comecei na assistência de finalização, passei a desenvolver e escrever formatos originais em três frentes, cada uma com público e régua editorial diferentes: conteúdo pedagógico com meta de retenção no <strong>Descomplica</strong>, narrativa de marca na <strong>NotCo</strong> e expansão de portfólio digital no <strong>Discovery+</strong>.</p>
+                <ul class="ficha"><li><b>Desenvolvimento</b> e roteiro</li><li><b>03</b> frentes</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Na mesma produtora onde comecei na assistência de finalização, passei a desenvolver e escrever formatos originais em três frentes, cada uma com público e régua editorial diferentes: conteúdo pedagógico com meta de retenção no <strong>Descomplica</strong>, narrativa de marca na <strong>NotCo</strong> e expansão de portfólio digital no <strong>Discovery+</strong>.</p>
-                  <ul class="peca-ficha">
-                    <li><b>Desenvolvimento</b> e roteiro</li>
-                    <li><b>03</b> frentes</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
-                  <ul class="peca-frentes">
-                    <li>
-                      <span class="num" aria-hidden="true">01</span>
-                      <img src="assets/posters/marcas/descomplica.png" alt="Descomplica" loading="lazy" decoding="async">
-                      <span class="fio" aria-hidden="true"></span>
-                      <b>Descomplica</b>
-                      <p>Conteúdo pedagógico traduzido em linguagem audiovisual, com foco na retenção do público estudantil.</p>
-                    </li>
-                    <li>
-                      <span class="num" aria-hidden="true">02</span>
-                      <img src="assets/posters/marcas/notco.png" alt="NotCo" loading="lazy" decoding="async">
-                      <span class="fio" aria-hidden="true"></span>
-                      <b>NotCo</b>
-                      <p>Alimentação, tecnologia e branding articulados numa única narrativa de marca.</p>
-                    </li>
-                    <li>
-                      <span class="num" aria-hidden="true">03</span>
-                      <img src="assets/posters/marcas/discovery.png" alt="Discovery+" loading="lazy" decoding="async">
-                      <span class="fio" aria-hidden="true"></span>
-                      <b>Discovery+</b>
-                      <p>Formatos alinhados à linha editorial do canal dentro do ambiente de streaming.</p>
-                    </li>
-                  </ul>
-                </div>
+              <div class="peca-visual">
+                <ul class="vitrines">
+                  <li class="vitrine vitrine--desco">
+                    <span class="vitrine-marca"><img src="assets/capas/marcas/descomplica.svg" alt="Descomplica" width="360" height="371" loading="lazy" decoding="async"></span>
+                    <p><b>Descomplica</b> Conteúdo pedagógico traduzido em linguagem audiovisual, com foco na retenção do público estudantil.</p>
+                  </li>
+                  <li class="vitrine vitrine--notco">
+                    <span class="vitrine-marca"><img src="assets/capas/marcas/notco.svg" alt="NotCo" width="249" height="226" loading="lazy" decoding="async"></span>
+                    <p><b>NotCo</b> Alimentação, tecnologia e branding articulados numa única narrativa de marca.</p>
+                  </li>
+                  <li class="vitrine vitrine--disc">
+                    <span class="vitrine-marca"><img src="assets/capas/marcas/discovery.svg" alt="Discovery+" width="700" height="130" loading="lazy" decoding="async"></span>
+                    <p><b>Discovery+</b> Formatos alinhados à linha editorial do canal dentro do ambiente de streaming.</p>
+                  </li>
+                </ul>
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">10</span>
-          <span class="row-marca" style="--otica:.94" aria-hidden="true"><img src="assets/posters/marcas/descomplica.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-desco">Descomplica</button>
-          <span class="row-meta">Roteiro · game show ao vivo</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-desco"><div><div class="panel-inner">
-            <div class="peca peca--app">
-              <span class="peca-indice" aria-hidden="true">10</span>
-              <p class="peca-topo">Roteiro diário · game show ao vivo</p>
-              <div class="peca-cabeca">
-                <h3>Dez segundos<br>para responder</h3>
+        <li class="linha linha--desco linha--peca row" style="--luz:22 206 134">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:70% 40%"><img src="assets/capas/desco.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/desco.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.94"><img src="assets/posters/marcas/descomplica.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-desco">Descomplica</button></h4>
+            <p class="dica"><span class="dica-frase">Dez segundos para responder</span><span class="dica-miudo"><i class="led led--roteiro" aria-hidden="true"></i>Roteiro<span class="dica-mais"> · game show ao vivo</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">10</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-desco"><div>
+            <div class="obra obra--desco obra--cena">
+              <div class="obra-texto">
+                <p class="obra-topo">Roteiro diário · game show ao vivo</p>
+                <h5 class="obra-frase" style="--c:14">Dez segundos<br>para responder</h5>
+                <p class="obra-lede">Escrevi o <strong>Dez Segundos</strong> todo dia: dez perguntas, dez segundos por resposta, três alternativas. Estrutura de episódio, questões e interações desenhadas para o ritmo do ao vivo e para transformar conteúdo de estudo em entretenimento na reta final do ENEM.</p>
+                <ul class="ficha"><li><b>Ao vivo</b> às 21h, todo dia</li><li><b>Níveis</b> 01 › 05</li></ul>
+                <p class="acoes"><a class="pilula pilula--vidro" href="https://www.techtudo.com.br/dicas-e-tutoriais/2019/10/temas-que-podem-cair-no-enem-2019-estude-no-10-segundos-do-descomplica.ghtml" target="_blank" rel="noopener" data-embed="off">Ler sobre o formato <span aria-hidden="true">↗</span></a></p>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Escrevi o <strong>Dez Segundos</strong> todo dia: dez perguntas, dez segundos por resposta, três alternativas. Estrutura de episódio, questões e interações desenhadas para o ritmo do ao vivo e para transformar conteúdo de estudo em entretenimento na reta final do ENEM.</p>
-                  <ul class="peca-ficha">
-                    <li><b>Ao vivo</b> às 21h, todo dia</li>
-                    <li><b>Níveis</b> 01 › 05</li>
-                  </ul>
-                  <a class="peca-cta" href="https://www.techtudo.com.br/dicas-e-tutoriais/2019/10/temas-que-podem-cair-no-enem-2019-estude-no-10-segundos-do-descomplica.ghtml" target="_blank" rel="noopener" data-embed="off">Ler sobre o formato <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <div class="app" role="img" aria-label="Telas do app 10 Segundos: a chamada do jogo das 21h, o professor ao vivo com a conversa dos alunos, uma pergunta com três alternativas e a tela de nível.">
                     <div class="fone fone--inicio"><div class="tela-app"><img src="assets/posters/dez-segundos/inicio.webp" alt="" width="427" height="980" loading="lazy"><span class="sino"></span></div></div>
                     <div class="fone fone--ao-vivo"><div class="tela-app"><img class="sala" src="assets/posters/dez-segundos/ao-vivo.webp" alt="" width="427" height="980" loading="lazy"><div class="conversa"><img src="assets/posters/dez-segundos/conversa.webp" alt="" width="330" height="222" loading="lazy"></div></div></div>
@@ -667,122 +606,52 @@
                     <li><i></i><span>01</span></li>
                   </ul>
                   <p class="app-credito">Telas do app: portfólio de <a href="https://brunafreitas.com/" target="_blank" rel="noopener" data-embed="off">Bruna Freitas</a> e TechTudo.</p>
-                </div>
+                
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">11</span>
-          <span class="row-marca" style="--otica:1.08" aria-hidden="true"><img src="assets/posters/marcas/mqe.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-mqe">Mulheres que Escrevem</button>
-          <span class="row-meta">Edição · podcast</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-mqe"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">11</span>
-              <p class="peca-topo">Edição e finalização · podcast literário</p>
-              <!-- cabeça no padrão global: título primeiro, marca depois -->
-              <div class="peca-cabeca">
-                <h3>Quatro anos<br>de escuta</h3>
+        <li class="linha linha--mqe linha--peca row" style="--luz:226 72 92">
+          <div class="vidro" aria-hidden="true"><span class="cena cena--luz" style="--foco:60% 45%"><img src="assets/capas/mqe.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/mqe.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:1.08"><img src="assets/posters/marcas/mqe.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-mqe">Mulheres que Escrevem</button></h4>
+            <p class="dica"><span class="dica-frase">Quatro anos de escuta</span><span class="dica-miudo"><i class="led led--edicao" aria-hidden="true"></i>Edição<span class="dica-mais"> · podcast</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">11</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-mqe"><div>
+            <div class="obra obra--mqe obra--cena">
+              <div class="obra-texto">
+                <p class="obra-topo">Edição e finalização · podcast literário</p>
+                <h5 class="obra-frase" style="--c:11">Quatro anos<br>de escuta</h5>
+                <p class="obra-lede">Editei e finalizei os episódios por <strong>mais de quatro anos</strong>, construindo a identidade sonora do podcast e mantendo o mesmo padrão de escuta entre as temporadas, num projeto dedicado a vozes femininas na literatura.</p>
+                <ul class="ficha"><li><b>Podcast literário</b> independente</li><li>Mais de <b>04</b> anos no ar</li></ul>
+                <p class="acoes"><a class="pilula pilula--vidro" href="https://open.spotify.com/show/4OuDUFi718AIknjXnDNmoF" target="_blank" rel="noopener" data-embed="sp-show" data-id="4OuDUFi718AIknjXnDNmoF">Ouvir o podcast <span aria-hidden="true">↗</span></a></p>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Editei e finalizei os episódios por <strong>mais de quatro anos</strong>, construindo a identidade sonora do podcast e mantendo o mesmo padrão de escuta entre as temporadas, num projeto dedicado a vozes femininas na literatura.</p>
-                  <ul class="peca-ficha">
-                    <li><b>Podcast literário</b> independente</li>
-                    <li>Mais de <b>04</b> anos no ar</li>
-                  </ul>
-                  <a class="peca-cta" href="https://open.spotify.com/show/4OuDUFi718AIknjXnDNmoF" target="_blank" rel="noopener" data-embed="sp-show" data-id="4OuDUFi718AIknjXnDNmoF">Ouvir o podcast <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="peca-visual">
-                  <div class="peca-onda" aria-hidden="true">
-                  <i style="height:26%;--i:0"></i>
-                  <i style="height:34%;--i:1"></i>
-                  <i style="height:23%;--i:2"></i>
-                  <i style="height:28%;--i:3"></i>
-                  <i style="height:40%;--i:4"></i>
-                  <i style="height:13%;--i:5"></i>
-                  <i style="height:17%;--i:6"></i>
-                  <i style="height:45%;--i:7"></i>
-                  <i style="height:50%;--i:8"></i>
-                  <i style="height:11%;--i:9"></i>
-                  <i style="height:50%;--i:10"></i>
-                  <i style="height:49%;--i:11"></i>
-                  <i style="height:68%;--i:12"></i>
-                  <i style="height:44%;--i:13"></i>
-                  <i style="height:16%;--i:14"></i>
-                  <i style="height:60%;--i:15"></i>
-                  <i style="height:66%;--i:16"></i>
-                  <i style="height:83%;--i:17"></i>
-                  <i style="height:25%;--i:18"></i>
-                  <i style="height:84%;--i:19"></i>
-                  <i style="height:46%;--i:20"></i>
-                  <i class="acesa" style="height:58%;--i:21"></i>
-                  <i class="acesa" style="height:96%;--i:22"></i>
-                  <i class="acesa" style="height:27%;--i:23"></i>
-                  <i class="acesa" style="height:13%;--i:24"></i>
-                  <i class="acesa" style="height:38%;--i:25"></i>
-                  <i class="acesa" style="height:49%;--i:26"></i>
-                  <i class="acesa" style="height:70%;--i:27"></i>
-                  <i style="height:52%;--i:28"></i>
-                  <i style="height:26%;--i:29"></i>
-                  <i style="height:15%;--i:30"></i>
-                  <i style="height:72%;--i:31"></i>
-                  <i style="height:16%;--i:32"></i>
-                  <i style="height:36%;--i:33"></i>
-                  <i style="height:23%;--i:34"></i>
-                  <i style="height:57%;--i:35"></i>
-                  <i style="height:52%;--i:36"></i>
-                  <i style="height:55%;--i:37"></i>
-                  <i style="height:11%;--i:38"></i>
-                  <i style="height:29%;--i:39"></i>
-                  <i style="height:9%;--i:40"></i>
-                  <i style="height:41%;--i:41"></i>
-                  <i style="height:49%;--i:42"></i>
-                  <i style="height:9%;--i:43"></i>
-                  <i style="height:43%;--i:44"></i>
-                  <i style="height:9%;--i:45"></i>
-                </div>
-                </div>
+              <div class="peca-visual">
+                <div class="voz" data-marca="assets/capas/marcas/mqe.svg"><canvas role="img" aria-label="Animação: o espectrograma de uma gravação suja. O chiado, uma sirene, os estalos e as pausas somem um por um até sobrar a voz, e as linhas dela armam a capa de um episódio do podcast Mulheres que Escrevem."></canvas><ol class="voz-lista" aria-hidden="true"><li>chiado</li><li>sirene</li><li>estalos</li><li>pausas</li><li>episódio</li></ol></div>
               </div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-
-        <li class="row">
-          <span class="row-idx">12</span>
-          <span class="row-marca" style="--otica:.9" aria-hidden="true"><img src="assets/posters/marcas/maracutaia.png" alt="" loading="lazy" decoding="async"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-mara">Maracutaia.fm</button>
-          <span class="row-meta">Curadoria · em andamento</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-mara" data-tela="Maracutaia.fm"><div><div class="panel-inner">
-            <div class="peca peca--lado">
-              <span class="peca-indice" aria-hidden="true">12</span>
-              <p class="peca-topo">Curadoria e audiovisual · cena eletrônica carioca</p>
-              <div class="peca-cabeca">
-                <h3>Sets<br>audiovisuais</h3>
+        <li class="linha linha--mara row" style="--luz:168 206 40">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:50% 34%"><img src="assets/capas/mara.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/mara.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca" style="--otica:.9"><img src="assets/posters/marcas/maracutaia.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-mara">Maracutaia.fm</button></h4>
+            <p class="dica"><span class="dica-frase">Sets audiovisuais</span><span class="dica-miudo"><i class="led led--curadoria" aria-hidden="true"></i>Curadoria<span class="dica-mais"> · em andamento</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">12</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-mara" data-tela="Maracutaia.fm"><div>
+            <div class="obra obra--mara obra--foto">
+              <div class="obra-texto">
+                <p class="obra-topo">Curadoria e audiovisual · cena eletrônica carioca</p>
+                <h5 class="obra-frase" style="--c:12">Sets<br>audiovisuais</h5>
+                <p class="obra-lede">Escolho os artistas, defino a linha estética de cada sessão e assino a edição e a finalização dos sets. Sessão a sessão, <strong>a mesma identidade</strong>, mais as peças promocionais que sustentam o alcance da marca.</p>
+                <ul class="ficha"><li><b>50+</b> sets gravados</li><li><b>Curadoria</b>, edição e finalização</li><li>Projeto <b>em andamento</b></li></ul>
+                <p class="acoes"><a class="pilula pilula--vidro" href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfDhsppcAUj3U6U7azva0Vye" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfDhsppcAUj3U6U7azva0Vye">Playlist no YouTube <span aria-hidden="true">↗</span></a></p>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Escolho os artistas, defino a linha estética de cada sessão e assino a edição e a finalização dos sets. Sessão a sessão, <strong>a mesma identidade</strong>, mais as peças promocionais que sustentam o alcance da marca.</p>
-                  <ul class="peca-ficha">
-                    <li><b>50+</b> sets gravados</li>
-                    <li><b>Curadoria</b>, edição e finalização</li>
-                    <li>Projeto <b>em andamento</b></li>
-                  </ul>
-                  <a class="playlist" href="https://www.youtube.com/playlist?list=PLeN4eLs3ScfDhsppcAUj3U6U7azva0Vye" target="_blank" rel="noopener" data-embed="yt-list" data-id="PLeN4eLs3ScfDhsppcAUj3U6U7azva0Vye">
-                    <span class="playlist-marca" aria-hidden="true">◈</span>
-                    <span class="playlist-corpo">
-                      <span class="playlist-lema">No reino etéreo das ondas, Maracutaia ressoa</span>
-                      <span class="playlist-rotulo">Playlist no YouTube</span>
-                    </span>
-                    <span class="playlist-seta" aria-hidden="true">↗</span>
-                  </a>
-                </div>
-                <div class="peca-visual">
+              <div class="peca-visual">
                   <ul class="peca-modulos">
                     <li>
                       <span class="mod"><img data-deitado src="assets/posters/maracutaia/azo.jpg" alt="Azo em set gravado para a Maracutaia.fm" loading="lazy" decoding="async"></span>
@@ -809,39 +678,28 @@
                       <span><b>004</b> Rafael Não Existe</span>
                     </li>
                   </ul>
-                </div>
+                
               </div>
-              <div class="peca-rodape"><span>Sets gravados ao vivo</span><span><span class="acento">◆</span> no reino étereo das ondas, maracutaia ressoa</span></div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
-
-        <li class="row">
-          <span class="row-idx">13</span>
-          <span class="row-marca row-marca--duo" aria-hidden="true"><img src="assets/posters/marcas/graus.png" alt="" loading="lazy" decoding="async" style="--otica:.62"><img src="assets/posters/marcas/paredon.png" alt="" loading="lazy" decoding="async" style="--otica:.95"></span>
-          <button class="row-name" aria-expanded="false" aria-controls="p-pista">Graus de Distúrbio · Paredon</button>
-          <span class="row-meta">Edição e cor · reels</span>
-          <span class="row-plus" aria-hidden="true"></span>
-          <div class="panel" id="p-pista" data-tela="Instagram"><div><div class="panel-inner">
-            <div class="peca">
-              <span class="peca-indice" aria-hidden="true">13</span>
-              <p class="peca-topo">Edição e cor · cena eletrônica</p>
-              <div class="peca-cabeca">
-                <h3>No tempo<br>da pista</h3>
+        <li class="linha linha--pista row" style="--luz:255 92 44">
+          <div class="vidro" aria-hidden="true"><span class="cena" style="--foco:60% 40%"><img src="assets/capas/pista.webp" alt="" loading="lazy" decoding="async"></span></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><img class="janela-img" src="assets/capas/j/pista.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span class="marca"><img src="assets/posters/marcas/graus.png" alt="" decoding="async"><img src="assets/posters/marcas/paredon.png" alt="" decoding="async"></span></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name" aria-expanded="false" aria-controls="p-pista">Graus de Distúrbio<span class="sep"> · </span>Paredon</button></h4>
+            <p class="dica"><span class="dica-frase">No tempo da pista</span><span class="dica-miudo"><i class="led led--edicao" aria-hidden="true"></i>Edição e cor<span class="dica-mais"> · reels</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="conta"><b class="row-idx">13</b><span> de 13</span></span><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="p-pista" data-tela="Instagram"><div>
+            <div class="obra obra--pista obra--foto" style="--n:7">
+              <div class="obra-texto">
+                <p class="obra-topo">Edição e cor · cena eletrônica</p>
+                <h5 class="obra-frase" style="--c:8">No tempo<br>da pista</h5>
+                <p class="obra-lede">Assino a <strong>edição e a cor</strong> dos reels da <strong>Graus de Distúrbio</strong> e da <strong>Paredon</strong>: peças verticais curtas para o Instagram, cortadas no ritmo da música, que levam a energia da noite para o feed e chamam para a próxima data.</p>
+                <ul class="ficha"><li><b>02</b> festas</li><li><b>07</b> reels em destaque</li><li><b>Edição</b> e cor</li></ul>
               </div>
-              <div class="peca-corpo">
-                <div class="peca-texto">
-                  <p class="peca-lede">Assino a <strong>edição e a cor</strong> dos reels da <strong>Graus de Distúrbio</strong> e da <strong>Paredon</strong>: peças verticais curtas para o Instagram, cortadas no ritmo da música, que levam a energia da noite para o feed e chamam para a próxima data.</p>
-                  <ul class="peca-ficha">
-                    <li><b>02</b> festas</li>
-                    <li><b>07</b> reels em destaque</li>
-                    <li><b>Edição</b> e cor</li>
-                  </ul>
-                </div>
-                <div class="peca-visual">
-                  <!-- reels 9:16. Sem frame ainda: a capa é a logo da festa. Quando
-                       chegar o frame, entra um <img> dentro de .reel-capa e ele
-                       cobre o cartão sozinho (css: .sheet .reel) -->
+              <div class="peca-visual">
                   <div class="sheet sheet--reels">
             <figure class="reel"><a href="https://www.instagram.com/grausdedisturbio/reel/Df2yizISWCj/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/Df2yizISWCj" data-teaser="assets/teasers/graus-de-conspiracao.mp4" aria-label="Abrir no Instagram o reel Graus de Conspiração"><span class="reel-capa"><img src="assets/posters/reels/graus-de-conspiracao.jpg" alt="Frame do reel Graus de Conspiração" loading="lazy" decoding="async"><span class="reel-casa reel-casa--graus" aria-hidden="true"><img src="assets/posters/marcas/graus.png" alt="" loading="lazy" decoding="async"></span><span class="reel-n" aria-hidden="true">01</span></span></a><figcaption>Graus de Conspiração</figcaption></figure>
             <figure class="reel"><a href="https://www.instagram.com/grausdedisturbio/reel/DW5BXf2DNV4/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/DW5BXf2DNV4" data-teaser="assets/teasers/graus-crua-azo.mp4" aria-label="Abrir no Instagram o reel Graus + Crua com Azo"><span class="reel-capa"><img src="assets/posters/reels/graus-crua-azo.jpg" alt="Frame do reel Graus + Crua com Azo" loading="lazy" decoding="async"><span class="reel-casa reel-casa--graus" aria-hidden="true"><img src="assets/posters/marcas/graus.png" alt="" loading="lazy" decoding="async"></span><span class="reel-n" aria-hidden="true">02</span></span></a><figcaption>Graus + Crua com Azo</figcaption></figure>
@@ -851,58 +709,51 @@
             <figure class="reel"><a href="https://www.instagram.com/paredonnnn/reel/Dfr-bGtoU1Z/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/Dfr-bGtoU1Z" data-teaser="assets/teasers/paredon-historia.mp4" aria-label="Abrir no Instagram o reel A história da Paredon"><span class="reel-capa"><img src="assets/posters/reels/paredon-historia.jpg" alt="Frame do reel A história da Paredon" loading="lazy" decoding="async"><span class="reel-casa reel-casa--paredon" aria-hidden="true"><img src="assets/posters/marcas/paredon.png" alt="" loading="lazy" decoding="async"></span><span class="reel-n" aria-hidden="true">02</span></span></a><figcaption>A história da Paredon</figcaption></figure>
             <figure class="reel"><a href="https://www.instagram.com/paredonnnn/reel/DeKxVLyJ_-j/" target="_blank" rel="noopener" data-embed="ig" data-id="reel/DeKxVLyJ_-j" aria-label="Abrir reel 03 da Paredon no Instagram"><span class="reel-capa"><span class="reel-casa reel-casa--paredon" aria-hidden="true"><img src="assets/posters/marcas/paredon.png" alt="" loading="lazy" decoding="async"></span><span class="reel-n" aria-hidden="true">03</span></span></a><figcaption>Paredon · 03</figcaption></figure>
             </div>
-                </div>
+                
               </div>
-              <div class="peca-rodape"><span>Reels no Instagram</span><span><span class="acento">◆</span> corte no BPM</span></div>
             </div>
-          </div></div></div>
+          </div></div>
         </li>
       </ul>
     </section>
 
-    <!-- 03 COMPETÊNCIAS -->
-    <section id="competencias" aria-label="Competências">
-      <div class="head cut"><span class="n">03</span><h2>Competências</h2></div>
-      <!-- abertura da seção: a tese da IA no fluxo, em display, antes das
-           colunas. Vive num .cut próprio para não entrar na contagem do
-           escalonamento das colunas (.cols.cut > *:nth-child). -->
-      <div class="comp-abre cut"><p class="comp-lede"><em>IA</em> acelera o fluxo. O critério continua humano.</p></div>
-      <div class="cols cut">
-        <div class="col col-ia">
-          <!-- por quê (a intenção) e onde (os usos): primeiro a GESTÃO, com a experiência,
-               o painel de coordenação e o que cabe à IA e a ele em cada frente; depois
-               o método; depois as etapas da pós. O dono se posiciona para vagas de
-               coordenação e gerenciamento: não inverter a ordem.
-               Cada tela mostra entrada, IA prepara, pessoa decide. O HTML traz a tela no
-               estado final; quem toca a cena é o js/ia.js. As telas são ilustração
-               (aria-hidden): o que elas mostram está dito na frase .ia-simples e no texto. -->
-          <div class="ia-topo">
-            <h3>IA na gestão e na pós</h3>
-            <p class="ia-intencao">Uso IA para facilitar e agilizar a pós-produção, da gestão à entrega. Ela assume o trabalho repetitivo e devolve tempo para o que pede olhar e decisão. Cada ferramenta entra com propósito claro e teste prévio, sempre pensando no melhor para as equipes, os fluxos e os processos.</p>
+    <!-- 03 COMPETÊNCIAS: a gestão abre, os quatro capítulos vêm depois, na mesma
+         lista de Trabalho. Cada tela mostra entrada, IA prepara, pessoa decide;
+         o HTML traz a tela no estado final e quem toca a cena é o js/ia.js. -->
+    <section class="sec sec--ia" id="competencias" aria-label="Competências">
+      <header class="sec-cab">
+        <h2 class="sec-tit">Competências</h2>
+        <p class="sec-lede"><span><em>IA</em> acelera o fluxo.</span> <span>O critério continua humano.</span></p>
+      </header>
+      <div class="duas">
+        <h3>IA na gestão e na pós</h3>
+        <p>Uso IA para facilitar e agilizar a pós-produção, da gestão à entrega. Ela assume o trabalho repetitivo e devolve tempo para o que pede olhar e decisão. Cada ferramenta entra com propósito claro e teste prévio, sempre pensando no melhor para as equipes, os fluxos e os processos.</p>
+      </div>
+      <div class="gestao" id="gestao">
+        <div class="duas">
+          <h3>Gestão &amp; coordenação</h3>
+          <p>Coordenar pós é manter prazo, orçamento, equipe e entrega andando juntos. Hoje faço isso com planilhas que a IA organiza e refaz a cada mudança, para a decisão sair cedo e com número na mão.</p>
+        </div>
+        <p class="rotulo">Onde já fiz isso</p>
+        <dl class="provas">
+          <div class="prova"><dt>Prazo</dt><dd><b>05</b><span class="prova-txt">campanhas de TV, com peças no ar todos os dias</span><a class="prova-onde" href="#p-campanhas" data-alvo="p-campanhas" data-origem="gestao"><img src="assets/capas/j/campanhas.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span><b>Campanhas de TV</b> coordenador em três</span></a></dd></div>
+          <div class="prova"><dt>Orçamento</dt><dd><b>05</b><span class="prova-txt">produções, com orçamento, contratos, análise de desvio e realocação de recurso</span><a class="prova-onde" href="#p-fabrica" data-alvo="p-fabrica" data-origem="gestao"><img src="assets/capas/j/fabrica.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span><b>A Fábrica</b> coordenador</span></a></dd></div>
+          <div class="prova"><dt>Equipe</dt><dd><b>03</b><span class="prova-txt">esquetes por semana, com três áreas em paralelo e horas alocadas por equipe</span><a class="prova-onde" href="#p-porta" data-alvo="p-porta" data-origem="gestao"><img src="assets/capas/j/porta.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span><b>Porta dos Fundos</b> coordenador</span></a></dd></div>
+          <div class="prova"><dt>Entrega</dt><dd><b>06</b><span class="prova-txt">originais no padrão técnico de quatro streamings globais</span><a class="prova-onde" href="#p-dot" data-alvo="p-dot" data-origem="gestao"><img src="assets/capas/j/dot.webp" alt="" width="352" height="198" loading="lazy" decoding="async"><span><b>DOT Cine</b> assistente de coordenação</span></a></dd></div>
+        </dl>
+      </div>
+      <p class="chave">Em cada etapa, a <em>IA prepara</em> e uma <strong>pessoa decide</strong>.</p>
+      <ul class="lista lista--ia">
+        <li class="linha ia-cap" style="--luz:150 124 255">
+          <div class="vidro" aria-hidden="true"></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-f" d="M0 5h34M22 16h40"/><path class="m-v m-anda" d="M40 27h34"/><path class="m-v m-anda m-2" d="M62 38h24"/><path class="m-p" d="M106 0v44"/><path class="m-b m-marco" d="M88 38l4-4 4 4-4 4z"/></svg></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name ia-capt" aria-expanded="false" aria-controls="cap-painel">Painel de coordenação</button></h4>
+            <p class="dica"><span class="dica-frase">O canal pede mais uma rodada de notas. A entrega ainda cabe no prazo?</span><span class="dica-miudo">tela animada</span></p>
+            <span class="sinal" aria-hidden="true"><span class="gel"><i>A seguir</i></span></span>
           </div>
-          <div class="ia-gestao" id="gestao">
-            <div class="ia-abre">
-              <h4>Gestão &amp; coordenação</h4>
-              <p>Coordenar pós é manter prazo, orçamento, equipe e entrega andando juntos. Hoje faço isso com planilhas que a IA organiza e refaz a cada mudança, para a decisão sair cedo e com número na mão.</p>
-            </div>
-            <div class="ia-experiencia">
-              <p class="ia-rotulo">Onde já fiz isso</p>
-              <dl class="ia-provas">
-                <div class="ia-prova"><dt>Prazo</dt><dd><b>05</b><span>campanhas de TV, com peças no ar todos os dias</span><span class="ia-onde"><a href="#trabalho" data-alvo="p-campanhas" data-origem="gestao">Campanhas de TV</a> <span>coordenador em três</span></span></dd></div>
-                <div class="ia-prova"><dt>Orçamento</dt><dd><b>04</b><span>produções, com orçamento, contratos, análise de desvio e realocação de recurso</span><span class="ia-onde"><a href="#trabalho" data-alvo="p-fabrica" data-origem="gestao">A Fábrica</a> <span>coordenador</span></span></dd></div>
-                <div class="ia-prova"><dt>Equipe</dt><dd><b>03</b><span>esquetes por semana, com três áreas em paralelo e horas alocadas por equipe</span><span class="ia-onde"><a href="#trabalho" data-alvo="p-porta" data-origem="gestao">Porta dos Fundos</a> <span>coordenador</span></span></dd></div>
-                <div class="ia-prova"><dt>Entrega</dt><dd><b>06</b><span>originais no padrão técnico de quatro streamings globais</span><span class="ia-onde"><a href="#trabalho" data-alvo="p-dot" data-origem="gestao">DOT Cine</a> <span>assistente de coordenação</span></span></dd></div>
-              </dl>
-            </div>
-          </div>
-          <!-- o índice da seção: quatro capítulos, fechados na chegada e um aberto por
-               vez, como em Trabalho (js/site.js). Cada um tem nome, quantidade, uma
-               frase que pede resposta e o desenho do que há dentro. Sem JS, abertos. -->
-          <div class="ia-indice">
-            <div class="ia-pratica"><p class="ia-chave">Em cada etapa, a <em>IA prepara</em> e uma <strong>pessoa decide</strong>.</p></div>
-            <div class="ia-cap">
-              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-painel"><span class="ia-capn">Painel de coordenação<small>tela animada</small></span><span class="ia-gancho">O canal pede mais uma rodada de notas. A entrega ainda cabe no prazo?</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-f" d="M0 5h34M22 16h40"/><path class="m-v m-anda" d="M40 27h34"/><path class="m-v m-anda m-2" d="M62 38h24"/><path class="m-p" d="M106 0v44"/><path class="m-b m-marco" d="M88 38l4-4 4 4-4 4z"/></svg></button></h4>
-              <div class="ia-corpo" id="cap-painel">
+          <div class="panel" id="cap-painel"><div>
+            <div class="ia-corpo">
             <div class="ia-ctl"><button type="button" class="ia-pausa" data-retomar="Retomar animações" hidden>Pausar animações</button></div>
             <div class="ia-etapa ia-painel">
               <div class="ia-tela ia-mesa" data-cena="mesa" aria-hidden="true">
@@ -958,12 +809,20 @@
               </div>
               <p class="ia-simples">O canal pede mais uma rodada de notas. O painel mostra o que isso muda no prazo e no gasto, eu acho a saída, e a liderança recebe o resumo no mesmo dia.</p>
             </div>
-            <p class="ia-fim"><button type="button" class="ia-segue"><small>A seguir</small> <span>A IA prepara, eu decido</span></button><button type="button" class="ia-volta">Recolher</button></p>
-              </div>
+              
             </div>
-            <div class="ia-cap">
-              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-frentes"><span class="ia-capn">A IA prepara, eu decido<small>6 frentes</small></span><span class="ia-gancho">Cronograma, financeiro, equipe, status, riscos e entregas: onde termina a IA e onde eu entro.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-ia" style="--i:0" d="M0 4.0h64"/><path class="m-b m-eu" style="--i:0" d="M78 4.0h42"/><path class="m-v m-ia" style="--i:1" d="M0 11.2h64"/><path class="m-b m-eu" style="--i:1" d="M78 11.2h42"/><path class="m-v m-ia" style="--i:2" d="M0 18.4h64"/><path class="m-b m-eu" style="--i:2" d="M78 18.4h42"/><path class="m-v m-ia" style="--i:3" d="M0 25.6h64"/><path class="m-b m-eu" style="--i:3" d="M78 25.6h42"/><path class="m-v m-ia" style="--i:4" d="M0 32.8h64"/><path class="m-b m-eu" style="--i:4" d="M78 32.8h42"/><path class="m-v m-ia" style="--i:5" d="M0 40.0h64"/><path class="m-b m-eu" style="--i:5" d="M78 40.0h42"/></svg></button></h4>
-              <div class="ia-corpo" id="cap-frentes">
+          </div></div>
+        </li>
+        <li class="linha ia-cap" style="--luz:150 124 255">
+          <div class="vidro" aria-hidden="true"></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-ia" style="--i:0" d="M0 4.0h64"/><path class="m-b m-eu" style="--i:0" d="M78 4.0h42"/><path class="m-v m-ia" style="--i:1" d="M0 11.2h64"/><path class="m-b m-eu" style="--i:1" d="M78 11.2h42"/><path class="m-v m-ia" style="--i:2" d="M0 18.4h64"/><path class="m-b m-eu" style="--i:2" d="M78 18.4h42"/><path class="m-v m-ia" style="--i:3" d="M0 25.6h64"/><path class="m-b m-eu" style="--i:3" d="M78 25.6h42"/><path class="m-v m-ia" style="--i:4" d="M0 32.8h64"/><path class="m-b m-eu" style="--i:4" d="M78 32.8h42"/><path class="m-v m-ia" style="--i:5" d="M0 40.0h64"/><path class="m-b m-eu" style="--i:5" d="M78 40.0h42"/></svg></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name ia-capt" aria-expanded="false" aria-controls="cap-frentes">A IA prepara, eu decido</button></h4>
+            <p class="dica"><span class="dica-frase">Cronograma, financeiro, equipe, status, riscos e entregas: onde termina a IA e onde eu entro.</span><span class="dica-miudo">6 frentes</span></p>
+            <span class="sinal" aria-hidden="true"><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="cap-frentes"><div>
+            <div class="ia-corpo">
             <table class="ia-frentes">
               <caption class="visually-hidden">Frentes de gestão: o que a IA prepara e o que eu decido</caption>
               <thead><tr><th scope="col">Frente</th><th scope="col">A IA prepara</th><th scope="col">Eu decido</th></tr></thead>
@@ -976,12 +835,20 @@
                 <tr><th scope="row">Entregas <span>especificação, QC e versões</span></th><td>Confere nome, duração, áudio e legenda com a especificação de cada canal.</td><td>O que está pronto para ir ao ar.</td></tr>
               </tbody>
             </table>
-            <p class="ia-fim"><button type="button" class="ia-segue"><small>A seguir</small> <span>Método</span></button><button type="button" class="ia-volta">Recolher</button></p>
-              </div>
+              
             </div>
-            <div class="ia-cap">
-              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-metodo"><span class="ia-capn">Método<small>5 regras</small></span><span class="ia-gancho">O que toda ferramenta precisa cumprir antes de entrar no fluxo.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-regra" style="--i:0" d="M2 2v40"/><path class="m-v m-regra" style="--i:1" d="M31 2v40"/><path class="m-v m-regra" style="--i:2" d="M60 2v40"/><path class="m-v m-regra" style="--i:3" d="M89 2v40"/><path class="m-v m-regra" style="--i:4" d="M118 2v40"/></svg></button></h4>
-              <div class="ia-corpo" id="cap-metodo">
+          </div></div>
+        </li>
+        <li class="linha ia-cap" style="--luz:150 124 255">
+          <div class="vidro" aria-hidden="true"></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path class="m-v m-regra" style="--i:0" d="M2 2v40"/><path class="m-v m-regra" style="--i:1" d="M31 2v40"/><path class="m-v m-regra" style="--i:2" d="M60 2v40"/><path class="m-v m-regra" style="--i:3" d="M89 2v40"/><path class="m-v m-regra" style="--i:4" d="M118 2v40"/></svg></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name ia-capt" aria-expanded="false" aria-controls="cap-metodo">Método</button></h4>
+            <p class="dica"><span class="dica-frase">O que toda ferramenta precisa cumprir antes de entrar no fluxo.</span><span class="dica-miudo">5 regras</span></p>
+            <span class="sinal" aria-hidden="true"><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="cap-metodo"><div>
+            <div class="ia-corpo">
           <div class="ia-metodo">
             <dl>
               <div class="ia-regra"><dt>Foco</dt><dd>Cada ferramenta resolve um gargalo real do fluxo. Nada entra por novidade.</dd></div>
@@ -991,12 +858,20 @@
               <div class="ia-regra"><dt>Inovação</dt><dd>Ferramentas próprias, desenvolvidas com IA e aprimoradas a cada projeto.</dd></div>
             </dl>
           </div>
-            <p class="ia-fim"><button type="button" class="ia-segue"><small>A seguir</small> <span>Do ingest à entrega</span></button><button type="button" class="ia-volta">Recolher</button></p>
-              </div>
+              
             </div>
-            <div class="ia-cap">
-              <h4><button type="button" class="ia-capt" aria-expanded="true" aria-controls="cap-etapas"><span class="ia-capn">Do ingest à entrega<small>16 usos · 6 etapas</small></span><span class="ia-gancho">Nas etapas da pós, a IA adianta o trabalho repetitivo, e a equipe chega antes ao que pede olhar.</span><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><rect class="m-tela" style="--i:0" x="1" y="1" width="36" height="19"/><rect class="m-tela" style="--i:1" x="42" y="1" width="36" height="19"/><rect class="m-tela" style="--i:2" x="83" y="1" width="36" height="19"/><rect class="m-tela" style="--i:3" x="1" y="24" width="36" height="19"/><rect class="m-tela" style="--i:4" x="42" y="24" width="36" height="19"/><rect class="m-tela" style="--i:5" x="83" y="24" width="36" height="19"/></svg></button></h4>
-              <div class="ia-corpo" id="cap-etapas">
+          </div></div>
+        </li>
+        <li class="linha ia-cap" style="--luz:150 124 255">
+          <div class="vidro" aria-hidden="true"></div>
+          <div class="cabeca">
+            <span class="janela" aria-hidden="true"><svg class="ia-mini" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><rect class="m-tela" style="--i:0" x="1" y="1" width="36" height="19"/><rect class="m-tela" style="--i:1" x="42" y="1" width="36" height="19"/><rect class="m-tela" style="--i:2" x="83" y="1" width="36" height="19"/><rect class="m-tela" style="--i:3" x="1" y="24" width="36" height="19"/><rect class="m-tela" style="--i:4" x="42" y="24" width="36" height="19"/><rect class="m-tela" style="--i:5" x="83" y="24" width="36" height="19"/></svg></span>
+            <h4 class="linha-tit" data-seguir="A seguir"><button type="button" class="row-name ia-capt" aria-expanded="false" aria-controls="cap-etapas">Do ingest à entrega</button></h4>
+            <p class="dica"><span class="dica-frase">Nas etapas da pós, a IA adianta o trabalho repetitivo, e a equipe chega antes ao que pede olhar.</span><span class="dica-miudo">16 usos<span class="dica-mais"> · 6 etapas</span></span></p>
+            <span class="sinal" aria-hidden="true"><span class="gel"><i>A seguir</i></span></span>
+          </div>
+          <div class="panel" id="cap-etapas"><div>
+            <div class="ia-corpo">
             <div class="ia-ctl"><button type="button" class="ia-pausa" data-retomar="Retomar animações" hidden>Pausar animações</button></div>
             <div class="ia-etapas">
               <div class="ia-etapa">
@@ -1107,37 +982,26 @@
                 </ul>
               </div>
             </div>
-            <p class="ia-fim"><button type="button" class="ia-volta">Recolher</button></p>
-              </div>
+              
             </div>
-          </div>
-        </div>
-        <div class="col">
-          <h3>Operação &amp; gestão</h3>
-          <ul><li>Cronograma macro</li><li>Orçamento e contratos</li><li>Alocação de equipe</li><li>Relatórios de status</li><li>Gestão de ativos</li><li>Padronização de pipeline</li><li>Padrões de streaming</li></ul>
-        </div>
-        <div class="col">
-          <h3>Edição &amp; finalização</h3>
-          <ul><li>DaVinci Resolve</li><li>Adobe Premiere Pro</li><li>Conform técnico e QC final</li><li>Organização de mídias</li><li>Rotinas de backup</li></ul>
-        </div>
-        <div class="col">
-          <h3>Conteúdo &amp; editorial</h3>
-          <ul><li>Roteiro de formatos</li><li>Promos</li><li>Curadoria de conteúdo</li><li>Análise de roteiro com NLP</li><li>Escrita crítica e curatorial</li></ul>
-        </div>
+          </div></div>
+        </li>
+      </ul>
+      <div class="colunas">
+        <div class="coluna"><h3>Operação &amp; gestão</h3><ul><li>Cronograma macro</li><li>Orçamento e contratos</li><li>Alocação de equipe</li><li>Relatórios de status</li><li>Gestão de ativos</li><li>Padronização de pipeline</li><li>Padrões de streaming</li></ul></div>
+        <div class="coluna"><h3>Edição &amp; finalização</h3><ul><li>DaVinci Resolve</li><li>Adobe Premiere Pro</li><li>Conform técnico e QC final</li><li>Organização de mídias</li><li>Rotinas de backup</li></ul></div>
+        <div class="coluna"><h3>Conteúdo &amp; editorial</h3><ul><li>Roteiro de formatos</li><li>Promos</li><li>Curadoria de conteúdo</li><li>Análise de roteiro com NLP</li><li>Escrita crítica e curatorial</li></ul></div>
       </div>
     </section>
 
-    <!-- 04 ESCRITA
-         Três textos, uma pergunta. Cada um é uma folha com a frase que o
-         resume, um trecho e as marcas de caneta de quem relê. Frases e
-         trechos são citações dos próprios textos (página no pé da folha);
-         nada inventado para enfeitar. -->
-    <section id="escrita" aria-label="Escrita">
-      <div class="head cut"><span class="n">04</span><h2>Escrita</h2></div>
-      <div class="esc-abre cut">
-        <p class="esc-lede">Três textos, uma pergunta: quem ganha com o que a TV chama de <em>qualidade</em>?</p>
-      </div>
-      <ul class="esc cut">
+    <!-- 04 ESCRITA: três textos, uma pergunta. Frases e trechos são citações dos
+         próprios textos (página no pé da folha); nada inventado para enfeitar. -->
+    <section class="sec sec--escrita" id="escrita" aria-label="Escrita">
+      <header class="sec-cab">
+        <h2 class="sec-tit">Escrita</h2>
+        <p class="sec-lede">Três textos, uma pergunta: quem ganha com o que a TV chama de <em>qualidade</em>?</p>
+      </header>
+      <ul class="esc">
         <li class="esc-item esc-blog">
           <p class="esc-tipo"><span class="esc-n">01</span><b>Blog</b><span class="esc-escala">Uma década</span></p>
           <div class="esc-folha">
@@ -1180,26 +1044,20 @@
           <p class="esc-sinopse"><em>Enlightened</em> (HBO, 2011) como caso-limite: uma dramédia que expõe os paradoxos de mercado da TV paga e o preço de sustentar um discurso de diferenciação. O artigo destrincha como o canal construiu a marca em cima do “não é TV” e o que acontece quando o próprio produto não cabe na régua que ele criou.</p>
           <span class="esc-cta" aria-hidden="true">Ler o artigo<span class="esc-seta">↗</span></span>
         </li>
-        <!-- Lab NLP fora do ar por ora. A página analise.html e o js/analise.js
-             continuam no repositório. Para religar, voltar a linha
-             <a href="analise.html">Lab NLP · O Ex-TV Nerd sob análise</a>
-             como um quarto .esc-item. -->
       </ul>
     </section>
 
-    <!-- 05 CONTATO -->
-    <section class="end cut" id="contato" aria-label="Contato">
-      <h2 class="end-big"><span class="end-ln"><span>Vamos</span></span> <span class="end-ln"><span><a class="mail" href="mailto:regispereiraregi@gmail.com">conversar.</a></span></span></h2>
-      <a class="end-mail" href="mailto:regispereiraregi@gmail.com">regispereiraregi@gmail.com<span class="end-mail-seta" aria-hidden="true">→</span></a>
-      <div class="end-links">
-        <a href="https://www.linkedin.com/in/regisregi" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="assets/RE_GIS_REGI_PORTFOLIO_CV_2027.pdf" download data-cv>CV em PDF ↓</a>
-      </div>
+    <!-- 05 CONTATO: a luz que abriu o site volta para fechar -->
+    <section class="fim" id="contato" aria-label="Contato">
+      <div class="fim-luz" aria-hidden="true"><img src="assets/luz.webp" alt="" loading="lazy" decoding="async"></div>
+      <h2 class="fim-tit"><span>Vamos</span> <span><a class="mail" href="mailto:regispereiraregi@gmail.com">conversar.</a></span></h2>
+      <p class="acoes"><a class="pilula pilula--branca fim-mail" href="mailto:regispereiraregi@gmail.com">regispereiraregi@gmail.com</a><a class="pilula pilula--vidro" href="https://www.linkedin.com/in/regisregi" target="_blank" rel="noopener">LinkedIn ↗</a><a class="pilula pilula--vidro" href="assets/RE_GIS_REGI_PORTFOLIO_CV_2027.pdf" download data-cv>CV em PDF ↓</a></p>
     </section>
 
-    <footer class="foot">
+    <footer class="rodape">
       <span>© 2027 Régis Regi · Rio de Janeiro</span>
       <span>Portfólio 2027</span>
+      <span class="rodape-lang"><a href="en/" hreflang="en" lang="en">English</a></span>
     </footer>
 
   </main>
@@ -1375,8 +1233,11 @@
   ]
 }
   </script>
-  <script src="js/entrada.js?v=0d7404f2"></script>
-  <script src="js/site.js?v=c1f08af0"></script>
+  <script src="js/streaming.js?v=51d9c66b"></script>
+  <script src="js/nome.js?v=1354b95e"></script>
+  <script src="js/cenas.js?v=7eb7670a"></script>
+  <script src="js/entrada.js?v=c4125fb5"></script>
+  <script src="js/site.js?v=0b69bbd6"></script>
   <script type="module" src="js/cv.js?v=ec59e970"></script>
   <script type="module" src="js/ia.js?v=a716486c"></script>
 </body>

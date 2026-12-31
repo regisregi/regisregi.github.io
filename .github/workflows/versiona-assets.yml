@@ -54,9 +54,11 @@ jobs:
               return hashlib.sha1(b).hexdigest()[:8]
 
           # arquivo -> (prefixo do caminho no HTML, lista de assets)
+          SITE = ['css/tokens.css', 'css/site.css', 'css/streaming.css', 'js/entrada.js', 'js/nome.js', 'js/site.js',
+                  'js/streaming.js', 'js/cenas.js', 'js/cv.js', 'js/ia.js']
           PAGINAS = {
-              'index.html':    ('',     ['css/tokens.css', 'css/site.css', 'js/entrada.js', 'js/site.js', 'js/cv.js', 'js/ia.js']),
-              'en/index.html': ('../',  ['css/tokens.css', 'css/site.css', 'js/entrada.js', 'js/site.js', 'js/cv.js', 'js/ia.js']),
+              'index.html':    ('',     SITE),
+              'en/index.html': ('../',  SITE),
               'analise.html':  ('',     ['css/style.css', 'js/analise.js']),
           }
 

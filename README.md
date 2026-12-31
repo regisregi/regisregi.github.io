@@ -1,6 +1,6 @@
 # Régis Regi · Portfólio 2027
 
-Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como **user site** (`regisregi.github.io`) com domínio próprio `regisregi.com`. O conceito visual é **minimalista em preto absoluto**: o trabalho vira um índice tipográfico gigante, com um único acento violeta, rail lateral de cenas e um efeito assinatura na abertura (o nome entra letra a letra). As quatro cores de frente de atuação (coordenação, roteiro, edição, curadoria) aparecem apenas nos pontos sob o nome, como identidade herdada das trilhas de NLE.
+Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como **user site** (`regisregi.github.io`) com domínio próprio `regisregi.com`. O conceito é o de **entrar numa televisão**: a TV liga, a abertura passa seis destaques como um serviço de streaming, e o resto é um portfólio para ser lido inteiro, com cada trabalho abrindo no próprio lugar. Preto absoluto, um acento violeta e vidro só como moldura.
 
 ## Estrutura
 
@@ -9,9 +9,14 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 ├── en/index.html               → mesma página em inglês, servida em /en/
 ├── analise.html                → Lab NLP (fora do ar: link comentado no index, ver Idiomas)
 ├── css/tokens.css              → design tokens (cores, fontes, ritmo) do index
-├── css/site.css                → estilos do index
+├── css/site.css                → base do index: CV, sala de projeção, cenas, folhas e telas de IA
+├── css/streaming.css           → a casca: abertura, barra, lista que abre, vidro (vem depois e manda)
 ├── css/style.css               → estilos do Lab NLP (analise.html)
-├── js/site.js                  → interação do index (assinatura, reveals, rail, índice, contagem)
+├── js/entrada.js               → a TV que liga na chegada
+├── js/streaming.js             → abertura com seis destaques, prateleira "Exibido em", barra, vidro
+├── js/nome.js                  → o nome desenhado com as linhas de varredura (WebGL)
+├── js/cenas.js                 → cenas da Mellin e do Mulheres que Escrevem (canvas)
+├── js/site.js                  → abrir e fechar as linhas, sala de projeção, demais cenas, medição
 ├── js/cv.js                    → visualizador do CV (abre o PDF dentro do site)
 ├── js/ia.js                    → telas animadas do bloco "IA na pós-produção" (Competências)
 ├── js/pdfjs/                   → PDF.js da Mozilla, sem alteração; só baixa no clique do CV
@@ -22,6 +27,8 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 │   ├── RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf → CV em inglês, linkado em "Download CV" (/en/)
 │   ├── og-regis-regi-2.jpg / -2-en.jpg      → imagens de compartilhamento 1200x630 (pt / en)
 │   ├── posters/                             → pôsteres e marcas dos painéis (ver posters/README.md)
+│   ├── capas/                               → a cena de cada linha (`-c` = celular, `j/` = janela, `marcas/` = marcas dos destaques)
+│   ├── mini/                                → pôsteres pequenos da parede da abertura
 │   └── favicon.svg
 ├── .github/workflows/atualiza-cv.yml     → sincroniza os dois CVs do Drive a cada 6 horas
 ├── .github/workflows/versiona-assets.yml → mantém o ?v= de css/js igual ao conteúdo
@@ -128,81 +135,51 @@ Para ver `projeto` como dimensão nos relatórios, é preciso registrá-la uma v
 
 Não há aviso de cookies no site. Se o tráfego da UE/LGPD virar preocupação, avaliar um banner de consentimento.
 
-## Topo do site: menu, glitch e faixa de marcas
+## A abertura (31/12/2026)
 
-A barra fixa tem três grupos de texto na mesma linha de base: seções à
-esquerda, nome no meio, e idioma, LinkedIn e CV à direita. No computador o
-nome pequeno só entra quando o nome gigante sai da tela (classe `nome-em-cena`
-no `<html>`, posta por `js/site.js`); a partir de 1200px ele cai no eixo da
-página, abaixo disso fica no meio do vão entre os grupos, e de 861 a 959px não
-entra, por falta de espaço. Até 860px as seções somem da barra, porque já estão
-na barra de cenas do pé, e o nome fica fixo à esquerda.
+Pedido do dono: a associação de entrar dentro de uma televisão, com o Apple TV
+como norte de linguagem e não de estrutura, porque "ainda é um portfólio
+profissional". O que veio da TV está na porta (destaques, cena, "A seguir"); o
+que é do portfólio não mudou de ideia: uma lista que se lê inteira.
 
-O LinkedIn fica no topo por decisão do dono: a palavra com a seta no computador
-e no tablet, o ícone no celular (até 640px), de pé na linha de base do texto.
-Abaixo de 360px o idioma mostra só a língua para a qual dá para trocar.
+- **A barra** é transparente sobre a abertura e vira vidro quando a página anda.
+  O nome pequeno só entra quando o grande sai (`nome-em-cena` no `<html>`). A
+  aba da seção que se lê é uma cápsula que enche. Até 860px o menu desce para
+  uma guia de vidro no pé. O LinkedIn fica no topo por decisão do dono.
+- **Seis destaques** (`.dq`), trocados a cada poucos segundos pelo
+  `js/streaming.js`: o nome e cinco trabalhos (`data-k` = a linha que o botão
+  abre). Pausa à vista, e escolher um ponto para a troca. Em tela baixa (iPhone
+  com as barras do Safari) o nome diminui para não entrar debaixo da barra: a
+  conta está em `.nome-lugar`, no `streaming.css`.
+- **O nome** (`js/nome.js`) é letra desenhada: linhas de varredura que engrossam
+  onde há traço, com o violeta, o magenta e o azul da entrada. O ponteiro curva
+  as linhas como um ímã. O texto continua no `<h1>`, para leitor de tela e
+  busca, e é ele que aparece se não houver placa de vídeo.
+- **Exibido em**: prateleira de pôsteres com setas; cada um abre a linha dele
+  (`data-alvo`). Imagem deitada leva `data-deitado`, senão a prateleira muda de
+  largura enquanto carrega.
+- `window.cenaParada = segundos` congela o nome e as cenas, para foto e teste.
 
-Duas peças novas na hero, escolhidas entre variantes prototipadas:
+## A lista que abre
 
-- **Glitch "corte de fita"** no nome (`.hero-name .ln::before/::after` em
-  `css/site.css`). Duas fatias saltam na lateral em amarelo (`--roteiro`) e
-  violeta (`--curadoria`), como emenda mal alinhada na ilha de edição. Ciclo
-  de 3,5s. As cópias nascem de `content: attr(data-txt)`, então o HTML
-  carrega o `data-txt` em cada `.ln` com o mesmo texto visível — se um dia
-  o nome mudar, mudar os dois juntos ou o glitch mostra o nome antigo.
-- **Faixa de marcas com rótulo fixo** (`.marcas` logo abaixo do `.hero-pe`).
-  Rolagem infinita sem JavaScript: a lista de marcas existe duas vezes dentro
-  de `.marcas-trilho` e a faixa anda `-50%`, então o ponto de emenda cai onde
-  a segunda cópia começa e o laço não salta. A segunda cópia é
-  `aria-hidden="true"`, para não duplicar para leitor de tela. As marcas são
-  wordmark tipográfico, não logo de arquivo, e vêm só do que o CV lista:
-  Netflix, Disney+, Star+, HBO Max, Paramount+, Discovery+, A&E, Canal
-  Brasil, Canal OFF, TNT, Porta dos Fundos. São 11, e o número "Plataformas
-  & canais" da faixa de estatísticas acompanha essa lista: ao incluir ou tirar
-  um nome, mudar o número nos dois idiomas. Em telas até 640px o rótulo some
-  e só a faixa fica, para não brigar por espaço com o nome.
+Trabalho e os capítulos de IA usam a mesma peça, `.linha`: uma vitrine de vidro
+com a janela (a cena da obra e a marca), o nome, a frase que puxa e o sinal.
 
-Os dois desligam em `prefers-reduced-motion: reduce`: o glitch para e some,
-a faixa vira lista estática sem a segunda cópia oculta.
-
-## Incentivo a abrir as linhas de Trabalho
-
-Feedback real: no celular ninguém percebia que cada linha de trabalho abre
-(o único sinal era um "+" pequeno). Decidido por um painel de design com
-quatro abordagens independentes, julgadas e sintetizadas em duas camadas
-que reusam o vocabulário visual que o site já tem, sem inventar cor, ícone
-ou tooltip novo (`css/site.css`):
-
-- **Peso Assentado (permanente, sem JS/animação).** O `.row-plus` ("+") para
-  de se comportar como metadado sussurrado (mono pequeno, `--dim`) e passa a
-  pesar como controle secundário: `font-weight: 700`,
-  `font-size: clamp(1.3rem, 3vw, 1.9rem)`, `color: var(--ink)`. Escopado com
-  `:not(.row-ext):not(.row-go)` porque essas duas classes reusam `.row-plus`
-  só pelo grid, na seta de saída de Escrita (↗ →), que precisa continuar
-  leve. Funciona em toda linha, sempre, com ou sem JavaScript, com ou sem
-  `prefers-reduced-motion` — é a correção que nunca falha.
-- **Varredura de entrada (reforço animado, uma vez por carregamento).** Ao
-  a lista de Trabalho entrar em cena, uma passagem única de cima a baixo
-  reproduz, linha a linha, os MESMOS valores que `.row:hover` já usa (cor
-  accent, deslocamento do nome, fio embaixo) — não é vocabulário novo, é o
-  estado de interação real acontecendo sem precisar de dedo ou mouse.
-  Reaproveita o `IntersectionObserver` que já existe para `.cut` em
-  `js/site.js` (fire-once, nenhum observer novo). Escopado com
-  `:is(#trabalho, #work)` porque o id da seção muda por idioma (`#trabalho`
-  no pt-BR, `#work` no en) e as duas páginas carregam este mesmo CSS.
-
-Também corrigido no caminho, pré-requisito técnico independente da escolha
-acima: `.row:hover` não estava escopado a dispositivo com hover de verdade.
-Sem esse escopo, um toque no celular deixava a linha "presa" na cor de hover
-até o próximo toque em outro lugar da tela, porque touch simula hover ao
-tocar mas não tem como "tirar o mouse de cima" para sair dele. Agora vive em
-`@media (hover: hover) and (pointer: fine)`; `:focus-within` continua fora
-do escopo, porque navegação por teclado não deve depender de hover.
-
-As quatro propostas descartadas (incluindo um coachmark de abertura
-automática e um efeito de dobradiça ligado ao scroll via
-`animation-timeline: view()`) e o raciocínio completo do julgamento ficam
-fora do repositório — foram avaliação de processo, não decisão final.
+- **Abre no lugar, uma por vez.** Um clique em qualquer ponto da cabeça abre; se
+  a de cima estava aberta, a página sobe até a nova e só então a de cima fecha,
+  fora da vista e com a rolagem compensada (por isso `overflow-anchor: none` no
+  `main`). Esc fecha. "Abrir todos" é para quem quer varrer.
+- **A próxima se apresenta**: com uma aberta, a de baixo troca o "+" por "A
+  seguir". A primeira linha já chega aberta, para mostrar o que há dentro das
+  outras.
+- **A luz é a da obra**: `--luz` no `<li>` (três números RGB) tinge a borda, o
+  brilho e a ficha. A cena fica em `.vidro > .cena`, com o recorte em `--foco`.
+- **Fechada não é apagada**: `hidden="until-found"`, então o Ctrl+F acha e abre.
+  Sem JS, tudo aberto.
+- O endereço acompanha (`#dot`, `#pista`) e serve de link direto. A troca de
+  idioma leva junto o trabalho aberto.
+- **Vidro é moldura, nunca fundo de texto corrido.** O acabamento (reflexo, gel,
+  luz) é a parte Frutiger Aero do pedido, em versão escura.
 
 ## Escrita: folhas em revisão
 
@@ -212,6 +189,8 @@ marcas de caneta de quem relê (sublinhado, círculo, risco, nota à margem).
 - **Frases e trechos são citações dos próprios textos**, com a página no pé.
   Ao trocar, copiar do original. No inglês, tudo vem traduzido: frase, nota
   à mão e trecho.
+- As folhas são de gel, em azul, violeta e magenta: as cores da luz do nome.
+  Decisão do dono: nada de verde, vermelho ou amarelo aqui.
 - `Newsreader` (serifa) e `Nothing You Could Do` (letra de mão) só existem
   dentro do papel. Em volta vale a gramática das outras seções: lede em
   Anton com uma palavra no acento, colunas com fio, número mono e título.
@@ -236,6 +215,8 @@ varredura da tela, em WebGL, sem vídeo e sem biblioteca.
   (`#gestao`, `#dot`): quem recebeu um link de candidatura cai no conteúdo.
 - **Não prende ninguém**: clique, toque, tecla ou rolagem pulam. Aparelho sem
   placa de vídeo, ou lento demais, abre o site direto.
+- **Termina no nome novo**: a entrada pede a máscara das letras ao `js/nome.js`
+  (`window.nomeLuz.mascara()`), então as linhas dela viram as linhas dele.
 - **Para rever**: `regisregi.com/?tv`.
 - **Ritmo**: os tempos estão todos na tabela do começo do arquivo, em
   milésimos de segundo, um par [começa, termina] para cada movimento.
@@ -267,7 +248,7 @@ mesmo dia: parecia texto interrompido e a seção ainda tinha três telas.
 
 - **Sempre à mostra**: a intenção e a experiência em gestão. É o que uma vaga
   de coordenação pergunta primeiro.
-- **Quatro capítulos** (`.ia-cap`) na gramática de Trabalho: nome, quantidade,
+- **Quatro capítulos** (`.linha`, a mesma peça de Trabalho): nome, quantidade,
   uma frase que pede resposta e a miniatura do que há dentro. Chegam fechados,
   abre um por vez, e "A seguir" leva ao próximo.
 - **Fechado não é apagado**: `hidden="until-found"`, o Ctrl+F acha e abre. Sem
@@ -430,16 +411,17 @@ tem limite de 100 GB por mês.
 
 ## Espelho computador ↔ celular
 
-Cada recurso visual tem duas faces, uma para o mouse e outra para o dedo, e as duas dizem a mesma coisa (bloco `ESPELHO` no fim de `css/site.css` e de `js/site.js`):
+Cada recurso visual tem duas faces, uma para o mouse e outra para o dedo, e as duas dizem a mesma coisa (`css/streaming.css` e `js/streaming.js`):
 
 | Recurso | Computador | Celular |
 |---|---|---|
-| Vitrine "Na tela" | faixa de pôsteres e frames sob o panorama; mouse em cima pausa e destaca | mesma faixa, menor; dedo pousado pausa |
-| Prévia do trabalho | passar o mouse numa linha fechada faz o material dela seguir o cursor | a linha que cruza o meio da tela acende a tira de miniaturas |
-| Navegação por cenas | menu no topo e, acima de 1279px, rail lateral com timecode | barra de cenas no pé da tela, depois da abertura |
-| Material do painel | contact sheet em grade | fita deslizável com encaixe |
+| Abertura | cena à direita, texto à esquerda; o ponteiro curva o nome | cena ao fundo, texto embaixo; arrastar troca o destaque |
+| Exibido em | prateleira com setas nas pontas | a mesma, com o dedo |
+| Linha de trabalho | o vidro acende e a janela fica limpa sob o ponteiro | a janela fica limpa depois que a linha foi aberta |
+| Menu | abas no topo | guia de vidro no pé |
+| Material do painel | fileira de pôsteres sobre a cena | fita deslizável com encaixe |
 
-Tudo sai das imagens que já estão dentro de cada painel de Trabalho. Pôster novo entra no painel e aparece sozinho na vitrine, na prévia e na tira, nos dois idiomas. Clicar numa peça da vitrine abre a linha certa pelo mesmo caminho do "Exibido em" (`data-alvo`).
+Pôster novo entra no painel do trabalho e na prateleira "Exibido em", nos dois idiomas.
 
 ## Pixel da Meta (ligado)
 
@@ -499,7 +481,14 @@ aberta**, e reprova:
 | `clique-bloqueado` | algo por cima do nome da linha, que não recebe o clique |
 | `img-quebrada` / `img-sem-alt` / `ancora-sem-destino` / `erro-js` | o básico |
 | `entrada` | a TV da chegada que não desenha, não termina, não pula, repete na visita, toca com endereço direto ou segura quem não tem placa de vídeo |
-| `capitulo` | capítulo de Competências que não abre, ou que ao recolher perde o título de vista |
+| `linhas` / `nao-cabe` | trabalho ou capítulo que não abre sozinho, não pousa à vista, não cabe na tela do computador ou não fecha com Esc |
+| `abertura` | destaque que não troca, pausa que não pausa, nome que não é desenhado (ou que some quando a placa falha), destaque debaixo da barra em tela baixa |
+| `cena` | canvas que não desenha ou não anda |
+| `fila-muda-de-tamanho` / `seta` | "Exibido em" que muda de largura enquanto carrega ou não chega à última |
+| `bloco-em-branco` | conteúdo que espera a rolagem e não aparece |
+| `parou-no-meio` | o próprio teste quebrou naquela tela: olhar antes de confiar no resto |
+| `texto-cortado` / `texto-recortado` | texto que não cabe na própria caixa |
+| `contagem` / `fora-do-eixo` | número que não bate com a lista; coisa fora da margem única |
 | `pt-en-diferentes` | PT e EN com estrutura diferente (seções, linhas, imagens por painel) |
 | `pouso-errado` | endereço direto (`#gestao`, `#escrita`) que para longe do título quando as fontes demoram |
 
@@ -510,7 +499,7 @@ Rodar na máquina:
 
 ```bash
 python3 -m http.server 8080 &
-node tools/qa/qa.js            # completo, ~1 min
+node tools/qa/qa.js            # completo, uns 8 min; LARGURAS=390,1440 LINGUAS=pt encurta
 node tools/qa/qa.js --rapido   # 390, 820, 1280 e 1440
 ```
 
@@ -550,16 +539,15 @@ O Lab NLP depende de `api.rss2json.com` (o Medium bloqueia leitura server-side, 
 ## O que personalizar
 
 - **CV**: não trocar os PDFs na mão. Os dois são sincronizados do Google Drive por GitHub Actions (ver *CV sincronizado do Drive*). Basta subir a versão nova no Drive.
-- **Cores do index**: tudo em `css/tokens.css`, com a regra de uso de cada cor comentada. `--accent` (violeta) é a única cor de interface; as quatro cores de frente (`--coord`, `--roteiro`, `--edicao`, `--curadoria`) só aparecem nos pontos sob o nome.
+- **Cores do index**: `css/tokens.css`, com a regra de uso de cada cor comentada. `--accent` (violeta) é a única cor de interface; as quatro cores de frente (`--coord`, `--roteiro`, `--edicao`, `--curadoria`) são os leds da abertura, de Sobre e da lista. A luz de cada obra é o `--luz` da linha dela.
 - **Cores do Lab**: `:root` no topo do `css/style.css` (paleta de dados validada para daltonismo).
-- **Trabalhos**: cada experiência é um `<li class="row">` no `index.html` (número, nome-botão, meta, painel expansível com descrição). Para adicionar, copiar uma linha e renumerar.
-- **Dois tipos de linha**: a que **expande** um painel é `<li class="row">` com `<button class="row-name">` e afordância `+`. A que **leva para fora** é `<li class="row row-out">` com um único `<a class="row-hit">` envolvendo os quatro spans: o `<a>` assume o grid e o padding, então a faixa inteira é clicável, e o nome vem sublinhado com a seta `↗` em violeta. Não misturar os dois numa linha só.
-- **Um eixo só**: título, frase de abertura e conteúdo de toda seção começam em `--edge`; o número da seção fica em cima do título, não ao lado. As colunas usam o vão único `--vao` (os dois em `css/tokens.css`), com largura igual e fio no meio do vão. Acima de 860px o painel de um trabalho começa debaixo do nome dele; até 860px, na margem. O rail cabe na margem e, no hover, acende o nome da cena no menu do topo. O `tools/qa/qa.js` reprova (`fora-do-eixo`) o que sair disso.
-- **Pôsteres**: cada painel de trabalho pode ter um `<div class="sheet">` no fim, com um `<figure>` por produção. Célula recortada em 2:3, **em cor cheia desde o repouso**; no hover a moldura interna acende no acento e a imagem clareia de leve. Dentro da peça a fileira começa **no eixo do texto**, à esquerda, com a legenda também à esquerda. Célula com base de 130px que cresce até 185px, com teto de 1240px e `width: 100%` junto do `margin-inline: auto` (sem o `width` a margem automática tira o stretch do item de grid e o bloco encolhe). O maior painel tem 6 pôsteres (DOT Cine) e sai em fileira única a partir de ~1060px; abaixo disso quebra, e cada fileira sai centrada. Pôster de produção com material público é link para o mesmo destino do `.plink` do texto; sem material, entra como `<figure class="mute">` sem link. Arquivos e nomes em `assets/posters/README.md`.
+- **Trabalhos**: cada experiência é um `<li class="linha row">` nos dois HTML: a cena (`.vidro`), a cabeça (janela, nome, frase, sinal) e o painel. Para adicionar, copiar uma linha, renumerar e pôr as imagens em `assets/capas/` e `assets/capas/j/`.
+- **Um eixo só**: título, frase e conteúdo de toda seção começam na mesma margem (`--borda`); o vidro das linhas sai dela (`--sai`), o texto não. O `tools/qa/qa.js` reprova o que sair disso.
+- **Pôsteres**: um `<figure>` por produção na `.sheet` do painel, em 2:3 e em cor cheia. Com material público, o pôster é link e abre a sala de projeção; sem material, `<figure class="mute">`. Arquivos e nomes em `assets/posters/README.md`.
 - **Medida do painel**: o `max-width: 70ch` fica nos `<p>` e na `.tagline`, não no `.panel-inner`. Assim o texto mantém a medida de leitura e o contact sheet usa a largura inteira da linha.
 - **Links de material**: inline no corpo do parágrafo, com a classe `.plink` (itálico, sublinhado, azul, seta ↗), no lugar exato onde o título do projeto é citado — não em lista de chips no fim do parágrafo. Se o texto não citar o título por nome, inserir a citação para o link ter onde pousar (ver DOT Cine e Porta dos Fundos como exemplo). Sem link conhecido, o título fica só em `<strong>`.
 - **Contato**: e-mail e LinkedIn na seção `#contato`. Por decisão do dono, o site não expõe telefone nem retrato; não reintroduzir.
 
 ## Créditos técnicos
 
-Fontes via Google Fonts (Anton, Archivo e Space Mono). Sem dependências, sem frameworks, com skip link, foco visível, contraste AA, paleta de dados do Lab validada para daltonismo e `prefers-reduced-motion` respeitado (a abertura letra a letra e a contagem dos números desligam).
+Fontes via Google Fonts (Anton, Archivo e Space Mono). Sem dependências, sem frameworks, com skip link, foco visível, contraste AA e paleta de dados do Lab validada para daltonismo. O movimento é suave e não pisca; por decisão do dono ele continua com "reduzir movimento" ligado, e a abertura e as telas de IA têm botão de pausa.

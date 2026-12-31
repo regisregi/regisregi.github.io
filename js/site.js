@@ -1,7 +1,8 @@
 /* RÉGIS REGI · portfólio — comportamento
    Efeito assinatura: nome da hero entra letra a letra (porte vanilla de SplitText).
-   Suporte: reveals por IntersectionObserver, rail de cenas, índice expansível,
-   contagem dos números do panorama. Tudo respeita prefers-reduced-motion. */
+   Suporte: as linhas que abrem (Trabalho e capítulos de IA), sala de projeção,
+   teasers e as cenas desenhadas. A casca (abertura, barra, vidro) mora no
+   streaming.js. */
 (function () {
   "use strict";
 
@@ -90,62 +91,9 @@
      recurso. */
   document.addEventListener("touchstart", function () {}, { passive: true });
 
-  /* segurar a fita: pousar o dedo pausa o marquee de marcas, o mesmo gesto
-     que o hover já faz no desktop — a lista é credencial e precisa ser
-     legível também no toque. Pointer Events passivos, nenhum preventDefault:
-     o scroll vertical segue intacto. pointercancel é inegociável — quando o
-     navegador toma o gesto para si (scroll), sem ele a fita ficaria presa.
-     Com reduce-motion o trilho nem anda, então nem ligamos. */
-  var faixaMarcas = document.querySelector(".marcas-faixa");
-  if (faixaMarcas && !reduceMotion) {
-    var soltarFita = function () { faixaMarcas.classList.remove("presa"); };
-    faixaMarcas.addEventListener("pointerdown", function () {
-      faixaMarcas.classList.add("presa");
-    }, { passive: true });
-    faixaMarcas.addEventListener("pointerup", soltarFita, { passive: true });
-    faixaMarcas.addEventListener("pointercancel", soltarFita, { passive: true });
-    faixaMarcas.addEventListener("pointerleave", soltarFita, { passive: true });
-  }
-
-  /* playhead: o timecode do rail corre com a rolagem, 3px = 1 quadro a
-     24fps. O rail diz QUAL cena; o timecode dá a posição contínua, como o
-     playhead numa timeline. O gate é o complemento EXATO da consulta que
-     esconde o rail no CSS (max-width: 860px) — min-width: 861px deixava
-     larguras fracionárias entre 860 e 861 com rail visível e módulo morto,
-     a mesma colisão que o recuo do índice já documenta no site.css. Só o
-     módulo armado põe .tc-vivo no html, e só .tc-vivo mostra o span: boot
-     em tela estreita ou com menos-movimento degrada para "timecode
-     ausente", nunca "congelado em 00:00:00:00". Avaliado uma vez no boot:
-     religar em resize custaria mais que o caso de borda vale. textContent
-     só quando o quadro muda, para scroll subpixel não repintar à toa. */
-  var railTc = document.querySelector(".rail-tc");
-  if (railTc && !reduceMotion && !window.matchMedia("(max-width: 860px)").matches) {
-    var tcDois = function (n) { return (n < 10 ? "0" : "") + n; };
-    var tcQuadro = -1;
-    var tcAgendado = false;
-    var tcPintar = function () {
-      tcAgendado = false;
-      /* Math.max: o overscroll elástico do Safari (macOS e iPad) deixa o
-         pageYOffset NEGATIVO durante o rubber band, e -3 sairia impresso
-         como "0-1:0-1:0-1:0-3" no rail */
-      var q = Math.round(Math.max(0, window.pageYOffset || 0) / 3);
-      if (q === tcQuadro) { return; }
-      tcQuadro = q;
-      var s = Math.floor(q / 24);
-      railTc.textContent = tcDois(Math.floor(s / 3600)) + ":" +
-        tcDois(Math.floor(s / 60) % 60) + ":" + tcDois(s % 60) + ":" +
-        tcDois(q % 24);
-    };
-    window.addEventListener("scroll", function () {
-      if (!tcAgendado) { tcAgendado = true; window.requestAnimationFrame(tcPintar); }
-    }, { passive: true });
-    document.documentElement.classList.add("tc-vivo");
-    tcPintar();                    /* estado inicial: quem chega por âncora não começa em zero */
-  }
-
   /* assinatura: quebra cada linha do nome em letras com atraso escalonado.
      O h1 leva aria-label com o nome íntegro; as letras ficam aria-hidden. */
-  var name = document.querySelector(".hero-name");
+  var name = document.querySelector(".nome");
   if (name && !reduceMotion) {
     var lines = Array.prototype.map.call(name.querySelectorAll(".ln"), function (ln) {
       return ln.textContent.trim();
@@ -171,149 +119,50 @@
     });
   }
 
-  /* corte: cada bloco entra quando aparece */
-  var cuts = document.querySelectorAll(".cut");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        /* 12% do bloco, ou 120px dele. Só a porcentagem deixava bloco comprido
-           em branco: no celular Competências passa de 4.800px, 12% disso não
-           cabe na tela e o conteúdo nunca aparecia. */
-        if (e.isIntersecting && (e.intersectionRatio >= 0.12 || e.intersectionRect.height >= 120)) {
-          e.target.classList.add("in"); io.unobserve(e.target);
-        }
-      });
-    }, { threshold: [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.1, 0.12], rootMargin: "0px 0px -8% 0px" });
-    cuts.forEach(function (c) { io.observe(c); });
-  } else {
-    cuts.forEach(function (c) { c.classList.add("in"); });
-  }
+  /* ---------- as linhas que abrem ----------
+     Trabalho e os capítulos de IA são a mesma lista: a linha inteira abre no
+     lugar e o nome é o botão. Cinco regras:
 
-  /* panorama: números contam até o valor ao entrar em cena */
-  var stats = document.querySelectorAll(".stat dd");
-  if (stats.length && !reduceMotion && "IntersectionObserver" in window) {
-    var animateCount = function (el) {
-      var raw = el.textContent.trim();
-      var target = parseInt(raw, 10);
-      if (isNaN(target)) { return; }
-      var suffix = raw.replace(/^\d+/, "");
-      var pad = raw.length - suffix.length;
-      var t0 = null;
-      var dur = 900;
-      var step = function (ts) {
-        if (!t0) { t0 = ts; }
-        var p = Math.min((ts - t0) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        var v = String(Math.round(target * eased));
-        while (v.length < pad) { v = "0" + v; }
-        el.textContent = v + suffix;
-        if (p < 1) { requestAnimationFrame(step); }
-      };
-      requestAnimationFrame(step);
-    };
-    var seen = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { animateCount(e.target); seen.unobserve(e.target); }
-      });
-    }, { threshold: 0.4 });
-    stats.forEach(function (s) { seen.observe(s); });
-  }
+     1. UMA ABERTA POR VEZ, POR SEÇÃO. A anterior fecha sozinha. Se ela está
+        ACIMA da linha tocada, só fecha depois que saiu da tela: a linha sobe
+        inteira até o alto e nada pula. Se está abaixo, fecha junto. "Abrir
+        todos" suspende a regra.
 
-  /* topo: o nome pequeno espera o gigante da abertura sair de cena */
-  var nomeGrande = document.querySelector(".hero-name");
-  if (nomeGrande && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) {
-      document.documentElement.classList.toggle("nome-em-cena", es[es.length - 1].isIntersecting);
-    }, { rootMargin: "-75px 0px 0px 0px" }).observe(nomeGrande);
-  }
+     2. A PRÓXIMA FICA ACESA (.a-seguir). Quem termina de ler um trabalho
+        encontra o seguinte logo embaixo, com o convite no lugar do +.
 
-  /* cena ativa no rail e no menu do topo. aria-current acompanha a classe,
-     para o leitor de tela saber em que cena está sem depender da cor. */
-  var railLinks = {};
-  document.querySelectorAll(".rail a, .top-nav a").forEach(function (a) {
-    (railLinks[a.dataset.sec] = railLinks[a.dataset.sec] || []).push(a);
-  });
-  if ("IntersectionObserver" in window) {
-    /* a cena é a que cruza o meio da tela, menos no fim da página: Contato é
-       curto e, em tela alta (tablet), nunca chega ao meio. Sem o fim, o menu
-       ficava parado em Escrita com o e-mail na tela. */
-    var noMeio = "", noFim = false, itens = document.querySelectorAll(".rail a"), ultima = itens.length ? itens[itens.length - 1].dataset.sec : "";
-    var marca = function () {
-      var cena = noFim ? ultima : noMeio;
-      Object.keys(railLinks).forEach(function (k) {
-        railLinks[k].forEach(function (a) {
-          a.classList.toggle("on", k === cena);
-          if (k === cena) { a.setAttribute("aria-current", "true"); } else { a.removeAttribute("aria-current"); }
-        });
-      });
-    };
-    var verFim = function () {
-      var f = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-      if (f !== noFim) { noFim = f; marca(); }
-    };
-    window.addEventListener("scroll", verFim, { passive: true });
-    window.addEventListener("resize", verFim, { passive: true });
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { noMeio = e.target.id; } });
-      marca();
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    /* abertura e panorama como sentinelas sem link: quando uma delas entra
-       na faixa, o rail é limpo e nenhuma cena fica marcada. Sem isto, quem
-       voltava ao topo deixava o 01 aceso. Observadas ANTES das seções para
-       que, no mesmo lote, a seção que entra seja a última e vença. */
-    [".hero", ".stats-band"].forEach(function (sel) {
-      var s = document.querySelector(sel);
-      if (s) { spy.observe(s); }
-    });
-    /* os ids das seções vêm do próprio rail, então o mesmo script serve
-       para a página em português e para a versão em inglês em /en/ */
-    Object.keys(railLinks).forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) { spy.observe(el); }
-    });
-  }
-  /* ---------- índice de Trabalho ----------
-     A linha inteira expande, o nome é o botão. Quatro regras:
+     3. ENDEREÇO PRÓPRIO. Abrir grava #dot, #porta... na barra
+        (replaceState, nunca pushState: o voltar continua saindo do site), e
+        chegar com o endereço abre a linha. A chave é o id do painel sem o
+        "p-": como nenhum elemento tem esse id, o navegador não tenta rolar
+        sozinho até um painel de altura zero. A primeira linha chega aberta,
+        sem endereço e sem contar no Analytics.
 
-     1. UM PAINEL POR VEZ, EM CORTE SECO. Abrir uma linha fecha a que
-        estava aberta. Antes cada clique só alternava a própria linha:
-        duas tentativas e o índice de onze linhas virava um corredor de
-        painéis. A anterior fecha SEM transição e a rolagem desconta, no
-        mesmo quadro, a altura que sumiu acima da âncora (a linha tocada,
-        ou o link clicado no "Exibido em"), para nada fugir do dedo.
+     4. PAINEL FECHADO SAI DO TAB E DO LEITOR DE TELA. Onde existe
+        hidden="until-found", o texto segue achável no Ctrl+F e a busca ABRE
+        a linha; onde não existe, aria-hidden e tabindex resolvem o Tab sem
+        tirar o texto da busca. Enquanto a altura recolhe, inert segura o
+        mesmo papel.
 
-     2. ENDEREÇO PRÓPRIO. Abrir grava #dot, #porta... na barra
-        (replaceState, nunca pushState: o voltar continua saindo do site,
-        não vira desfazer), e chegar com o endereço abre a linha. A chave
-        é o id do painel sem o "p-" de propósito: como nenhum elemento tem
-        esse id, o navegador não tenta rolar sozinho até um painel de
-        altura zero e brigar com a chegada.
+     5. Esc com o foco dentro da linha fecha e devolve o foco ao nome.
 
-     3. PAINEL FECHADO SAI DO TAB E DO LEITOR DE TELA. Fechado só por
-        altura zero, os 21 links de dentro continuavam no caminho do Tab
-        (21 de 60 paradas). Onde existe hidden="until-found", o texto
-        segue achável no Ctrl+F e a busca ABRE a linha; onde não existe,
-        aria-hidden e tabindex resolvem o Tab sem tirar o texto da busca.
-        Enquanto a altura recolhe, inert segura o mesmo papel.
-
-     4. Esc com o foco dentro da linha fecha e devolve o foco ao nome.
-
-     Com menos-movimento, abrir e fechar também são secos.
      Cliques em links de dentro do painel passam direto. */
-  var rows = Array.prototype.filter.call(document.querySelectorAll(".row"), function (r) {
+  var linhas = Array.prototype.filter.call(document.querySelectorAll(".linha"), function (r) {
     return !!r.querySelector("button.row-name") && !!r.querySelector(".panel");
   });
   var mqSemMovimento = MOV_NUNCA;
   var ATE_ACHAR = "onbeforematch" in document.body;
   var FOCAVEIS = "a[href], button, iframe, [tabindex]";
-  /* ficha de chegada: só a última intenção do visitante abre. Um clique
-     numa linha, a busca ou outra chegada matam a que estava a caminho. */
+  /* ficha de chegada: só a última intenção do visitante vale. Um clique numa
+     linha, a busca ou outra chegada matam a que estava a caminho. */
   var vezDaChegada = 0;
 
   function botaoDe(row) { return row.querySelector("button.row-name"); }
   function painelDe(row) { return row.querySelector(".panel"); }
-  function mioloDe(row) { var p = painelDe(row); return p ? p.firstElementChild : null; }
-  function chaveDe(row) { var p = painelDe(row); return p && p.id ? p.id.replace(/^p-/, "") : ""; }
+  function mioloDe(row) { return painelDe(row).firstElementChild; }
+  function chaveDe(row) { return /^p-/.test(painelDe(row).id) ? painelDe(row).id.slice(2) : ""; }
+  function irmas(row) { var s = row.closest("section"); return linhas.filter(function (r) { return r.closest("section") === s; }); }
+  function todasAbertas(row) { return row.closest("section").classList.contains("tudo-aberto"); }
 
   /* html{scroll-behavior:smooth} animaria qualquer scrollTo: o salto seco
      desliga a regra só durante a chamada, o mesmo truque da sala */
@@ -323,35 +172,28 @@
     window.scrollTo(0, Math.max(0, y));
     h.scrollBehavior = antes;
   }
-  /* o topo da linha menos o scroll-margin-top dela (o respiro do topo
-     fixo, lido do CSS para não duplicar a medida). Mede onde a linha VAI
-     assentar: enquanto a lista não foi revelada, cada linha vem 24px
-     abaixo por translateY (.js .cut > *), e o getBoundingClientRect conta
-     o transform. Sem o desconto, quem chegava pelo "Exibido em" ou por
-     #dot parava 24px acima, com o nome debaixo da barra. */
+  /* onde a linha vai assentar: o topo dela menos o scroll-margin-top (o
+     respiro da barra, lido do CSS), descontado o deslize de quem ainda está
+     entrando em cena */
   function alvoDe(row) {
     var margem = parseFloat(getComputedStyle(row).scrollMarginTop) || 0;
     return Math.max(0, row.getBoundingClientRect().top - desvioDe(row) + window.pageYOffset - margem);
   }
   function desvioDe(el) {
-    var tr = getComputedStyle(el).transform;
-    if (!tr || tr === "none") { return 0; }
-    try {
-      var Matriz = window.DOMMatrixReadOnly || window.WebKitCSSMatrix;
-      return Matriz ? new Matriz(tr).m42 : 0;
-    } catch (err) { return 0; }
+    var Matriz = window.DOMMatrixReadOnly || window.WebKitCSSMatrix, soma = 0;
+    for (; el && el !== document.body; el = el.parentElement) {
+      var tr = getComputedStyle(el).transform;
+      if (tr && tr !== "none" && Matriz) { try { soma += new Matriz(tr).m42; } catch (err) {} }
+    }
+    return soma;
   }
-  /* o mesmo para uma seção (#gestao): o respiro é o do salto nativo, com o
-     scroll-padding do html, e quem ainda pode estar 24px abaixo é o bloco
-     da revelação que a contém. */
   function alvoDaSecao(sec) {
-    var bloco = sec.closest(".cut > *");
     var recuo = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    return Math.max(0, alvoDe(sec) - (bloco && bloco !== sec ? desvioDe(bloco) : 0) - recuo);
+    return Math.max(0, alvoDe(sec) - recuo);
   }
 
   function selar(row) {
-    var m = mioloDe(row); if (!m) { return; }
+    var m = mioloDe(row);
     m.inert = false;              /* inert tiraria o texto da busca; o selo cuida do Tab */
     if (ATE_ACHAR) { m.setAttribute("hidden", "until-found"); return; }
     m.setAttribute("aria-hidden", "true");
@@ -363,7 +205,7 @@
     });
   }
   function desselar(row) {
-    var m = mioloDe(row); if (!m) { return; }
+    var m = mioloDe(row);
     window.clearTimeout(row._selo);
     m.inert = false;
     m.removeAttribute("hidden");
@@ -389,29 +231,30 @@
     return /^[a-z0-9-]+$/i.test(k) ? k : "";
   }
   function linhaDoHash() {
-    var k = chaveDoHash();
-    var p = k ? document.getElementById("p-" + k) : null;
-    var r = p && p.classList.contains("panel") ? p.closest(".row") : null;
-    return r && rows.indexOf(r) >= 0 ? r : null;
+    var k = chaveDoHash(), p = k ? document.getElementById("p-" + k) : null, r = p && p.closest(".linha");
+    return r && linhas.indexOf(r) >= 0 ? r : null;
   }
   function secaoDoHash() {
-    var k = chaveDoHash();
-    var el = k ? document.getElementById(k) : null;
+    var k = chaveDoHash(), el = k ? document.getElementById(k) : null;
     return el && !el.closest(".panel, dialog") ? el : null;
   }
 
-  /* medição: abrir o painel não gera navegação, então o Analytics não
-     enxerga sozinho. Enviamos só na abertura, com a origem quando ela não
-     é o clique direto na linha ("exibido_em", "link", "busca"). Se o gtag
-     não estiver ativo (bloqueador), não faz nada. */
+  /* medição: abrir uma linha não gera navegação, então o Analytics não
+     enxerga sozinho. Enviamos só na abertura, com a origem quando ela não é o
+     clique direto ("exibido_em", "destaque", "link", "busca"). */
   function registrar(row, origem) {
-    var nome = botaoDe(row).textContent.trim();
+    var nome = botaoDe(row).textContent.trim(), k = chaveDe(row);
     if (typeof window.gtag === "function") {
-      var dados = { projeto: nome };
+      var dados = k ? { projeto: nome } : { capitulo: painelDe(row).id };
       if (origem) { dados.origem = origem; }
-      window.gtag("event", "abrir_projeto", dados);
+      window.gtag("event", k ? "abrir_projeto" : "abrir_competencia", dados);
     }
-    pixel("ViewContent", { content_name: nome });
+    if (k) { pixel("ViewContent", { content_name: nome }); }
+  }
+  function avisa(row) {
+    var lista = irmas(row), aberta = lista.filter(function (r) { return r.classList.contains("open"); });
+    lista.forEach(function (r, i) { r.classList.toggle("a-seguir", aberta.length === 1 && lista[i - 1] === aberta[0] && !todasAbertas(row)); });
+    document.dispatchEvent(new CustomEvent("linha", { detail: row }));
   }
 
   /* seca = sem a transição de altura, para quem mede a página logo depois */
@@ -419,174 +262,144 @@
     if (!row.classList.contains("open")) { return; }
     var painel = painelDe(row), m = mioloDe(row);
     window.clearTimeout(row._selo);
-    if (seca && painel) { painel.style.transition = "none"; }
+    if (seca) { row.classList.add("seca"); }
     row.classList.remove("open");
     botaoDe(row).setAttribute("aria-expanded", "false");
     endereco(row, false);
     if (seca) {
-      if (painel) { void painel.offsetHeight; painel.style.transition = ""; }
+      void painel.offsetHeight; row.classList.remove("seca");
       selar(row);
     } else {
-      /* inert já no começo: o miolo sai do Tab e do leitor de tela, mas
-         continua desenhado enquanto a altura fecha (.5s no CSS). O selo
-         entra no fim, senão o conteúdo sumiria no meio do movimento. */
-      if (m) { m.inert = true; }
-      row._selo = window.setTimeout(function () {
-        if (!row.classList.contains("open")) { selar(row); }
-      }, 560);
+      /* o miolo sai do Tab e do leitor de tela já no começo, mas continua
+         desenhado enquanto a altura fecha; o selo entra no fim */
+      m.inert = true;
+      row._selo = window.setTimeout(function () { if (!row.classList.contains("open")) { selar(row); } }, 720);
     }
+    avisa(row);
   }
-  /* origem false = retorno (recarga, aba restaurada): abre sem contar */
+  /* origem false = retorno, ou a primeira linha na chegada: não conta nem muda o endereço */
   function abrirLinha(row, origem, seca) {
     if (row.classList.contains("open")) { return false; }
     var painel = painelDe(row);
     desselar(row);
-    if (seca && painel) { painel.style.transition = "none"; }
+    if (seca) { row.classList.add("seca"); }
     row.classList.add("open");
     botaoDe(row).setAttribute("aria-expanded", "true");
-    if (seca && painel) { void painel.offsetHeight; painel.style.transition = ""; }
-    endereco(row, true);
-    if (origem !== false) { registrar(row, origem); }
+    if (seca) { void painel.offsetHeight; row.classList.remove("seca"); }
+    if (origem !== false) { endereco(row, true); registrar(row, origem); }
+    avisa(row);
     return true;
   }
-  /* fecha as outras em corte seco e segura a âncora no lugar: se o painel
-     fechado estava ACIMA dela, a página encolheu por cima e a rolagem
-     desconta a diferença no mesmo quadro. Abaixo, nada se mexe. */
+  /* fecha as outras em corte seco e segura a âncora no lugar: se a que fechou
+     estava ACIMA dela, a página encolheu por cima e a rolagem desconta a
+     diferença no mesmo quadro. */
   function fecharOutras(row, ancora) {
+    if (todasAbertas(row)) { return; }
     var antes = ancora ? ancora.getBoundingClientRect().top : 0, houve = false;
-    rows.forEach(function (r) {
-      if (r !== row && r.classList.contains("open")) { fechar(r, true); houve = true; }
-    });
+    irmas(row).forEach(function (r) { if (r !== row && r.classList.contains("open")) { fechar(r, true); houve = true; } });
     if (houve && ancora) {
       var delta = ancora.getBoundingClientRect().top - antes;
       if (Math.abs(delta) > 0.5) { saltoSeco((window.pageYOffset || 0) + delta); }
     }
-    return houve;
   }
 
-  /* chegar e abrir, em DOIS TEMPOS, não um. Rolagem e expansão juntas eram
-     dois movimentos brigando: a página crescia embaixo enquanto o scroll
-     corria e a chegada parecia fora do lugar. Sequenciado lê como cena:
-     chega, abre. Serve ao "Exibido em", ao endereço (#dot) e ao hashchange.
-
-     A chegada é vigiada por POSIÇÃO (pageYOffset dentro de 4px do alvo,
-     com rede de 1,2s), não por scrollend, que o Safari demorou a ter.
-     Depois de abrir, um assentamento: linha perto do PÉ da página não
-     alcança o alvo antes de abrir (não existe rolagem sobrando), então o
-     painel crescendo libera altura e um segundo scrollTo curto encosta a
-     linha no lugar. Só roda se ficou longe (>8px).
-
-     Se a pessoa toca, rola ou tecla no meio do caminho, a página é dela:
-     a linha abre onde estiver e nada rola de novo. Se o dedo ou o mouse
-     aperta OUTRA linha ou link, a chegada morre ali mesmo, antes do click,
-     e a rolagem para: senão o painel de destino abria no intervalo entre
-     apertar e soltar e empurrava a linha escolhida para longe do ponteiro.
-     Os gestos que acionaram o link aconteceram antes destes ouvintes
-     existirem.
-
-     seco = salto e abertura imediatos, sem coreografia: é o caso de quem
-     chega pelo endereço (a página já abre cortada no trabalho) e de quem
-     pediu menos movimento. */
-  function chegarEAbrir(row, origem, ancora, seco) {
-    var vez = ++vezDaChegada;
-    var btn = botaoDe(row);
-    fecharOutras(row, ancora || null);
-    var alvo = alvoDe(row);
-    if (seco || mqSemMovimento.matches) {
-      saltoSeco(alvo);
-      abrirLinha(row, origem, true);
-      btn.focus({ preventScroll: true });
-      return;
-    }
-    var largou = false;
-    var GESTOS = ["touchstart", "wheel", "keydown", "mousedown"];
+  /* acompanha uma rolagem suave por POSIÇÃO (o scrollend demorou a chegar ao
+     Safari), com rede de tempo. Só vale como chegada depois de alguns quadros
+     PARADA no alvo: acertar a rolagem com a suave ainda no último passo faz o
+     navegador terminar o passo dele por cima, e a linha some da tela. Se a
+     pessoa toca, rola ou tecla no meio, a página é dela: largou = true e nada
+     rola de novo. */
+  var GESTOS = ["touchstart", "wheel", "keydown", "mousedown"];
+  function rolarAte(alvo, vez, fim) {
+    var largou = false, desde = Date.now(), parada = 0, antes = -1;
     var desistir = function (e) {
       largou = true;
       var t = e && e.target;
-      if ((e.type === "mousedown" || e.type === "touchstart") && t && t.closest && t.closest(".row, a")) {
-        vezDaChegada++;
-        saltoSeco(window.pageYOffset || 0);
-      }
+      if ((e.type === "mousedown" || e.type === "touchstart") && t && t.closest && t.closest(".linha, a")) { vezDaChegada++; saltoSeco(window.pageYOffset || 0); }
     };
-    var soltarGestos = function () {
-      GESTOS.forEach(function (ev) { window.removeEventListener(ev, desistir); });
-    };
-    var abrir = function () {
-      if (vez !== vezDaChegada) { soltarGestos(); return; }
-      fecharOutras(row, btn);       /* rede: nada mais pode ter ficado aberto */
-      abrirLinha(row, origem, false);
-      btn.focus({ preventScroll: true });
-      if (largou) { soltarGestos(); return; }
-      window.setTimeout(function () {
-        soltarGestos();
-        if (largou || vez !== vezDaChegada) { return; }
-        var fim = alvoDe(row);
-        if (Math.abs(window.pageYOffset - fim) > 8) {
-          window.scrollTo({ top: fim, behavior: "smooth" });
-        }
-      }, 120);
-    };
-    if (Math.abs(window.pageYOffset - alvo) < 4) { abrir(); return; }
+    var solta = function () { GESTOS.forEach(function (ev) { window.removeEventListener(ev, desistir); }); };
     GESTOS.forEach(function (ev) { window.addEventListener(ev, desistir, { passive: true }); });
     window.scrollTo({ top: alvo, behavior: "smooth" });
-    var desde = Date.now();
     var vigiar = function () {
-      if (vez !== vezDaChegada) { soltarGestos(); return; }
-      if (largou || Math.abs(window.pageYOffset - alvo) < 4 || Date.now() - desde > 1200) { abrir(); return; }
+      var y = window.pageYOffset;
+      parada = Math.abs(y - antes) < 0.5 ? parada + 1 : 0; antes = y;
+      if (vez !== vezDaChegada) { solta(); return; }
+      if (largou || (Math.abs(y - alvo) < 3 && parada > 2) || Date.now() - desde > 1500 || (parada > 12 && Date.now() - desde > 300)) { solta(); fim(largou); return; }
       window.requestAnimationFrame(vigiar);
     };
     window.requestAnimationFrame(vigiar);
   }
 
-  rows.forEach(function (row) {
+  /* um clique na própria linha: abre já, sobe até o alto se o trabalho não
+     couber inteiro onde está, e só então a de cima fecha, fora da vista */
+  function abrirAqui(row) {
+    var vez = ++vezDaChegada, lista = irmas(row), i = lista.indexOf(row), acima = false;
+    if (!todasAbertas(row)) {
+      lista.forEach(function (r, j) {
+        if (r === row || !r.classList.contains("open")) { return; }
+        if (j > i) { fechar(r, false); } else { acima = true; }
+      });
+    }
+    abrirLinha(row, "", false);
+    var topo = row.getBoundingClientRect().top, margem = parseFloat(getComputedStyle(row).scrollMarginTop) || 0;
+    var cabe = topo >= margem - 4 && topo + row.firstElementChild.nextElementSibling.offsetHeight + mioloDe(row).scrollHeight <= window.innerHeight - 24;
+    if (cabe && !acima) { return; }
+    rolarAte(alvoDe(row), vez, function (largou) {
+      fecharOutras(row, row);
+      /* aparelho lento: o tempo acabou no meio do caminho, ou a rolagem nem
+         tinha começado. Se a página ainda é nossa, a linha termina no lugar */
+      if (!largou && Math.abs(window.pageYOffset - alvoDe(row)) > 8) { saltoSeco(alvoDe(row)); }
+    });
+  }
+
+  /* chegar e abrir, em DOIS TEMPOS: chega, abre. Rolagem e expansão juntas
+     eram dois movimentos brigando. Serve ao "Exibido em", aos destaques, ao
+     endereço (#dot) e ao hashchange. seco = salto e abertura imediatos, o
+     caso de quem chega pelo endereço. */
+  function chegarEAbrir(row, origem, ancora, seco) {
+    var vez = ++vezDaChegada, btn = botaoDe(row);
+    fecharOutras(row, ancora || null);
+    if (seco || mqSemMovimento.matches) {
+      saltoSeco(alvoDe(row));
+      abrirLinha(row, origem, true);
+      btn.focus({ preventScroll: true });
+      return;
+    }
+    var abrir = function (largou) {
+      abrirLinha(row, origem, false);
+      btn.focus({ preventScroll: true });
+      if (largou) { return; }
+      /* linha perto do pé da página só alcança o alto depois de abrir */
+      window.setTimeout(function () {
+        if (vez === vezDaChegada && Math.abs(window.pageYOffset - alvoDe(row)) > 8) { window.scrollTo({ top: alvoDe(row), behavior: "smooth" }); }
+      }, 140);
+    };
+    var alvo = alvoDe(row);
+    if (Math.abs(window.pageYOffset - alvo) < 4) { abrir(false); return; }
+    rolarAte(alvo, vez, abrir);
+  }
+
+  linhas.forEach(function (row) {
     var btn = botaoDe(row);
     selar(row);                       /* todas nascem fechadas */
-
     row.addEventListener("click", function (e) {
-      /* qualquer clique DENTRO do painel aberto não deve alternar a linha,
-         só o cabeçalho (número, nome, meta, +) deve. Antes só link era
-         ignorado, e clicar num pôster sem material (sem <a>, caso de
-         Temporada de Bônus e A Estranha na Cama) ou até no parágrafo de
-         descrição borbulhava até aqui e fechava a subseção sozinho. .panel é
-         irmão do cabeçalho, nunca o envolve, então este guard não impede
-         abrir a linha pelo nome. */
-      if (e.target.closest(".panel")) { return; }
-      if (e.target.closest("a")) { return; }
-      vezDaChegada++;                 /* uma chegada a caminho morre aqui */
-      var seca = mqSemMovimento.matches;
-      if (row.classList.contains("open")) { fechar(row, seca); return; }
-      fecharOutras(row, row);
-      abrirLinha(row, "", seca);
-      /* linha tocada na metade de BAIXO da tela: o painel nasceria abaixo
-         da dobra. Só nesse caso a linha sobe até a margem do topo; com o
-         cabeçalho na metade de cima a página não se mexe. */
-      if (row.getBoundingClientRect().top > window.innerHeight * 0.5) {
-        var alvo = alvoDe(row);
-        if (seca) { saltoSeco(alvo); }
-        else { window.scrollTo({ top: alvo, behavior: "smooth" }); }
-      }
+      if (e.target.closest(".panel, a")) { return; }      /* só a cabeça alterna */
+      if (row.classList.contains("open")) { vezDaChegada++; fechar(row, mqSemMovimento.matches); return; }
+      abrirAqui(row);
     });
-
     row.addEventListener("keydown", function (e) {
       if (e.key !== "Escape" || !row.classList.contains("open")) { return; }
-      var seca = mqSemMovimento.matches;
-      fechar(row, seca);
-      /* foco vindo do pé de um painel alto: o nome ficou acima da tela ou
-         sob o topo fixo. A linha volta à margem antes de receber o foco. */
+      vezDaChegada++;
+      fechar(row, mqSemMovimento.matches);
+      /* foco vindo do pé de um painel alto: a linha volta à margem antes */
       var margem = parseFloat(getComputedStyle(row).scrollMarginTop) || 0;
-      if (row.getBoundingClientRect().top < margem) {
-        if (seca) { saltoSeco(alvoDe(row)); }
-        else { window.scrollTo({ top: alvoDe(row), behavior: "smooth" }); }
-      }
+      if (row.getBoundingClientRect().top < margem) { window.scrollTo({ top: alvoDe(row), behavior: "smooth" }); }
       btn.focus({ preventScroll: true });
     });
-
-    /* a busca do navegador achou texto dentro de um painel fechado: abre a
-       linha em corte seco ANTES de o navegador rolar até o achado, para
-       ele pousar já na página final. Só existe com hidden="until-found". */
-    var miolo = mioloDe(row);
-    if (miolo && ATE_ACHAR) {
-      miolo.addEventListener("beforematch", function () {
+    /* a busca do navegador achou texto num painel fechado: abre em corte seco
+       ANTES de o navegador rolar até o achado */
+    if (ATE_ACHAR) {
+      mioloDe(row).addEventListener("beforematch", function () {
         vezDaChegada++;
         fecharOutras(row, null);
         abrirLinha(row, "busca", true);
@@ -594,70 +407,68 @@
     }
   });
 
-  /* a troca de idioma leva junto o trabalho aberto: os ids dos painéis são
-     iguais nas duas páginas, então /en/#dot abre a mesma linha. O href é
-     montado na hora do uso (clique, toque, teclado, prévia do link) e só
-     viaja hash que corresponde a uma linha; o de seção muda de nome por
-     idioma (#sobre/#about) e fica de fora. */
-  Array.prototype.forEach.call(document.querySelectorAll(".lang a.lang-bt[href]"), function (a) {
-    var base = a.getAttribute("href").split("#")[0];
-    var ajusta = function () { a.setAttribute("href", base + (linhaDoHash() ? location.hash : "")); };
-    ["click", "focus", "pointerenter", "touchstart"].forEach(function (ev) {
-      a.addEventListener(ev, ajusta, { passive: true });
+  /* Abrir todos: para quem quer varrer tudo de uma vez */
+  Array.prototype.forEach.call(document.querySelectorAll(".todos"), function (b) {
+    var sec = b.closest("section"), suas = linhas.filter(function (r) { return r.closest("section") === sec; });
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      var abre = !sec.classList.contains("tudo-aberto");
+      vezDaChegada++;
+      sec.classList.toggle("tudo-aberto", abre);
+      b.setAttribute("aria-pressed", abre ? "true" : "false");
+      b.textContent = b.getAttribute(abre ? "data-recolher" : "data-abrir");
+      suas.forEach(function (r) { if (abre) { abrirLinha(r, false, true); } else { fechar(r, true); } });
+      if (abre && typeof window.gtag === "function") { window.gtag("event", "abrir_todos", {}); }
     });
   });
 
-  /* faixa "Exibido em" (e qualquer link com data-alvo): cada canal leva à
-     subseção mais relevante. Modificador de teclado ou id inexistente: o
-     href age sozinho. */
+  /* a troca de idioma leva junto o trabalho aberto: os ids dos painéis são
+     iguais nas duas páginas, então /en/#dot abre a mesma linha. O endereço de
+     seção muda de nome por idioma (#sobre/#about) e fica de fora. */
+  Array.prototype.forEach.call(document.querySelectorAll(".lang a.lang-bt[href], .rodape-lang a[href]"), function (a) {
+    var base = a.getAttribute("href").split("#")[0];
+    var ajusta = function () { a.setAttribute("href", base + (linhaDoHash() ? location.hash : "")); };
+    ["click", "focus", "pointerenter", "touchstart"].forEach(function (ev) { a.addEventListener(ev, ajusta, { passive: true }); });
+  });
+
+  /* "Exibido em", destaques e provas da gestão: cada um leva à linha certa.
+     Modificador de teclado ou id inexistente: o href age sozinho. */
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[data-alvo]") : null;
     if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
-    var painel = document.getElementById(a.getAttribute("data-alvo"));
-    var row = painel && painel.closest(".row");
-    if (!row || rows.indexOf(row) < 0) { return; }
+    var painel = document.getElementById(a.getAttribute("data-alvo")), row = painel && painel.closest(".linha");
+    if (!row || linhas.indexOf(row) < 0) { return; }
     e.preventDefault();
     chegarEAbrir(row, a.getAttribute("data-origem") || "exibido_em", a, false);
   });
 
-  /* quem chega com o endereço de um trabalho (regisregi.com/#dot) cai na
-     linha já aberta. Como fontes e imagens ainda podem empurrar a página
-     depois do boot, o pouso é refeito no load e quando as fontes assentam,
-     a menos que a pessoa já tenha mexido na página.
+  /* quem chega com o endereço de um trabalho (regisregi.com/#dot) cai na linha
+     já aberta. Como fontes e imagens ainda empurram a página depois do boot, o
+     pouso é refeito no load e quando as fontes assentam, a menos que a pessoa
+     já tenha mexido na página. O endereço de uma SEÇÃO (#gestao) passa pelo
+     mesmo acerto, com a rolagem suave do html desligada na chegada.
 
-     O endereço de uma SEÇÃO (regisregi.com/#gestao) passa pelo mesmo
-     acerto. Quem rola ali é o navegador: descia devagar até um alvo medido
-     antes de as fontes chegarem, a página encolhia uns 300px no caminho e a
-     chegada passava do título. Por isso, durante a chegada, a rolagem suave
-     do html fica desligada (cortar por cima de uma rolagem em curso soma as
-     duas no Chrome) e volta quando tudo assentou.
-
-     Recarga, aba restaurada pelo celular ou voltar sem cache NÃO são
-     chegada: o endereço ainda é o da linha que a pessoa deixou aberta. A
-     linha reabre em seco, sem rolar e sem contar, e a restauração de
-     rolagem do navegador mede a página já com ela aberta e devolve a
-     pessoa onde estava. hashchange cobre o endereço trocado à mão. */
+     Recarga, aba restaurada pelo celular ou voltar sem cache NÃO são chegada:
+     a linha reabre em seco, sem rolar e sem contar. */
   (function () {
-    var row = linhaDoHash();
-    var tipo = "";
+    var row = linhaDoHash(), tipo = "";
     try {
-      var pf = window.performance;
-      var nav = pf && pf.getEntriesByType ? pf.getEntriesByType("navigation")[0] : null;
+      var pf = window.performance, nav = pf && pf.getEntriesByType ? pf.getEntriesByType("navigation")[0] : null;
       tipo = nav ? nav.type : (pf && pf.navigation ? ["navigate", "reload", "back_forward"][pf.navigation.type] || "" : "");
     } catch (err) {}
     var retorno = tipo === "reload" || tipo === "back_forward" || document.wasDiscarded === true;
     var secao = row || retorno ? null : secaoDoHash();
-    if (row && retorno) {
-      abrirLinha(row, false, true);
-    } else if (row || secao) {
+    if (row && retorno) { abrirLinha(row, false, true); }
+    /* sem endereço de trabalho, a primeira linha chega aberta: mostra o que há
+       dentro das outras e já começa a leitura */
+    if (!row) { var primeira = document.querySelector(".sec--trabalho .linha"); if (primeira) { abrirLinha(primeira, false, true); } }
+    if (!retorno && (row || secao)) {
       var raiz = document.documentElement.style;
       if (row) { chegarEAbrir(row, "link", null, true); }
       else { raiz.scrollBehavior = "auto"; }
       var firme = true;
       var soltar = function () { firme = false; };
-      ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
-        window.addEventListener(ev, soltar, { passive: true, once: true });
-      });
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, soltar, { passive: true, once: true }); });
       var pousar = function () {
         if (!firme) { return; }
         if (secao) { saltoSeco(alvoDaSecao(secao)); }
@@ -669,8 +480,7 @@
       };
       window.addEventListener("load", function () {
         pousar();
-        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(assentar); }
-        else { assentar(); }
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(assentar); } else { assentar(); }
       });
     }
     window.addEventListener("hashchange", function () {
@@ -899,7 +709,7 @@
          peça (playlist da Maracutaia, esquete do Porta, podcast do MQE) mora
          fora do .sheet, e sem isso ele caía para fora do site em vez de abrir
          a sala */
-      var sheet = a.closest(".sheet") || a.closest(".peca"), row = a.closest(".row");
+      var sheet = a.closest(".sheet") || a.closest(".obra"), row = a.closest(".row");
       if (!sheet) { return false; }
 
       /* o rolo é a folha de contato daquele trabalho: quem entrou por um
@@ -1010,7 +820,7 @@
     /* com o JS de pé o link deixa de "abrir fora": tira o target para o leitor
        de tela não prometer nova aba, e entra aria-haspopup="dialog". O href
        FICA, então ctrl+clique e "abrir em nova aba" continuam funcionando. */
-    document.querySelectorAll(".sheet a[href], .peca a[href]").forEach(function (a) {
+    document.querySelectorAll(".obra a[href]").forEach(function (a) {
       if (!receita(a)) { return; }
       a.removeAttribute("target");
       a.setAttribute("aria-haspopup", "dialog");
@@ -1018,7 +828,7 @@
       a.addEventListener("focus", function () { var r = receita(a); if (r) { aquecer(r); } });
     });
     document.addEventListener("click", function (e) {
-      var a = e.target.closest ? e.target.closest(".sheet a[href], .peca a[href]") : null;
+      var a = e.target.closest ? e.target.closest(".obra a[href]") : null;
       if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
       if (abrir(a)) { e.preventDefault(); }
     });
@@ -1139,333 +949,6 @@
       if (semMov.matches) {
         document.querySelectorAll("video.teaser").forEach(function (v) { v.pause(); });
       }
-    });
-  })();
-
-  /* ---------- ESPELHO WEB ↔ CELULAR ----------
-     Vitrine, prévia, tira e barra de cenas (ver o bloco de mesmo nome no
-     fim do site.css). A matéria-prima é o material que já está dentro de
-     cada painel de Trabalho: nenhum pôster é listado duas vezes. */
-  (function () {
-    var lista = document.querySelector("#trabalho .work, #work .work");
-    if (!lista) { return; }
-    var semMov = MOV_NUNCA;
-    var mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
-
-    /* material de cada linha: pôsteres, frames de reel e fotos de set.
-       Logos (marcas/, reel-casa) ficam de fora: a logo já está na linha.
-       As telas do 10 Segundos (.app) também: são camadas soltas de uma cena. */
-    var linhas = [];
-    Array.prototype.forEach.call(lista.querySelectorAll(":scope > .row"), function (row) {
-      var painel = row.querySelector(".panel");
-      if (!painel) { return; }
-      var vistos = {};
-      var imgs = [];
-      Array.prototype.forEach.call(painel.querySelectorAll(".peca-visual img, .sheet img"), function (im) {
-        var src = im.getAttribute("src") || "";
-        if (!src || vistos[src] || /\/marcas\//.test(src) || im.closest(".reel-casa") || im.closest(".app")) { return; }
-        vistos[src] = true;
-        imgs.push({ src: src, alt: im.getAttribute("alt") || "", deitado: im.hasAttribute("data-deitado") });
-      });
-      var idx = row.querySelector(".row-idx");
-      linhas.push({ row: row, id: painel.id, idx: idx ? idx.textContent.trim() : "", imgs: imgs });
-    });
-
-    /* 1. EXIBIDO EM (faixa de telas): a vitrine de pôsteres e a lista de
-       exibidores viraram uma coisa só, a pedido do dono. Cada tela leva
-       embaixo o nome de onde foi exibida: data-tela no <img> ou, para o
-       painel inteiro, no .panel. Exibidor da lista "Exibido em" que não
-       tem imagem nenhuma (hoje, Discovery+) entra como tela tipográfica,
-       então os onze nomes continuam todos na faixa. A lista em HTML fica
-       como reserva sem JS e como fonte desses nomes; montada a faixa, ela
-       sai da tela e do leitor (a faixa nova já é uma lista de links). */
-    var marcas = document.querySelector(".marcas");
-    var velha = marcas && marcas.querySelector(".marcas-trilho");
-    if (marcas && velha) {
-      var telaDe = function (im) {
-        var t = im.getAttribute("data-tela");
-        if (t) { return t; }
-        var p = im.closest("[data-tela]");
-        return p ? p.getAttribute("data-tela") : "";
-      };
-      linhas.forEach(function (l) {
-        var ims = l.row.querySelectorAll(".panel .peca-visual img, .panel .sheet img");
-        var porSrc = {}, cartaz = {};
-        Array.prototype.forEach.call(ims, function (im) {
-          porSrc[im.getAttribute("src")] = telaDe(im);
-          if (im.closest(".sheet") && !im.closest(".reel")) { cartaz[im.getAttribute("src")] = true; }
-        });
-        l.imgs.forEach(function (s) { s.tela = porSrc[s.src] || ""; s.cartaz = !!cartaz[s.src]; });
-      });
-      /* telas extras (<template class="telas-extra">): promos e episódios
-         que não têm imagem em painel. Entram só na faixa, ligadas à linha
-         do data-alvo; a prévia e a tira seguem com o material do painel. */
-      var extra = marcas.querySelector("template.telas-extra");
-      if (extra && extra.content) {
-        Array.prototype.forEach.call(extra.content.querySelectorAll("img[data-alvo]"), function (im) {
-          var alvo = im.getAttribute("data-alvo");
-          linhas.forEach(function (l) {
-            if (l.id === alvo) {
-              (l.extras = l.extras || []).push({ src: im.getAttribute("src"), alt: im.getAttribute("alt") || "", tela: im.getAttribute("data-tela") || "", deitado: im.hasAttribute("data-deitado") });
-            }
-          });
-        });
-      }
-      /* espalhamento por fração: cada linha se distribui por igual ao longo
-         da faixa, mesmo a que tem treze telas e a que tem uma */
-      /* no máximo DUAS telas por exibidor em cada linha (pedido do dono,
-         dez/2026): oito promos do Canal Brasil seguidas liam como repetição.
-         Pôster de produção (contact sheet, fora reels) é obra distinta e fica sempre;
-         promos, episódios, reels e módulos entram só até completar duas. */
-      var TETO = 2;
-      var seq = [];
-      linhas.forEach(function (l) {
-        var conta = {};
-        var todas = l.imgs.concat(l.extras || []).filter(function (im) {
-          conta[im.tela] = (conta[im.tela] || 0) + 1;
-          return im.cartaz || conta[im.tela] <= TETO;
-        });
-        todas.forEach(function (im, i) {
-          seq.push({ l: l, im: im, tela: im.tela, pos: (i + 0.5) / todas.length });
-        });
-      });
-      seq.sort(function (a, b) { return a.pos - b.pos; });
-      /* exibidores da lista sem imagem: telas tipográficas, distribuídas
-         pela faixa em vez de amontoadas no fim */
-      var temImagem = {};
-      seq.forEach(function (s) { temImagem[s.tela] = true; });
-      var orfas = [];
-      Array.prototype.forEach.call(velha.querySelectorAll("ul:first-child a[data-alvo]"), function (a) {
-        var nome = a.textContent.trim();
-        if (!temImagem[nome]) { orfas.push({ alvo: a.getAttribute("data-alvo"), tela: nome, l: { idx: "" } }); }
-      });
-      orfas.forEach(function (o, i) {
-        var pos = Math.round((i + 1) * seq.length / (orfas.length + 1));
-        var alvoRow = document.getElementById(o.alvo);
-        linhas.forEach(function (l) { if (l.id === o.alvo) { o.l = l; } });
-        if (alvoRow) { seq.splice(pos, 0, o); }
-      });
-
-      var rotulo = velha.getAttribute("aria-label") || "";
-      var faixa = marcas.querySelector(".marcas-faixa");
-      var trilho = document.createElement("div");
-      trilho.className = "telas-trilho";
-      var secao = "#" + ((lista.closest("section") || {}).id || "");
-      for (var c = 0; c < 2; c++) {
-        var ul = document.createElement("ul");
-        if (c === 0) { ul.setAttribute("aria-label", rotulo); } else { ul.setAttribute("aria-hidden", "true"); }
-        seq.forEach(function (s) {
-          var li = document.createElement("li");
-          var a = document.createElement("a");
-          a.className = "tela";
-          a.href = secao;
-          a.setAttribute("data-alvo", s.alvo || s.l.id);
-          if (c === 1) { a.tabIndex = -1; }
-          var caixa = document.createElement("span");
-          caixa.className = "tela-caixa";
-          if (s.im) {
-            var im = document.createElement("img");
-            im.src = s.im.src; im.alt = s.im.alt; im.decoding = "async";
-            /* o formato vem do HTML (data-deitado), nunca do load: a faixa
-               anda em % da própria largura, e tela que alarga com ela em
-               movimento faz o Safari do iPhone piscar entre a posição velha
-               e a nova (vídeo do dono, 28/12/2026) */
-            if (s.im.deitado) { a.classList.add("deitado"); }
-            caixa.appendChild(im);
-          } else {
-            a.classList.add("tela--nome");
-            var grande = document.createElement("span");
-            grande.className = "tela-grande"; grande.setAttribute("aria-hidden", "true");
-            grande.textContent = s.tela;
-            caixa.appendChild(grande);
-          }
-          if (s.l.idx) {
-            var n = document.createElement("span");
-            n.className = "tela-idx"; n.setAttribute("aria-hidden", "true"); n.textContent = s.l.idx;
-            caixa.appendChild(n);
-          }
-          var nome = document.createElement("span");
-          nome.className = "tela-nome"; nome.textContent = s.tela;
-          a.appendChild(caixa); a.appendChild(nome);
-          li.appendChild(a); ul.appendChild(li);
-        });
-        trilho.appendChild(ul);
-      }
-      /* velocidade constante em px/s, qualquer que seja o número de telas */
-      trilho.style.setProperty("--telas-dur", Math.max(40, seq.length * 4.2) + "s");
-      velha.hidden = true;
-      faixa.appendChild(trilho);
-      marcas.classList.add("marcas--telas");
-      /* largura que muda mesmo assim (girar o iPad, redimensionar): recomeça
-         a animação com a medida nova, do ponto em que estava. */
-      if ("ResizeObserver" in window && trilho.getAnimations) {
-        var larguraFaixa = trilho.offsetWidth;
-        new ResizeObserver(function () {
-          var nova = trilho.offsetWidth;
-          if (!nova || nova === larguraFaixa) { return; }
-          larguraFaixa = nova;
-          var anda = trilho.getAnimations()[0];
-          var ponto = anda ? anda.currentTime : 0;
-          trilho.style.animationName = "none";
-          void trilho.offsetWidth;
-          trilho.style.animationName = "";
-          anda = trilho.getAnimations()[0];
-          if (anda) { anda.currentTime = ponto; }
-        }).observe(trilho);
-      }
-      /* fora da tela a faixa não anima: economia de bateria no celular */
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (es) {
-          trilho.style.animationPlayState = es[0].isIntersecting ? "" : "paused";
-        }).observe(faixa);
-      }
-    }
-
-    /* 2b. TIRA (celular): miniaturas sob a linha fechada; a linha que cruza
-       o meio da tela ganha .foco e a tira acende. */
-    var comTira = [];
-    linhas.forEach(function (l) {
-      if (!l.imgs.length) { return; }
-      var tira = document.createElement("span");
-      tira.className = "row-tira"; tira.setAttribute("aria-hidden", "true");
-      l.imgs.slice(0, 5).forEach(function (s) {
-        var im = document.createElement("img");
-        im.src = s.src; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
-        tira.appendChild(im);
-      });
-      if (l.imgs.length > 5) {
-        var mais = document.createElement("span");
-        mais.className = "row-tira-mais"; mais.textContent = "+" + (l.imgs.length - 5);
-        tira.appendChild(mais);
-      }
-      l.row.insertBefore(tira, l.row.querySelector(".panel"));
-      comTira.push(l.row);
-    });
-    if (comTira.length && "IntersectionObserver" in window) {
-      var focar = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { e.target.classList.toggle("foco", e.isIntersecting); });
-      }, { rootMargin: "-42% 0px -42% 0px" });
-      comTira.forEach(function (r) { focar.observe(r); });
-    }
-
-    /* 2a. PRÉVIA (computador): o material da linha segue o cursor e troca
-       de quadro sozinho, como folhear um contact sheet. Some com a linha
-       aberta, porque aí o painel já mostra tudo. */
-    if (mouse.matches) {
-      var previa = document.createElement("div");
-      previa.className = "previa"; previa.setAttribute("aria-hidden", "true");
-      var moldura = document.createElement("div");
-      moldura.className = "previa-moldura";
-      var conta = document.createElement("span");
-      conta.className = "previa-conta";
-      previa.appendChild(moldura); previa.appendChild(conta);
-      document.body.appendChild(previa);
-
-      var atual = null, quadro = 0, relogio = 0;
-      var mx = -999, my = -999, px = -999, py = -999, laco = 0;
-      var porLinha = {};
-      linhas.forEach(function (l) { porLinha[l.id] = l; });
-
-      var trocar = function () {
-        var ims = moldura.children;
-        if (!ims.length) { return; }
-        ims[quadro % ims.length].classList.remove("ativa");
-        quadro = (quadro + 1) % ims.length;
-        ims[quadro].classList.add("ativa");
-        conta.textContent = (quadro < 9 ? "0" : "") + (quadro + 1) + " / " + (ims.length < 10 ? "0" : "") + ims.length;
-      };
-      var mostrar = function (l) {
-        if (atual === l) { return; }
-        atual = l;
-        window.clearInterval(relogio);
-        moldura.textContent = "";
-        if (!l) { previa.classList.remove("viva"); return; }
-        l.imgs.forEach(function (s, i) {
-          var im = document.createElement("img");
-          im.src = s.src; im.alt = ""; im.decoding = "async";
-          if (i === 0) { im.className = "ativa"; }
-          moldura.appendChild(im);
-        });
-        quadro = 0;
-        conta.textContent = l.imgs.length > 1 ? "01 / " + (l.imgs.length < 10 ? "0" : "") + l.imgs.length : "";
-        moldura.style.setProperty("--giro", (Math.random() * 6 - 3).toFixed(1) + "deg");
-        previa.classList.add("viva");
-        if (l.imgs.length > 1 && !semMov.matches) { relogio = window.setInterval(trocar, 720); }
-      };
-      var linhaSob = function (x, y) {
-        var el = document.elementFromPoint(x, y);
-        var row = el && el.closest ? el.closest(".row") : null;
-        if (!row || row.classList.contains("open") || el.closest(".panel")) { return null; }
-        var p = row.querySelector(".panel");
-        var l = p && porLinha[p.id];
-        return l && l.imgs.length ? l : null;
-      };
-      var vaoDe = function (row) {
-        if (!row) { return null; }
-        var n = row.querySelector(".row-name"), m = row.querySelector(".row-meta");
-        if (!n || !m) { return null; }
-        var rg = document.createRange(); rg.selectNodeContents(n);
-        var rn = rg.getBoundingClientRect();
-        rg.selectNodeContents(m);
-        var rm = rg.getBoundingClientRect();
-        var rr = row.getBoundingClientRect();
-        return { e: rn.right, d: rm.left, y: rr.top + rr.height / 2 };
-      };
-      var mover = function () {
-        laco = 0;
-        /* o pôster mora no vão entre o NOME e a FUNÇÃO da linha sob o
-           mouse: segue o cursor só na horizontal e nunca cobre o texto que
-           se está lendo. Vão estreito (nome longo em tela pequena) encolhe o
-           pôster; abaixo de 110px ele nem aparece. */
-        var vao = atual && vaoDe(atual.row);
-        if (!vao) { previa.classList.remove("viva"); return; }
-        var w = Math.min(240, vao.d - vao.e - 48);
-        if (w < 110) { previa.classList.remove("viva"); return; }
-        previa.style.width = w + "px";
-        previa.classList.add("viva");
-        var h = w * 1.5;
-        var tx = Math.min(Math.max(mx - w / 2, vao.e + 24), vao.d - 24 - w);
-        var ty = Math.min(Math.max(vao.y - h / 2, 70), window.innerHeight - h - 12);
-        if (semMov.matches || px < -900) { px = tx; py = ty; }
-        else { px += (tx - px) * 0.2; py += (ty - py) * 0.2; }
-        previa.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) + "px,0)";
-        if (Math.abs(tx - px) > 0.5 || Math.abs(ty - py) > 0.5) { laco = requestAnimationFrame(mover); }
-      };
-      var pedir = function () { if (!laco) { laco = requestAnimationFrame(mover); } };
-      document.addEventListener("pointermove", function (e) {
-        if (e.pointerType !== "mouse") { return; }
-        mx = e.clientX; my = e.clientY;
-        var l = linhaSob(mx, my);
-        if (!l) { px = py = -999; }
-        mostrar(l);
-        if (l) { pedir(); }
-      }, { passive: true });
-      /* a página rola sob o cursor parado: recalcula quem está embaixo */
-      window.addEventListener("scroll", function () {
-        if (mx > -900) { mostrar(linhaSob(mx, my)); }
-      }, { passive: true });
-      document.addEventListener("pointerleave", function () { mostrar(null); });
-      lista.addEventListener("click", function () { window.setTimeout(function () { mostrar(linhaSob(mx, my)); }, 0); });
-    }
-
-    /* 3. BARRA DE CENAS (celular): aparece quando a abertura sai de cena */
-    var abertura = document.querySelector(".hero");
-    if (abertura && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) {
-        document.documentElement.classList.toggle("cenas-vivas", !es[0].isIntersecting);
-      }).observe(abertura);
-    }
-
-    /* 4. FITA (celular): tira o esmaecido da direita quando chega ao fim */
-    Array.prototype.forEach.call(document.querySelectorAll(".peca .sheet"), function (s) {
-      var ver = function () {
-        if (!s.clientWidth) { return; }
-        s.classList.toggle("no-fim", s.scrollLeft + s.clientWidth >= s.scrollWidth - 4);
-      };
-      lista.addEventListener("click", function () { window.setTimeout(ver, 60); });
-      s.addEventListener("scroll", ver, { passive: true });
-      window.addEventListener("resize", ver, { passive: true });
-      ver();
     });
   })();
 
@@ -1914,9 +1397,10 @@
     /* ---- medidas: as ilhas e a TV são do HTML, o canvas só desenha em cima ---- */
     var W = 0, H = 0, dpr = 1, vagas = [], alvo = null;
     function mede() {
-      /* o canvas vai da borda de cima das ilhas à de baixo do vídeo: assim ele
-         nunca fica por cima dos nomes das ilhas nem da legenda da TV */
-      var o = cena.getBoundingClientRect(), cima = ilhas[0].getBoundingClientRect().top - 1, baixo = video.getBoundingClientRect().bottom + 1;
+      /* o canvas cobre só as ilhas e o vídeo; as etiquetas das ilhas e a legenda
+         da TV ficam por cima dele (z-index no streaming.css) */
+      var o = cena.getBoundingClientRect(), tela2 = video.getBoundingClientRect(), i0 = ilhas[0].getBoundingClientRect(), i2 = ilhas[2].getBoundingClientRect(),
+        cima = Math.min(i0.top, tela2.top) - 1, baixo = Math.max(i2.bottom, tela2.bottom) + 1;
       var c = { left: o.left, top: cima, width: o.width, height: baixo - cima };
       if (!c.width || c.height < 10) { return false; }
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1926,8 +1410,8 @@
       }
       W = c.width; H = c.height;
       function caixa(e, r) { var b = e.getBoundingClientRect(); return { x: b.left - c.left, y: b.top - c.top, w: b.width, h: b.height, r: r }; }
-      vagas = Array.prototype.map.call(ilhas, function (e) { return caixa(e, 3); });
-      alvo = caixa(video, 6); alvo.x -= 1; alvo.y -= 1; alvo.w += 2; alvo.h += 2;   /* cobre a borda do quadro */
+      vagas = Array.prototype.map.call(ilhas, function (e) { return caixa(e, 10); });
+      alvo = caixa(video, 8); alvo.x -= 1; alvo.y -= 1; alvo.w += 2; alvo.h += 2;   /* cobre a borda do quadro */
       return true;
     }
     function entre(a, b, k) { return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, w: a.w + (b.w - a.w) * k, h: a.h + (b.h - a.h) * k, r: a.r + (b.r - a.r) * k }; }
@@ -2036,81 +1520,5 @@
     new MutationObserver(function () {
       if (!linha.classList.contains("open")) { tempo = COMECO; } else { toca(); }
     }).observe(linha, { attributes: true, attributeFilter: ["class"] });
-  })();
-
-  /* ---------- Competências: índice da seção de IA ----------
-     Quatro capítulos fechados na chegada, um aberto por vez, como em Trabalho.
-     Trocar de capítulo é corte seco no que fecha: a linha tocada não sai do
-     lugar. "A seguir" fecha o lido e abre o próximo no alto da tela.
-     Fechado, o texto continua no Ctrl+F (hidden="until-found"). */
-  (function () {
-    var caps = Array.prototype.slice.call(document.querySelectorAll(".ia-cap")).filter(function (c) {
-      return c.querySelector(".ia-capt") && c.querySelector(".ia-corpo");
-    });
-    var corpo = function (c) { return c.querySelector(".ia-corpo"); };
-    var botao = function (c) { return c.querySelector(".ia-capt"); };
-    var topo = function (c) { return Math.max(0, alvoDe(c)); };
-
-    function fecha(c) {
-      if (c._anda) { c._anda.cancel(); }
-      c.classList.remove("aberto");
-      botao(c).setAttribute("aria-expanded", "false");
-      corpo(c).setAttribute("hidden", ATE_ACHAR ? "until-found" : "");
-    }
-    function abre(c, origem, seco) {
-      caps.forEach(function (o) { if (o !== c && o.classList.contains("aberto")) { fecha(o); } });
-      if (c.classList.contains("aberto")) { return; }
-      var m = corpo(c);
-      m.removeAttribute("hidden");
-      c.classList.add("aberto");
-      botao(c).setAttribute("aria-expanded", "true");
-      if (!seco && m.animate) {
-        m.style.overflow = "hidden";
-        var a = c._anda = m.animate([{ height: "0px", opacity: 0 }, { height: m.offsetHeight + "px", opacity: 1 }], { duration: 520, easing: "cubic-bezier(.16, 1, .3, 1)" });
-        a.onfinish = a.oncancel = function () { m.style.overflow = ""; c._anda = null; };
-      }
-      if (typeof window.gtag === "function") {
-        window.gtag("event", "abrir_competencia", { capitulo: m.id, origem: origem });
-      }
-    }
-
-    caps.forEach(function (c, i) {
-      fecha(c);
-      botao(c).addEventListener("click", function () {
-        if (c.classList.contains("aberto")) { fecha(c); return; }
-        /* o que fecha acima encolhe a página: desconta para a linha não fugir */
-        var antes = c.getBoundingClientRect().top;
-        abre(c, "linha");
-        var desvio = c.getBoundingClientRect().top - antes;
-        if (Math.abs(desvio) > 1) { saltoSeco(window.pageYOffset + desvio); }
-      });
-      var segue = c.querySelector(".ia-segue"), volta = c.querySelector(".ia-volta");
-      if (segue && caps[i + 1]) {
-        segue.addEventListener("click", function () {
-          abre(caps[i + 1], "a_seguir", true);
-          saltoSeco(topo(caps[i + 1]));
-          botao(caps[i + 1]).focus({ preventScroll: true });
-        });
-      }
-      if (volta) {
-        volta.addEventListener("click", function () {
-          fecha(c);
-          if (c.getBoundingClientRect().top < 60) { saltoSeco(topo(c)); }
-          botao(c).focus({ preventScroll: true });
-        });
-      }
-      corpo(c).addEventListener("beforematch", function () { abre(c, "busca", true); });
-      /* a miniatura se desenha quando a linha chega e quando o mouse entra */
-      botao(c).addEventListener("pointerenter", function (e) {
-        if (e.pointerType !== "mouse") { return; }
-        c.classList.remove("chegou"); void c.offsetWidth; c.classList.add("chegou");
-      });
-      if ("IntersectionObserver" in window) {
-        var olho = new IntersectionObserver(function (es) {
-          if (es[es.length - 1].isIntersecting) { olho.disconnect(); window.setTimeout(function () { c.classList.add("chegou"); }, 250 + i * 260); }
-        }, { rootMargin: "0px 0px -14% 0px" });
-        olho.observe(botao(c));
-      }
-    });
   })();
 })();

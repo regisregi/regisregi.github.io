@@ -1,7 +1,8 @@
 # Pôsteres das produções
 
-20 pôsteres, todos normalizados em **600×900 (2:3)**, JPG progressivo
-qualidade 82. Total 1,70 MB. Entram no contact sheet dentro de cada painel de
+21 pôsteres, todos normalizados em **600×900 (2:3)**, JPG progressivo
+qualidade 82. Total 1,87 MB. Cada um tem a versão pequena, 380×570 em WebP, em
+`assets/mini/`, usada na parede da abertura e no "Exibido em". Entram no contact sheet dentro de cada painel de
 trabalho do `index.html` e do `en/index.html`.
 
 Os painéis de Mellin Studio, Maracutaia.fm, Porta dos Fundos, Dafina ·
@@ -12,6 +13,7 @@ Originais em `D:\Users\regis\Desktop\Régis\CLAUDE\SITE\POSTER\OK`.
 
 | Arquivo | Produção | Painel |
 |---|---|---|
+| `verao-da-lata.jpg` | Verão da Lata | A Fábrica |
 | `galera-fc.jpg` | Galera FC | A Fábrica |
 | `agentes-muito-especiais.jpg` | Agentes Muito Especiais | A Fábrica |
 | `temporada-de-bonus.jpg` | Temporada de Bônus | A Fábrica |
