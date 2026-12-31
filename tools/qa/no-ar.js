@@ -126,7 +126,9 @@ async function passada(navegador, lingua, tela) {
     if (!await linha.evaluate((e) => e.classList.contains("open") && e.querySelector(".panel").offsetHeight > 100)) { falha("linha", nome + " não abriu"); continue; }
     for (const tela2d of await linha.locator("canvas").all()) {
       await tela2d.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
-      const foto = () => tela2d.evaluate((c) => c.toDataURL().length + c.toDataURL().slice(-2000));
+      /* cena em WebGL (o paredão da Graus · Paredon) devolve vazio para quem lê o canvas: ali vale a foto da tela */
+      const gl = await tela2d.evaluate((c) => !!c.getContext("webgl2"));
+      const foto = async () => gl ? (await tela2d.screenshot()).toString("base64") : tela2d.evaluate((c) => c.toDataURL().length + c.toDataURL().slice(-2000));
       await espera(1200); const a = await foto(); await espera(700);
       if (a === await foto()) { falha("movimento", nome + ": cena parada"); }
     }
