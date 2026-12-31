@@ -44,6 +44,8 @@
  *      nada de vidro fosco fora dos diálogos; a última fileira de pôsteres
  *      fecha na margem, a legenda fica no eixo do pôster e o play não fica em
  *      cima da arte; as bolhas de Competências fecham nas duas margens.
+ *  18. das Campanhas de TV para Competências: cada uma das quatro etapas abre o
+ *      capítulo certo e para na etapa certa, à vista.
  *
  * Como rodar (na raiz do repositório):
  *   python3 -m http.server 8080 &      # ou qualquer servidor estático
@@ -683,6 +685,27 @@ async function conferirAbertura(navegador, w, rota) {
   return f;
 }
 
+/* 18. as quatro etapas das Campanhas de TV levam à etapa certa de Competências */
+async function conferirEtapas(navegador, w, rota) {
+  const f = [], celular = w <= 860;
+  const ctx = await navegador.newContext({ viewport: { width: w, height: celular ? 660 : 900 }, reducedMotion: "reduce", hasTouch: celular, isMobile: celular });
+  for (let i = 0; i < 4; i++) {
+    const pg = await ctx.newPage();
+    await pg.route(SO_CASA, (r) => r.abort());
+    await pg.goto(BASE + rota + "#campanhas", { waitUntil: "load" });
+    await pausa(pg, 500);
+    const a = pg.locator(".etapa-dia a").nth(i), alvo = await a.getAttribute("data-passo");
+    await a.click({ timeout: 3000 }).catch((e) => f.push({ regra: "etapa", det: "a etapa " + alvo + " não recebeu o clique" }));
+    await pg.waitForFunction((id) => document.activeElement.id === id, alvo, { timeout: 5000 }).catch(() => {});   // a página rola até lá
+    await pausa(pg, 200);
+    const r = await pg.evaluate((id) => { const e = document.getElementById(id), q = e && e.getBoundingClientRect(); return e && { topo: Math.round(q.top), alt: q.height, foco: document.activeElement === e }; }, alvo);
+    if (!r || !r.foco || !r.alt || r.topo < 40 || r.topo > 140) f.push({ regra: "etapa", det: alvo + " não ficou à vista: " + JSON.stringify(r) });
+    await pg.close();
+  }
+  await ctx.close();
+  return f;
+}
+
 /* 16. cenas desenhadas: cada canvas de uma linha aberta tem tinta e muda. */
 async function conferirCenas(navegador, w, rota) {
   const f = [];
@@ -804,7 +827,7 @@ function estrutura() {
     if (w <= 640) anota("chegada pela guia do pé", await conferirChegada(navegador, w, rota));
     if (w === 390 || w === 1024 || w === 1440) anota("endereço direto da seção", await conferirPouso(navegador, w, rota));
     if (w === 390 || w === 1440) anota("sala de vídeo", await conferirSala(navegador, w, rota));
-    if (w === 390 || w === 820 || w === 1440) { anota("abertura", await conferirAbertura(navegador, w, rota)); anota("cenas", await conferirCenas(navegador, w, rota)); }
+    if (w === 390 || w === 820 || w === 1440) { anota("abertura", await conferirAbertura(navegador, w, rota)); anota("cenas", await conferirCenas(navegador, w, rota)); anota("etapas de Campanhas", await conferirEtapas(navegador, w, rota)); }
     if (w === (RAPIDO ? 390 : 360) || w === 820 || w === 1440) anota("Escrita", await conferirEscrita(navegador, w, rota));
   }
   const fila = LINGUAS.flatMap(([l, r]) => LARGURAS.map((w) => [l, r, w]));

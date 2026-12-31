@@ -439,8 +439,38 @@
     var painel = document.getElementById(a.getAttribute("data-alvo")), row = painel && painel.closest(".linha");
     if (!row || linhas.indexOf(row) < 0) { return; }
     e.preventDefault();
+    var passo = a.hasAttribute("data-passo") && document.getElementById(a.getAttribute("data-passo"));
+    if (passo) { chegarNaEtapa(row, passo, a.getAttribute("data-origem"), a); return; }
     chegarEAbrir(row, a.getAttribute("data-origem") || "exibido_em", a, false);
   });
+
+  /* das Campanhas de TV para a etapa certa de Competências: o capítulo abre já,
+     fora da vista, a página vai direto à etapa, e a tela dela toca primeiro */
+  function chegarNaEtapa(row, passo, origem, ancora) {
+    var vez = ++vezDaChegada;
+    fecharOutras(row, ancora);
+    abrirLinha(row, origem, true);
+    var chegou = function (largou) {
+      if (largou) { return; }
+      if (Math.abs(window.pageYOffset - alvoDe(passo)) > 8) { saltoSeco(alvoDe(passo)); }
+      passo.setAttribute("tabindex", "-1");
+      passo.focus({ preventScroll: true });
+      var tela = passo.querySelector(".ia-tela");
+      if (tela && !mqSemMovimento.matches) { tela.click(); }
+    };
+    if (mqSemMovimento.matches) { chegou(false); return; }
+    rolarAte(alvoDe(passo), vez, chegou);
+  }
+
+  /* as quatro prévias das Campanhas de TV tocam uma vez, quando aparecem */
+  (function () {
+    var dia = document.querySelector(".dia-campanha");
+    if (!dia || !("IntersectionObserver" in window)) { return; }
+    var olho = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("toca"); olho.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    Array.prototype.forEach.call(dia.querySelectorAll(".amostra"), function (p) { olho.observe(p); });
+  })();
 
   /* quem chega com o endereço de um trabalho (regisregi.com/#dot) cai na linha
      já aberta. Como fontes e imagens ainda empurram a página depois do boot, o
@@ -977,7 +1007,7 @@
     var ctx = tela && tela.getContext && tela.getContext("2d");
     if (!ctx) { return; }
     var linha = tela.closest(".row");
-    var rotulos = tela.parentNode.querySelectorAll("li");
+    var rotulos = tela.parentNode.querySelectorAll("li"), passos = linha.querySelectorAll(".etapa-dia");
 
     var COLS = 14, LINS = 8, N = COLS * LINS, FW = 1120, FH = 640;   /* quadro 14:8, casas quadradas */
     var DIAS = [5.6, 4.4, 3.5, 2.8, 2.3, 1.9, 1.6];
@@ -1109,12 +1139,13 @@
     function mede() {
       var l = tela.clientWidth; if (!l) { return false; }
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (l !== W || tela.width !== Math.round(l * dpr)) {
-        W = l; H = l * 0.7; tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr);
+      if (l !== W || tela.clientHeight !== H || tela.width !== Math.round(l * dpr)) {
+        W = l; H = tela.clientHeight; tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr);
       }
       return true;
     }
-    function quadro() { var w = W * 0.8, h = w * FH / FW; return { x: (W - w) / 2, y: W * 0.05, w: w, h: h }; }
+    /* no computador a cena é mais larga que alta, para as quatro etapas caberem embaixo: a altura manda no quadro */
+    function quadro() { var w = Math.min(W * 0.8, (H - W * 0.145) * FW / FH), h = w * FH / FW; return { x: (W - w) / 2, y: W * 0.05, w: w, h: h }; }
     function vaga(i) { var v = W * 0.012, w = (W - v * 6) / 7, h = w * FH / FW; return { x: i * (w + v), y: H - h - 1, w: w, h: h }; }
 
     function dia(i, p) {
@@ -1176,7 +1207,7 @@
         ctx.drawImage(dias[6].pronta, q.x + (q.w - larg) / 2, q.y + (q.h - larg * FH / FW) / 2, larg, larg * FH / FW);
         ctx.globalAlpha = 1;
       }
-      for (i = 0; i < rotulos.length; i++) { rotulos[i].classList.toggle("agora", i === etapa); }
+      for (i = 0; i < rotulos.length; i++) { rotulos[i].classList.toggle("agora", i === etapa); if (passos[i]) { passos[i].classList.toggle("agora", i === etapa); } }
     }
 
     var naTela = false, raf = 0, antes = 0, COMECO = 0.35, tempo = COMECO;
