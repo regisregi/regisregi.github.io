@@ -44,6 +44,13 @@ vec3 foto(float n, vec2 d, float lod) { return n < 0. ? vec3(0) : pow(textureLod
 float acaso(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float fumo(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(acaso(i), acaso(i + vec2(1, 0)), f.x), mix(acaso(i + vec2(0, 1)), acaso(i + 1.), f.x), f.y); }
 mat2 gira(float a) { return mat2(cos(a), sin(a), -sin(a), cos(a)); }
+/* a troca nasce no meio e corre para a borda, um anel de cada vez, um para cada lado */
+float volta(float e, float anel) { float w = clamp(e * 2.1 - (1. - anel / 9.) * 1.1, 0., 1.); return w * w * w * (w * (w * 6. - 15.) + 10.); }
+vec3 nervura(vec2 par, float anel, float w, vec2 b, vec2 of, float zo, float lod) {
+  float graus = (mod(anel, 2.) < 1. ? 1. : -1.) * (.55 + .5 * acaso(vec2(anel, 3.))), vira = smoothstep(.36, .64, w);
+  vec2 u0 = (gira(w * graus) * b + of) * zo, u1 = (gira((w - 1.) * graus) * b + of) * zo;
+  return mix(foto(par.x, u0, lod), foto(par.y, u1, lod), vira) + max(mix(foto(par.x, u0, 5.), foto(par.y, u1, 5.), vira) - .30, 0.) * .55;
+}
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uTela.y - gl_FragCoord.y), p = uVista.xy + px * uVista.z;
   float perto = 9.; int q = 0; vec3 halo = vec3(0), nevoa = vec3(0);
@@ -61,17 +68,17 @@ void main() {
     /* em que nervura do cone está este ponto, contando a profundidade */
     float ro = perto; vec2 cz = c;
     for (int k = 0; k < 3; k++) { float t = clamp((.79 - ro) / .62, 0., 1.), s = 5.2 / (5.2 + .5087 * R * pow(t + 1e-4, .82)); cz = uOlho + (c - uOlho) * s; ro = length(p - cz) / (R * s); }
-    float anel = ro > .79 ? 0. : min(floor((.79 - ro) / .0775) + 1., 9.);
-    /* a troca nasce no meio e corre para a borda, um anel de cada vez, um para cada lado */
-    float w = clamp(uEst[q].z * 2.1 - (1. - anel / 9.) * 1.1, 0., 1.); w = w * w * w * (w * (w * 6. - 15.) + 10.);
-    float graus = (mod(anel, 2.) < 1. ? 1. : -1.) * (.55 + .5 * acaso(vec2(anel, 3.))), lod = max(log2(267. / R * uVista.z), 0.), zo = (1. - .035 * bate) / R;
-    vec2 b = p - cz, of = cz - c, u0 = (gira(w * graus) * b + of) * zo, u1 = (gira((w - 1.) * graus) * b + of) * zo; float vira = smoothstep(.36, .64, w);
-    vec3 f = mix(foto(uEst[q].x, u0, lod), foto(uEst[q].y, u1, lod), vira);
-    f += max(mix(foto(uEst[q].x, u0, 5.), foto(uEst[q].y, u1, 5.), vira) - .30, 0.) * .55;
+    float passo = (.79 - ro) / .0775, ix = floor(passo) + 1., fr = passo - floor(passo), anel = clamp(ix, 0., 9.);
+    /* fora do cone a foto se desfaz em luz: o aro recebe só o clarão dela */
+    float lod = max(log2(267. / R * uVista.z), 0.) + 4.4 * smoothstep(.785, .85, ro), zo = (1. - .035 * bate) / R, w = volta(uEst[q].z, anel);
+    vec2 b = p - cz, of = cz - c; vec3 f = nervura(uEst[q].xy, anel, w, b, of, zo, lod);
+    /* enquanto giram, a borda entre dois anéis fica lisa: o pixel do limite mistura os dois */
+    float lim = min(fr, 1. - fr) * .0775 * R / uVista.z;
+    if (lim < .5 && uEst[q].z > 0. && uEst[q].z < 1.) { float viz = clamp(fr < .5 ? ix - 1. : ix + 1., 0., 9.); f = mix(f, nervura(uEst[q].xy, viz, volta(uEst[q].z, viz), b, of, zo, lod), .5 - lim); }
     float onda = exp(-pow((ro - (1. - bate) * 1.1) / .13, 2.)) * bate;
-    float fr = fract((.79 - ro) / .0775), sulco = (smoothstep(.10, 0., fr) + smoothstep(.90, 1., fr)) * step(ro, .79) * sin(3.14159 * w);
+    float sulco = (smoothstep(.10, 0., fr) + smoothstep(.90, 1., fr)) * step(ro, .79) * sin(3.14159 * w);
     vec3 luz = f * proj * (1.38 + .24 * bate + .60 * onda) * (1. - .55 * sulco);
-    float img = smoothstep(.83, .78, ro), aceso = mix(step(0., uEst[q].x), step(0., uEst[q].y), vira);
+    float img = smoothstep(.83, .78, ro), aceso = mix(step(0., uEst[q].x), step(0., uEst[q].y), smoothstep(.36, .64, w));
     vec2 bo = normalize(d) * .70; vec3 beira = mix(foto(uEst[q].x, bo, 5.5), foto(uEst[q].y, bo, 5.5), smoothstep(.4, .6, uEst[q].z));
     o = mix(o, mix(amb + P.g * beira * .9 * (1. - img), amb * mix(1., .11, aceso), img) + luz, m);
   }
