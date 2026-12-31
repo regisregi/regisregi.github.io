@@ -84,7 +84,7 @@ async function passada(navegador, lingua, tela) {
   if (pontos !== 6) { falha("abertura", pontos + " destaques"); }
   for (let i = pontos - 1; i >= 0; i--) {
     await pg.locator(".dq-ponto").nth(i).click(); await espera(1100);
-    const ok = await pg.evaluate((i) => { const d = [...document.querySelectorAll(".dq")][i], c = d.querySelector(".dq-corpo").getBoundingClientRect(), b = document.querySelector(".barra").getBoundingClientRect().bottom, m = d.querySelector(".dq-arte img"); return d.classList.contains("na-vez") && +getComputedStyle(d).opacity > .9 && c.top > b - 2 && (!m || m.naturalWidth > 0); }, i);
+    const ok = await pg.evaluate((i) => { const d = [...document.querySelectorAll(".dq")][i], c = d.querySelector(".dq-corpo").getBoundingClientRect(), b = document.querySelector(".barra").getBoundingClientRect().bottom, m = [...d.querySelectorAll(".dq-arte img")].find((x) => x.offsetWidth); return d.classList.contains("na-vez") && +getComputedStyle(d).opacity > .9 && c.top > b - 2 && (!d.querySelector(".dq-arte") || m && m.naturalWidth > 0); }, i);
     if (!ok) { falha("abertura", "destaque " + (i + 1) + " não entrou inteiro"); }
   }
 
