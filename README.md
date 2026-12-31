@@ -27,7 +27,8 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 │   ├── RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf → CV em inglês, linkado em "Download CV" (/en/)
 │   ├── og-regis-regi-2.jpg / -2-en.jpg      → imagens de compartilhamento 1200x630 (pt / en)
 │   ├── posters/                             → pôsteres e marcas dos painéis (ver posters/README.md)
-│   ├── capas/                               → a cena de cada linha (`-c` = celular, `j/` = janela, `marcas/` = marcas dos destaques)
+│   ├── capas/                               → a cena de cada linha (`-c` = celular, `j/` = janela, `m/` = still com a logo, em Competências, `marcas/` = marcas dos destaques)
+│   │                                          trocou a imagem com o mesmo nome? Suba o `?v=` dela nos dois HTML, senão o navegador mostra a antiga
 │   ├── mini/                                → pôsteres pequenos da parede da abertura
 │   └── favicon.svg
 ├── .github/workflows/atualiza-cv.yml     → sincroniza os dois CVs do Drive a cada 6 horas
@@ -417,7 +418,7 @@ Cada recurso visual tem duas faces, uma para o mouse e outra para o dedo, e as d
 |---|---|---|
 | Abertura | cena à direita, texto à esquerda; o ponteiro curva o nome | cena ao fundo, texto embaixo; arrastar troca o destaque |
 | Exibido em | prateleira com setas nas pontas | a mesma, com o dedo |
-| Linha de trabalho | o vidro acende e a janela fica limpa sob o ponteiro | a janela fica limpa depois que a linha foi aberta |
+| Linha de trabalho | o vidro acende e a janela mostra a foto sob o ponteiro e volta para a logo quando ele sai | a janela mostra sempre a logo |
 | Menu | abas no topo | guia de vidro no pé |
 | Material do painel | fileira de pôsteres sobre a cena | fita deslizável com encaixe |
 
