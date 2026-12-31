@@ -964,7 +964,7 @@ html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .
 .mandato li:last-child .mandato-anos::after { background: rgb(var(--luz)); }
 .mandato li:last-child > span:last-child { color: var(--ink); font-weight: 500; }
 
-.dia-campanha { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1rem, 1.7vw, 1.8rem); margin: 2rem 0 0; padding: 0; list-style: none; }
+.dia-campanha { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1rem, 1.7vw, 1.8rem); margin: 1.4rem 0 0; padding: 0; list-style: none; }
 .etapa-dia { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: start; min-width: 0; }
 .etapa-dia h6 { margin: .85rem 0 0; font: 600 1.05rem/1.25 var(--body); letter-spacing: -.014em; color: var(--ink); }
 .etapa-dia > p { margin: .3rem 0 0; font-size: .92rem; line-height: 1.42; color: #c3bdcf; text-wrap: pretty; }
