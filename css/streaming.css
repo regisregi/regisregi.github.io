@@ -814,6 +814,8 @@ html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .
    baixo que descola e, atrás, uma folha de acrílico na cor de cada texto. As três cores são as
    da luz do nome, na ordem em que ela se abre: azul, violeta, magenta. A cor é
    luz: o texto segue escuro sobre claro. */
+/* a cor da folha pede tinta mais escura também no miúdo (cabeço e página) */
+.sec--escrita .esc { --tinta-2: #3b3547; }
 .esc-blog { --luz: 74 164 255; --p1: #fbfdff; --p2: #e2eefc; --p3: #c4defb; }
 .esc-mono { --luz: 140 116 255; --p1: #fdfcff; --p2: #e9e4fc; --p3: #d2c8fb; }
 .esc-artigo { --luz: 218 84 224; --p1: #fffbff; --p2: #f7e2f8; --p3: #eebff0; }
