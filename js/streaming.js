@@ -305,43 +305,36 @@
     });
   }
   /* ---------- Escrita: a caneta ----------
-     O risco do título se desenha com o título na tela; a frase à mão e o risco
-     do trecho, com o trecho na tela. Só com a página parada: rolar durante o
-     desenho termina o desenho na hora, e quem passa sem parar encontra tudo já
-     riscado. Assim nenhum quadro da rolagem paga pela caneta. */
+     Cada folha é riscada na ordem da leitura: o risco do título, depois a frase à mão com o
+     risco do trecho. Começa quando a folha já acabou de entrar e o pedaço está à vista, e vai
+     até o fim mesmo com a página rolando: antes a rolagem cortava o desenho no meio, e quem
+     lia rolando só pegava o último quadro. Pedaço que sai da tela antes da vez espera a volta. */
   if (ve) {
-    var naMesa = [], riscando = [], relogio = 0, vez = 0, desde = 0, onde = 0;
-    var limpa = function () {
-      window.clearTimeout(vez); window.removeEventListener("scroll", correu);
-      riscando.forEach(function (e) { e.classList.remove("risca"); }); riscando = [];
-    };
-    var correu = function () { if (Math.abs(window.pageYOffset - onde) > 12) { limpa(); } };
-    var riscar = function (parada) {
-      var prontos = []; limpa(); relogio = 0; window.removeEventListener("scroll", aguarda);
-      naMesa.forEach(function (alvo) { olhaFolha.unobserve(alvo); prontos = prontos.concat(alvo.caneta); }); naMesa = [];
-      if (parada) {
-        riscando = prontos; onde = window.pageYOffset;
-        prontos.forEach(function (e) { e.classList.add("risca"); void e.offsetWidth; });
-        vez = window.setTimeout(limpa, 1900); window.addEventListener("scroll", correu, { passive: true });
-      }
-      prontos.forEach(function (e) { e.classList.remove("espera"); });
-    };
-    var aguarda = function () {
-      window.clearTimeout(relogio);
-      if (Date.now() - desde > 900) { riscar(false); } else { relogio = window.setTimeout(function () { riscar(true); }, 160); }
+    var ENTRA = 620, FILA = 190, PROXIMO = 800, DURA = 2300;
+    var emFila = window.matchMedia("(min-width: 1181px)");
+    var risca = function (g) {
+      var falta = g.folha.livre - Date.now();
+      if (falta > 0) { g.relogio = window.setTimeout(risca, falta, g); return; }
+      g.folha.livre = Date.now() + PROXIMO; olhaFolha.unobserve(g.alvo);
+      g.pedacos.forEach(function (e) { e.classList.add("risca"); });
+      void g.alvo.offsetWidth;                                   // o traço parte do zero, não do fim
+      g.pedacos.forEach(function (e) { e.classList.remove("espera"); });
+      window.setTimeout(function () { g.pedacos.forEach(function (e) { e.classList.remove("risca"); }); }, DURA);
     };
     var olhaFolha = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        var i = naMesa.indexOf(e.target);
-        if (e.isIntersecting && i < 0) { naMesa.push(e.target); } else if (!e.isIntersecting && i >= 0) { naMesa.splice(i, 1); }
+        var g = e.target.caneta;
+        window.clearTimeout(g.relogio);
+        if (e.isIntersecting) { g.relogio = window.setTimeout(risca, ENTRA + (emFila.matches ? g.folha.ordem * FILA : 0), g); }
       });
-      if (naMesa.length && !relogio) { desde = Date.now(); window.addEventListener("scroll", aguarda, { passive: true }); aguarda(); }
-    }, { rootMargin: "0px 0px -12% 0px" });
-    todos(".esc-item").forEach(function (c) {
+    }, { rootMargin: "-8% 0px -15% 0px" });
+    todos(".esc-item").forEach(function (c, i) {
+      var folha = { ordem: i, livre: 0 };
       /* a frase à mão espera recortada, e peça recortada o observador não vê: quem avisa por ela é o trecho */
-      [[um(".esc-frase", c)], [um(".esc-trecho", c), um(".esc-nota", c)]].forEach(function (g) {
-        g.forEach(function (e) { e.classList.add("espera"); });
-        g[0].caneta = g; olhaFolha.observe(g[0]);
+      [[um(".esc-frase", c)], [um(".esc-trecho", c), um(".esc-nota", c)]].forEach(function (pedacos) {
+        pedacos.forEach(function (e) { e.classList.add("espera"); });
+        pedacos[0].caneta = { folha: folha, alvo: pedacos[0], pedacos: pedacos, relogio: 0 };
+        olhaFolha.observe(pedacos[0]);
       });
     });
   }
