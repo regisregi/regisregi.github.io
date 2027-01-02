@@ -35,7 +35,7 @@
  *  14. as linhas: chegam fechadas, abrem uma por vez, pousam à vista, cabem na
  *      tela do computador, fecham com Esc, e "Abrir todos" abre e recolhe;
  *  15. a abertura: os destaques passam sozinhos, param quando a pessoa escolhe,
- *      a pausa pausa; o nome é desenhado, e fica escrito quando a placa de
+ *      a pausa pausa; o nome é desenhado, e fica parado quando a placa de
  *      vídeo falha (nunca um vazio no lugar do nome). Em tela baixa, nenhum
  *      destaque entra debaixo da barra do topo;
  *  16. as cenas desenhadas (canvas) desenham e andam.
@@ -626,17 +626,23 @@ async function conferirLinhas(pg, w, celular, anota, foto) {
 
 /* 15. a abertura. Os destaques passam sozinhos (quem marca o tempo é a
    animação da barrinha), param quando a pessoa escolhe um, e o botão pausa.
-   O nome é desenhado pela placa de vídeo; toda falha dela tem de deixar o nome
-   escrito na página. */
-const NOME = () => { const n = document.querySelector(".nome"), t = n.querySelector(".nome-txt"); return { desenhado: n.classList.contains("vivo"), escrito: +getComputedStyle(t).opacity > .9, tela: !!n.querySelector("canvas") }; };
+   O nome é desenhado pela placa de vídeo; antes dela, e em toda falha dela, o
+   que se vê é o desenho parado, com as mesmas letras. O texto em Anton nunca
+   aparece: era a "fonte antiga" que piscava no carregamento. */
+const NOME = () => {
+  const n = document.querySelector(".nome"), ve = [...n.querySelectorAll(".nome-base")].filter((b) => b.getBoundingClientRect().width > 50 && getComputedStyle(b).visibility === "visible");
+  const r = ve.length === 1 && ve[0].getBoundingClientRect(), c = n.getBoundingClientRect();
+  return { desenhado: n.classList.contains("vivo"), parado: !!r && Math.abs(r.width - c.width) < 2 && Math.abs(r.height - c.height) < 2, letraVelha: +getComputedStyle(n.querySelector(".nome-txt")).opacity > 0, tela: !!n.querySelector("canvas") };
+};
 async function conferirAbertura(navegador, w, rota) {
   const f = [];
   const falha = (det) => f.push({ regra: "abertura", det });
   const celular = w <= 860;
   const abre = async (preparo, tela) => {
     const ctx = await navegador.newContext({ viewport: tela || { width: w, height: celular ? 700 : 800 }, reducedMotion: "reduce", hasTouch: celular, isMobile: celular });
-    if (preparo) await ctx.addInitScript(preparo);
+    if (preparo && preparo !== "SEM_NOME") await ctx.addInitScript(preparo);
     const pg = await ctx.newPage();
+    if (preparo === "SEM_NOME") await pg.route("**/js/nome.js*", (r) => r.abort());
     pg.on("pageerror", (e) => falha("erro de JS: " + e));
     await pg.route(SO_CASA, (r) => r.abort());
     await pg.goto(BASE + rota, { waitUntil: "load" });
@@ -660,15 +666,16 @@ async function conferirAbertura(navegador, w, rota) {
   if (await a.vez() !== 4) falha("o ponto não leva ao destaque (parou no " + parou + ")");
   await a.pg.locator(".dq-ponto").first().click(); await pausa(a.pg, 300);
   const nome = await a.pg.evaluate(NOME);
-  if (!nome.desenhado || nome.escrito) falha("o nome não foi desenhado: " + JSON.stringify(nome));
+  if (!nome.desenhado || nome.parado || nome.letraVelha) falha("o nome não foi desenhado: " + JSON.stringify(nome));
   await a.fecha();
   for (const [caso, preparo] of [
     ["sem placa de vídeo", SEM_PLACA],
+    ["antes de o script do nome chegar", "SEM_NOME"],
     ["placa que recusa o desenho", () => { const g = WebGL2RenderingContext.prototype, s = g.shaderSource; g.shaderSource = function (x, t) { return s.call(this, x, t.replace("void main() {", "void main() { quebrado;")); }; }],
   ]) {
     a = await abre(preparo);
     const n = await a.pg.evaluate(NOME);
-    if (n.desenhado || !n.escrito) falha(caso + ": o nome sumiu " + JSON.stringify(n));
+    if (n.desenhado || !n.parado || n.letraVelha) falha(caso + ": o nome sumiu " + JSON.stringify(n));
     await a.fecha();
   }
   // celular com as barras do navegador abertas, notebook baixo: o texto cabe entre a barra do topo e o pé

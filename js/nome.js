@@ -7,8 +7,9 @@
    azul são os mesmos dela, cada cor com um desvio de tubo fora de convergência,
    e o ponteiro curva o desenho como um ímã curva a imagem de uma TV.
 
-   O texto continua no HTML: é ele que o leitor de tela e o Google leem, e é
-   ele que aparece se não houver placa de vídeo. */
+   O texto continua no HTML: é ele que o leitor de tela e o Google leem. O que
+   se vê antes da placa, ou sem ela, é .nome-base, as mesmas letras paradas em
+   SVG no HTML. Mudou letra ou cor aqui, rodar: node tools/nome-svg.js */
 (function () {
   var nome = document.querySelector(".nome"), raiz = document.documentElement;
   if (!nome) { return; }
@@ -165,8 +166,8 @@ void main() { o = vec4(smoothstep(uPx * .7, -uPx * .7, texture(uF, p).x)); }`;
     var tv = raiz.classList.contains("tv") && !raiz.classList.contains("tv-toca"), deve = vista && !caiu && !tv && !document.hidden && nome.classList.contains("vivo") && (!cartaz || cartaz.classList.contains("na-vez"));
     if (deve && !quadro) { antes = 0; quadro = requestAnimationFrame(anda); } else if (!deve && quadro) { cancelAnimationFrame(quadro); quadro = 0; }
   }
-  /* o texto só se esconde depois que a luz foi desenhada: placa que recusa o
-     desenho deixa o nome escrito, nunca um vazio no lugar dele */
+  /* o desenho parado só se esconde depois que a luz foi desenhada: placa que recusa o
+     desenho deixa o nome parado, nunca um vazio no lugar dele */
   function liga() {
     if (!tela.parentNode) { nome.appendChild(tela); }
     var deu = !caiu && mede() && pinta(tempo); nome.classList.toggle("vivo", deu);
@@ -180,7 +181,7 @@ void main() { o = vec4(smoothstep(uPx * .7, -uPx * .7, texture(uF, p).x)); }`;
   new IntersectionObserver(function (e) { vista = e[e.length - 1].isIntersecting; decide(); }).observe(nome);
   (cartaz || nome).addEventListener("pointermove", function (e) { if (e.pointerType === "touch") { return; } var b = nome.getBoundingClientRect(); alvo = [(e.clientX - b.left) / H, (e.clientY - b.top) / H, 1]; if (mao[2] < .02) { mao[0] = alvo[0]; mao[1] = alvo[1]; } });
   (cartaz || nome).addEventListener("pointerleave", function () { alvo[2] = 0; });
-  /* o celular toma a placa de volta quando a aba fica de lado: o nome escrito
+  /* o celular toma a placa de volta quando a aba fica de lado: o nome parado
      cobre a falta, e o desenho volta quando ela volta */
   tela.addEventListener("webglcontextlost", function (e) { e.preventDefault(); caiu = true; nome.classList.remove("vivo"); decide(); });
   tela.addEventListener("webglcontextrestored", function () { caiu = false; dobra(); formas = {}; luz = silhueta = null; T = g.createTexture(); F = g.createFramebuffer(); liga(); });

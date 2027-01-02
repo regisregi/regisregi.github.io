@@ -91,34 +91,6 @@
      recurso. */
   document.addEventListener("touchstart", function () {}, { passive: true });
 
-  /* assinatura: quebra cada linha do nome em letras com atraso escalonado.
-     O h1 leva aria-label com o nome íntegro; as letras ficam aria-hidden. */
-  var name = document.querySelector(".nome");
-  if (name && !reduceMotion) {
-    var lines = Array.prototype.map.call(name.querySelectorAll(".ln"), function (ln) {
-      return ln.textContent.trim();
-    });
-    name.setAttribute("aria-label", lines.join(" "));
-    var delay = 0;
-    name.querySelectorAll(".ln").forEach(function (ln) {
-      ln.setAttribute("aria-hidden", "true");
-      var text = ln.textContent;
-      ln.textContent = "";
-      text.split("").forEach(function (chr) {
-        var s = document.createElement("span");
-        s.className = "ch";
-        s.textContent = chr;
-        s.style.setProperty("--d", (delay * 0.035) + "s");
-        delay += 1;
-        ln.appendChild(s);
-      });
-    });
-    name.classList.add("split");
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { name.classList.add("go"); });
-    });
-  }
-
   /* ---------- as linhas que abrem ----------
      Trabalho e os capítulos de IA são a mesma lista: a linha inteira abre no
      lugar e o nome é o botão. Cinco regras:
