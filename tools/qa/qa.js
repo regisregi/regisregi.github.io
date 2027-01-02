@@ -740,7 +740,8 @@ async function conferirCenas(navegador, w, rota) {
    ali: cada risco da caneta tinha camada própria o tempo todo (will-change), o
    que partia a folha em várias camadas do tamanho dela, refeitas a cada quadro
    da rolagem. E uma regra velha deixava a frase à mão recortada para sempre, em
-   toda tela, sem ninguém dar por falta. */
+   toda tela, sem ninguém dar por falta. Em 02/01/2027 foi a vez do computador:
+   o reflexo das folhas pesava e qualquer rolada pulava o desenho para o fim. */
 async function conferirEscrita(navegador, w, rota) {
   const f = [];
   const celular = w <= 860;
@@ -749,6 +750,21 @@ async function conferirEscrita(navegador, w, rota) {
   await pg.route(SO_CASA, (r) => r.abort());
   await pg.goto(BASE + rota, { waitUntil: "load" });
   await pg.evaluate(() => document.fonts.ready);
+  // rolar no meio do traço não pode cortá-lo: em 02/01/2027, no computador, o dono só pegava o fim do desenho
+  await pg.evaluate(() => document.querySelector(".esc-frase").scrollIntoView({ block: "center", behavior: "instant" }));
+  await pg.waitForFunction(() => document.querySelector(".esc-frase").matches(".risca"), null, { timeout: 6000, polling: 30 }).catch(() => {});
+  const cortou = await pg.evaluate(async () => {
+    const e = document.querySelector(".esc-frase"), t = e.querySelector("path"), falta = () => parseFloat(getComputedStyle(t).strokeDashoffset);
+    if (!e.matches(".risca")) return "o risco do título não começou com a folha na tela";
+    const anda = t.getAnimations()[0];
+    if (!anda) return "o risco do título apareceu pronto, sem se desenhar";
+    anda.pause(); anda.currentTime = 300; const antes = falta();   // congela o traço no meio: máquina lenta não muda o resultado
+    window.scrollBy({ top: 60, behavior: "instant" });
+    await new Promise((r) => setTimeout(r, 250));
+    const ok = e.matches(".risca") && antes > .05 && Math.abs(falta() - antes) < .01; anda.play();
+    return ok ? "" : "a rolagem cortou o risco do título no meio";
+  });
+  if (cortou) f.push({ regra: "escrita", det: cortou });
   for (let i = 0, n = await pg.locator(".esc-item").count(); i < n; i++) {
     for (const parte of [".esc-frase", ".esc-trecho"]) {
       await pg.evaluate(([i, parte]) => document.querySelectorAll(".esc-item")[i].querySelector(parte).scrollIntoView({ block: "center", behavior: "instant" }), [i, parte]);
@@ -766,6 +782,7 @@ async function conferirEscrita(navegador, w, rota) {
   const peso = await pg.evaluate((celular) => {
     const r = [], nome = (e) => e.tagName.toLowerCase() + "." + String(e.className.baseVal || e.className).split(" ")[0];
     for (const e of document.querySelectorAll(".sec--escrita *")) if (getComputedStyle(e).willChange !== "auto") r.push(nome(e) + " ficou com camada própria (will-change)");
+    for (const e of document.querySelectorAll(".esc-folha")) if (!["none", ""].includes(getComputedStyle(e).webkitBoxReflect || "")) r.push(nome(e) + " tem reflexo de verdade (box-reflect): pinta a folha duas vezes");
     if (celular) for (const e of document.querySelectorAll("body *")) {
       if (e.closest("dialog")) continue;
       for (const lado of ["", "::before", "::after"]) if (getComputedStyle(e, lado).backdropFilter !== "none") r.push(nome(e) + lado + " tem vidro fosco (backdrop-filter)");
