@@ -249,8 +249,7 @@ void main() {
     N = Math.ceil(2 * trama[1] / passo); M = Math.round(Math.max(170, Math.min(320, W / 4.5)));
   }
 
-  /* o nome, letra a letra, no lugar em que a página o desenha. A linha de base
-     sai de um elemento vazio posto (e tirado) no fim de cada linha */
+  /* o nome, no lugar em que a página o desenha */
   var nomeT, nomeC, letra, longe;
   /* o nome desenhado (js/nome.js): onde está e que altura tem a letra */
   function desenhado() {
@@ -268,30 +267,18 @@ void main() {
       longe = Math.hypot(Math.max(nomeC[0], W - nomeC[0]), 1.35 * Math.max(nomeC[1], H - nomeC[1]));
       return;
     }
-    var nome = document.querySelector(".nome"), cs = getComputedStyle(nome), corpo = parseFloat(cs.fontSize),
-        faixa = document.createRange(), pino = document.createElement("i"), letras = [], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    pino.style.cssText = "display:inline-block;width:0;height:0";
-    nome.querySelectorAll(".ln").forEach(function (ln) {
-      var base = ln.appendChild(pino).getBoundingClientRect().bottom; ln.removeChild(pino);
-      for (var anda = document.createTreeWalker(ln, NodeFilter.SHOW_TEXT), no; (no = anda.nextNode());) {
-        for (var k = 0; k < no.length; k++) {
-          faixa.setStart(no, k); faixa.setEnd(no, k + 1);
-          var b = faixa.getBoundingClientRect(); if (!b.width) { continue; }
-          letras.push([no.data[k].toUpperCase(), b.left, base]);
-          x0 = Math.min(x0, b.left); x1 = Math.max(x1, b.right); y0 = Math.min(y0, b.top); y1 = Math.max(y1, b.bottom);
-        }
-      }
-    });
-    var sobra = corpo * .12, te = Math.min(2, esc * 1.25), papel = document.createElement("canvas"), c = papel.getContext("2d");
-    letra = [x0 - sobra, y0 - sobra, x1 - x0 + 2 * sobra, y1 - y0 + 2 * sobra];
+    /* sem a luz do nome, as mesmas letras saem do desenho parado que está no HTML */
+    var base = [].filter.call(document.querySelectorAll(".nome-base"), function (b) { return getComputedStyle(b).display !== "none"; })[0],
+        b = base.getBoundingClientRect(), v = base.viewBox.baseVal, k = b.width / v.width, sobra = 400 * k, te = Math.min(2, esc * 1.25),
+        papel = document.createElement("canvas"), c = papel.getContext("2d");
+    letra = [b.left - sobra, b.top - sobra, b.width + 2 * sobra, b.height + 2 * sobra];
     papel.width = Math.ceil(letra[2] * te); papel.height = Math.ceil(letra[3] * te);
-    c.scale(papel.width / letra[2], papel.height / letra[3]);
-    c.font = cs.fontWeight + " " + corpo + "px " + cs.fontFamily;
-    letras.forEach(function (l) { c.fillText(l[0], l[1] - letra[0], l[2] - letra[1]); });
+    c.scale(papel.width / letra[2], papel.height / letra[3]); c.translate(sobra, sobra); c.scale(k, k);
+    c.fill(new Path2D(base.querySelector("clipPath path").getAttribute("d")), "evenodd");
     nomeT = nomeT || g.createTexture(); g.bindTexture(g.TEXTURE_2D, nomeT);
     g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, papel); g.generateMipmap(g.TEXTURE_2D);
     filtro(g.LINEAR_MIPMAP_LINEAR);
-    nomeC = [(x0 + x1) / 2, (y0 + y1) / 2];
+    nomeC = [b.left + b.width / 2, b.top + b.height / 2];
     longe = Math.hypot(Math.max(nomeC[0], W - nomeC[0]), 1.35 * Math.max(nomeC[1], H - nomeC[1]));
   }
 
@@ -370,8 +357,8 @@ void main() {
   guarda();
   if (!meio) { pula(); return; }
 
-  /* a letra só faz falta quando o nome aparece: a cena começa sem esperar por
-     ela, e o nome é escrito de novo quando ela chega */
+  /* a fonte que chega muda a altura do que está embaixo do nome, e com ela o
+     lugar dele: a cena começa sem esperar, e o nome é posto de novo depois */
   var letraOk = false, vem = function () { letraOk = true; };
   document.fonts.load("1em Anton", "Régis").then(vem, vem);
 

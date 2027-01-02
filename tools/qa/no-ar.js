@@ -7,7 +7,7 @@
  *
  *   em-branco       chegar numa seção pelo menu, ou rolando, e não ver nada
  *   menu            item do menu que não leva à seção, ou fim da página com a seção errada marcada
- *   abertura        destaque que não troca; nome que não aparece nem desenhado nem escrito
+ *   abertura        destaque que não troca; nome que não aparece nem com luz nem parado
  *   linha / sala    trabalho ou capítulo que não abre; vídeo que não abre ou não fecha
  *   movimento       cena de canvas, tela de IA ou teaser que não anda
  *   exibido         prateleira "Exibido em" que muda de largura enquanto carrega (empurra a página)
@@ -76,8 +76,8 @@ async function passada(navegador, lingua, tela) {
   if (larguras.length !== 1) { falha("exibido", larguras.length ? "mudou de largura carregando: " + larguras.join(" > ") + "px" : "não foi montada"); }
   const ir = async (y) => { await pg.evaluate((v) => window.scrollTo({ top: v, behavior: "instant" }), y); };
 
-  /* 0. a abertura: o nome está lá (desenhado ou escrito) e os seis destaques trocam */
-  const nome = () => pg.evaluate(() => { const n = document.querySelector(".nome"), t = n.querySelector(".nome-txt"); return n.classList.contains("vivo") ? !!n.querySelector("canvas") : +getComputedStyle(t).opacity > .9; });
+  /* 0. a abertura: o nome está lá (com luz ou parado) e os seis destaques trocam */
+  const nome = () => pg.evaluate(() => { const n = document.querySelector(".nome"), parado = [...n.querySelectorAll(".nome-base")].some((b) => b.getBoundingClientRect().width > 50 && getComputedStyle(b).visibility === "visible"); return n.classList.contains("vivo") ? !!n.querySelector("canvas") : parado; });
   for (let k = 0; k < 10 && !await nome(); k++) { await espera(300); }
   if (!await nome()) { falha("abertura", "o nome não apareceu"); }
   const pontos = await pg.locator(".dq-ponto").count();
