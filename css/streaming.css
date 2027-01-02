@@ -171,16 +171,18 @@ main section { padding: 0; }
 .dq-nome .dq-corpo { bottom: 4rem; gap: .5rem; }
 
 /* o nome: letras próprias, desenhadas pela placa de vídeo (js/nome.js). Aqui
-   1em é a altura da letra, para o desenho e a página usarem a mesma medida. O
-   texto em Anton continua por baixo: é o que se lê sem placa, e o que o leitor
-   de tela e o buscador leem sempre. */
+   1em é a altura da letra, para o desenho e a página usarem a mesma medida.
+   Antes da placa, e sem ela, o que se vê é .nome-base: as mesmas letras paradas,
+   em SVG no próprio HTML (tools/nome-svg.js), uma em cada diagramação. O texto
+   nunca aparece: é o que o leitor de tela e o buscador leem. */
 .nome-lugar { display: contents; }
 .nome { position: relative; width: 5.43em; height: 1em; margin: .3em 0 .13em; font-size: min(11.3vw, 25svh); line-height: 1; white-space: nowrap; }
-.nome-txt { position: absolute; left: -.02em; bottom: 0; font-size: 1.163em; line-height: .86; letter-spacing: -.012em; }
-.nome .ln, .nome .ch { display: inline-block; }
-.nome.split .ch { transform: translateY(.22em); opacity: 0; }
-.nome.split.go .ch { transform: none; opacity: 1; transition: transform 1s var(--suave) var(--d), opacity .7s linear var(--d); }
-.nome.vivo .nome-txt { opacity: 0; }
+.nome-txt { position: absolute; left: -.02em; bottom: 0; font-size: 1.163em; line-height: .86; letter-spacing: -.012em; opacity: 0; }
+.nome .ln { display: inline-block; }
+.nome-base { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(0 0 .025em rgba(92, 84, 255, .9)) drop-shadow(0 0 .13em rgba(124, 58, 237, .6)); }
+.nome-base--duas { display: none; }
+/* a luz entra por cima do desenho parado, que só sai quando ela está inteira */
+.nome.vivo .nome-base { visibility: hidden; transition: visibility 0s .9s; }
 .nome-luz { position: absolute; pointer-events: none; }
 .nome-luz.chega { animation: nome-chega .9s linear both; }
 @keyframes nome-chega { from { opacity: 0; } }
@@ -264,6 +266,8 @@ main section { padding: 0; }
   .nome { width: 2.89em; height: 2.36em; font-size: min(30.4vw, (var(--alt) - 20rem) / 2.78); margin-bottom: .1em; }
   .nome-txt { line-height: 1.169; bottom: -.155em; }
   .nome .ln { display: block; }
+  .nome-base--uma { display: none; }
+  .nome-base--duas { display: block; }
   .funcoes { gap: .22rem 1.1rem; font-size: 1.02rem; }
   .fatos { display: grid; grid-template-columns: auto auto; justify-content: start; gap: .1rem clamp(.5rem, 18vw - 3.1rem, 1.3rem); font-size: clamp(.72rem, 3.55vw, .86rem); margin-top: .2rem; }
   .fatos i { display: none; }
@@ -647,7 +651,6 @@ main .fim { position: relative; isolation: isolate; display: grid; justify-items
 
 /* a cortina da TV (js/entrada.js) */
 html.tv main > :not(.destaque) { visibility: hidden; }
-html.tv .nome .ch { transform: none; opacity: 1; transition: none; }
 html.tv :is(.barra, .guia, .dq-guia) { opacity: 0; }
 html.tv.tv-toca :is(.barra, .guia, .dq-guia) { opacity: 1; transition: opacity .35s linear; }
 
