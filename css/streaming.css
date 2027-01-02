@@ -51,7 +51,7 @@ main section { padding: 0; }
 .led { --cor: 160 134 255; display: inline-block; flex: none; width: .62em; height: .62em; border-radius: 50%; vertical-align: .02em;
   background: radial-gradient(circle at 36% 28%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 42%), radial-gradient(circle at 50% 96%, rgba(255, 255, 255, .55), transparent 52%), rgb(var(--cor));
   box-shadow: 0 0 .85em rgb(var(--cor) / .75); }
-.led--coord { --cor: 255 68 56; } .led--roteiro { --cor: 255 168 64; } .led--edicao { --cor: 52 196 174; } .led--curadoria { --cor: 160 134 255; }
+.led--coord { --cor: 255 68 56; } .led--roteiro { --cor: 255 92 196; } .led--edicao { --cor: 64 148 255; } .led--curadoria { --cor: 160 134 255; }
 
 /* ---------- a barra ---------- */
 .barra {
@@ -367,7 +367,7 @@ main .sec { padding: var(--bloco) var(--borda) 0; }
 .frente { position: relative; padding-top: 1.35rem; }
 .frente::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, rgb(var(--cor)) 12%, rgb(var(--cor) / .2) 80%, transparent); box-shadow: 0 0 .5rem rgb(var(--cor) / .35); }
 .frente::after { content: ""; position: absolute; left: -2.2rem; top: 0; width: 84%; height: 4.2rem; background: radial-gradient(50% 100% at 40% 0, rgb(var(--cor) / .3), transparent 96%); pointer-events: none; }
-.frente--coord { --cor: 255 68 56; } .frente--roteiro { --cor: 255 168 64; } .frente--edicao { --cor: 52 196 174; } .frente--curadoria { --cor: 160 134 255; }
+.frente--coord { --cor: 255 68 56; } .frente--roteiro { --cor: 255 92 196; } .frente--edicao { --cor: 64 148 255; } .frente--curadoria { --cor: 160 134 255; }
 .frente h3 { position: relative; z-index: 1; display: flex; align-items: center; gap: .55em; font-size: clamp(1.05rem, 1.32vw, 1.35rem); font-weight: 600; line-height: 1.2; letter-spacing: -.018em; }
 .frente p { position: relative; z-index: 1; margin-top: .8rem; font-size: clamp(.98rem, 1.06vw, 1.1rem); line-height: 1.58; color: #c3bdcf; text-wrap: pretty; }
 .frente i:not(.led) { font-style: normal; color: var(--ink); }
