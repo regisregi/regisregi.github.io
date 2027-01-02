@@ -25,7 +25,7 @@ Site estático (HTML + CSS + JS puros, sem build) servido pelo GitHub Pages como
 ├── assets/
 │   ├── RE_GIS_REGI_PORTFOLIO_CV_2027.pdf    → CV em português, linkado em "Baixar CV"
 │   ├── RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf → CV em inglês, linkado em "Download CV" (/en/)
-│   ├── og-regis-regi-3.jpg                  → miniatura do link, 1200x630, a mesma em pt e en
+│   ├── og-regis-regi-3.jpg / -3-en.jpg      → miniatura do link, 1200x630 (pt / en)
 │   ├── posters/                             → pôsteres e marcas dos painéis (ver posters/README.md)
 │   ├── capas/                               → a cena de cada linha (`-c` = celular, `j/` = janela, `m/` = still com a logo, em Competências, `marcas/` = marcas dos destaques)
 │   │                                          trocou a imagem com o mesmo nome? Suba o `?v=` dela nos dois HTML, senão o navegador mostra a antiga
@@ -98,7 +98,7 @@ O português vive em `/` e o inglês em `/en/`, cada um com URL própria e HTML 
 - As classes de cor de trilha (`dot-roteiro`, `dot-curadoria`) seguem em português nos dois: são nomes de classe do CSS, não texto visível.
 - Ao editar um trabalho, editar nos dois arquivos. São páginas independentes de propósito.
 - Cada idioma tem o seu CV em PDF: o português linka `RE_GIS_REGI_PORTFOLIO_CV_2027.pdf` e o inglês `RE_GIS_REGI_PORTFOLIO_CV_2027_EN.pdf`.
-- A miniatura do link é uma só para os dois idiomas: `og-regis-regi-3.jpg`, só com o nome.
+- Cada idioma tem a sua miniatura do link: `og-regis-regi-3.jpg` e `og-regis-regi-3-en.jpg`.
 
 ## Busca (SEO)
 
@@ -119,8 +119,8 @@ português e inglês. Além disso:
   pessoa, não dois homônimos. Regra ao editar: só afirmar ali o que o site já
   afirma em texto visível. Ao mudar cargo, cidade ou perfis, mudar nos dois.
 - **Cartão de compartilhamento com imagem.** Os dois index têm `og:image`
-  1200x630 com caminho absoluto (`og-regis-regi-3.jpg`, a mesma
-  nos dois) e `twitter:card` em `summary_large_image`.
+  1200x630 com caminho absoluto (`og-regis-regi-3.jpg` no pt,
+  `og-regis-regi-3-en.jpg` no en) e `twitter:card` em `summary_large_image`.
   Ao trocar a imagem, trocar o nome do arquivo também: as redes guardam o
   cartão em cache pelo endereço.
 
