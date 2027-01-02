@@ -15,10 +15,11 @@
   --accent: #a48bff;
 
   /* cores de frente de atuação — IDENTIDADE (trilhas de NLE),
-     usadas SOMENTE nos quatro pontos sob o nome. Não decorar com elas. */
+     usadas SOMENTE nos leds (abertura, Sobre e lista). Não decorar com elas.
+     Rosa e azul vêm da luz do nome. Decisão do dono: nada de verde ou amarelo. */
   --coord: #ff4438;
-  --roteiro: #ffb454;
-  --edicao: #46c8b2;
+  --roteiro: #ff5cc4;
+  --edicao: #4094ff;
   --curadoria: #a48bff;
 
   /* tipografia — display condensada + grotesca + mono técnica */

@@ -540,7 +540,7 @@ O Lab NLP depende de `api.rss2json.com` (o Medium bloqueia leitura server-side, 
 ## O que personalizar
 
 - **CV**: não trocar os PDFs na mão. Os dois são sincronizados do Google Drive por GitHub Actions (ver *CV sincronizado do Drive*). Basta subir a versão nova no Drive.
-- **Cores do index**: `css/tokens.css`, com a regra de uso de cada cor comentada. `--accent` (violeta) é a única cor de interface; as quatro cores de frente (`--coord`, `--roteiro`, `--edicao`, `--curadoria`) são os leds da abertura, de Sobre e da lista. A luz de cada obra é o `--luz` da linha dela.
+- **Cores do index**: `css/tokens.css`, com a regra de uso de cada cor comentada. `--accent` (violeta) é a única cor de interface; as quatro cores de frente (`--coord`, `--roteiro`, `--edicao`, `--curadoria`) são os leds da abertura, de Sobre e da lista: vermelho, rosa, azul e violeta (decisão do dono: nada de verde ou amarelo). Mudar também em `css/streaming.css` (`.led--*` e `.frente--*`). A luz de cada obra é o `--luz` da linha dela.
 - **Cores do Lab**: `:root` no topo do `css/style.css` (paleta de dados validada para daltonismo).
 - **Trabalhos**: cada experiência é um `<li class="linha row">` nos dois HTML: a cena (`.vidro`), a cabeça (janela, nome, frase, sinal) e o painel. Para adicionar, copiar uma linha, renumerar e pôr as imagens em `assets/capas/` e `assets/capas/j/`.
 - **Um eixo só**: título, frase e conteúdo de toda seção começam na mesma margem (`--borda`); o vidro das linhas sai dela (`--sai`), o texto não. O `tools/qa/qa.js` reprova o que sair disso.

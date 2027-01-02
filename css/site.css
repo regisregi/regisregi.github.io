@@ -396,7 +396,7 @@ dl, dt, dd { margin: 0; }
 }
 
 /* ---------- glitch do nome: "corte de fita" ----------
-   Duas fatias do nome saltam na lateral em amarelo (roteiro) e violeta
+   Duas fatias do nome saltam na lateral em rosa (roteiro) e violeta
    (curadoria), como emenda mal alinhada na ilha de edição. As cópias
    nascem de ::before/::after com o texto em data-txt, então não duplicam
    markup nem atrapalham o efeito assinatura (letra a letra) que já mora
